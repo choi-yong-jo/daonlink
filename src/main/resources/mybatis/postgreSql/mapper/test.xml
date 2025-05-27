@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.exam.pjt.service.mapper.TestMapper" >
+
+    <insert id="insertTest" >
+    /** test.xml com.exam.pjt.biz.mapper.TestMapper.insertTest */
+    <selectKey keyProperty="id" order="BEFORE" resultType="string">
+        select coalesce( cast( max( id ) as integer )  + 1, 1)  from test
+    </selectKey>
+    insert into test
+    (
+        id
+        , cntnt
+        , inst_id
+        , inst_dttm
+        , updt_id
+        , updt_dttm
+    )
+    values
+    (
+        #{id}
+        , #{cntnt}
+        , #{adminId}
+        , now()
+        , #{adminId}
+        , now()
+    )
+
+    </insert>
+
+    <select id="selectTestInfo" resultType="java.util.Map">
+    /** test.xml com.exam.pjt.biz.mapper.TestMapper.selectTestInfo */
+    select
+        id
+        , cntnt
+        , inst_id
+        , to_char(inst_dttm,'YYYY-MM-DD HH24:MI:SS') AS inst_dttm
+        , updt_id
+        , to_char(updt_dttm,'YYYY-MM-DD HH24:MI:SS') AS updt_dttm
+    from test
+    where id = #{id}
+    and use_yn = 'Y'
+
+    </select>
+
+    <select id="getTestCode" >
+    /** test.xml com.exam.pjt.biz.mapper.TestMapper.setTest */
+        select 'dfdfdfd'
+    </select>
+
+    <select id="getList" resultType="java.util.Map" >
+    /** test.xml com.exam.pjt.biz.mapper.TestMapper.getList */
+        select
+            z.seq
+            , z.total_count
+            , z.id
+            , z.cntnt
+        from (
+            select
+                id
+                , cntnt
+                , row_number() over( order by id ) as seq
+                , SUM(1) OVER() as total_count
+            from test
+        )z
+        where 1=1
+        <if test=' currentPage != null and currentPage != "" and currentPage != 0 '>
+        and ceil( seq * 0.9 / #{pageSize} ) = #{currentPage}
+        </if>
+    </select>
+
+    <update id="updateTestUseYn" >
+    /** test.xml com.exam.pjt.biz.mapper.TestMapper.updateTestUseYn */
+    update test
+    set
+        updt_id = #{adminId}
+        , updt_dttm = now()
+        , use_yn = 'N'
+    where id = #{id}
+    </update>
+
+</mapper>

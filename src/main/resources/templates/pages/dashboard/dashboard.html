@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ko"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{/layouts/layout_default}"
+      layout:fragment="Content"
+>
+
+<script type="text/javaScript" >
+    $(document).ready( function (){
+
+        $("#btn_tokenTest").click( function(){
+            do_ajax.ajax( "/api/1.0.0/system/commonCodeGrpList", "", cbFn_tokenTest, false );
+        });
+
+    });
+
+    var cbFn_tokenTest = function ( res ){
+        do_utils.csLogDev( "### cbFn_tokenTest res : ", res );
+    }
+
+</script>
+
+dashboard body 입니다.
+
+<button type="button" id="btn_tokenTest">테스트</button>
+
+</html>

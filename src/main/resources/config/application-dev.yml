@@ -1,0 +1,30 @@
+spring:
+  multi-datasources:
+    postgre-sql:
+      driver-class-name: ENC(4nXWayj7W97TfdVIaEqjOTXI2/jW7ZUKQzlpq63baOSh+9bq3WFv5sxms3Qt6u7wZ+1Is2Fdp1IHOIm36YmXLszn7YwCyy5f46gJG4dcA5A=)
+      jdbc-url: ENC(AAwIw9JAuNUZQnzqWwROOYKg3S7cULjdqn3GfqoM9gbrEezqo/c3b+3LRQxo51lG9ufAU+/hss4NelquGjjAHUsOZNWXkv2pthAOzuKH6egpZFRuYeR4gQ2VvtdjylkrCmq/zPiAA5G3RMidMfwpMw==)
+      username: ENC(qZ0NcZ02H52z5reRJTqowYIV8PAYlvB3h2vhjVHeh/Btje22Hq9iIBWTKZK9uki/)
+      password: ENC(UcKkTOzqTGWVO1hABAS87HbZsBVwTxV+Ws7OofNcD1/sIE7/ifoRVrkx1TG+9pFZ)
+    oracle-gift-user:
+      driver-class-name: ENC(SUm7SDP4GSuqfmoHUgWR3OaC3EjuJw2nY7CXVBJz2iu+TzQsUS9GfqJVrvqfrrxJ5WJUjAfp9JXLGXENVLBeRb6N/0CIG4cl11gG8Q5u58M=)
+      jdbc-url: ENC(LLEOjGQzmDeMuhFeB1ZVCBcXutUXN13MDElOkVZ/HhuZq3fpBnHlMEu2gshmMyVtw0K3zFDsj3Bu8C0ZS/hWEoBvdQEvlOwHvuHkJMbu5Pw=)
+      username: ENC(QdP93hkd1LiY8Es4u1pknQcNMTL9UWLVlNvUJ/DPufRVMLr3ynJymJqH6Tr7xyK/)
+      password: ENC(8zadK/fCeibnaGSKuvOdHCGo3rn9yUEEbMKlL3JF6CCiOQIlJE/D0FY4Uuqd6T+g)
+
+# 암복호화용
+encrypt:
+  fix1: sldkfsld
+  fix2: 0811824a
+  
+# JWT Token 생성 Key
+jwt:
+  tokenKey: ^C9s8M7S6C#@!
+ 
+# 공통 상수
+const:
+  jsayptPassKey: j09121j209js9dqoaps90
+  serviceName: 백오피스 API 
+  apiVersion: 1.0.0 
+  apiDescription: 백오피스에서 사용하는 API 입니다.
+  apiUrl: http://localhost:8203
+  apiLicenseUrl : http://localhost:8203
