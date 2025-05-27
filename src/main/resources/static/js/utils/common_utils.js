@@ -3,6 +3,9 @@
  * 2025-02-25
  */
 
+// 에디터 인스턴스를 저장할 전역 객체
+const editors = {};
+
 /**
  * 공통 사용 Utils 묶음
  * @type {{isEmpty: (function(*): *), isNotEmpty: (function(*): boolean), isNumber: (function(*): boolean), isNotNumber: (function(*): boolean), getUUID: (function(): `${string}-${string}-${string}-${string}-${string}`), getJsonValueByPath: ((function(*, *): (*|string))|*), lpad: ((function(*, *, *): string)|*), rpad: ((function(*, *, *): string)|*), getLength: ((function(*): *)|*), csLog: do_utils.csLog, csLogDev: do_utils.csLogDev, isNegativeFlag: ((function(*): (boolean))|*), replaceAll: (function(*, *, *): *), isRegex: (function(*, *): boolean)}}
@@ -182,31 +185,33 @@ let do_utils = {
         return regExp.test( val );
     },
     /**
-     * toastui-editor 생성
-     * @param divId
+     * TOAST UI Editor를 지정한 ID로 생성하여 editors 객체에 저장
+     * @param {string} editorId - 생성할 에디터의 DOM ID
+     * @param {object} [options] - 옵션(선택)
      */
-    createEditor : function(divId) {
-        const editor = new toastui.Editor({
-            el                  : document.querySelector(`#${divId}`)
+    createEditor : function(editorId) {
+        const defaultOptions    = {
+            el                  : document.querySelector(`#${editorId}`)
             , height            : '500px'
             , initialEditType   : 'wysiwyg'     // 'markdown' or 'wysiwyg'
             , previewStyle      : 'vertical'
             , hideModeSwitch    : true          // 마크다운 <-> WYSIWYG 전환 탭 숨기기
             , language          : 'ko-KR'       // 한국어 설정
-            , hook              : {
+            , hooks             : {
                 addImageBlobHook: function (blob, callback) {
                     const formData = new FormData();
                     formData.append('image', blob);
 
                     $.ajax({
-                        url             : '/upload-image' // 서버 이미지 업로드 엔드포인트
+                        url             : '/editor/uploadImage' // 서버 이미지 업로드 엔드포인트
                         , method        : 'POST'
                         , data          : formData
                         , processData   : false
                         , contentType   : false
                         , success       : function (res) {
-                            // 서버가 { url: "저장된 이미지 URL" } 형식으로 응답한다고 가정
-                            callback(res.url, '이미지 설명');
+                            // 서버가 최종 이미지 URL을 반환한다고 가정
+                            const imageUrl = res.data.url; // 예: "/upload/images/2025/05/27/image123.jpg"
+                            callback(imageUrl, '업로드 이미지');
                         }
                         , error         : function () {
                             alert('이미지 업로드 실패');
@@ -216,6 +221,8 @@ let do_utils = {
                     return false; // 기본 이미지 삽입 동작 방지
                 }
             }
-        });
+        };
+
+        editors[editorId] = new toastui.Editor(defaultOptions);
     }
 }
