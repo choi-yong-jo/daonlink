@@ -1,0 +1,80 @@
+/**
+ * Ajax 관련 js
+ * 2025-02-25
+ */
+
+let do_ajax = {
+
+        /**
+         * 동기 Ajax 처리
+         * @param url {required}
+         * @param params {required}
+         * @param callbackFn {optional}
+         */
+        sync : function ( url , params , callbackFn) {
+            this.ajax( url, params, callbackFn, true);
+        },
+
+        /**
+         * 비동기 Ajax 처리
+         * @param url {required}
+         * @param params {required}
+         * @param callbackFn {optional}
+         */
+        asyncAjax : function ( url , params , callbackFn ) {
+            this.ajax( url, params, callbackFn, true);
+        },
+        ajax : function (url , params , callbackFn, asyncFlag)
+        {
+            $.ajax({
+                type : "post",          // 타입 (get, post, put 등등)
+                url : url,              // 요청할 서버url
+                async : asyncFlag,      // 비동기화 여부 (default : true)
+                contentType: "application/json; charset=UTF-8",
+                dataType : "json",       // 데이터 타입 (html, xml, json, text 등등)
+                data : JSON.stringify( params ),
+                success : ( result ) => {
+                    typeof callbackFn === "function" && callbackFn( result );
+                },
+                error : (request, status, error) => { // 결과 에러 콜백함수
+
+                    do_utils.csLogDev("### ajax error ### request : ", request);
+                    do_utils.csLogDev("### ajax error ### status : ", status);
+                    do_utils.csLogDev("### ajax error ### error : ", error);
+                    let httpStatus = request.responseJSON.httpStatus;
+                    let resultMsg = request.responseJSON.resultMsg;
+
+                    if( httpStatus === 400 ) // BadRequestException
+                    {
+                        do_swal.alert( resultMsg );
+                    }
+                    else if( httpStatus === 401 ) // AuthenticationException
+                    {
+
+                        // AccessToken 정보 초기화
+                        do_ACCESS_TOKEN.set(null);
+
+                        do_swal.alert( resultMsg, ()=>{
+                            // 로그인 화면으로 이동
+                            location.href = "/";
+                        });
+                    }
+
+                }, beforeSend: ( xhr ) => {
+                    do_utils.csLogDev(  "### ajax beforeSend ### xhr : ", xhr);
+                    do_utils.csLogDev(  "### ajax beforeSend ### isNotEmpty : ", do_ACCESS_TOKEN.isNotEmpty());
+                    do_utils.csLogDev(  "### ajax beforeSend ### getBearerToken : ", do_ACCESS_TOKEN.getBearerToken());
+                    if( do_ACCESS_TOKEN.isNotEmpty() )
+                    {
+                        // Authorization header 추가
+                        xhr.setRequestHeader("Authorization", do_ACCESS_TOKEN.getBearerToken() );
+                    }
+                }
+                , complete : ( xhr, textStatus ) => {
+                    do_utils.csLogDev(  "### ajax complete ### xhr : ", xhr);
+                    do_utils.csLogDev(  "### ajax complete ### textStatus : ", textStatus);
+                }
+            });
+        }
+}
+

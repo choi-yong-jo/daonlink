@@ -1,0 +1,219 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.exam.pjt.biz.jdbc.oracle.mapper.CommonCodeMapper" >
+
+    <insert id="insertCommonCode"  parameterType="com.exam.pjt.biz.dto.CommonCodeDTO" >
+    /** com.exam.pjt.biz.jdbc.oracle.mapper.CommonCodeMapper.insertCommonCode 공통코드:등록처리 */
+    INSERT INTO GIFT_USER.COMMON_CODE
+        (
+            COMM_CD_GRP_ID
+            , COMM_CD_GRP_CD
+            , COMM_CD_ID
+            , COMM_CD
+            , COMM_CD_NM
+            , COMM_CD_DESC
+            , ETC1
+            , ETC2
+            , ETC3
+            , ETC4
+            , ETC5
+            , ETC6
+            , ETC7
+            , ETC8
+            , ETC9
+            , ETC10
+            <if test='sortKey != null and sortKey != "" '>
+            , SORT_KEY
+            </if>
+            <if test='useYn != null and useYn != "" '>
+            , USE_YN
+            </if>
+            , CRTR_ID
+            , MODR_ID
+        )
+        VALUES
+        (
+              #{commCdGrpId}
+            , #{commCdGrpCd}
+            , 'CC' || TO_CHAR(SYSDATE,'YYYYMMDDHH24MISS') || LPAD(GIFT_USER.SEQ_COMM_CD_ID.NEXTVAL,4,0)	/** [SEQUENCE] 공통코드ID 생성 **/
+            , #{commCd}
+            , #{commCdNm}
+            , #{commCdDesc}
+            , #{etc1}
+            , #{etc2}
+            , #{etc3}
+            , #{etc4}
+            , #{etc5}
+            , #{etc6}
+            , #{etc7}
+            , #{etc8}
+            , #{etc9}
+            , #{etc10}
+            <if test='sortKey != null and sortKey != ""'>
+            , #{sortKey}
+            </if>
+            <if test='useYn != null and useYn != ""'>
+            , #{useYn}
+            </if>
+            , #{adminId}
+            , #{adminId}
+        )
+
+    </insert>
+
+
+    <update id="updateCommonCode"  parameterType="com.exam.pjt.biz.dto.CommonCodeDTO" >
+    /** com.exam.pjt.biz.jdbc.oracle.mapper.CommonCodeMapper.updateCommonCode 공통코드:수정처리 */
+    UPDATE GIFT_USER.COMMON_CODE
+        SET
+            MODR_ID				= #{adminId}
+            <if test='commCdGrpCd != null and commCdGrpCd != ""' >
+            , COMM_CD_GRP_CD 	= #{commCdGrpCd}
+            </if>
+            <if test='commCd != null and commCd != ""'>
+            , COMM_CD	= #{commCd}
+            </if>
+            <if test='commCdNm != null and commCdNm != ""'>
+            , COMM_CD_NM	= #{commCdNm}
+            </if>
+            <if test='commCdDesc != null and commCdDesc != ""'>
+            , COMM_CD_DESC	= #{commCdDesc}
+            </if>
+            <if test='etc1 != null and etc1 != ""'>
+            , ETC1				= #{etc1}
+            </if>
+            <if test='etc2 != null and etc2 != ""'>
+            , ETC2				= #{etc2}
+            </if>
+            <if test='etc3 != null and etc3 != ""'>
+            , ETC3				= #{etc3}
+            </if>
+            <if test='etc4 != null and etc4 != ""'>
+            , ETC4				= #{etc4}
+            </if>
+            <if test='etc5 != null and etc5 != ""'>
+            , ETC5				= #{etc5}
+            </if>
+            <if test='etc6 != null and etc6 != ""'>
+            , ETC6 				= #{etc6}
+            </if>
+            <if test='etc7 != null and etc7 != ""'>
+            , ETC7    			= #{etc7}
+            </if>
+            <if test='etc8 != null and etc8 != ""'>
+            , ETC8    			= #{etc8}
+            </if>
+            <if test='etc9 != null and etc9 != ""'>
+            , ETC9    			= #{etc9}
+            </if>
+            <if test='etc10 != null and etc10 != ""'>
+            , ETC10   			= #{etc10}
+            </if>
+            <if test='sortKey != null and sortKey != ""'>
+            , SORT_KEY   			= #{sortKey}
+            </if>
+            <if test='useYn != null and useYn != ""'>
+            , USE_YN   			= #{useYn}
+            </if>
+        WHERE COMM_CD_GRP_ID = #{commCdGrpId}
+        <if test='commCdId != null and commCdId != ""'>
+        AND COMM_CD_ID = #{commCdId}
+        </if>
+
+    </update>
+
+    <delete id="deleteCommonCode"  parameterType="com.exam.pjt.biz.dto.CommonCodeDTO" >
+    /** com.exam.pjt.biz.jdbc.oracle.mapper.CommonCodeMapper.deleteCommonCode 공통코드:삭제처리 */
+    DELETE FROM	GIFT_USER.COMMON_CODE
+    WHERE 	COMM_CD_GRP_ID = #{commCdGrpId}
+    <if test=' commCdId != null and commCdId != ""'>
+    AND 	COMM_CD_ID = #{commCdId}
+    </if>
+    </delete>
+
+    <select id="selectCommonCodeCnt" parameterType="com.exam.pjt.biz.dto.SrchCommonCodeDTO" resultType="int" >
+    /** com.exam.pjt.biz.jdbc.oracle.mapper.CommonCodeMapper.selectCommonCodeCnt 공통코드:공통코드 Count 조회 */
+    SELECT
+            COUNT(COMM_CD) AS CNT	/** 갯수 **/
+    FROM 	GIFT_USER.COMMON_CODE
+    WHERE 	COMM_CD_GRP_CD = #{srchCommCdGrpCd}
+    <if test=' srchCommCdId != null and srchCommCdId != "" '>
+    AND 	COMM_CD_ID = #{srchCommCdId}
+    </if>
+    <if test=' srchCommCd != null and srchCommCd != "" '>
+    AND 	COMM_CD = #{srchCommCd}
+    </if>
+    </select>
+
+    <select id="selectCommonCodeList" parameterType="com.exam.pjt.biz.dto.SrchCommonCodeDTO" resultType="com.exam.pjt.biz.dto.CommonCodeDTO" >
+    /** com.exam.pjt.biz.jdbc.oracle.mapper.CommonCodeMapper.selectCommonCodeList 공통코드:공통코드목록조회 */
+    SELECT
+              COMM_CD_GRP_ID
+            , COMM_CD_GRP_CD
+            , COMM_CD_ID
+            , COMM_CD
+            , COMM_CD_NM
+            , COMM_CD_DESC
+            , ETC1
+            , ETC2
+            , ETC3
+            , ETC4
+            , ETC5
+            , ETC6
+            , ETC7
+            , ETC8
+            , ETC9
+            , ETC10
+            , SORT_KEY
+            , USE_YN
+            , CRTR_ID
+            , CRTN_DTTM
+            , MODR_ID
+            , MODI_DTTM
+    FROM 	GIFT_USER.COMMON_CODE
+    WHERE 	1=1
+    <if test=' srchCommCdGrpCd != null and srchCommCdGrpCd != "" '>
+    AND COMM_CD_GRP_CD = #{srchCommCdGrpCd}
+    </if>
+    <if test=' srchCommCdNm != null and srchCommCdNm != "" '>
+    AND COMM_CD_NM LIKE '%' || #{srchCommCdNm} || '%'
+    </if>
+    </select>
+
+    <select id="selectCommonCodeInfo" parameterType="com.exam.pjt.biz.dto.SrchCommonCodeDTO" resultType="com.exam.pjt.biz.dto.CommonCodeDTO" >
+    /** com.exam.pjt.biz.jdbc.oracle.mapper.CommonCodeMapper.selectCommonCodeInfo 공통코드:공통코드정보조회*/
+    SELECT
+              COMM_CD_GRP_ID
+            , COMM_CD_GRP_CD
+            , COMM_CD_ID
+            , COMM_CD
+            , COMM_CD_NM
+            , COMM_CD_DESC
+            , ETC1
+            , ETC2
+            , ETC3
+            , ETC4
+            , ETC5
+            , ETC6
+            , ETC7
+            , ETC8
+            , ETC9
+            , ETC10
+            , SORT_KEY
+            , USE_YN
+            , CRTR_ID
+            , CRTN_DTTM
+            , MODR_ID
+            , MODI_DTTM
+    FROM 	GIFT_USER.COMMON_CODE
+    WHERE 	1=1
+    <if test=' srchCommCdGrpCd != null and srchCommCdGrpCd != "" '>
+    AND COMM_CD_GRP_CD = #{srchCommCdGrpCd}
+    </if>
+    <if test=' srchCommCd != null and srchCommCd != "" '>
+    AND COMM_CD LIKE '%' || #{srchCommCd} || '%'
+    </if>
+    </select>
+
+</mapper>

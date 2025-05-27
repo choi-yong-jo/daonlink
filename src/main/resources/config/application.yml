@@ -1,0 +1,64 @@
+server:
+  port: 8401
+  servlet:
+    encoding:
+      charset: UTF-8
+      enabled: true
+      force: true
+      force-response: true
+
+# Spring 설정
+spring:
+  profiles:
+    active: dev
+  config:
+    additional-location: classpath:/config/
+# thymeleaf 설정
+#  thymeleaf:
+#    check-template-location: true
+#    prefix: classpath:/templates/
+#    suffix: .html
+#    cache: false # default true 개발시에는 false
+#    mode: HTML
+
+  # boot시 중복 bean 에러 해결
+  main:
+    allow-bean-definition-overriding: true
+  mvc:
+    static-path-pattern: /static/**
+
+# jsapt 암/복호화 설정
+jasypt:
+  encryptor:
+    bean: jasyptStringEncryptor # JasyptConfig @Bean name
+
+#swagger springdoc-ui 설정
+springdoc:
+  packages-to-scan: com.exam.pjt
+  paths-to-match: # 일치할 경로 목록(쉼표로 구분)
+  - /api/** # 여기에 경로 패턴을 추가 (예: /api/*, /daon/*)
+
+  #  packages-to-scan: com.exam.pjt.platform.web.api.controller
+  default-consumes-media-type: application/json;charset=UTF-8 # 기본 요청 Content-Type
+  default-produces-media-type: application/json;charset=UTF-8   # 기본 응답 Content-Type
+
+  cache:
+    disabled: true              # Swagger 문서 캐싱 비활성화
+
+  api-docs:
+    path: /daon/api-docs    # OpenAPI 문서의 사용자 정의 경로를 Json 형식으로 제공합니다.
+    enabled: true              # springdoc-openapi 엔드포인트(기본적으로 /v3/api-docs)를 비활성화합니다.
+    groups:
+      enabled: true # API 그룹화 기능 활성화
+
+  #  show-actuator: false
+  swagger-ui:
+    path: /daon/swagger-ui # Swagger UI 접근 경로
+#    config-url: /daon/api-docs/swagger-config
+    disable-swagger-default-url: true   # 기본 Swagger Petstore 예제 문서 비활성화
+    enabled: true               # Swagger UI 활성화  : 접근 경로 => <http://localhost:8080/swagger-ui/index.html>
+    tags-sorter: alpha          # alpha: 알파벳 순 태그 정렬, method: HTTP Method 순 정렬
+    operations-sorter: alpha    # alpha: 알파벳 순 태그 정렬, method: HTTP Method 순 정렬
+    urls:
+      - url: /daon/api-docs
+        name: 다온링크 API 문서

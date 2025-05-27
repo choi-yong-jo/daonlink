@@ -1,0 +1,47 @@
+' SERVICE : New Hi Mate
+' FUNCTION : User Process
+' FUNCTION ID :
+' TLSC :
+' SEQ ID :
+' SEQ NAME : 1.1.1. User Process
+
+@startuml
+'https://plantuml.com/sequence-diagram
+
+title New Hi Mate : 산업 차량 및 고객 매핑 Flow
+
+autonumber 1.1.1
+
+' 관리자/운전자
+actor "User" as USER
+' 법인/딜러
+actor "Dealer" as DEALER
+
+participant "New Hi Mate" as NEW_HI_MATE
+database "Database" as DB
+participant "HD Gate" as HD_HD_GATE
+participant "HD ERP" as HD_ERP
+participant "HD" as HD
+
+HD -> HD : 산업 차량 제작
+activate HD
+
+HD -> HD_ERP : 산업 차량 출고시 담당자 장비 등록
+activate HD_ERP
+
+HD_ERP --> DB : 산업 차량 출고 정보 등록
+
+HD -> DEALER : 산업 차량 출고
+deactivate HD
+activate DEALER
+
+DEALER -> HD_ERP : 산업 장비 출고 차량 고객 매핑
+
+
+DEALER --> USER : 산업 차량 출고
+deactivate DEALER
+
+HD_ERP --> DB : 산업 장비 출고 차량 고객 매핑 등록
+deactivate HD_ERP
+
+@enduml
