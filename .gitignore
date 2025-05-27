@@ -32,7 +32,7 @@ build/
 ### VS Code ###
 .vscode/
 
-.gradle/
-.gradle/**/*.probe
-.gradle/**/*.bin
-.gradle/**/*.lock
+.gradle
+*.probe
+*.bin
+*.lock
