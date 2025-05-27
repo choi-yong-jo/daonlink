@@ -28,7 +28,20 @@
         //* 전송
         //********************************************************************
         function fnSave() {
+            let htmlContent = editors["editor"].getHTML();
 
+            // 이미지 URL 추출
+            const imageUrls = [];
+            const tempDom = $('<div>').html(htmlContent);
+            tempDom.find('img').each(function () {
+                const src = $(this).attr('src');
+                if (src) {
+                    imageUrls.push(src);
+                }
+            });
+
+            console.log('본문 HTML:', htmlContent);
+            console.log('이미지 URL 목록:', imageUrls);
         }
     </script>
 
