@@ -21,7 +21,7 @@ import java.util.UUID;
 public class EditorController {
 
     /**
-     *
+     * 에디텅에서 이미지 파일 서버에 올리기
      * @param file
      * @return
      * @throws Exception
