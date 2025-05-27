@@ -1,0 +1,52 @@
+package com.exam.pjt.biz.editor;
+
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.multipart.MultipartFile;
+
+import java.io.File;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+import java.util.Map;
+import java.util.UUID;
+
+@Slf4j
+@RestController
+@RequestMapping("/editor")
+public class EditorController {
+
+    /**
+     *
+     * @param file
+     * @return
+     * @throws Exception
+     */
+
+    @PostMapping( value = "/uploadImage" )
+    public ResponseEntity<Map<String, String>> uploadImage(@RequestParam("image") MultipartFile file) throws Exception {
+        // 날짜 경로 생성
+        String datePath = LocalDate.now().format(DateTimeFormatter.ofPattern("yyyy/MM/dd"));
+        String uploadDir = "D:/ssgTest/upload/images/" + datePath;
+
+        // 디렉토리 생성
+        File dir = new File(uploadDir);
+        if (!dir.exists()) {
+            dir.mkdirs();
+        }
+
+        // 파일명 생성 및 저장
+        String filename = UUID.randomUUID() + "_" + file.getOriginalFilename();
+        File destination = new File(dir, filename);
+        file.transferTo(destination);
+
+        // 에디터에 넣을 URL 생성 (예: 정적 파일로 공개된 경로)
+        String imageUrl = "/upload/images/" + datePath + "/" + filename;
+
+        return ResponseEntity.ok(Map.of("url", imageUrl));
+    }
+}

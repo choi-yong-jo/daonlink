@@ -70,5 +70,8 @@ public class WebMvcConfig implements WebMvcConfigurer {
                 .addResourceLocations("classpath:/META-INF/resources/webjars/")
                 .resourceChain(false);
 
+        // D:/ssgTest/upload/images/ 디렉토리를 URL 경로로 매핑
+        registry.addResourceHandler("/upload/images/**")
+                .addResourceLocations("file:///D:/ssgTest/upload/images/");
     }
 }
