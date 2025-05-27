@@ -31,7 +31,7 @@ public class EditorController {
     public ResponseEntity<Map<String, String>> uploadImage(@RequestParam("image") MultipartFile file) throws Exception {
         // 날짜 경로 생성
         String datePath = LocalDate.now().format(DateTimeFormatter.ofPattern("yyyy/MM/dd"));
-        String uploadDir = "D:/ssgTest/upload/images/" + datePath;
+        String uploadDir = "C:/ssgTest/upload/images/" + datePath;
 
         // 디렉토리 생성
         File dir = new File(uploadDir);
