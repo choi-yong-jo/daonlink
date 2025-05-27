@@ -72,6 +72,6 @@ public class WebMvcConfig implements WebMvcConfigurer {
 
         // D:/ssgTest/upload/images/ 디렉토리를 URL 경로로 매핑
         registry.addResourceHandler("/upload/images/**")
-                .addResourceLocations("file:///D:/ssgTest/upload/images/");
+                .addResourceLocations("file:///C:/ssgTest/upload/images/");
     }
 }
