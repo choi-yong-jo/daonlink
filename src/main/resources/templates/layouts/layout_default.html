@@ -10,7 +10,11 @@
 
 <body>
     <header th:replace="fragments/header :: HeaderFragment" ></header>
-    <th:block layout:fragment="Content" ></th:block>
+
+    <div id="layoutSidenav">
+        <header th:replace="fragments/left_menu :: LeftFragment" ></header>
+        <th:block layout:fragment="Content" ></th:block>
+    </div>
     <footer th:replace="fragments/footer :: FooterFragment" ></footer>
 </body>
 </html>
