@@ -1,6 +1,5 @@
 package com.exam.pjt.biz.editor;
 
-import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -21,19 +20,20 @@ import java.util.UUID;
 public class EditorController {
 
     /**
-     * 에디텅에서 이미지 파일 서버에 올리기
+     * 에디터에서 이미지 파일 서버에 올리기
      * @param file
      * @return
      * @throws Exception
      */
-
     @PostMapping( value = "/uploadImage" )
     public ResponseEntity<Map<String, String>> uploadImage(@RequestParam("image") MultipartFile file) throws Exception {
         // 날짜 경로 생성
         String datePath = LocalDate.now().format(DateTimeFormatter.ofPattern("yyyy/MM/dd"));
+
+        // WebMvcConfig.addResourceHandlers 부분도 같이 수정 해줘야 함.
         String uploadDir = "C:/ssgTest/upload/images/" + datePath;
 
-        // 디렉토리 생성
+        // 폴더 생성
         File dir = new File(uploadDir);
         if (!dir.exists()) {
             dir.mkdirs();
