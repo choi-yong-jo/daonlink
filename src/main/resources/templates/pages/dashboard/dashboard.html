@@ -16,6 +16,7 @@
         loadGrid();
         areaChartExample();
         barChartExample();
+        createEditor();
     });
 
     //******************************************************************
@@ -138,6 +139,23 @@
             ]
         });
     }
+
+    //******************************************************************
+    //* 에디터 생성
+    //******************************************************************
+    function createEditor() {
+        if (typeof toastui !== "undefined") {
+            do_utils?.createEditor?.("editor");
+        }
+    }
+
+    //******************************************************************
+    //* 에디터 내용 전송 버튼 클릭 이벤트
+    //******************************************************************
+    function fnSave() {
+        let htmlContent = editors["editor"]?.getHTML();
+        console.log('본문 HTML:', htmlContent);
+    }
 </script>
 
 <!--<button type="button" id="btn_tokenTest">테스트</button>-->
@@ -215,6 +233,19 @@
                     <div id="grid-container" style="height:300px;">
                         <table id="grid"></table>
                         <div id="pager"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="card mb-4">
+                <div class="card-header">
+                    <i class="fas fa-table me-1"></i>
+                    Editor Example
+                </div>
+                <div class="card-body">
+                    <div id="editor-container" style="height:300px;">
+                        <!-- (선택사항) 에디터 -->
+                        <div id="editor"></div>
+                        <button onclick="fnSave();">에디터 내용 전송</button>
                     </div>
                 </div>
             </div>
