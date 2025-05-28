@@ -14,7 +14,91 @@
     //******************************************************************
     $(document).ready(function () {
         loadGrid();
+        areaChartExample();
+        barChartExample();
     });
+
+    //******************************************************************
+    //* Area Chart Example
+    //******************************************************************
+    function areaChartExample() {
+        let ctx = document.getElementById('areaChart').getContext('2d');
+        let areaChart = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: ["1월", "2월", "3월", "4월", "5월", "6월"],
+                datasets: [{
+                    label: "매출액 (만원)",
+                    data: [120, 150, 180, 220, 200, 250],
+                    fill: true,
+                    backgroundColor: "rgba(75,192,192,0.2)",
+                    borderColor: "rgba(75,192,192,1)",
+                    tension: 0.4
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: { position: 'top' },
+                    title: {
+                        display: true,
+                        text: '2025 상반기 월별 매출'
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            callback: function(value) {
+                                return value + " 만원";
+                            }
+                        }
+                    }
+                }
+            }
+        });
+    }
+
+    //******************************************************************
+    //* Bar Chart Example
+    //******************************************************************
+    function barChartExample() {
+        let ctx = document.getElementById('barChart').getContext('2d');
+        let areaChart = new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: ["1월", "2월", "3월", "4월", "5월", "6월"],
+                datasets: [{
+                    label: "매출액 (만원)",
+                    data: [120, 150, 180, 220, 200, 250],
+                    fill: true,
+                    backgroundColor: "rgba(75,192,192,0.2)",
+                    borderColor: "rgba(75,192,192,1)",
+                    tension: 0.4
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: { position: 'top' },
+                    title: {
+                        display: true,
+                        text: '2025 상반기 월별 매출'
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            callback: function(value) {
+                                return value + " 만원";
+                            }
+                        }
+                    }
+                }
+            }
+        });
+    }
 
     //******************************************************************
     //* 그리드 생성
@@ -109,7 +193,7 @@
                             <i class="fas fa-chart-area me-1"></i>
                             Area Chart Example
                         </div>
-                        <div class="card-body"><canvas id="myAreaChart" width="100%" height="40"></canvas></div>
+                        <div class="card-body"><canvas id="areaChart" width="100%" height="40"></canvas></div>
                     </div>
                 </div>
                 <div class="col-xl-6">
@@ -118,7 +202,7 @@
                             <i class="fas fa-chart-bar me-1"></i>
                             Bar Chart Example
                         </div>
-                        <div class="card-body"><canvas id="myBarChart" width="100%" height="40"></canvas></div>
+                        <div class="card-body"><canvas id="barChart" width="100%" height="40"></canvas></div>
                     </div>
                 </div>
             </div>
