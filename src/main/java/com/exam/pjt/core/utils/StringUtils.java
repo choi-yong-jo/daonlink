@@ -280,4 +280,8 @@ public final class StringUtils {
 
         return sb.toString();
     }
+
+    public static boolean isBlank(String sUserId) {
+        return false;
+    }
 }
