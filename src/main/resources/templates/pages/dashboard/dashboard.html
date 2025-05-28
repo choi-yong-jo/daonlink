@@ -1,71 +1,147 @@
 <!DOCTYPE html>
-<html lang="ko">
-<head>
-    <meta charset="UTF-8">
-    <title>Dashboard 페이지</title>
+<html lang="ko"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{/layouts/layout_default}"
+      layout:fragment="Content"
+>
 
-    <!-- jqGrid CSS -->
-    <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/jqgrid/5.8.10/css/ui.jqgrid.min.css">
+<!--dashboard body 입니다.-->
 
-    <!-- jQuery & jqGrid JS -->
-    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jqgrid/5.8.10/js/jquery.jqGrid.min.js"></script>
-
-    <style>
-        body { font-family: Arial, sans-serif; margin: 20px; }
-        #grid-container { width: 80%; margin: auto; }
-    </style>
-</head>
-<body>
-
-<h2>공통 코드 목록</h2>
-
-<button type="button" id="btn_tokenTest">테스트</button>
-
-<!-- jqGrid 테이블 -->
-<div id="grid-container">
-    <table id="grid"></table>
-    <div id="pager"></div>
+<!--<button type="button" id="btn_tokenTest">테스트</button>-->
+<div id="layoutSidenav_content">
+    <main>
+        <div class="container-fluid px-4">
+            <h1 class="mt-4">Dashboard</h1>
+            <ol class="breadcrumb mb-4">
+                <li class="breadcrumb-item active">Dashboard</li>
+            </ol>
+            <div class="row">
+                <div class="col-xl-3 col-md-6">
+                    <div class="card bg-primary text-white mb-4">
+                        <div class="card-body">Primary Card</div>
+                        <div class="card-footer d-flex align-items-center justify-content-between">
+                            <a class="small text-white stretched-link" href="#">View Details</a>
+                            <div class="small text-white"><i class="fas fa-angle-right"></i></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-3 col-md-6">
+                    <div class="card bg-warning text-white mb-4">
+                        <div class="card-body">Warning Card</div>
+                        <div class="card-footer d-flex align-items-center justify-content-between">
+                            <a class="small text-white stretched-link" href="#">View Details</a>
+                            <div class="small text-white"><i class="fas fa-angle-right"></i></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-3 col-md-6">
+                    <div class="card bg-success text-white mb-4">
+                        <div class="card-body">Success Card</div>
+                        <div class="card-footer d-flex align-items-center justify-content-between">
+                            <a class="small text-white stretched-link" href="#">View Details</a>
+                            <div class="small text-white"><i class="fas fa-angle-right"></i></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-3 col-md-6">
+                    <div class="card bg-danger text-white mb-4">
+                        <div class="card-body">Danger Card</div>
+                        <div class="card-footer d-flex align-items-center justify-content-between">
+                            <a class="small text-white stretched-link" href="#">View Details</a>
+                            <div class="small text-white"><i class="fas fa-angle-right"></i></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-xl-6">
+                    <div class="card mb-4">
+                        <div class="card-header">
+                            <i class="fas fa-chart-area me-1"></i>
+                            Area Chart Example
+                        </div>
+                        <div class="card-body"><canvas id="myAreaChart" width="100%" height="40"></canvas></div>
+                    </div>
+                </div>
+                <div class="col-xl-6">
+                    <div class="card mb-4">
+                        <div class="card-header">
+                            <i class="fas fa-chart-bar me-1"></i>
+                            Bar Chart Example
+                        </div>
+                        <div class="card-body"><canvas id="myBarChart" width="100%" height="40"></canvas></div>
+                    </div>
+                </div>
+            </div>
+            <div class="card mb-4">
+                <div class="card-header">
+                    <i class="fas fa-table me-1"></i>
+                    DataTable Example
+                </div>
+                <div class="card-body">
+                    <div id="grid-container">
+                        <table id="grid"></table>
+                        <div id="pager"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer class="py-4 bg-light mt-auto">
+        <div class="container-fluid px-4">
+            <div class="d-flex align-items-center justify-content-between small">
+                <div class="text-muted">Copyright &copy; Your Website 2025</div>
+                <div>
+                    <a href="#">Privacy Policy</a>
+                    &middot;
+                    <a href="#">Terms &amp; Conditions</a>
+                </div>
+            </div>
+        </div>
+    </footer>
 </div>
+
+
 
 <script>
     $(document).ready(function () {
-        $("#btn_tokenTest").click(function() {
-            $.ajax({
-                url: "/api/1.0.0/system/commonCodeGrpList",
-                method: "GET",
-                success: function(res) {
-                    if (res.resultCode === "0000") {
-                        loadGrid(res.data); // 데이터를 jqGrid에 로드
-                    } else {
-                        alert("데이터 불러오기 실패: " + res.resultMsg);
-                    }
-                },
-                error: function() {
-                    alert("서버 오류가 발생했습니다.");
-                }
-            });
-        });
+        
+        loadGrid();
 
-        function loadGrid(data) {
+        function loadGrid() {
             $("#grid").jqGrid({
                 datatype: "local",
-                data: data,
-                colNames: ['코드 그룹 ID', '코드 그룹명', '설명'],
-                colModel: [
-                    { name: 'codeGrpId', index: 'codeGrpId', width: 100, align: "center" },
-                    { name: 'codeGrpName', index: 'codeGrpName', width: 150 },
-                    { name: 'description', index: 'description', width: 200 }
+                data: [
+                    { id: "1", invdate: "2007-10-01", name: "test", note: "note", amount: "200.00", tax: "10.00", total: "210.00" },
+                    { id: "2", invdate: "2007-10-02", name: "test2", note: "note2", amount: "300.00", tax: "20.00", total: "320.00" },
+                    { id: "3", invdate: "2007-09-01", name: "test3", note: "note3", amount: "400.00", tax: "30.00", total: "430.00" },
+                    { id: "4", invdate: "2007-10-04", name: "test", note: "note", amount: "200.00", tax: "10.00", total: "210.00" },
+                    { id: "5", invdate: "2007-10-05", name: "test2", note: "note2", amount: "300.00", tax: "20.00", total: "320.00" },
+                    { id: "6", invdate: "2007-09-06", name: "test3", note: "note3", amount: "400.00", tax: "30.00", total: "430.00" },
+                    { id: "7", invdate: "2007-10-04", name: "test", note: "note", amount: "200.00", tax: "10.00", total: "210.00" },
+                    { id: "8", invdate: "2007-10-03", name: "test2", note: "note2", amount: "300.00", tax: "20.00", total: "320.00" },
+                    { id: "9", invdate: "2007-09-01", name: "test3", note: "note3", amount: "400.00", tax: "30.00", total: "430.00" }
                 ],
-                rowNum: 10,
-                pager: '#pager',
-                sortname: 'codeGrpId',
-                viewrecords: true,
-                caption: "공통 코드 목록"
+                // colNames: ['코드 그룹 ID', '코드 그룹명', '설명'],
+                colModel: [
+                    { label: 'Inv No', name: 'id', width: 75, key:true },
+                    { label: 'Date', name: 'invdate', width: 90 },
+                    { label: 'Client', name: 'name', width: 100 },
+                    { label: 'Amount', name: 'amount', width: 80 },
+                    { label: 'Tax', name: 'tax', width: 80 },
+                    { label: 'Total', name: 'total', width: 80 },
+                    { label: 'Notes', name: 'note', width: 150 }
+                ],
+                // rowNum: 10,
+                // pager: '#pager',
+                // sortname: 'codeGrpId',
+                // viewrecords: true,
+                // caption: "공통 코드 목록"
+                viewrecords: true, // show the current page, data rang and total records on the toolbar
+                caption: "Load jqGrid through Javascript Array"
             });
         }
     });
 </script>
-
-</body>
 </html>
