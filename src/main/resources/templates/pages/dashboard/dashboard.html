@@ -8,6 +8,54 @@
 
 <!--dashboard body 입니다.-->
 
+<script type="text/javascript">
+    //******************************************************************
+    //* window.onload
+    //******************************************************************
+    $(document).ready(function () {
+        loadGrid();
+    });
+
+    //******************************************************************
+    //* 그리드 생성
+    //******************************************************************
+    function loadGrid() {
+        $("#grid").jqGrid({
+            datatype: "local",
+            data: [
+                { id: "1", invdate: "2007-10-01", name: "test", note: "note", amount: "200.00", tax: "10.00", total: "210.00" },
+                { id: "2", invdate: "2007-10-02", name: "test2", note: "note2", amount: "300.00", tax: "20.00", total: "320.00" },
+                { id: "3", invdate: "2007-09-01", name: "test3", note: "note3", amount: "400.00", tax: "30.00", total: "430.00" },
+                { id: "4", invdate: "2007-10-04", name: "test", note: "note", amount: "200.00", tax: "10.00", total: "210.00" },
+                { id: "5", invdate: "2007-10-05", name: "test2", note: "note2", amount: "300.00", tax: "20.00", total: "320.00" },
+                { id: "6", invdate: "2007-09-06", name: "test3", note: "note3", amount: "400.00", tax: "30.00", total: "430.00" },
+                { id: "7", invdate: "2007-10-04", name: "test", note: "note", amount: "200.00", tax: "10.00", total: "210.00" },
+                { id: "8", invdate: "2007-10-03", name: "test2", note: "note2", amount: "300.00", tax: "20.00", total: "320.00" },
+                { id: "9", invdate: "2007-09-01", name: "test3", note: "note3", amount: "400.00", tax: "30.00", total: "430.00" },
+                { id: "10", invdate: "2007-10-04", name: "test", note: "note", amount: "200.00", tax: "10.00", total: "210.00" },
+                { id: "11", invdate: "2007-10-03", name: "test2", note: "note2", amount: "300.00", tax: "20.00", total: "320.00" },
+                { id: "12", invdate: "2007-09-01", name: "test3", note: "note3", amount: "400.00", tax: "30.00", total: "430.00" },
+                { id: "13", invdate: "2007-10-04", name: "test", note: "note", amount: "200.00", tax: "10.00", total: "210.00" },
+                { id: "14", invdate: "2007-10-03", name: "test2", note: "note2", amount: "300.00", tax: "20.00", total: "320.00" },
+                { id: "15", invdate: "2007-09-01", name: "test3", note: "note3", amount: "400.00", tax: "30.00", total: "430.00" },
+                { id: "16", invdate: "2007-10-04", name: "test", note: "note", amount: "200.00", tax: "10.00", total: "210.00" },
+                { id: "17", invdate: "2007-10-03", name: "test2", note: "note2", amount: "300.00", tax: "20.00", total: "320.00" },
+                { id: "18", invdate: "2007-09-01", name: "test3", note: "note3", amount: "400.00", tax: "30.00", total: "430.00" }
+            ],
+            // colNames: ['코드 그룹 ID', '코드 그룹명', '설명'],
+            colModel: [
+                { label: 'Inv No', name: 'id', width: 75, key:true },
+                { label: 'Date', name: 'invdate', width: 90 },
+                { label: 'Client', name: 'name', width: 100 },
+                { label: 'Amount', name: 'amount', width: 80 },
+                { label: 'Tax', name: 'tax', width: 80 },
+                { label: 'Total', name: 'total', width: 80 },
+                { label: 'Notes', name: 'note', width: 150 }
+            ]
+        });
+    }
+</script>
+
 <!--<button type="button" id="btn_tokenTest">테스트</button>-->
 <div id="layoutSidenav_content">
     <main>
@@ -80,7 +128,7 @@
                     DataTable Example
                 </div>
                 <div class="card-body">
-                    <div id="grid-container">
+                    <div id="grid-container" style="height:300px;">
                         <table id="grid"></table>
                         <div id="pager"></div>
                     </div>
@@ -102,46 +150,4 @@
     </footer>
 </div>
 
-
-
-<script>
-    $(document).ready(function () {
-        
-        loadGrid();
-
-        function loadGrid() {
-            $("#grid").jqGrid({
-                datatype: "local",
-                data: [
-                    { id: "1", invdate: "2007-10-01", name: "test", note: "note", amount: "200.00", tax: "10.00", total: "210.00" },
-                    { id: "2", invdate: "2007-10-02", name: "test2", note: "note2", amount: "300.00", tax: "20.00", total: "320.00" },
-                    { id: "3", invdate: "2007-09-01", name: "test3", note: "note3", amount: "400.00", tax: "30.00", total: "430.00" },
-                    { id: "4", invdate: "2007-10-04", name: "test", note: "note", amount: "200.00", tax: "10.00", total: "210.00" },
-                    { id: "5", invdate: "2007-10-05", name: "test2", note: "note2", amount: "300.00", tax: "20.00", total: "320.00" },
-                    { id: "6", invdate: "2007-09-06", name: "test3", note: "note3", amount: "400.00", tax: "30.00", total: "430.00" },
-                    { id: "7", invdate: "2007-10-04", name: "test", note: "note", amount: "200.00", tax: "10.00", total: "210.00" },
-                    { id: "8", invdate: "2007-10-03", name: "test2", note: "note2", amount: "300.00", tax: "20.00", total: "320.00" },
-                    { id: "9", invdate: "2007-09-01", name: "test3", note: "note3", amount: "400.00", tax: "30.00", total: "430.00" }
-                ],
-                // colNames: ['코드 그룹 ID', '코드 그룹명', '설명'],
-                colModel: [
-                    { label: 'Inv No', name: 'id', width: 75, key:true },
-                    { label: 'Date', name: 'invdate', width: 90 },
-                    { label: 'Client', name: 'name', width: 100 },
-                    { label: 'Amount', name: 'amount', width: 80 },
-                    { label: 'Tax', name: 'tax', width: 80 },
-                    { label: 'Total', name: 'total', width: 80 },
-                    { label: 'Notes', name: 'note', width: 150 }
-                ],
-                // rowNum: 10,
-                // pager: '#pager',
-                // sortname: 'codeGrpId',
-                // viewrecords: true,
-                // caption: "공통 코드 목록"
-                viewrecords: true, // show the current page, data rang and total records on the toolbar
-                caption: "Load jqGrid through Javascript Array"
-            });
-        }
-    });
-</script>
 </html>
