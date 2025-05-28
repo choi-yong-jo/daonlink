@@ -192,7 +192,7 @@ let do_utils = {
     createEditor : function(editorId) {
         const defaultOptions    = {
             el                  : document.querySelector(`#${editorId}`)
-            , height            : '500px'
+            , height            : '250px'
             , initialEditType   : 'wysiwyg'     // 'markdown' or 'wysiwyg'
             , previewStyle      : 'vertical'
             , hideModeSwitch    : true          // 마크다운 <-> WYSIWYG 전환 탭 숨기기
