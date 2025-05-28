@@ -31,10 +31,10 @@ public class LoginCtrl {
     @PostMapping("/loginProc")
     @ResponseBody
     public ResponseEntity<ResLoginTestDTO> signInProcess(
-            @Parameter(description = "사용자 ID", required = true, example = "12314")
-            @RequestParam String sUuserId,
-            @Parameter(description = "사용자 비밀번호", required = true, example = "1241241")
-            @RequestParam String sUserPw,
+            // @Parameter(description = "사용자 ID", required = true, example = "12314")
+            // @RequestParam String userId,
+            // @Parameter(description = "사용자 비밀번호", required = true, example = "1241241")
+            // @RequestParam String userPw,
             HttpServletRequest request,
             HttpServletResponse response,
             HttpSession session) throws Exception {
@@ -42,23 +42,27 @@ public class LoginCtrl {
         String reqBody = ConvertUtils.convertToString(request.getInputStream());
         Map<String, Object> reqMap = ConvertUtils.convertToMap(reqBody);
 
-        log.info("### reqMap userId: {}", sUuserId);
-        log.info("### reqMap userPw: {}", sUserPw);
+        // log.info("### reqMap userId: {}", sUserId);
+        // log.info("### reqMap userPw: {}", sUserPw);
         log.info("### reqMap: {}", reqMap);
         log.info("### reqMap userId: {}", reqMap.get("userId"));
         log.info("### reqMap userPw: {}", reqMap.get("userPw"));
+        // log.info("### reqMap userId: {}", userId);
+        // log.info("### reqMap userPw: {}", userPw);
 
-        if (StringUtils.isNull(sUuserId)) {
-            throw new ValidationCheckException(ResultCode.E9100, ResultCode.E9100_MSG);
-        }
+        // if (StringUtils.isNull(sUuserId)) {
+        //     throw new ValidationCheckException(ResultCode.E9100, ResultCode.E9100_MSG);
+        // }
 
-        if (StringUtils.isNull(sUserPw)) {
-            throw new ValidationCheckException(ResultCode.E9100, ResultCode.E9100_MSG);
-        }
+        // if (StringUtils.isNull(sUserPw)) {
+        //     throw new ValidationCheckException(ResultCode.E9100, ResultCode.E9100_MSG);
+        // }
 
         Map<String, Object> pMap = new HashMap<>();
-        pMap.put("loginId", sUuserId);
-        pMap.put("passwd", sUserPw);
+        // pMap.put("loginId", userId);
+        // pMap.put("passwd", userPw);
+        pMap.put("loginId",reqMap.get("userId"));
+        pMap.put("passwd",reqMap.get("userPw"));
 
         Map<String, Object> result = cLoginService.loginProcess(response, pMap);
         log.info("### loginProcess result: {}", result);
