@@ -11241,3 +11241,8 @@ body {
   font-size: 0.75rem;
   border-radius: 0.375rem !important;
 }
+.main_content {
+  max-height: calc(100dvh - 56px);
+  overflow-y: scroll;
+  height: max-content;
+}
