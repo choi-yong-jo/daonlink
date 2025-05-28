@@ -12,8 +12,8 @@ let do_swal = {
        Swal.fire({
            text : message
            , allowOutsideClick : false // 외부 클릭 금지
-           , allowEscapeKey : false  // esc key 금지
-           , allowEnterKey : false  // enter key 금지
+           , allowEscapeKey : true  // esc key 금지
+           , allowEnterKey : true  // enter key 금지
        }).then(() => {
            typeof callBackFn === "function" && callBackFn();
        });

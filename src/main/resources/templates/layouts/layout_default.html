@@ -6,13 +6,25 @@
 >
 <head>
     <title></title>
+<script>
+    $(document).ready(function () {
+        $('#sidebarToggle').on('click',function(){
+            do_swal.alert( "알럿구경", function ( flag )
+            {
+                event.preventDefault();
+                document.body.classList.toggle('sb-sidenav-toggled');
+                localStorage.setItem('sb|sidebar-toggle', document.body.classList.contains('sb-sidenav-toggled'));    
+            });
+        });
+    });
+</script>
 <!-- <head th:replace="fragments/configureBody :: ConfigureFragment"> -->
 <style>
     
 </style>
 </head>
 
-<body style="overflow-y: hidden;">
+<body >
     <header th:replace="fragments/header :: HeaderFragment" ></header>
 
     <div id="layoutSidenav" >
