@@ -4,7 +4,9 @@
         xmlns:th="http://www.thymeleaf.org"
         xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
 >
-<head th:replace="fragments/configure :: ConfigureFragment"></head>
+<head th:replace="fragments/configure :: ConfigureFragment">
+    <title></title>
+</head>
 <body>
 <th:block layout:fragment="Content" ></th:block>
 </body>
