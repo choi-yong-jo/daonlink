@@ -11,6 +11,7 @@ $.jgrid.defaults = $.extend($.jgrid.defaults, {
     , autowidth     : true
     , shrinkToFit   : true
     , styleUI       : "jQueryUI"
+    , locale        : "kr"
     , jsonReader    : {
         root            : "rows"
         , page          : "page"
