@@ -4,91 +4,100 @@
     <meta charset="UTF-8">
     <title>로그인 페이지</title>
 
-    <!-- jquery -->
-    <script type="text/javaScript" th:src="@{/static/js/jquery-3.7.1.min.js}" ></script>
+    <!-- jQuery -->
+    <script type="text/javascript" src="/static/js/jquery-3.7.1.min.js"></script>
 
-    <!-- common -->
-    <script type="text/javaScript" th:src="@{/static/js/utils/common_utils.js}" ></script>
+    <!-- 공통 유틸리티 (선택 사항) -->
+    <script type="text/javascript" src="/static/js/utils/common_utils.js"></script>
 
-    <!-- toastui-editor -->
-    <link rel="stylesheet" type="text/css" media="screen" th:href="@{/static/css/editor/toastui-editor.min.css}">
-    <script type="text/javaScript" th:src="@{/static/js/editor/toastui-editor-all.min.js}" ></script>
-    <script type="text/javaScript" th:src="@{/static/js/editor/ko-kr.js}" ></script>
+    <!-- toastui-editor (선택 사항, 로그인과 무관) -->
+    <link rel="stylesheet" href="/static/css/editor/toastui-editor.min.css">
+    <script src="/static/js/editor/toastui-editor-all.min.js"></script>
+    <script src="/static/js/editor/ko-kr.js"></script>
 
-    <script type="text/javaScript" >
-        //********************************************************************
-        //* window.onload
-        //********************************************************************
-        $(function() {
-            // 에디터 실행
-            do_utils.createEditor("editor");
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        .form-group {
+            margin-bottom: 10px;
+        }
+        label {
+            display: inline-block;
+            width: 100px;
+        }
+    </style>
+
+    <script>
+        $(document).ready(function () {
+            // 로그인 버튼 클릭 이벤트
+            $("#btn_login").click(function () {
+                let params = {
+                /*
+                    sUserId: $("#loginId").val(),
+                    sUserPw: $("#loginPw").val()
+                */
+                    sUserId: "12314",
+                    sUserPw: "1241241"
+                };
+
+                $.ajax({
+                    url: "/api/1.0.0/login/loginProc",
+                    method: "POST",
+                    data: JSON.stringify(params),
+                    contentType: "application/json",
+                    success: function (res) {
+                        if (res.resultCode === "0000") {
+                            if (res.data) {
+                                console.log("Access Token:", res.data.accessToken);
+                                alert("로그인 성공!");
+                                // 로그인 후 대시보드 로딩
+                                $("body").load("/view/dashboard");
+                            }
+                        } else {
+                            alert("로그인 실패: " + res.resultMsg);
+                        }
+                    },
+                    error: function (xhr) {
+                        const err = xhr.responseJSON;
+                        alert(err?.detail || "서버 오류가 발생했습니다.");
+                    }
+                });
+            });
+
+            // (선택사항) Toast UI Editor 초기화
+            if (typeof toastui !== "undefined") {
+                do_utils?.createEditor?.("editor");
+            }
         });
 
-        //********************************************************************
-        //* 전송
-        //********************************************************************
         function fnSave() {
-            // 에디터 본문 내용 추출
-            let htmlContent = editors["editor"].getHTML();
-
+            let htmlContent = editors["editor"]?.getHTML();
             console.log('본문 HTML:', htmlContent);
         }
     </script>
-
-    <style>
-        body { font-family: Arial, sans-serif; margin: 20px; }
-    </style>
 </head>
 <body>
 
-
-
 <h1>🔐 로그인</h1>
+
 <!-- 로그인 입력 폼 -->
-<div>
+<div class="form-group">
     <label for="loginId">아이디:</label>
     <input id="loginId" type="text" />
-
+</div>
+<div class="form-group">
     <label for="loginPw">비밀번호:</label>
     <input id="loginPw" type="password" />
-
+</div>
+<div class="form-group">
     <button type="button" id="btn_login">로그인</button>
 </div>
-<script>
-    $(document).ready(function () {
-        $("#btn_login").click(function() {
-            let params = {
-/*                "userId": $("#loginId").val(),
-                "userPw": $("#loginPw").val()*/
-                "userId": "12314",
-                "userPw": "1241241"
-            };
 
-            $.ajax({
-                url: "/api/1.0.0/login/loginProc",
-                method: "POST",
-                data: JSON.stringify(params),
-                contentType: "application/json",
-                success: function(res) {
-                    if (res.resultCode === "0000") {
-                        if (res.data) {
-                            console.log("Access Token:", res.data.accessToken);
-                            $("body").load("/view/dashboard");
-                        }
-                    } else {
-                        alert("로그인 실패: " + res.resultMsg);
-                    }
-                },
-                error: function() {
-                    alert("서버 오류가 발생했습니다.");
-                }
-            });
-        });
-    });
+<!-- (선택사항) 에디터 -->
+<div id="editor" style="margin-top: 40px;"></div>
+<button onclick="fnSave();">에디터 내용 전송</button>
 
-</script>
-
-<div id="editor"></div>
-<button onclick="fnSave();">전송</button>
 </body>
 </html>

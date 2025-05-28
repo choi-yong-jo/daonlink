@@ -5,6 +5,8 @@ import com.exam.pjt.core.exception.ValidationCheckException;
 import com.exam.pjt.core.utils.ConvertUtils;
 import com.exam.pjt.core.utils.StringUtils;
 import com.exam.pjt.platform.api.common.login.service.LoginService;
+import com.exam.pjt.platform.toyota.dto.login.ReqLoginDTO;
+import com.exam.pjt.platform.toyota.dto.login.ReqLoginTestDTO;
 import com.exam.pjt.platform.toyota.dto.login.ResLoginTestDTO;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
@@ -31,47 +33,30 @@ public class LoginCtrl {
     @PostMapping("/loginProc")
     @ResponseBody
     public ResponseEntity<ResLoginTestDTO> signInProcess(
-            // @Parameter(description = "사용자 ID", required = true, example = "12314")
-            // @RequestParam String userId,
-            // @Parameter(description = "사용자 비밀번호", required = true, example = "1241241")
-            // @RequestParam String userPw,
+            @RequestBody ReqLoginTestDTO loginDto,
             HttpServletRequest request,
             HttpServletResponse response,
             HttpSession session) throws Exception {
 
-        String reqBody = ConvertUtils.convertToString(request.getInputStream());
-        Map<String, Object> reqMap = ConvertUtils.convertToMap(reqBody);
 
-        // log.info("### reqMap userId: {}", sUserId);
-        // log.info("### reqMap userPw: {}", sUserPw);
-        log.info("### reqMap: {}", reqMap);
-        log.info("### reqMap userId: {}", reqMap.get("userId"));
-        log.info("### reqMap userPw: {}", reqMap.get("userPw"));
-        // log.info("### reqMap userId: {}", userId);
-        // log.info("### reqMap userPw: {}", userPw);
+        log.info("### 로그인 요청: {}", loginDto);
 
-        // if (StringUtils.isNull(sUuserId)) {
-        //     throw new ValidationCheckException(ResultCode.E9100, ResultCode.E9100_MSG);
-        // }
-
-        // if (StringUtils.isNull(sUserPw)) {
-        //     throw new ValidationCheckException(ResultCode.E9100, ResultCode.E9100_MSG);
-        // }
+        if (StringUtils.isBlank(loginDto.getSUserId()) || StringUtils.isBlank(loginDto.getSUserPw())) {
+            throw new ValidationCheckException(ResultCode.E9100, "아이디 또는 비밀번호가 비어 있습니다.");
+        }
 
         Map<String, Object> pMap = new HashMap<>();
-        // pMap.put("loginId", userId);
-        // pMap.put("passwd", userPw);
-        pMap.put("loginId",reqMap.get("userId"));
-        pMap.put("passwd",reqMap.get("userPw"));
+        pMap.put("loginId", loginDto.getSUserId());
+        pMap.put("passwd", loginDto.getSUserPw());
 
         Map<String, Object> result = cLoginService.loginProcess(response, pMap);
-        log.info("### loginProcess result: {}", result);
-
         String accessToken = StringUtils.nullToBlank(result.get("accessToken"));
 
-        ResLoginTestDTO resLoginTestDTO = new ResLoginTestDTO();
-        resLoginTestDTO.setAccessToken(accessToken); // <--- 중요!
+        ResLoginTestDTO res = new ResLoginTestDTO();
+        res.setAccessToken(accessToken);
+        res.setResultCode("0000");
+        res.setResultMsg("성공");
 
-        return ResponseEntity.ok().body(resLoginTestDTO);
+        return ResponseEntity.ok(res);
     }
 }

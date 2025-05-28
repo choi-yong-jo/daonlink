@@ -13,4 +13,7 @@ public class ResLoginTestDTO {
      */
     @Schema(description = "Access Token", example = "eyJ0eXAiOiJKV1QiLC...")
     private String accessToken;
+
+    private String resultCode;
+    private String resultMsg;
 }

@@ -179,7 +179,22 @@ public class RequestWrapper extends HttpServletRequestWrapper {
 
     @Override
     public String[] getParameterValues(String sName) {
-        return rsMap.get( sName );
+
+        if (this.rsMap == null) {
+            return super.getParameterValues(sName);  // 또는 새로운 Map 초기화
+        }
+        Object value = this.rsMap.get(sName);
+        if (value == null) {
+            return null;
+        }
+        if (value instanceof String[]) {
+            return (String[]) value;
+        }
+        if (value instanceof String) {
+            return new String[] {(String) value};
+        }
+        return null;
+
     }
 
 }
