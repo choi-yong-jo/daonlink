@@ -1,11 +1,14 @@
 package com.ssg.pjt.core.config.was;
 
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.web.servlet.config.annotation.*;
 
 import com.ssg.pjt.core.config.was.interceptor.GlobalInterceptor;
 
 import lombok.extern.slf4j.Slf4j;
+
+import java.util.Arrays;
 
 /**
  * WebMvcConfigurer 설정
@@ -16,6 +19,13 @@ import lombok.extern.slf4j.Slf4j;
 @Slf4j
 @Configuration
 public class WebMvcConfig implements WebMvcConfigurer {
+
+    /**
+     * application.yml (local, dev, prd)
+     */
+    @Value("${spring.profiles.active}")
+    private String springProfilesActive;
+
     /**
     * Interceptor 설정
     * @description
@@ -51,7 +61,6 @@ public class WebMvcConfig implements WebMvcConfigurer {
                  .setViewName("forward:/index"); // 페이지 경로 설정
      }
 
-
     /**
      *
      * @param registry
@@ -70,8 +79,12 @@ public class WebMvcConfig implements WebMvcConfigurer {
                 .addResourceLocations("classpath:/META-INF/resources/webjars/")
                 .resourceChain(false);
 
-        // D:/ssgTest/upload/images/ 디렉토리를 URL 경로로 매핑
-        registry.addResourceHandler("/upload/images/**")
-                .addResourceLocations("file:///C:/ssgTest/upload/images/");
+        // 현재 활성화된 profile 중에 'local'이 포함된 경우만 해당 경로 매핑
+        if (springProfilesActive.equals("local")) {
+            // C:/ssgTest/upload/images/ 디렉토리를 URL 경로로 매핑
+            registry.addResourceHandler("/upload/images/**")
+                    .addResourceLocations("file:///C:/ssgTest/upload/images/");
+        }
     }
+
 }
