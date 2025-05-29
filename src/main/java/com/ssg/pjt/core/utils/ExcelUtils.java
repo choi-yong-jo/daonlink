@@ -9,7 +9,7 @@ import java.net.URLEncoder;
 import java.util.List;
 import java.util.Map;
 
-public class ExcelUtil {
+public class ExcelUtils {
 
     /**
      * 엑셀 파일을 생성하고 HTTP 응답으로 전송합니다.
