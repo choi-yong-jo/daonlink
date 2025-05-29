@@ -49,6 +49,7 @@ const jqg   = {};
 jqg.drawCustomPagination = function(gridId, pagerId) {
     let $grid = $("#" + gridId);
     let $pager = $("#" + pagerId);
+    let rowNum = $grid.getGridParam("rowNum");
     let totalPages = $grid.getGridParam("lastpage");
     let currentPage = $grid.getGridParam("page");
     let totalRecords = $grid.getGridParam("records");
@@ -93,9 +94,27 @@ jqg.drawCustomPagination = function(gridId, pagerId) {
             .appendTo($container);
     }
 
+    // 페이지당 행수 선택 드롭다운
+    let $rowNumSelect = $("<select></select>").on("change", function () {
+        let newRowNum = parseInt($(this).val(), 10);
+        $grid.setGridParam({
+            rowNum: newRowNum,
+            page: 1
+        }).trigger("reloadGrid");
+    });
+
+    [10, 20, 30, 40, 50].forEach(function (num) {
+        $("<option></option>")
+            .val(num)
+            .text(num + "건")
+            .prop("selected", rowNum == num)
+            .appendTo($rowNumSelect);
+    });
+
     // 총 페이지, 총 레코드
     $("<span></span>").html("&nbsp; | &nbsp; 총 페이지: " + totalPages).appendTo($container);
     $("<span></span>").html("&nbsp; | &nbsp; 총 레코드: " + totalRecords).appendTo($container);
+    $rowNumSelect.appendTo($container);
 
     // 출력
     $pager.empty().append($container);
