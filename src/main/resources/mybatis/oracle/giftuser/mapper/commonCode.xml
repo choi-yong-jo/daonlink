@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
 
-<mapper namespace="com.exam.pjt.biz.jdbc.oracle.mapper.CommonCodeMapper" >
+<mapper namespace="com.ssg.pjt.biz.jdbc.oracle.mapper.CommonCodeMapper" >
 
-    <insert id="insertCommonCode"  parameterType="com.exam.pjt.biz.dto.CommonCodeDTO" >
-    /** com.exam.pjt.biz.jdbc.oracle.mapper.CommonCodeMapper.insertCommonCode 공통코드:등록처리 */
+    <insert id="insertCommonCode"  parameterType="com.ssg.pjt.biz.dto.CommonCodeDTO" >
+    /** mapper.oracle.jdbc.biz.com.ssg.pjt.CommonCodeMapper.insertCommonCode 공통코드:등록처리 */
     INSERT INTO GIFT_USER.COMMON_CODE
         (
             COMM_CD_GRP_ID
@@ -63,8 +63,8 @@
     </insert>
 
 
-    <update id="updateCommonCode"  parameterType="com.exam.pjt.biz.dto.CommonCodeDTO" >
-    /** com.exam.pjt.biz.jdbc.oracle.mapper.CommonCodeMapper.updateCommonCode 공통코드:수정처리 */
+    <update id="updateCommonCode"  parameterType="com.ssg.pjt.biz.dto.CommonCodeDTO" >
+    /** mapper.oracle.jdbc.biz.com.ssg.pjt.CommonCodeMapper.updateCommonCode 공통코드:수정처리 */
     UPDATE GIFT_USER.COMMON_CODE
         SET
             MODR_ID				= #{adminId}
@@ -123,8 +123,8 @@
 
     </update>
 
-    <delete id="deleteCommonCode"  parameterType="com.exam.pjt.biz.dto.CommonCodeDTO" >
-    /** com.exam.pjt.biz.jdbc.oracle.mapper.CommonCodeMapper.deleteCommonCode 공통코드:삭제처리 */
+    <delete id="deleteCommonCode"  parameterType="com.ssg.pjt.biz.dto.CommonCodeDTO" >
+    /** mapper.oracle.jdbc.biz.com.ssg.pjt.CommonCodeMapper.deleteCommonCode 공통코드:삭제처리 */
     DELETE FROM	GIFT_USER.COMMON_CODE
     WHERE 	COMM_CD_GRP_ID = #{commCdGrpId}
     <if test=' commCdId != null and commCdId != ""'>
@@ -132,8 +132,8 @@
     </if>
     </delete>
 
-    <select id="selectCommonCodeCnt" parameterType="com.exam.pjt.biz.dto.SrchCommonCodeDTO" resultType="int" >
-    /** com.exam.pjt.biz.jdbc.oracle.mapper.CommonCodeMapper.selectCommonCodeCnt 공통코드:공통코드 Count 조회 */
+    <select id="selectCommonCodeCnt" parameterType="com.ssg.pjt.biz.dto.SrchCommonCodeDTO" resultType="int" >
+    /** mapper.oracle.jdbc.biz.com.ssg.pjt.CommonCodeMapper.selectCommonCodeCnt 공통코드:공통코드 Count 조회 */
     SELECT
             COUNT(COMM_CD) AS CNT	/** 갯수 **/
     FROM 	GIFT_USER.COMMON_CODE
@@ -146,8 +146,8 @@
     </if>
     </select>
 
-    <select id="selectCommonCodeList" parameterType="com.exam.pjt.biz.dto.SrchCommonCodeDTO" resultType="com.exam.pjt.biz.dto.CommonCodeDTO" >
-    /** com.exam.pjt.biz.jdbc.oracle.mapper.CommonCodeMapper.selectCommonCodeList 공통코드:공통코드목록조회 */
+    <select id="selectCommonCodeList" parameterType="com.ssg.pjt.biz.dto.SrchCommonCodeDTO" resultType="com.ssg.pjt.biz.dto.CommonCodeDTO" >
+    /** mapper.oracle.jdbc.biz.com.ssg.pjt.CommonCodeMapper.selectCommonCodeList 공통코드:공통코드목록조회 */
     SELECT
               COMM_CD_GRP_ID
             , COMM_CD_GRP_CD
@@ -181,8 +181,8 @@
     </if>
     </select>
 
-    <select id="selectCommonCodeInfo" parameterType="com.exam.pjt.biz.dto.SrchCommonCodeDTO" resultType="com.exam.pjt.biz.dto.CommonCodeDTO" >
-    /** com.exam.pjt.biz.jdbc.oracle.mapper.CommonCodeMapper.selectCommonCodeInfo 공통코드:공통코드정보조회*/
+    <select id="selectCommonCodeInfo" parameterType="com.ssg.pjt.biz.dto.SrchCommonCodeDTO" resultType="com.ssg.pjt.biz.dto.CommonCodeDTO" >
+    /** mapper.oracle.jdbc.biz.com.ssg.pjt.CommonCodeMapper.selectCommonCodeInfo 공통코드:공통코드정보조회*/
     SELECT
               COMM_CD_GRP_ID
             , COMM_CD_GRP_CD
