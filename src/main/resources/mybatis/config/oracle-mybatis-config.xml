@@ -13,8 +13,8 @@
     <!-- Oracle Type Handler 필요할 경우 주석 제거  -->
     <!--
     <typeHandlers>
-        <typeHandler handler="com.exam.pjt.core.config.jdbc.handler.OracleUsObjectTypeHandler" javaType="Object"/>
-        <typeHandler handler="com.exam.pjt.core.config.jdbc.handler.OracleUsStringTypeHandler" javaType="String" />
+        <typeHandler handler="handler.jdbc.config.core.com.ssg.pjt.OracleUsObjectTypeHandler" javaType="Object"/>
+        <typeHandler handler="handler.jdbc.config.core.com.ssg.pjt.OracleUsStringTypeHandler" javaType="String" />
     </typeHandlers>
      -->
 </configuration>

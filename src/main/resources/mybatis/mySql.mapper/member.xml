@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.ssg.pjt.service.mapper.MemberMapper" >
+
+    <!-- 회원 정보 조회 -->
+    <select id="selectMemberInfo" resultType="java.util.Map">
+    /** member.xml - com.ssg.pjt.service.mapper.MemberMapper.selectMemberInfo */
+
+    SELECT
+          MBBR_NO			/** 회원번호 */
+        , LOGIN_ID			/** 로그인아이디 */
+        , PASSWD			/** PW */
+        , NAME				/** 성명 */
+        , PHONE				/** 휴대폰번호 */
+        , EMAIL				/** 이메일 */
+        , JOIN_DATE			/** 입사일자 */
+        , DEL_YN			/** 삭제여부 */
+        , LAST_LOGIN_DATE	/** 최종로그인일시 */
+        , LAST_CHGPW_DATE	/** 최종패스워드변경일시 */
+        , STATUS			/** 상태 */
+        , TMP_PW_YN			/** 임시비밀번호여부 */
+        , NOTE				/** 비고 */
+        , REF_TOKEN			/** Refresh Token */
+    FROM 	TC_MEMBER TM
+    <trim prefix="WHERE" prefixOverrides="AND |OR ">
+        <if test="loginId != null and loginId  != ''">
+        AND TM.LOGIN_ID = #{loginId}
+        </if>
+        <if test="passwd != null and passwd  != ''">
+        AND TM.PASSWD 	= fn_encstr(#{passwd})
+        </if>
+        <if test="mbbrNo != null and mbbrNo  != ''">
+        AND TM.MBBR_NO = #{mbbrNo}
+        </if>
+    </trim>
+    </select>
+
+    <!-- refresh token 업데이트 -->
+    <update id="updateMemberRefToken" >
+    /** member.xml - com.ssg.pjt.service.mapper.MemberMapper.updateMemberRefToken */
+
+    UPDATE TC_MEMBER
+    SET
+        REF_TOKEN = #{refToken}
+        , MOD_ID = #{modId}
+        , MOD_DATE = NOW()
+    WHERE MBBR_NO = #{mbbrNo}
+
+    </update>
+
+</mapper>

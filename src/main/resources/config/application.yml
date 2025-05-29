@@ -30,7 +30,7 @@ spring:
 # Mybatis 설정
 mybatis:
   # Mapper XML 파일의 위치를 지정
-  mapper-locations: classpath:mapper/ssg/**/*.xml
+  mapper-locations: classpath:mybatis/**/*.xml
   # classpath:mapper/ssg/ 폴더 아래의 모든 하위 폴더(**) 내 모든 XML 파일(*.xml)을 검색
 
   configuration:
@@ -54,7 +54,7 @@ jasypt:
 
 #swagger springdoc-ui 설정
 springdoc:
-  packages-to-scan: com.exam.pjt
+  packages-to-scan: com.ssg.pjt
   paths-to-match: # 일치할 경로 목록(쉼표로 구분)
   - /api/** # 여기에 경로 패턴을 추가 (예: /api/*, /daon/*)
 
