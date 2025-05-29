@@ -1,19 +1,13 @@
 package com.ssg.pjt.core.config.was;
 
+import com.ssg.pjt.core.config.was.interceptor.GlobalInterceptor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.web.servlet.config.annotation.*;
 
-import com.ssg.pjt.core.config.was.interceptor.GlobalInterceptor;
-
-import lombok.extern.slf4j.Slf4j;
-
-import java.util.Arrays;
-
 /**
  * WebMvcConfigurer 설정
- * @description
- * @history
  * 2024.10.17 | kys | 최초작성
  */
 @Slf4j
@@ -28,8 +22,6 @@ public class WebMvcConfig implements WebMvcConfigurer {
 
     /**
     * Interceptor 설정
-    * @description
-    * @history
     * 2024.10.17 | kys | 최초작성
     * 2024.10.23 | Nexacro Interceptor 설정 추가
     */
@@ -40,8 +32,6 @@ public class WebMvcConfig implements WebMvcConfigurer {
     }
     /**
      * ViewResolvers 설정
-     * @description
-     * @history
      * 2024.10.17 | kys | 최초작성
      */
     @Override
@@ -51,8 +41,6 @@ public class WebMvcConfig implements WebMvcConfigurer {
 
     /**
      * root URL 접속시 index 페이지로 포워딩
-     * @description
-     * @history
      * 2024.10.17 | kys | 최초작성
      */
      @Override
