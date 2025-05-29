@@ -25,3 +25,4 @@ const:
 # 첨부파일 경로
 file:
   upload: C:/ssgTest/fileUpload/
+  download: /ssgTest/fileUpload/

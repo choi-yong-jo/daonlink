@@ -22,7 +22,8 @@ import java.util.UUID;
 public class FileUtils {
 
     private final FileUploadProperties fileUploadProperties;
-    private static String ROOT_DIR;
+    private static String ROOT_UPLOAD_DIR;
+    private static String ROOT_DOWNLOAD_DIR;
 
     public FileUtils(FileUploadProperties fileUploadProperties) {
         this.fileUploadProperties = fileUploadProperties;
@@ -30,9 +31,15 @@ public class FileUtils {
 
     @PostConstruct
     private void init() {
-        ROOT_DIR = fileUploadProperties.getUpload();
-        if (!ROOT_DIR.endsWith("/")) {
-            ROOT_DIR += "/";
+        ROOT_UPLOAD_DIR = fileUploadProperties.getUpload();
+        ROOT_DOWNLOAD_DIR = fileUploadProperties.getDownload();
+
+        if (!ROOT_UPLOAD_DIR.endsWith("/")) {
+            ROOT_DOWNLOAD_DIR += "/";
+        }
+
+        if (!ROOT_UPLOAD_DIR.endsWith("/")) {
+            ROOT_DOWNLOAD_DIR += "/";
         }
     }
 
@@ -66,7 +73,7 @@ public class FileUtils {
         }
 
         String datePath = getDatePath(); // 날짜 경로
-        Path uploadPath = Paths.get(ROOT_DIR, datePath);
+        Path uploadPath = Paths.get(ROOT_UPLOAD_DIR, "attFile" + "/" + datePath);
         if (!Files.exists(uploadPath)) {
             Files.createDirectories(uploadPath);
         }
@@ -95,7 +102,7 @@ public class FileUtils {
      * @throws IOException   전송 실패 시
      */
     public static void download(HttpServletResponse response, String relativePath, String downloadName) throws IOException {
-        File file = new File(ROOT_DIR + relativePath);
+        File file = new File(ROOT_DOWNLOAD_DIR + relativePath);
         if (!file.exists()) {
             response.setStatus(HttpServletResponse.SC_NOT_FOUND);
             response.getWriter().write("파일을 찾을 수 없습니다.");
