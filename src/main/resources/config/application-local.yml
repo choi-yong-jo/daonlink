@@ -21,3 +21,7 @@ const:
   apiVersion: 1.0.0 
   apiDescription: 백오피스에서 사용하는 API 입니다.
   apiUrl: http://localhost:8203
+
+# 첨부파일 경로
+file:
+  upload: C:/ssgTest/fileUpload/
