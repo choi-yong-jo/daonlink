@@ -19,25 +19,25 @@ import com.zaxxer.hikari.HikariDataSource;
 import lombok.extern.slf4j.Slf4j;
 
 @Slf4j
-//@Configuration
-//@MapperScan(basePackages = {"com.exam.pjt.biz.jdbc.postgresql.mapper"}, sqlSessionFactoryRef = "jdbcPostgresqlSessionFactory")
+@Configuration
+@MapperScan(basePackages = {"com.ssg.pjt.biz.jdbc.postgresql.mapper"}, sqlSessionFactoryRef = "jdbcPostgresqlSessionFactory")
 public class PostgreSqlConfig {
 
-//    @Bean(name = "jdbcPostgreSqlConfig")
-//    @ConfigurationProperties(prefix = "spring.multi-datasources.postgre-sql" )
+    @Bean(name = "jdbcPostgreSqlConfig")
+    @ConfigurationProperties(prefix = "spring.multi-datasources.postgre-sql" )
     public HikariConfig hikariConfig()
     {
         return new HikariConfig();
     }
 
-//    @Bean(name = "jdbcPostgreSqlDatasources")
+    @Bean(name = "jdbcPostgreSqlDatasources")
     public DataSource getDataSource( @Qualifier(value = "jdbcPostgreSqlConfig") HikariConfig pHikariConfig ) throws Exception
     {
         return new HikariDataSource( pHikariConfig );
     }
 
 
-//    @Bean(name = "jdbcPostgresqlSessionFactory")
+    @Bean(name = "jdbcPostgresqlSessionFactory")
     public SqlSessionFactory sqlSessionFactory( @Qualifier(value = "jdbcPostgreSqlDatasources") final DataSource cDataSource ) throws Exception
     {
         SqlSessionFactoryBean cSqlSessionFactoryBean = new SqlSessionFactoryBean();
