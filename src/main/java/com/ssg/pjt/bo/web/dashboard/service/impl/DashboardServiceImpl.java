@@ -10,15 +10,14 @@ import org.springframework.transaction.annotation.Transactional;
 import java.util.List;
 
 @Service
-@Transactional
 public class DashboardServiceImpl implements DashboardService {
 
-    //@Autowired
-    //DashboardMapper dashboardMapper;
+    @Autowired
+    DashboardMapper dashboardMapper;
 
     @Override
     public List<MenuMasterDTO> getDataTableExampleList() throws Exception {
-        return null;//dashboardMapper.selectMenuMList();
+        return dashboardMapper.selectMenuMList();
     }
 
 }
