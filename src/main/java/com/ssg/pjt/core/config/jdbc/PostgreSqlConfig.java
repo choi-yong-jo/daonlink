@@ -46,11 +46,12 @@ public class PostgreSqlConfig {
         PathMatchingResourcePatternResolver cResolver = new PathMatchingResourcePatternResolver();
 
         cSqlSessionFactoryBean.setConfigLocation( cResolver.getResource( "classpath:/mybatis/config/mybatis-config.xml" ) );
-        cSqlSessionFactoryBean.setMapperLocations( cResolver.getResources( "classpath:/mybatis/postgreSql/mapper/*.xml" ) );
+        cSqlSessionFactoryBean.setMapperLocations( cResolver.getResources( "classpath:/mybatis/postgreSql/mapper/**/*.xml" ) );
 
         TransactionFactory cTransactionFactory = new JdbcTransactionFactory();
         cTransactionFactory.newTransaction(cDataSource, null, true);
 
+        // 트렌젝션 공통 관리
         cSqlSessionFactoryBean.setTransactionFactory(cTransactionFactory);
 
         return cSqlSessionFactoryBean.getObject();
