@@ -40,7 +40,7 @@ COMMERCE <-- API : 계좌 인증 응답
 COMMERCE -> INC : 판매자 정보 등록
 INC -> DB : 판매자 정보 등록
 
-else PG사에서 판매자 정보 제공 받기
+else #red PG사에서 판매자 정보 제공 받기
 
 PG -> API : 판매자 정보 전송
 API -> DB : 판매자 정보 등록
