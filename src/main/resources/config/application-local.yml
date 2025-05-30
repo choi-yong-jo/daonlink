@@ -1,10 +1,13 @@
+# Jasypt 암호화 적용
+# src/main/java/com/exam/pjt/core/config/jdbc/jasypt/JasyptConfig.java
+# main 함수에서 datasources 값 암호화 후 적용
 spring:
   multi-datasources:
     postgre-sql:
-      driver-class-name: ENC(4nXWayj7W97TfdVIaEqjOTXI2/jW7ZUKQzlpq63baOSh+9bq3WFv5sxms3Qt6u7wZ+1Is2Fdp1IHOIm36YmXLszn7YwCyy5f46gJG4dcA5A=)
-      jdbc-url: ENC(AAwIw9JAuNUZQnzqWwROOYKg3S7cULjdqn3GfqoM9gbrEezqo/c3b+3LRQxo51lG9ufAU+/hss4NelquGjjAHUsOZNWXkv2pthAOzuKH6egpZFRuYeR4gQ2VvtdjylkrCmq/zPiAA5G3RMidMfwpMw==)
-      username: ENC(qZ0NcZ02H52z5reRJTqowYIV8PAYlvB3h2vhjVHeh/Btje22Hq9iIBWTKZK9uki/)
-      password: ENC(UcKkTOzqTGWVO1hABAS87HbZsBVwTxV+Ws7OofNcD1/sIE7/ifoRVrkx1TG+9pFZ)
+      driver-class-name: ENC(pf4I/h98cPJ45imXHozldg/XL3lYFpS6owEtEOnS8HPYVKiMF+prQgLhfK6qb26k+BNf2UiTwEDBGDWaVYDT3yJRMc0sEihjv6ryBt0LL+8=)
+      jdbc-url: ENC(lzpZG4koXoleG3qNa/PDcYD/oVpmdQxhhKrLaeGwZvQ4z0sPPDfcM9rOpiPfQdkNHe4ainXV5S4Xw/mtlUIKSoNrPRrUbpa4ZqWiEYaMVUiCOz1i2pDN8OFrXLlJt85/)
+      username: ENC(bnTg0xYyvFXona1sM0Hosb03geqqn/LX6AiVVS69SYtO9MMRzoYg14qzowaL4ZFC)
+      password: ENC(dMG0bVqYsPbkyzQyeucKHxJyZU0UrdTyTh0Z7pgZQJIj5p2MjBxvjWF0vBZyJCD6)
 
 # 암복호화용
 encrypt:
