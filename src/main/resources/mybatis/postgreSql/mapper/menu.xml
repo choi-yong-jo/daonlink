@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.ssg.pjt.bo.menu.mapper.MenuMapper" >
+
+    <select id="selectMenuList" >
+        /** menu.xml */
+        WITH RECURSIVE menu(
+        work_scope 
+        ,menu_cd
+        ,menu_nm 
+        ,page_cd
+        ,page_nm
+        ,menu_url
+        ,menu_dept
+        ,upper_menu_cd
+        ,sort_no
+        ,depth
+        ,sno) as (
+            select
+                work_scope 
+                ,menu_cd
+                ,menu_nm 
+                ,page_cd
+                ,page_nm
+                ,menu_url
+                ,menu_dept
+                ,upper_menu_cd
+                ,sort_no
+                ,1
+                ,concat('SN',to_char(sort_no,'FM000')) as sno
+            from iot.menu_m
+            where menu_dept = '1' 
+            union
+            select
+                b.work_scope 
+                ,b.menu_cd
+                ,b.menu_nm 
+                ,b.page_cd
+                ,b.page_nm
+                ,b.menu_url
+                ,b.menu_dept
+                ,b.upper_menu_cd
+                ,b.sort_no
+                ,a.DEPTH+1
+                ,concat(a.sno,to_char(b.sort_no,'FM000'))
+            from menu a
+            inner join iot.menu_m b
+            on b.upper_menu_cd = a.menu_cd
+        )
+        select * 
+        from menu 
+        order by sno
+    </select>
+
+</mapper>
