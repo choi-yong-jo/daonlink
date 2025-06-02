@@ -1,0 +1,32 @@
+@startuml
+'https://plantuml.com/sequence-diagram
+
+autonumber 1.0.0
+
+
+actor USER as USER
+actor SELLER as SELLER
+participant "이커머스플랫폼" as COMMERCE
+participant "PG" as PG
+participant "INC" as INC
+participant "INC/API" as API
+participant "INC/BATCH" as BATCH
+participant "INC/BO" as BO
+database "INC/DB" as DB
+database "Interior" as INTERIOR
+database "External" as EXTERNAL
+participant "펌뱅킹" as BANK
+participant "AML" as AML
+participant "금융사" as PAYMENT
+
+title 고객 결제
+
+USER -> COMMERCE : 상품 주문 결제
+COMMERCE -> PG : 상품 주문 결제 요청
+PG -> PAYMENT : 결제 승인/취소
+PG <- PAYMENT : 결제 승인/취소
+COMMERCE <-- PG : 상품 주문 결제 요청 응답
+COMMERCE -> COMMERCE : 상품 주문 결제(승인/취소) 내역 등록
+USER <- COMMERCE : 상품 주문 결제 완료
+
+@enduml

@@ -1,0 +1,40 @@
+@startuml
+'https://plantuml.com/sequence-diagram
+
+autonumber 1.0.0
+
+
+actor USER as USER
+actor SELLER as SELLER
+participant "이커머스플랫폼" as COMMERCE
+participant "PG" as PG
+participant "INC" as INC
+participant "INC/API" as API
+participant "INC/BATCH" as BATCH
+participant "INC/BO" as BO
+database "INC/DB" as DB
+database "Interior" as INTERIOR
+database "External" as EXTERNAL
+participant "펌뱅킹" as BANK
+participant "AML" as AML
+participant "금융사" as PAYMENT
+
+title [Batch] AML KYC 인증 처리
+
+BATCH -> DB : 판매자 심사 승인 처리건 조회
+BATCH <-- DB : 판매자 심사 승인 처리건 조회 결과
+
+BATCH -> AML : AML KYC 인증 요청
+BATCH <-- AML : AML KYC 인증 요청 결과
+note over BATCH, AML
+※ 확인 필요
+- AML KYC 인증 요청시 응답 결과 전송 D+3일?
+- AML 솔루션에서 요청 결과 바로 응답 진행?
+- AML 솔루션에서 CallBack API를 통하여 결과 전송?
+- AML 솔루션에서 특정 DB 상태 업데이트 처리?
+end note
+
+BATCH -> DB : AML KYC 인증 결과 업데이트 요청
+BATCH <-- DB : AML KYC 인증 결과 업데이트 결과
+
+@enduml
