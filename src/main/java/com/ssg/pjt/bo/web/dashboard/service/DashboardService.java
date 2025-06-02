@@ -22,4 +22,12 @@ public interface DashboardService {
      */
     public List<MenuMasterDTO> getDataTableExampleList(Map<String, Object> params) throws Exception;
 
+    /**
+     * 엑셀용 목록 조회
+     * @param params
+     * @return
+     * @throws Exception
+     */
+    public List<Map<String, Object>> getDataTableExampleListExcel(Map<String, Object> params) throws Exception;
+
 }

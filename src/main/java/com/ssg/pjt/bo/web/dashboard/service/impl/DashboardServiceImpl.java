@@ -37,4 +37,15 @@ public class DashboardServiceImpl implements DashboardService {
         return dashboardMapper.selectMenuMList(params);
     }
 
+    /**
+     * 엑셀용 목록 조회
+     * @param params
+     * @return
+     * @throws Exception
+     */
+    @Override
+    public List<Map<String, Object>> getDataTableExampleListExcel(Map<String, Object> params) throws Exception {
+        return dashboardMapper.selectMenuMListExcel(params);
+    }
+
 }

@@ -13,31 +13,34 @@ public class ExcelUtils {
 
     /**
      * 엑셀 파일을 생성하고 HTTP 응답으로 전송합니다.
+     * 컬럼 헤더와 데이터 Map의 키가 다를 때 사용합니다.
      *
-     * @param filename      파일명 (확장자 없이)
-     * @param sheetName     엑셀 시트 이름
-     * @param headers       컬럼 헤더 목록 (표시할 제목들)
-     * @param dataList      데이터 목록 (Map 형태, key=컬럼명, value=값)
-     * @param response      HttpServletResponse 객체
-     * @throws Exception    예외 발생 시
+     * @param filename           파일명 (확장자 없이)
+     * @param sheetName          엑셀 시트 이름
+     * @param headers            컬럼 헤더 목록 (표시할 제목들)
+     * @param headerToDbMap      컬럼 헤더와 데이터 Map 키(DB컬럼명) 매핑 정보
+     * @param dataList           데이터 목록 (Map 형태, key=컬럼명, value=값)
+     * @param response           HttpServletResponse 객체
+     * @throws Exception         예외 발생 시
      *
      * <pre>
      * 사용 예시:
      *
-     * List<String> headers = Arrays.asList("ID", "이름", "나이");
+     * List<String> headers = Arrays.asList("메뉴코드", "업무구분", "메뉴명");
      *
-     * List<Map<String, Object>> data = new ArrayList<>();
-     * Map<String, Object> row1 = new HashMap<>();
-     * row1.put("ID", 1);
-     * row1.put("이름", "홍길동");
-     * row1.put("나이", 30);
-     * data.add(row1);
+     * Map<String, String> headerToDbMap = new LinkedHashMap<>();
+     * headerToDbMap.put("메뉴코드", "menu_cd");
+     * headerToDbMap.put("업무구분", "work_scope");
+     * headerToDbMap.put("메뉴명", "menu_nm");
      *
-     * ExcelUtil.createExcel("사용자목록", "회원정보", headers, data, response);
+     * List<Map<String, Object>> data = dashboardService.getData(...);
+     *
+     * ExcelUtils.createExcel("메뉴목록", "Sheet1", headers, headerToDbMap, data, response);
      * </pre>
      */
     public static void createExcel(String filename, String sheetName,
                                    List<String> headers,
+                                   Map<String, String> headerToDbColumnMap,
                                    List<Map<String, Object>> dataList,
                                    HttpServletResponse response) throws Exception {
 
@@ -63,15 +66,17 @@ public class ExcelUtils {
         for (int i = 0; i < dataList.size(); i++) {
             Row row = sheet.createRow(i + 1);
             Map<String, Object> rowData = dataList.get(i);
-            int colIndex = 0;
-            for (String key : rowData.keySet()) {
-                Cell cell = row.createCell(colIndex++);
-                Object value = rowData.get(key);
+
+            for (int colIndex = 0; colIndex < headers.size(); colIndex++) {
+                String header = headers.get(colIndex);
+                String dbColumn = headerToDbColumnMap.get(header);
+                Cell cell = row.createCell(colIndex);
+                Object value = rowData.get(dbColumn);
                 cell.setCellValue(value == null ? "" : value.toString());
             }
         }
 
-        // 컬럼 자동크기
+        // 컬럼 자동 크기
         for (int i = 0; i < headers.size(); i++) {
             sheet.autoSizeColumn(i);
         }
@@ -87,4 +92,5 @@ public class ExcelUtils {
 
         wb.close();
     }
+
 }

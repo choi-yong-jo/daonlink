@@ -35,4 +35,10 @@
           from (<include refid="includeList001"/>) a1
     </select>
 
+    <!-- 엑셀용 조회 -->
+    <select id="selectMenuMListExcel" resultType="java.util.Map">
+        <include refid="includeList001"/>
+        ORDER BY menu_cd
+    </select>
+
 </mapper>
