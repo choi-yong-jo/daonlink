@@ -8,6 +8,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
+import java.util.Map;
 
 @Service
 public class DashboardServiceImpl implements DashboardService {
@@ -16,8 +17,13 @@ public class DashboardServiceImpl implements DashboardService {
     DashboardMapper dashboardMapper;
 
     @Override
-    public List<MenuMasterDTO> getDataTableExampleList() throws Exception {
-        return dashboardMapper.selectMenuMList();
+    public int getDataTableExampleCnt() throws Exception {
+        return dashboardMapper.selectMenuMCount();
+    }
+
+    @Override
+    public List<MenuMasterDTO> getDataTableExampleList(Map<String, Object> params) throws Exception {
+        return dashboardMapper.selectMenuMList(params);
     }
 
 }
