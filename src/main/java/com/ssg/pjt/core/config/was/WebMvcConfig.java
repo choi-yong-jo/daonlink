@@ -70,8 +70,8 @@ public class WebMvcConfig implements WebMvcConfigurer {
         // 현재 활성화된 profile 중에 'local'이 포함된 경우만 해당 경로 매핑
         if (springProfilesActive.equals("local")) {
             // C:/ssgTest/upload/images/ 디렉토리를 URL 경로로 매핑
-            registry.addResourceHandler("/ssgTest/fileUpload/**")
-                    .addResourceLocations("file:///C:/ssgTest/fileUpload/");
+            registry.addResourceHandler("/upload/images/**")
+                    .addResourceLocations("file:///C:/ssgTest/upload/images/");
         }
     }
 

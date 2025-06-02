@@ -74,7 +74,7 @@ public class SecurityConfig {
                         "/v3/api-docs/**",
                         "/swagger-resources/**"
                 ).permitAll();
-                authorize.requestMatchers("/js/**","/css/**","/images/**","/static/**","/editor/**", "/ssgTest/**").permitAll();
+                authorize.requestMatchers("/js/**","/css/**","/images/**","/static/**","/editor/**", "/upload/**").permitAll();
 
 //                authorize.requestMatchers( new AntPathRequestMatcher( "/daon/api-docs/**" )).permitAll(); // Swagger 설정
 //                authorize.requestMatchers( new AntPathRequestMatcher( "/swagger-resources/**" )).permitAll(); // Swagger 설정

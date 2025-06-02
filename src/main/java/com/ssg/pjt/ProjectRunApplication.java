@@ -1,6 +1,5 @@
 package com.ssg.pjt;
 
-import org.mybatis.spring.annotation.MapperScan;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.boot.autoconfigure.jdbc.DataSourceAutoConfiguration;
@@ -8,7 +7,7 @@ import org.springframework.boot.autoconfigure.jdbc.DataSourceAutoConfiguration;
 /**
  * exclude = { DataSourceAutoConfiguration.class } : DataSourceAutoConfiguration 제외 (DB를 사용안한다는 의미)
  */
-@SpringBootApplication
+@SpringBootApplication( exclude = { DataSourceAutoConfiguration.class })
 public class ProjectRunApplication {
 
     public static void main(String[] args) {

@@ -1,8 +1,5 @@
 package com.ssg.pjt.core.utils.file;
 
-import lombok.Data;
-import lombok.Getter;
-import lombok.Setter;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.stereotype.Component;
 
@@ -23,12 +20,21 @@ import org.springframework.stereotype.Component;
  * String uploadPath = fileUploadProperties.getUpload();
  * }</pre>
  */
-@Data
 @Component
 @ConfigurationProperties(prefix = "file")
 public class FileUploadProperties {
-
     private String upload;
-    private String download;
+
+    /**
+     * 파일 업로드 루트 경로
+     * 예: C:/ssgTest/fileUpload/
+     */
+    public String getUpload() {
+        return upload;
+    }
+
+    public void setUpload(String upload) {
+        this.upload = upload;
+    }
 
 }
