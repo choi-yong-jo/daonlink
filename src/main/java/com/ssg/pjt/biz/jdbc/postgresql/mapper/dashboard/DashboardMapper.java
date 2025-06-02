@@ -5,10 +5,13 @@ import org.apache.ibatis.annotations.Mapper;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
+import java.util.Map;
 
 @Repository
 public interface DashboardMapper {
 
-    List<MenuMasterDTO> selectMenuMList();
+    int selectMenuMCount();
+
+    List<MenuMasterDTO> selectMenuMList(Map<String, Object> params);
 
 }
