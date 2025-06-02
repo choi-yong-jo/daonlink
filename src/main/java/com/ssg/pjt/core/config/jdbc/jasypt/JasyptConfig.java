@@ -109,15 +109,10 @@ public class JasyptConfig {
     }
 
     public static void main(String[] args) {
-//        jasyptEncrypt("oracle.jdbc.driver.OracleDriver");
         jasyptEncrypt("net.sf.log4jdbc.sql.jdbcapi.DriverSpy");
-//        jasyptEncrypt("jdbc:oracle:thin:@localhost:1521:ORCL");
-        jasyptEncrypt("jdbc:log4jdbc:oracle:thin:@localhost:1521:ORCL");
-        jasyptEncrypt("GIFT_USER");
-        jasyptEncrypt("Q1w2e3r4");
-
-
-
+        jasyptEncrypt("jdbc:log4jdbc:postgresql://13.209.46.105:5432/daonplan");
+        jasyptEncrypt("daonplan");
+        jasyptEncrypt("Daonplan!#@$");
     }
 
 

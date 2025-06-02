@@ -1,3 +1,6 @@
+# Jasypt 암호화 적용
+# src/main/java/com/exam/pjt/core/config/jdbc/jasypt/JasyptConfig.java
+# main 함수에서 datasources 값 암호화 후 적용
 spring:
   multi-datasources:
     postgre-sql:
@@ -32,3 +35,4 @@ const:
 # 첨부파일 경로
 file:
   upload: /ssgTest/fileUpload/
+  download: /ssgTest/fileUpload/

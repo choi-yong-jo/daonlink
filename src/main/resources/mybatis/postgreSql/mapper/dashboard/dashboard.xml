@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ssg.pjt.biz.jdbc.postgresql.mapper.dashboard.DashboardMapper">
+
+    <sql id="includeList001">
+        select menu_cd
+             , work_scope
+             , menu_nm
+             , page_nm
+             , page_cd
+             , menu_url
+             , menu_dept
+             , menu_desc
+             , upper_menu_cd
+             , view_yn
+             , sort_no
+             , use_yn
+             , inst_id
+             , inst_dttm
+             , updt_id
+             , updt_dttm
+        from iot.menu_m
+    </sql>
+
+    <!-- 목록 조회 -->
+    <select id="selectMenuMList" resultType="com.ssg.pjt.biz.dto.MenuMasterDTO">
+        <include refid="includeList001"/>
+        ORDER BY menu_cd
+        LIMIT ${limit} OFFSET ${offset}
+    </select>
+
+    <!-- 목록 총 카운트 -->
+    <select id="selectMenuMCount" resultType="int">
+        select count(1)
+          from (<include refid="includeList001"/>) a1
+    </select>
+
+</mapper>

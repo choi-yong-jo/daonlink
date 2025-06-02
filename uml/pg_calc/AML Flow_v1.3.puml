@@ -1,0 +1,250 @@
+@startuml
+'https://plantuml.com/sequence-diagram
+
+autonumber 1.0.0
+
+
+actor USER as USER
+actor SELLER as SELLER
+participant "이커머스플랫폼" as COMMERCE
+participant "PG" as PG
+participant "INC" as INC
+participant "INC/API" as API
+participant "INC/BATCH" as BATCH
+participant "INC/BO" as BO
+database "INC/DB" as DB
+database "Interior" as INTERIOR
+database "External" as EXTERNAL
+participant "펌뱅킹" as BANK
+participant "AML" as AML
+participant "금융사" as PAYMENT
+
+title 지불지시 처리 프로세스
+SELLER -> COMMERCE : 판매자 가입
+COMMERCE -> COMMERCE : 판매자 등록
+COMMERCE -> COMMERCE : 판매자 상품정보 등록
+COMMERCE -> COMMERCE : 판매자 상품정보 전시
+
+COMMERCE -> COMMERCE : 판매자 PG 가맹점 등록
+COMMERCE -> PG : 판매자 PG 가맹점 등록
+COMMERCE <- PG : 판매자 PG 가맹점 등록 결과
+
+alt 이커머스플랫폼에서 판매자 등록하기
+COMMERCE -> INC : 판매자 정보 등록 팝업 요청
+COMMERCE <-- INC : 판매자 정보 등록 팝업 제공
+COMMERCE -> COMMERCE : 판매자 정보 입력
+COMMERCE -> API : 계좌 인증
+API -> BANK : 계좌인증 요청
+API <-- BANK : 계좌인증 요청 응답
+COMMERCE <-- API : 계좌 인증 응답
+COMMERCE -> INC : 판매자 정보 등록
+INC -> DB : 판매자 정보 등록
+
+else #red PG사에서 판매자 정보 제공 받기
+
+PG -> API : 판매자 정보 전송
+API -> DB : 판매자 정보 등록
+API <-- DB : 판매자 정보 등록 결과
+PG <- API : 판매자 정보 전송 결과
+
+else 판매자 정보 수기 등록시
+
+
+BO -> BO : 판매자 정보 입력
+BO -> API : 계좌 인증
+API -> BANK : 계좌인증 요청
+API <-- BANK : 계좌인증 요청 응답
+BO <-- API : 계좌 인증 응답
+BO -> BO : 판매자 정보 등록
+BO -> DB : 판매자 정보 등록
+
+end
+
+== BACKOFFICE 판매자 심사 진행 ==
+
+BO -> BO : ALM KYC 인증 심사 화면 이동
+BO -> DB : 심사 대상 판매자 정보 조회
+BO <- DB : 심사 대상 판매자 정보 조회 결과
+BO -> BO : 판매자 AML KYC 인증 심사 진행
+note right
+D+3일 소요?
+end note
+BO -> DB : 판매자 AML KYC 인증 심사 결과 정보 등록
+
+== BATCH  ALM KYC 인증 심사 결과 전송 ==
+
+BATCH -> DB : 판매자 AML KYC 인증 심사 결과 정보 조회
+BATCH <-- DB : 판매자 AML KYC 인증 심사 결과 정보 조회 결과
+
+alt 심사 승인시
+
+opt #orange 심사 승인시 판매자에게 알림 발송???
+BO -> EXTERNAL : 심사 승인 SMS / 알림톡 발송
+EXTERNAL -> SELLER : 심사 승인 SMS / 알림톡 발송
+end
+
+else 심사 반려시
+
+BO -> EXTERNAL : 심사 반려 SMS / 알림톡 발송
+EXTERNAL -> SELLER : 심사 반려 SMS / 알림톡 발송
+
+end
+
+SELLER -> INC : 판매자 정보 수정 팝업 요청
+INC -> DB : 판매자 정보 조회
+INC <-- DB : 판매자 정보 조회 결과
+SELLER <-- INC : 판매자 정보 수정 팝업 제공
+SELLER -> SELLER : 판매자 정보 입력
+SELLER -> API : 계좌 인증
+API -> BANK : 계좌인증 요청
+API <-- BANK : 계좌인증 요청 응답
+SELLER <-- API : 계좌 인증 응답
+SELLER -> INC : 판매자 정보 등록
+INC -> DB : 판매자 정보 등록
+
+== BATCH에서 AML KYC 인증 처리 ==
+
+BATCH -> DB : 판매자 심사 승인 처리건 조회
+BATCH <-- DB : 판매자 심사 승인 처리건 조회 결과
+
+BATCH -> AML : AML KYC 인증 요청
+BATCH <-- AML : AML KYC 인증 요청 결과
+
+alt CCD 고객 리스크 확인
+
+BATCH -> AML : AML CCD 요청
+BATCH <-- AML : AML CCD 요청 결과
+
+BATCH -> DB : AML CCD 요청 결과 업데이트 요청
+BATCH <-- DB : AML CCD 요청 결과 업데이트 결과
+
+end
+
+alt EDD 고위험 고객 심화 확인
+
+BATCH -> AML : AML EDD 요청
+BATCH <-- AML : AML EDD 요청 결과
+
+BATCH -> DB : AML EDD 요청 결과 업데이트 요청
+BATCH <-- DB : AML EDD 요청 결과 업데이트 결과
+
+end
+
+BATCH -> DB : AML KYC 인증 결과 업데이트 요청
+BATCH <-- DB : AML KYC 인증 결과 업데이트 결과
+
+
+== 결제 발생 ==
+
+USER -> COMMERCE : 상품 주문 결제
+COMMERCE -> PG : 상품 주문 결제 요청
+PG -> PAYMENT : 결제 승인/취소
+PG <- PAYMENT : 결제 승인/취소
+COMMERCE <-- PG : 상품 주문 결제 요청 응답
+COMMERCE -> COMMERCE : 상품 주문 결제(승인/취소) 내역 등록
+USER <- COMMERCE : 상품 주문 결제 완료
+
+'== PG사 대금 정산 처리 ==
+
+'PG -> PG : PG사 마감
+'PG -> PAYMENT : 매입 요청
+'PG <-- PAYMENT : 매입 요청 결과
+'PG -> INC : PG사 대금 지급
+
+'== BATCH PG사 거래 내역 & 정산 내역 조회 ==
+'BATCH -> PG : PG사 거래 내역 요청
+'BATCH <-- PG : PG사 거래 내역 응답
+'BATCH -> DB : PG사 거래 내역 등록
+'BATCH <-- DB : PG사 거래 내역 등록 결과
+
+== 이커머스 플랫폼 정산 후 지불 지시 처리 ==
+COMMERCE -> COMMERCE : 이커머스 플랫폼 정산 처리
+COMMERCE -> API : 판매처 지불 지시 요청
+'note over COMMERCE, API
+'판매처 지불 지시 요청 + 지불 지시 요청 대상 거래 내역 전송
+'end note
+
+API -> DB : 판매처 지불 지시 요청 정보 등록
+API <-- DB : 판매처 지불 지시 요청 정보 등록 결과
+
+API -> DB : 판매처 AML KYC 인증 여부 조회
+API <-- DB : 판매처 AML KYC 인증 여부 조회 결과
+alt 인증 안함
+
+alt 최근 7일 지불 지시 금액 1천만원 이상 or 인증 만료 일자 지난 경우
+API -> API : AML KYC 인증 대상
+BO -> EXTERNAL : 심사 반려 SMS / 알림톡 발송
+EXTERNAL -> SELLER : 심사 반려 SMS / 알림톡 발송
+
+SELLER -> INC : 판매자 정보 수정 팝업 요청
+INC -> DB : 판매자 정보 조회
+INC <-- DB : 판매자 정보 조회 결과
+SELLER <-- INC : 판매자 정보 수정 팝업 제공
+SELLER -> SELLER : 판매자 정보 입력
+SELLER -> API : 계좌 인증
+API -> BANK : 계좌인증 요청
+API <-- BANK : 계좌인증 요청 응답
+SELLER <-- API : 계좌 인증 응답
+SELLER -> INC : 판매자 정보 등록
+INC -> DB : 판매자 정보 등록
+
+else 최근 7일 지불 지시 금액 1천만원 미만
+API -> API :  AML KYC 인증 대상 아님
+end
+
+else 인증 완료
+API -> API :  AML KYC 인증 대상 아님
+end
+
+COMMERCE <- API : 판매처 지불 지시 요청 응답
+note over COMMERCE, API
+AML 인증 여부, 지불지시 처리 상태, 사유 등등
+end note
+
+'== Backoffice 이커머스플랫폼 지불 지시 내역 + PG 거래내역 대사 ==
+'BO -> BO : BO 정산 대사 화면 이동
+'BO <-> DB : 이커머스플랫폼 지불 지시 내역 + PG 거래내역 정산 금액 조회
+'BO -> BO : BO 정산 대사 확인
+'note over BO
+'판매처코드, 거래일자, 입금예정금액, 입금예정일자 등등 대사 확인
+'end note
+
+== Backoffice 이커머스플랫폼 지불 지시 요청 ==
+BO -> BO : 이커머스플랫폼 지불 지시 요청 내역 화면으로 이동
+BO -> DB : 이커머스플랫폼 지불 지시 요청 내역 조회
+BO <-- DB : 이커머스플랫폼 지불 지시 요청 내역 조회 결과
+'BO -> BO : 펌뱅킹 지불 지시 승인 처리
+'BO -> DB : 펌뱅킹 지불 지시 승인 처리 등록
+'BO <-- DB : 펌뱅킹 지불 지시 승인 처리 등록 결과
+
+== BATCH 펌뱅킹 지불 지시 대상 집계 및 검증 ==
+BATCH -> DB : 펌뱅킹 지불 지시 대상 조회
+BATCH -> DB : 펌뱅킹 지불 지시 대상 집계 및 검증 결과 등록
+BATCH <-- DB : 펌뱅킹 지불 지시 대상 집계 및 검증 결과 등록 결과
+note over BATCH, DB
+판매자 계좌 인증, 잔액 확인
+end note
+'== BATCH 펌뱅킹 지불 지시 불가 대상 전송 ==
+'BATCH -> DB : 펌뱅킹 지불 지시 불가 대상 조회
+'BATCH <-- DB : 펌뱅킹 지불 지시 불가 대상 조회 결과
+'BATCH -> COMMERCE : 펌뱅킹 지불 지시 불가 대상 전송
+
+== BATCH 펌뱅킹 지불 처리 ==
+BATCH -> DB : 펌뱅킹 지불 지시 대상 조회
+BATCH <-- DB : 펌뱅킹 지불 지시 대상 조회 결과
+BATCH -> BANK : 펌뱅킹 지불 처리 요청
+BATCH <-- BANK : 펌뱅킹 지불 처리 요청 결과
+BATCH -> DB : 지불 처리 결과 등록
+
+== BATCH 펌뱅킹 지불 처리 결과 ==
+BATCH -> DB : 지불 처리 결과 조회
+BATCH <-- DB : 지불 처리 결과 조회 결과
+BATCH -> COMMERCE : 지불 처리 결과 전송
+
+== 이커머스플랫폼 펌뱅킹 지불 지시 처리 결과 조회 ==
+COMMERCE -> API : 지불 지시 처리 결과 조회 요청
+API -> DB : 지불 지시 처리 결과 조회
+API <-- DB : 지불 지시 처리 결과 조회 결과
+COMMERCE <-- API : 지불 지시 처리 결과 조회 요청 응답
+
+@enduml
