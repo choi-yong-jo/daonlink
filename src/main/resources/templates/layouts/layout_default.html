@@ -9,13 +9,64 @@
 <script>
     $(document).ready(function () {
         $('#sidebarToggle').on('click',function(){
-            do_swal.alert( "알럿구경", function ( flag )
+            do_swal.alert( "알럿", function ( flag )
             {
                 event.preventDefault();
                 document.body.classList.toggle('sb-sidenav-toggled');
                 localStorage.setItem('sb|sidebar-toggle', document.body.classList.contains('sb-sidenav-toggled'));    
             });
         });
+
+        $.ajax({
+            beforeSend: function (xhr) {
+                xhr.setRequestHeader("Content-type","application/json");
+                xhr.setRequestHeader("Authorization","Bearer " + localStorage.getItem("accessToken"));
+            },
+            url: "/api/1.0.0/menu/list",
+            method: "POST",
+            data: JSON.stringify({'test':'ttt'}),
+            contentType: "application/json",
+            success: function (res) {
+                if (res.resultCode === "0000") {
+                    var rsdata = res.data.resultData;
+                    var preScope = '';
+                    // console.log(res);
+                    rsdata.forEach(el => {
+                        if(preScope != el.workScope){
+                            $('.sb-sidenav-menu > .nav').append('<div class="sb-sidenav-menu-heading">'+el.menuNm+'</div>');
+                            preScope = el.workScope;
+                        }
+                        if(el.menuDept == '1'){
+                            var elHtml = '<a class="nav-link collapsed" href="#" data-bs-toggle="collapse" data-bs-target="#collapse'
+                                + el.menuCd
+                                + '" aria-expanded="false" aria-controls="collapse'
+                                + el.menuCd
+                                +'Layouts"><div class="sb-nav-link-icon"><i class="fas fa-columns"></i></div>'
+                                + el.menuNm
+                                + '<div class="sb-sidenav-collapse-arrow"><i class="fas fa-angle-down"></i></div></a>';
+                            $('.sb-sidenav-menu > .nav').append(elHtml);
+                        }
+                        
+                        if(el.menuDept == '2'){
+                            var elHtml = '<div class="collapse" id="collapse'
+                                + el.upperMenuCd
+                                + '" aria-labelledby="headingOne" data-bs-parent="#sidenavAccordion"><nav class="sb-sidenav-menu-nested nav"><a class="nav-link" href="'
+                                + el.menuUrl+'">'
+                                + el.menuNm+ '</a></nav></div>';
+                            $('.sb-sidenav-menu > .nav').append(elHtml);
+                        }
+                    });
+                    
+                } else {
+                
+                }
+            },
+            error: function (xhr) {
+                const err = xhr.responseJSON;
+                alert(err?.detail || "서버 오류가 발생했습니다.");
+            }
+        });
+
     });
 </script>
 <!-- <head th:replace="fragments/configureBody :: ConfigureFragment"> -->

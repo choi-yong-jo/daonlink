@@ -27,6 +27,7 @@
                     if (res.resultCode === "0000") {
                         if (res.data) {
                             console.log("Access Token:", res.data.accessToken);
+                            localStorage.setItem("accessToken",res.data.accessToken);
                             alert("로그인 성공!");
                             // 로그인 후 대시보드 로딩
                             $("body").load("/view/dashboard");
