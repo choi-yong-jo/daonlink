@@ -12,6 +12,8 @@ import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -23,7 +25,8 @@ import java.util.Map;
 @RestController(value = "BackOffice")
 @RequestMapping(value = "/api/1.0.0/login")
 public class LoginController{
-
+    
+    @Autowired
     private final LoginService cLoginService;
 
     @Operation(summary = "로그인", description = "로그인")

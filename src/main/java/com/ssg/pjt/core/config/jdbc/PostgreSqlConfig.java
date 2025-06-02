@@ -20,7 +20,9 @@ import lombok.extern.slf4j.Slf4j;
 
 @Slf4j
 @Configuration
-@MapperScan(basePackages = {"com.ssg.pjt.biz.jdbc.postgresql.mapper"}, sqlSessionFactoryRef = "jdbcPostgresqlSessionFactory")
+// @MapperScan(basePackages = {"com.ssg.pjt.biz.jdbc.postgresql.mapper"}, sqlSessionFactoryRef = "jdbcPostgresqlSessionFactory")
+@MapperScan(basePackages = {"com.ssg.pjt.**.mapper"}, sqlSessionFactoryRef = "jdbcPostgresqlSessionFactory")
+
 public class PostgreSqlConfig {
 
     @Bean(name = "jdbcPostgreSqlConfig")
