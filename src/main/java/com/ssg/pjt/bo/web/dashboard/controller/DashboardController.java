@@ -1,19 +1,19 @@
 package com.ssg.pjt.bo.web.dashboard.controller;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.ssg.pjt.biz.dto.MenuMasterDTO;
 import com.ssg.pjt.bo.web.dashboard.service.DashboardService;
+import com.ssg.pjt.core.utils.ExcelUtils;
+import jakarta.servlet.http.HttpServletResponse;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
-import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.servlet.ModelAndView;
 
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 /**
  * 데쉬보드 컨트롤러
@@ -55,6 +55,33 @@ public class DashboardController {
         result.put("rows",      list);
 
         return result;
+    }
+
+    /**
+     * 엑셀 다운로드
+     * @return
+     * @throws Exception
+     */
+    @ResponseBody
+    @RequestMapping(value = "/api/1.0.0/test/getDataTableExampleListExcel")
+    public void getDataTableExampleListExcel(HttpServletResponse response, @RequestParam Map<String, Object> params) throws Exception {
+        String[] columns  = {"메뉴코드", "업무구분", "메뉴명", "페이지명", "페이지 코드", "메뉴URL", "메뉴깊이"};
+
+        // 배열을 List<String>으로 변환
+        List<String> headers  = Arrays.asList(columns);
+
+        Map<String, String> headerToDbMap = new LinkedHashMap<>();
+        headerToDbMap.put("메뉴코드","menu_cd");
+        headerToDbMap.put("업무구분", "work_scope");
+        headerToDbMap.put("메뉴명", "menu_nm");
+        headerToDbMap.put("페이지명", "page_nm");
+        headerToDbMap.put("페이지 코드", "page_cd");
+        headerToDbMap.put("메뉴URL", "menu_url");
+        headerToDbMap.put("메뉴깊이", "menu_dept");
+
+        List<Map<String, Object>> dtoList    = dashboardService.getDataTableExampleListExcel(params);
+
+        ExcelUtils.createExcel("테스트", "sheet1", headers, headerToDbMap, dtoList, response);
     }
 
 }

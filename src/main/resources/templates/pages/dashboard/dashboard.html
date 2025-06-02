@@ -134,6 +134,21 @@
     }
 
     //******************************************************************
+    //* 엑셀 다운로드
+    //******************************************************************
+    function getExcelDowenLoad() {
+        const url = '/api/1.0.0/test/getDataTableExampleListExcel';
+
+        // 다운로드는 ajax로 직접 처리하지 않고 iframe 또는 window.location 사용
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = ''; // 다운로드 트리거
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+    }
+
+    //******************************************************************
     //* 에디터 생성
     //******************************************************************
     function createEditor() {
@@ -226,6 +241,7 @@
                     <div id="grid-container" style="height:auto; overflow: visible;">
                         <table id="grid"></table>
                         <div id="pager"></div>
+                        <a href="javascript:getExcelDowenLoad();">엑셀다운로드</a>
                     </div>
                 </div>
             </div>
