@@ -110,13 +110,13 @@
             datatype    : "local",
             colNames    : ['메뉴코드', '업무구분', '메뉴명', '페이지명', '페이지 코드', '메뉴URL', '메뉴깊이'],
             colModel    : [
-                {name: 'menuCd',    index: 'menuCd',     width: 75  },
-                {name: 'workScope', index: 'workScope',  width: 90  },
-                {name: 'menuNm',    index: 'menuNm',     width: 100 },
-                {name: 'pageNm',    index: 'pageNm',     width: 80  },
-                {name: 'pageCd',    index: 'pageCd',     width: 80  },
-                {name: 'menuUrl',   index: 'menuUrl',    width: 80  },
-                {name: 'menuDept',  index: 'menuDept',   width: 150 }
+                {name: 'menuCd',    index: 'menuCd',     width: 75,     sortable: false },
+                {name: 'workScope', index: 'workScope',  width: 90,     sortable: false },
+                {name: 'menuNm',    index: 'menuNm',     width: 100,    sortable: false },
+                {name: 'pageNm',    index: 'pageNm',     width: 80,     sortable: false },
+                {name: 'pageCd',    index: 'pageCd',     width: 80,     sortable: false },
+                {name: 'menuUrl',   index: 'menuUrl',    width: 80,     sortable: false },
+                {name: 'menuDept',  index: 'menuDept',   width: 150,    sortable: false }
             ]
         });
     }
@@ -128,8 +128,8 @@
         let $grid = $("#" + gridId);
 
         $grid.setGridParam({
-            url         : "/api/1.0.0/test/getDataTableExampleList"
-            , datatype  : "json"
+            url         : "/api/1.0.0/test/getDataTableExampleList",
+            datatype  : "json"
         }).trigger("reloadGrid");
     }
 

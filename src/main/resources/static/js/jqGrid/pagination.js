@@ -13,6 +13,7 @@ $.jgrid.defaults = $.extend($.jgrid.defaults, {
     , styleUI       : "jQueryUI"
     , locale        : "kr"
     , rownumbers    : true
+    , sortable      : true      // colModel 마우스 드래그 컬럼 정렬 가능 여부
     , postData      : {
         offset  : 0
         , limit : 10
@@ -44,6 +45,7 @@ $.jgrid.defaults = $.extend($.jgrid.defaults, {
         }
     }
 });
+
 
 //******************************************************************
 //* 공통 선언 변수
