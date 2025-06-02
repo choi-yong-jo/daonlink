@@ -7,8 +7,19 @@ import java.util.Map;
 
 public interface DashboardService {
 
+    /**
+     * 목록 총 카운트
+     * @return
+     * @throws Exception
+     */
     public int getDataTableExampleCnt() throws Exception;
 
+    /**
+     * 목록 조회
+     * @param params
+     * @return
+     * @throws Exception
+     */
     public List<MenuMasterDTO> getDataTableExampleList(Map<String, Object> params) throws Exception;
 
 }

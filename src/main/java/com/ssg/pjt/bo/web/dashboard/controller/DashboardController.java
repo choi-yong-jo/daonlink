@@ -27,7 +27,7 @@ public class DashboardController {
     private DashboardService dashboardService;
 
     /**
-     *
+     * 화면 호출
      * @return
      * @throws Exception
      */
@@ -39,7 +39,7 @@ public class DashboardController {
     }
 
     /**
-     *
+     * 목록 조회
      * @return
      * @throws Exception
      */

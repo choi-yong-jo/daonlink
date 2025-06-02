@@ -16,11 +16,22 @@ public class DashboardServiceImpl implements DashboardService {
     @Autowired
     DashboardMapper dashboardMapper;
 
+    /**
+     * 목록 총 카운트
+     * @return
+     * @throws Exception
+     */
     @Override
     public int getDataTableExampleCnt() throws Exception {
         return dashboardMapper.selectMenuMCount();
     }
 
+    /**
+     * 목록 조회
+     * @param params
+     * @return
+     * @throws Exception
+     */
     @Override
     public List<MenuMasterDTO> getDataTableExampleList(Map<String, Object> params) throws Exception {
         return dashboardMapper.selectMenuMList(params);
