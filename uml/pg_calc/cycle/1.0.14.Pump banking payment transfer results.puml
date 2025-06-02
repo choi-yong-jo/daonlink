@@ -1,0 +1,28 @@
+@startuml
+'https://plantuml.com/sequence-diagram
+
+autonumber 1.0.0
+
+
+actor USER as USER
+actor SELLER as SELLER
+participant "이커머스플랫폼" as COMMERCE
+participant "PG" as PG
+participant "INC" as INC
+participant "INC/API" as API
+participant "INC/BATCH" as BATCH
+participant "INC/BO" as BO
+database "INC/DB" as DB
+database "Interior" as INTERIOR
+database "External" as EXTERNAL
+participant "펌뱅킹" as BANK
+participant "AML" as AML
+participant "금융사" as PAYMENT
+
+title [BATCH] 펌뱅킹 지불 처리 결과
+
+BATCH -> DB : 지불 처리 결과 조회
+BATCH <-- DB : 지불 처리 결과 조회 결과
+BATCH -> COMMERCE : 지불 처리 결과 전송
+
+@enduml
