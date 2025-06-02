@@ -23,7 +23,7 @@ public class DashboardCtrl {
      * @return
      * @throws Exception
      */
-    @RequestMapping( value = "/view/dashboard" )
+    @RequestMapping( value = "/view/dashboard1111" )
     public String dashboard(HttpServletRequest reqeust , HttpServletResponse response ) throws Exception
     {
         String sOperation = LogUtils.getOperation(CommonCtrl.class, "dashboard");
