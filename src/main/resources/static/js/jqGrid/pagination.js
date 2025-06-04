@@ -8,11 +8,11 @@ $.jgrid.defaults = $.extend($.jgrid.defaults, {
     , rowList       : [10, 20, 50]
     , viewrecords   : true
     , height        : "auto"
-    , autowidth     : true
-    , shrinkToFit   : true
+    , autowidth     : true      // 부모 요소에 맞게 width 자동 조정
+    , shrinkToFit   : true      // 칼럼 너비를 비율에 맞게 줄임
     , styleUI       : "jQueryUI"
     , locale        : "kr"
-    , rownumbers    : true
+    , rownumbers    : true      // 순번 출력 여부
     , sortable      : true      // colModel 마우스 드래그 컬럼 정렬 가능 여부
     , postData      : {
         offset  : 0
@@ -43,14 +43,35 @@ $.jgrid.defaults = $.extend($.jgrid.defaults, {
         if ($("#" + pagerId).length > 0) {
             jqg.drawCustomPagination(gridId, pagerId);
         }
+
+        jqg.bindResizeEvent(gridId);  // 변경된 리사이즈 바인딩 호출
     }
 });
-
 
 //******************************************************************
 //* 공통 선언 변수
 //******************************************************************
 const jqg   = {};
+
+//******************************************************************
+//* 창 크기 변경 시 등록될 리사이즈 함수
+//******************************************************************
+jqg.bindResizeEvent = function(gridId) {
+    let $grid = $("#" + gridId);
+
+    // 중복 바인딩 방지
+    if ($grid.data("resized-bound")) return;
+
+    $(window).on('resize.' + gridId, function () {
+        let $wrapper = $grid.closest(".jqgrid-wrapper");
+        let parentWidth = $wrapper.length > 0 ? $wrapper.width() : $grid.parent().width();
+
+        $grid.setGridWidth(parentWidth, true);
+    }).trigger('resize');
+
+    // 바인딩 상태 저장
+    $grid.data("resized-bound", true);
+};
 
 //******************************************************************
 //* 페이징 처리
