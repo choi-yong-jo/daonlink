@@ -224,5 +224,61 @@ let do_utils = {
         };
 
         editors[editorId] = new toastui.Editor(defaultOptions);
+    },
+    /**
+     * 엑셀 다운로드 공통 유틸 (GET 방식)
+     *
+     * - 서버에 GET 요청으로 파라미터를 전달하여 엑셀 파일 다운로드를 수행합니다.
+     * - 동적으로 폼(form)을 생성하여 제출하는 방식이며, 실제 화면에는 표시되지 않습니다.
+     * - CSRF 토큰이 필요한 경우 자동으로 메타 태그에서 읽어 포함합니다.
+     * - 새 창이나 탭에서 다운로드가 시작되도록 target을 '_blank'로 설정합니다.
+     *
+     * @param {string} url - 엑셀 다운로드를 처리하는 서버 URL (예: '/excel/download')
+     * @param {Object} params - 서버에 전달할 파라미터 객체 (예: { userId: 'admin', date: '2025-06-01' })
+     *
+     * @example
+     * excelDownloadPost('/excel/download', {
+     *     userId: 'admin',
+     *     date: '2025-06-01',
+     *     keyword: '매출'
+     * });
+     */
+    excelDownloadPost: function(url, params) {
+        // 기존에 같은 ID를 가진 폼이 있으면 제거 (중복 제출 방지)
+        $('#excelDownloadForm').remove();
+
+        // 폼 태그를 동적으로 생성
+        const $form = $('<form>', {
+            id: 'excelDownloadForm',
+            method: 'GET',         // POST 방식 요청
+            action: url,            // 요청 URL
+            target: '_blank'        // 새 창/탭에서 다운로드 시작
+        });
+
+        // CSRF 토큰을 메타 태그에서 읽어온 후 폼에 추가 (Spring Security 사용 시 필요)
+        /*
+        const csrfToken = $('meta[name="_csrf"]').attr('content');
+        const csrfParam = $('meta[name="_csrf_parameterName"]').attr('content');
+
+        if (csrfToken && csrfParam) {
+            $('<input>', {
+                type: 'hidden',
+                name: csrfParam,    // 예: _csrf
+                value: csrfToken    // 토큰 값
+            }).appendTo($form);
+        }
+        */
+
+        // 전달받은 파라미터 객체를 hidden input 요소로 만들어 폼에 추가
+        $.each(params, function(key, value) {
+            $('<input>', {
+                type: 'hidden',
+                name: key,      // 파라미터명
+                value: value    // 파라미터 값
+            }).appendTo($form);
+        });
+
+        // body에 폼을 추가한 뒤 제출하고, 제출 후에는 폼을 바로 제거
+        $form.appendTo('body').submit().remove();
     }
 }

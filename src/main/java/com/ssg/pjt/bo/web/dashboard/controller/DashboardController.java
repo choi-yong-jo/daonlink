@@ -1,6 +1,5 @@
 package com.ssg.pjt.bo.web.dashboard.controller;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
 import com.ssg.pjt.biz.dto.MenuMasterDTO;
 import com.ssg.pjt.bo.web.dashboard.service.DashboardService;
 import com.ssg.pjt.core.utils.ExcelUtils;
@@ -62,7 +61,6 @@ public class DashboardController {
      * @return
      * @throws Exception
      */
-    @ResponseBody
     @RequestMapping(value = "/api/1.0.0/test/getDataTableExampleListExcel")
     public void getDataTableExampleListExcel(HttpServletResponse response, @RequestParam Map<String, Object> params) throws Exception {
         String[] columns  = {"메뉴코드", "업무구분", "메뉴명", "페이지명", "페이지 코드", "메뉴URL", "메뉴깊이"};
