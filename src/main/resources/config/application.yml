@@ -82,3 +82,4 @@ springdoc:
     urls:
       - url: /daon/api-docs
         name: 다온링크 API 문서
+    display-request-duration: true
