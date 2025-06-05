@@ -1,19 +1,22 @@
 package com.ssg.pjt.bo.sample.controller;
 
+import com.ssg.pjt.biz.dto.MenuMasterDTO;
 import com.ssg.pjt.biz.dto.ResponseDTO;
 import com.ssg.pjt.bo.sample.dto.ReqSampleDTO;
 import com.ssg.pjt.bo.sample.dto.ResSampleDTO;
 import com.ssg.pjt.bo.sample.service.SampleService;
+import com.ssg.pjt.core.utils.response.CommonResponse;
+import com.ssg.pjt.core.utils.response.ResponseUtil;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
-import jakarta.servlet.http.HttpServletRequest;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @Slf4j
 @RequiredArgsConstructor
@@ -27,14 +30,51 @@ public class SampleController {
 
     @Operation(summary = "샘플 등록", description = "샘플을 등록합니다.")
     @PostMapping("/insert")
-    public ResponseEntity<ResponseDTO> insertSample(@RequestBody ReqSampleDTO sampleDto) {
+    public ResponseEntity<CommonResponse<ResponseEntity<ResponseDTO>>> insertSample(@RequestBody ReqSampleDTO sampleDto) {
         log.info("### Sample insert 요청: {}", sampleDto);
-
         // 결과 처리
-        ResponseEntity<ResponseDTO> response = sampleService.insertSample(sampleDto);
-        log.info("### Sample insert 응답: {}", response.getBody());
-        return response;
+        ResponseEntity<ResponseDTO> result = sampleService.insertSample(sampleDto);
+        log.info("### Sample insert 응답: {}", result.getBody());
+        return ResponseUtil.ok(result);
     }
+
+    @Operation(summary = "샘플 조회", description = "샘플 1개 조회")
+    @PostMapping("/select")
+    public ResponseEntity<CommonResponse<ResponseEntity<ResSampleDTO>>> selectSample(@RequestBody ReqSampleDTO sampleDto) {
+        log.info("### Sample select 요청: {}", sampleDto);
+        // 결과 처리
+        ResponseEntity<ResSampleDTO> result = sampleService.selectSample(sampleDto);
+        log.info("### Sample select 응답: {}", result.getBody());
+        return ResponseUtil.ok(result);
+    }
+    @Operation(summary = "샘플 리스트 조회", description = "샘플 리스트 조회")
+    @PostMapping("/list")
+    public ResponseEntity<CommonResponse<List<ResSampleDTO>>> selectAllSamples(@RequestBody ReqSampleDTO sampleDto) {
+
+        List<ResSampleDTO> result = sampleService.selectSampleList(sampleDto);
+        return ResponseUtil.ok(result);
+    }
+
+    @Operation(summary = "샘플 수정", description = "샘플 수정")
+    @PutMapping("/update")
+    public ResponseEntity<CommonResponse<ResponseEntity<ResponseDTO>>> updateSample(@RequestBody ReqSampleDTO sampleDto) {
+        log.info("### Sample update 요청: {}", sampleDto);
+        // 결과 처리
+        ResponseEntity<ResponseDTO> result = sampleService.updateSample(sampleDto);
+        log.info("### Sample update 응답: {}", result.getBody());
+        return ResponseUtil.ok(result);
+    }
+
+    @Operation(summary = "샘플 삭제", description = "샘플 삭제")
+    @DeleteMapping("/delete")
+    public ResponseEntity<CommonResponse<ResponseEntity<ResponseDTO>>> deleteSample(@RequestBody ReqSampleDTO sampleDto) {
+        log.info("### Sample delete 요청: {}", sampleDto);
+        // 결과 처리
+        ResponseEntity<ResponseDTO> result = sampleService.deleteSample(sampleDto);
+        log.info("### Sample delete 응답: {}", result.getBody());
+        return ResponseUtil.ok(result);
+    }
+
 
 
 

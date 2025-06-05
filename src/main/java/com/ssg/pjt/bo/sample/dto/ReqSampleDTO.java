@@ -1,6 +1,5 @@
 package com.ssg.pjt.bo.sample.dto;
 
-import io.swagger.v3.oas.annotations.Hidden;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.*;
 
@@ -22,7 +21,7 @@ import java.time.LocalDateTime;
 @AllArgsConstructor // 모든 필드를 포함한 생성자 자동 생성
 @Schema(description = "[요청] Sample 등록(게시판 DB)")
 public class ReqSampleDTO {
-    @Hidden
+    @Schema(description = "idx", example = "64" )
     private String boardSeq;
     @Schema(description = "카테고리(공지사항:00)", example = "00" )
     private String category;

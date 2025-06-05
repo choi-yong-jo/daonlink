@@ -2,6 +2,7 @@ package com.ssg.pjt.bo.sample.service.impl;
 
 import com.ssg.pjt.biz.dto.ResponseDTO;
 import com.ssg.pjt.bo.sample.dto.ReqSampleDTO;
+import com.ssg.pjt.bo.sample.dto.ResSampleDTO;
 import com.ssg.pjt.bo.sample.mapper.SampleMapper;
 import com.ssg.pjt.bo.sample.service.SampleService;
 import lombok.RequiredArgsConstructor;
@@ -9,6 +10,8 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
+
+import java.util.List;
 
 /**
  * packageName    : com.ssg.pjt.bo.sample.service.impl
@@ -30,57 +33,73 @@ public class SampleServiceImpl implements SampleService {
 
     @Override
     public ResponseEntity<ResponseDTO> insertSample(ReqSampleDTO dto) {
-        ResponseDTO response = new ResponseDTO();
-        try {
-            log.info("Insert Sample: {}", dto);
+// 삽입 작업 수행
+        int result = sampleMapper.insertSample(dto);
 
-            // 데이터 삽입 수행
-            sampleMapper.insertSample(dto);
-
-            // 성공 응답 데이터 설정
-            response.setHttpStatus(HttpStatus.OK.value());
+        // 성공 여부 확인 후 ResponseEntity 생성
+        if (result > 0) {
+            ResponseDTO response = new ResponseDTO();
+            response.setMessage("Insert successful.");
             response.setCode("SUCCESS");
-            response.setMessage("Sample inserted successfully.");
-            response.setData(null); // 필요 시 삽입된 데이터 반환 설정 가능
-            return ResponseEntity.ok(response);
-
-        } catch (Exception e) {
-            log.error("Exception occurred while inserting sample: {}", e.getMessage());
-
-            // 실패 응답 데이터 설정
-            response.setHttpStatus(HttpStatus.INTERNAL_SERVER_ERROR.value());
-            response.setCode("ERROR");
-            response.setMessage("Error occurred while inserting sample.");
-            response.setData(null);
+            return ResponseEntity.status(HttpStatus.CREATED).body(response);
+        } else {
+            ResponseDTO response = new ResponseDTO();
+            response.setMessage("Insert failed.");
+            response.setCode("FAILURE");
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(response);
         }
     }
 
+    @Override
+    public ResponseEntity<ResSampleDTO> selectSample(ReqSampleDTO dto) {
+        // Mapper에서 데이터 가져오기
+        ResSampleDTO result = sampleMapper.selectSample(dto);
 
-
-
-
-/*    @Override
-    public ResponseEntity<ResSampleDTO> selectSample(ReqSampleDTO sample) {
-        ResSampleDTO result = sampleMapper.selectSample(sample);
+        // 결과가 null인지 확인하여 적절한 ResponseEntity로 반환
         return result != null ? ResponseEntity.ok(result) : ResponseEntity.notFound().build();
     }
 
     @Override
-    public ResponseEntity<List<ResSampleDTO>> selectAllSamples() {
-        List<ResSampleDTO> result = sampleMapper.selectAllSamples();
-        return ResponseEntity.ok(result);
+    public List<ResSampleDTO> selectSampleList(ReqSampleDTO dto) {
+        return sampleMapper.selectSampleList(dto);
     }
 
     @Override
-    public ResponseEntity<String> updateSample(ReqSampleDTO sample) {
-        sampleMapper.updateSample(sample);
-        return ResponseEntity.ok("Sample updated successfully.");
+    public ResponseEntity<ResponseDTO> updateSample(ReqSampleDTO dto) {
+        // 갱신 작업 수행
+        int result = sampleMapper.updateSample(dto);
+
+        // 성공 여부 확인 후 ResponseEntity 생성
+        if (result > 0) {
+            ResponseDTO response = new ResponseDTO();
+            response.setMessage("Update successful.");
+            response.setCode("SUCCESS");
+            return ResponseEntity.status(HttpStatus.CREATED).body(response);
+        } else {
+            ResponseDTO response = new ResponseDTO();
+            response.setMessage("Update failed.");
+            response.setCode("FAILURE");
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(response);
+        }
     }
 
     @Override
-    public ResponseEntity<String> deleteSample(ReqSampleDTO sample) {
-        sampleMapper.deleteSample(sample);
-        return ResponseEntity.ok("Sample deleted successfully.");
-    }*/
+    public ResponseEntity<ResponseDTO> deleteSample(ReqSampleDTO dto) {
+        // 갱신 작업 수행
+        int result = sampleMapper.deleteSample(dto);
+
+        // 성공 여부 확인 후 ResponseEntity 생성
+        if (result > 0) {
+            ResponseDTO response = new ResponseDTO();
+            response.setMessage("Delete successful.");
+            response.setCode("SUCCESS");
+            return ResponseEntity.status(HttpStatus.CREATED).body(response);
+        } else {
+            ResponseDTO response = new ResponseDTO();
+            response.setMessage("Delete failed.");
+            response.setCode("FAILURE");
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(response);
+        }
+    }
+
 }
