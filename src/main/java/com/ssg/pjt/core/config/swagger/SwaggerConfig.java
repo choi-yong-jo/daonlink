@@ -39,7 +39,7 @@ public class SwaggerConfig implements WebMvcConfigurer {
     public GroupedOpenApi daonApi() {
         return GroupedOpenApi.builder()
                 .group("daon-api")
-                .packagesToScan("com.exam.pjt.platform.web.api")
+                .packagesToScan("com.ssg.pjt.platform.web.api")
                 .pathsToMatch("/daon/**", "/api/**")
                 .build();
     }

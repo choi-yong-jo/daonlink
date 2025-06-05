@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ssg.pjt.bo.sample.mapper.SampleMapper">
+
+    <insert id="insertSample" parameterType="com.ssg.pjt.bo.sample.dto.ReqSampleDTO">
+        INSERT INTO iot.board_m(
+            board_seq,
+            category,
+            view_typ_cd,
+            urg_yn,
+            stt_dt,
+            stt_tm,
+            stp_dt,
+            stp_tm,
+            title,
+            cntnt,
+            view_yn,
+            use_yn,
+            inst_id,
+            inst_dttm,
+            updt_id,
+            updt_dttm
+        ) VALUES (
+             nextval('board_seq'),
+             #{category},
+             #{viewTypCd},
+             #{urgYn},
+             #{sttDt},
+             #{sttTm},
+             #{stpDt},
+             #{stpTm},
+             #{title},
+             #{cntnt},
+             #{viewYn},
+             #{useYn},
+             #{instId},
+             CURRENT_TIMESTAMP,
+             #{updtId},
+             CURRENT_TIMESTAMP
+        )
+    </insert>
+
+
+</mapper>

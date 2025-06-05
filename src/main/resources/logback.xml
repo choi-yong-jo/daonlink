@@ -94,12 +94,12 @@
         <appender-ref ref="CONSOLE" />
     </logger>
 
-    <logger name="com.exam.pjt.core" additivity="false">
+    <logger name="com.ssg.pjt.core" additivity="false">
         <level value="INFO" />
         <appender-ref ref="CONFIGURE" />
     </logger>
 
-    <logger name="com.exam.pjt.service" additivity="false">
+    <logger name="com.ssg.pjt.service" additivity="false">
         <level value="INFO" />
         <appender-ref ref="SERVICE" />
     </logger>
