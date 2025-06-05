@@ -12,7 +12,6 @@ import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -27,7 +26,7 @@ import java.util.Map;
 public class LoginController{
     
     @Autowired
-    private final LoginService cLoginService;
+    private final LoginService loginService;
 
     @Operation(summary = "로그인", description = "로그인")
     @PostMapping("/loginProc")
@@ -49,7 +48,7 @@ public class LoginController{
         pMap.put("loginId", loginDto.getSUserId());
         pMap.put("passwd", loginDto.getSUserPw());
 
-        Map<String, Object> result = cLoginService.loginProcess(response, pMap);
+        Map<String, Object> result = loginService.loginProcess(response, pMap);
         String accessToken = StringUtils.nullToBlank(result.get("accessToken"));
 
         ResLoginDTO res = new ResLoginDTO();
@@ -59,4 +58,5 @@ public class LoginController{
 
         return ResponseEntity.ok(res);
     }
+
 }
