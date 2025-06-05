@@ -110,13 +110,13 @@ BATCH <-- DB : 판매자 심사 승인 처리건 조회 결과
 BATCH -> AML : AML KYC 인증 요청
 BATCH <-- AML : AML KYC 인증 요청 결과
 
-alt CCD 고객 리스크 확인
+alt CDD 고객 리스크 확인
 
-BATCH -> AML : AML CCD 요청
-BATCH <-- AML : AML CCD 요청 결과
+BATCH -> AML : AML CDD 요청
+BATCH <-- AML : AML CDD 요청 결과
 
-BATCH -> DB : AML CCD 요청 결과 업데이트 요청
-BATCH <-- DB : AML CCD 요청 결과 업데이트 결과
+BATCH -> DB : AML CDD 요청 결과 업데이트 요청
+BATCH <-- DB : AML CDD 요청 결과 업데이트 결과
 
 end
 
