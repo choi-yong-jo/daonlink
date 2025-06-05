@@ -1,6 +1,8 @@
 package com.ssg.pjt.core.utils.editor;
 
 import com.ssg.pjt.core.utils.file.FileUploadProperties;
+import com.ssg.pjt.core.utils.response.CommonResponse;
+import com.ssg.pjt.core.utils.response.ResponseUtil;
 import jakarta.annotation.PostConstruct;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.ResponseEntity;
@@ -13,7 +15,6 @@ import org.springframework.web.multipart.MultipartFile;
 import java.io.File;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
-import java.util.Map;
 import java.util.UUID;
 
 @Slf4j
@@ -45,12 +46,13 @@ public class EditorController {
 
     /**
      * 에디터에서 이미지 파일 서버에 올리기
+     *
      * @param file
      * @return
      * @throws Exception
      */
     @PostMapping( value = "/uploadImage" )
-    public ResponseEntity<Map<String, String>> uploadImage(@RequestParam("image") MultipartFile file) throws Exception {
+    public ResponseEntity<CommonResponse<String>> uploadImage(@RequestParam("image") MultipartFile file) throws Exception {
         // 날짜 경로 생성
         String datePath = LocalDate.now().format(DateTimeFormatter.ofPattern("yyyy/MM/dd"));
 
@@ -71,6 +73,6 @@ public class EditorController {
         // 에디터에 넣을 URL 생성 (예: 정적 파일로 공개된 경로)
         String imageUrl = ROOT_DOWNLOAD_DIR + "edtior" + "/" + datePath + "/" + filename;
 
-        return ResponseEntity.ok(Map.of("url", imageUrl));
+        return ResponseUtil.ok(imageUrl);
     }
 }

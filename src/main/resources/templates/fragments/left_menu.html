@@ -1,23 +1,69 @@
 <!DOCTYPE html>
-<html
-        lang="ko"
-        xmlns:th="http://www.thymeleaf.org"
-        th:fragment="LeftFragment"
->
+<html lang="ko" xmlns:th="http://www.thymeleaf.org" th:fragment="LeftFragment">
 
 <!--Left 영역 입니다.-->
 
+<script type="text/javascript">
+    $(document).ready(function () {
+        $.ajax({
+            url: "/api/1.0.0/menu/list",
+            method: "POST",
+            contentType: "application/json",
+            success: function (res) {
+                if (res.data.resultCode === 200) {
+                    let rsdata = res.data.resultData;
+                    let preScope = '';
+
+                    rsdata.forEach(el => {
+                        if (preScope !== el.workScope) {
+                            $('.sb-sidenav-menu > .nav').append('<div class="sb-sidenav-menu-heading">' + el.menuNm + '</div>');
+                            preScope = el.workScope;
+                        }
+                        if (el.menuDept === '1') {
+                            let elHtml = '<a class="nav-link collapsed" href="#" data-bs-toggle="collapse" data-bs-target="#collapse'
+                                + el.menuCd
+                                + '" aria-expanded="false" aria-controls="collapse'
+                                + el.menuCd
+                                + 'Layouts"><div class="sb-nav-link-icon"><i class="fas fa-columns"></i></div>'
+                                + el.menuNm
+                                + '<div class="sb-sidenav-collapse-arrow"><i class="fas fa-angle-down"></i></div></a>';
+                            $('.sb-sidenav-menu > .nav').append(elHtml);
+                        }
+
+                        if (el.menuDept === '2') {
+                            var elHtml = '<div class="collapse" id="collapse'
+                                + el.upperMenuCd
+                                + '" aria-labelledby="headingOne" data-bs-parent="#sidenavAccordion"><nav class="sb-sidenav-menu-nested nav"><a class="nav-link" href="'
+                                + el.menuUrl + '">'
+                                + el.menuNm + '</a></nav></div>';
+                            $('.sb-sidenav-menu > .nav').append(elHtml);
+                        }
+                    });
+
+                } else {
+
+                }
+            },
+            error: function (xhr) {
+                const err = xhr.responseJSON;
+                alert(err?.detail || "서버 오류가 발생했습니다.");
+            }
+        });
+
+    });
+</script>
+
 <div id="layoutSidenav_nav">
-<nav class="sb-sidenav accordion sb-sidenav-dark" id="sidenavAccordion">
+    <nav class="sb-sidenav accordion sb-sidenav-dark" id="sidenavAccordion">
         <div class="sb-sidenav-menu">
-        <div class="nav">
-                
-        </div>
+            <div class="nav">
+
+            </div>
         </div>
         <div class="sb-sidenav-footer">
-        <div class="small">Logged in as:</div>
-        Start Bootstrap
+            <div class="small">Logged in as:</div>
+            Start Bootstrap
         </div>
-</nav>
+    </nav>
 </div>
 </html>

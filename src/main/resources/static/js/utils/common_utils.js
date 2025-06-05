@@ -209,8 +209,9 @@ let do_utils = {
                         , processData   : false
                         , contentType   : false
                         , success       : function (res) {
+                            console.log(res);
                             // 서버가 최종 이미지 URL을 반환한다고 가정
-                            const imageUrl = res.data.url; // 예: "/upload/images/2025/05/27/image123.jpg"
+                            const imageUrl = res.data.resultData; // 예: "/upload/images/2025/05/27/image123.jpg"
                             callback(imageUrl, '업로드 이미지');
                         }
                         , error         : function () {

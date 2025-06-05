@@ -18,6 +18,7 @@ import java.time.LocalDateTime;
  * @author Daonlink
  * @version 2025-05-29
  */
+@Data
 public class MenuMasterDTO {
     private String menuCd;        // 메뉴코드
     private String workScope;     // 업무구분
