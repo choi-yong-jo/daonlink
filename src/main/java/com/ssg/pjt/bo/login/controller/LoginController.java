@@ -15,6 +15,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.servlet.ModelAndView;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -22,14 +23,32 @@ import java.util.Map;
 @Slf4j
 @RequiredArgsConstructor
 @RestController(value = "BackOffice")
-@RequestMapping(value = "/api/1.0.0/login")
 public class LoginController{
     
     @Autowired
     private final LoginService loginService;
 
+    /**
+     * 로그인 화면 호출
+     * @return
+     * @throws Exception
+     */
+    @RequestMapping( value = "/index" )
+    public ModelAndView index() throws Exception {
+        return new ModelAndView("login");
+    }
+
+    /**
+     * 로그인 프로세스
+     * @param loginDto
+     * @param request
+     * @param response
+     * @param session
+     * @return
+     * @throws Exception
+     */
     @Operation(summary = "로그인", description = "로그인")
-    @PostMapping("/loginProc")
+    @PostMapping("/api/1.0.0/login/loginProc")
     @ResponseBody
     public ResponseEntity<ResLoginDTO> signInProcess(
             @RequestBody ReqLoginDTO loginDto,
