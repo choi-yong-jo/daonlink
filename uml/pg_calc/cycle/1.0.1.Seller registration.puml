@@ -40,14 +40,14 @@ COMMERCE <-- API : 계좌 인증 응답
 COMMERCE -> INC : 판매자 정보 등록
 INC -> DB : 판매자 정보 등록
 
-else #red PG사에서 판매자 정보 제공 받기
-note over COMMERCE, BANK
-2025.05.30 삭제
-end note
-PG -> API : 판매자 정보 전송
-API -> DB : 판매자 정보 등록
-API <-- DB : 판매자 정보 등록 결과
-PG <- API : 판매자 정보 전송 결과
+'else #red PG사에서 판매자 정보 제공 받기
+'note over COMMERCE, BANK
+'2025.05.30 삭제
+'end note
+'PG -> API : 판매자 정보 전송
+'API -> DB : 판매자 정보 등록
+'API <-- DB : 판매자 정보 등록 결과
+'PG <- API : 판매자 정보 전송 결과
 
 else 판매자 정보 수기 등록시
 
