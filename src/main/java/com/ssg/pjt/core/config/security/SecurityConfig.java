@@ -62,7 +62,7 @@ public class SecurityConfig {
                 authorize.requestMatchers( new AntPathRequestMatcher( "/logout" )).permitAll();
                 authorize.requestMatchers( new AntPathRequestMatcher( "/api/1.0.0/**" )).permitAll(); // API TEST 용
                 authorize.requestMatchers( new AntPathRequestMatcher( "/api/1.0.0/login/**" )).permitAll(); // API LOGIN 관련
-
+                authorize.requestMatchers( new AntPathRequestMatcher("/api/sample/**")).permitAll();
 
 //                authorize.requestMatchers( new AntPathRequestMatcher( "/*.html" )).permitAll();
 //              authorize.requestMatchers( new AntPathRequestMatcher( "/swagger-ui/**" )).permitAll(); // Swagger 설정
