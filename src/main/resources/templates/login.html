@@ -30,7 +30,8 @@
                             localStorage.setItem("accessToken",res.data.accessToken);
                             alert("로그인 성공!");
                             // 로그인 후 대시보드 로딩
-                            $("body").load("/view/dashboard");
+                            //$("body").load("/view/dashboard");
+                            window.location.href = "/view/dashboard";
                         }
                     } else {
                         alert("로그인 실패: " + res.resultMsg);

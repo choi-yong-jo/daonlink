@@ -1,9 +1,7 @@
 package com.ssg.pjt.bo.menu.service;
 
-import jakarta.servlet.http.HttpServletResponse;
-import org.springframework.stereotype.Service;
-
 import com.ssg.pjt.biz.dto.MenuMasterDTO;
+import org.springframework.stereotype.Service;
 
 import java.util.List;
 import java.util.Map;
@@ -17,6 +15,6 @@ public interface MenuService {
      * @param pMap
      * @return
      */
-    public List<MenuMasterDTO> getMenuList(HttpServletResponse response, Map<String, Object> pMap);
+    public List<MenuMasterDTO> getMenuList(Map<String, Object> pMap);
 
 }
