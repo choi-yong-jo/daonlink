@@ -3,12 +3,10 @@ package com.ssg.pjt.bo.sample.mapper;
 import com.ssg.pjt.bo.sample.dto.ReqSampleDTO;
 import com.ssg.pjt.bo.sample.dto.ResSampleDTO;
 import org.apache.ibatis.annotations.Mapper;
-import org.apache.ibatis.annotations.Param;
 import org.springframework.stereotype.Component;
 
 import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 
 /**
  * packageName    : com.ssg.pjt.bo.sample.mapper
@@ -24,6 +22,15 @@ import java.util.Map;
 @Mapper
 @Component
 public interface SampleMapper {
-    void insertSample(ReqSampleDTO sample);
-    ResSampleDTO selectInsertedSample(@Param("title") String title);
+    // 데이터 삽입 작업 수행 - 반환값은 삽입된 행 개수
+    int insertSample(ReqSampleDTO dto);
+
+    ResSampleDTO selectSample(ReqSampleDTO sample);
+
+    List<ResSampleDTO> selectSampleList(ReqSampleDTO sample);
+
+    int updateSample(ReqSampleDTO dto);
+
+    int deleteSample(ReqSampleDTO dto);
+
 }
