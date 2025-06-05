@@ -18,6 +18,7 @@
         areaChartExample();
         barChartExample();
         createEditor();
+        do_utils.createCommCdCombo("test001", "TEST001", "전체");
     });
 
     //******************************************************************
@@ -250,6 +251,15 @@
                         <div id="editor"></div>
                         <button onclick="fnSave();">에디터 내용 전송</button>
                     </div>
+                </div>
+            </div>
+            <div class="card mb-4">
+                <div class="card-header">
+                    <i class="fas fa-table me-1"></i>
+                    공통코드 호출하여 콤보박스 생성 샘플
+                </div>
+                <div class="card-body">
+                    <select id="test001"></select>
                 </div>
             </div>
         </div>

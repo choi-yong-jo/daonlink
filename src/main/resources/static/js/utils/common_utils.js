@@ -281,5 +281,66 @@ let do_utils = {
 
         // body에 폼을 추가한 뒤 제출하고, 제출 후에는 폼을 바로 제거
         $form.appendTo('body').submit().remove();
+    },
+    /**
+     * 공통코드 기반으로 select 태그에 콤보박스를 동적으로 생성하는 함수
+     *
+     * @param {string} selectID           - 콤보박스를 생성할 select 태그의 ID
+     * @param {string} srchCcommCdMId     - 공통코드 상위코드 ID
+     * @param {string} defaultOptionText  - 기본 옵션 텍스트 (예: "전체", "선택", "선택 안 함" 등)
+     *
+     * 사용 예:
+     * createCcommCdCombo("test01", "userStatus", "전체");
+     * → ID가 "test01"인 select 박스에 상위코드가 "userStatus"인 공통코드 목록을 조회하고
+     *   "전체" 항목을 기본 옵션으로 추가한 콤보박스를 생성
+     */
+    createCommCdCombo: function(selectID, srchCcommCdMId, defaultOptionText) {
+        // 공통코드 조회 API URL
+        let url = "/common/getCommonCodeList";
+
+        // 요청 파라미터: 공통코드 상위코드
+        let params = {
+            srchCcommCdMId: srchCcommCdMId
+        };
+
+        // 콜백 함수: 조회된 데이터를 select 박스에 세팅
+        let callbackFn = function(result) {
+            // jQuery로 select 요소 선택
+            let $select = $("#" + selectID);
+
+            // 기존 옵션 제거
+            $select.empty();
+
+            // 기본 옵션 추가 (전체 / 선택 / 선택 안 함 등)
+            if (defaultOptionText) {
+                $select.append($("<option>", {
+                    value: "",
+                    text: defaultOptionText
+                }));
+            }
+
+            /**
+             * result 예시:
+             * [
+             *   { "codeId": "001", "codeName": "정상" },
+             *   { "codeId": "002", "codeName": "휴면" },
+             *   { "codeId": "003", "codeName": "탈퇴" }
+             * ]
+             */
+            let rows    = result.data.rows;
+            if (Array.isArray(rows)) {
+                rows.forEach(function(item) {
+                    $select.append($("<option>", {
+                        value: item.commCd,
+                        text: item.commCdNm
+                    }));
+                });
+            } else {
+                console.warn("공통코드 응답이 배열 형태가 아닙니다.");
+            }
+        };
+
+        // Ajax 요청 실행
+        do_ajax.ajax(url, params, callbackFn);
     }
 }
