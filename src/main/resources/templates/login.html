@@ -10,13 +10,17 @@
     //* 로그인 버큰 클릭 이벤트
     //******************************************************************
     function fnLoginProc() {
+        let $form   = $("#loginForm");
         let url = "/api/1.0.0/login/loginProc";
-        let params  = $("#loginForm");
+        let params  = {
+            sUserId : $form.find("#sUserId").val(),
+            sUserPw : $form.find("#sUserPw").val()
+        };
         let callbackFn  = function(result) {
             window.location.href    = "/view/dashboard";
         }
 
-        do_ajax.ajax(url , params , callbackFn);
+        do_ajax.ajax(url , params , callbackFn, false);
     }
 </script>
 <div id="layoutAuthentication">
@@ -30,12 +34,12 @@
                             <div class="card-body">
                                 <form id="loginForm">
                                     <div class="form-floating mb-3">
-                                        <input class="form-control" id="loginId" type="text" placeholder="" />
-                                        <label for="loginId">ID</label>
+                                        <input class="form-control" id="sUserId" name="sUserId" type="text" placeholder="" />
+                                        <label for="sUserId">ID</label>
                                     </div>
                                     <div class="form-floating mb-3">
-                                        <input class="form-control" id="loginPw" type="password" placeholder="Password" />
-                                        <label for="loginPw">Password</label>
+                                        <input class="form-control" id="sUserPw" name="sUserPw" type="password" placeholder="Password" />
+                                        <label for="sUserPw">Password</label>
                                     </div>
 
                                     <div class="d-flex align-items-center justify-content-between mt-4 mb-0">

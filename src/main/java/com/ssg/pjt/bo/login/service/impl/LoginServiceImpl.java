@@ -13,11 +13,6 @@ import java.util.UUID;
 @Service
 public class LoginServiceImpl implements LoginService {
 
-
-/*
-    private final BizMember cBizMember;
-*/
-
     /**
      * 로그인 처리
      */
@@ -25,7 +20,7 @@ public class LoginServiceImpl implements LoginService {
     public Map<String, Object> loginProcess(HttpServletResponse response, Map<String, Object> pMap) {
 
         /** 로그인 처리 */
-//        Map<String, Object> memberMap = cBizMember.getMemberInfo(pMap);
+        //Map<String, Object> memberMap = cBizMember.getMemberInfo(pMap);
 //
 //        /** 사용자 정보 없을 경우 */
 //        if( StringUtils.isNull( memberMap ) )

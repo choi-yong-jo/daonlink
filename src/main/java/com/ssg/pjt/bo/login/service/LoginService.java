@@ -10,10 +10,10 @@ public interface LoginService {
 
     /**
      * 로그인 처리
-     *
+     * @param response
      * @param pMap
      * @return
      */
-    public Map<String, Object> loginProcess(HttpServletResponse response, Map<String, Object> pMap);
+    Map<String, Object> loginProcess(HttpServletResponse response, Map<String, Object> pMap);
 
 }
