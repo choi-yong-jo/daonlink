@@ -7,7 +7,7 @@ import org.springframework.web.servlet.ModelAndView;
 
 @Slf4j
 @Controller
-@RequestMapping(value = "/view/sysManage/sysManage")
+@RequestMapping(value = "/view/sysManage/authorManage")
 public class AuthorManageController {
 
     /**
@@ -17,7 +17,7 @@ public class AuthorManageController {
      */
     @RequestMapping( value = "/page" )
     public ModelAndView viewPage() throws Exception {
-        ModelAndView mav = new ModelAndView("pages/sysManage/sysManage");
+        ModelAndView mav = new ModelAndView("pages/sysManage/authorManage");
 
         return mav;
     }

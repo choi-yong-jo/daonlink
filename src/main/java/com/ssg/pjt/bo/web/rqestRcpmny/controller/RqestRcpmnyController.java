@@ -7,7 +7,7 @@ import org.springframework.web.servlet.ModelAndView;
 
 @Slf4j
 @Controller
-@RequestMapping(value = "/view/mrhstManage/rqestRcpmny")
+@RequestMapping(value = "/view/rqestRcpmny/rqestRcpmny")
 public class RqestRcpmnyController {
 
     /**
@@ -17,7 +17,7 @@ public class RqestRcpmnyController {
      */
     @RequestMapping( value = "/page" )
     public ModelAndView viewPage() throws Exception {
-        ModelAndView mav = new ModelAndView("pages/mrhstManage/rqestRcpmny");
+        ModelAndView mav = new ModelAndView("pages/rqestRcpmny/rqestRcpmny");
 
         return mav;
     }
