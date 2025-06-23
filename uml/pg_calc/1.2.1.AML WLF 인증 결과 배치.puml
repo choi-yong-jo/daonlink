@@ -1,0 +1,37 @@
+'VERSION 1.4
+'History :
+' 2025-06-10 : 전체 플로우 재 정의
+
+@startuml
+'https://plantuml.com/sequence-diagram
+
+autonumber 1.0.0
+
+participant "BATCH" as BATCH
+database "Database" as DB
+participant "AML" as AML
+
+title AML WLF 인증 결과 배치 Flow
+
+BATCH -> DB : WLF 결과 대기 상태 인 대상 조회
+BATCH <-- DB : WLF 결과 대기 상태 인 대상 조회 결과
+
+BATCH -> AML : [API] WLF 인증 결과 요청
+BATCH <-- AML : [API] WLF 인증 결과 응답
+
+alt 정상
+
+BATCH -> AML : [API] AML RA 요청
+BATCH <-- AML : [API] AML RA 응답
+
+end
+
+
+BATCH -> DB : AML KYC 인증 결과 업데이트
+note over DB
+- AML가맹정정보
+- AML인증정보
+end note
+BATCH <-- DB : AML KYC 인증 결과 업데이트 결과
+
+@enduml

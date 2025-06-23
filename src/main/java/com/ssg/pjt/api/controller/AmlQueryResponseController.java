@@ -1,10 +1,10 @@
 package com.ssg.pjt.api.controller;
 
 import com.ssg.pjt.api.dto.ReqAmlQueryResponseDTO;
-import com.ssg.pjt.biz.dto.AmlQueryResponseDTO;
+import com.ssg.pjt.api.dto.ResAmlQueryResponseDTO;
 import com.ssg.pjt.api.service.AmlQueryResponseService;
+import com.ssg.pjt.core.api.constant.ResultCode;
 import io.swagger.v3.oas.annotations.Operation;
-import io.swagger.v3.oas.annotations.tags.Tags;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
@@ -12,6 +12,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseBody;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -27,12 +28,11 @@ public class AmlQueryResponseController {
     /**
      * WLF(WatchList Filtering) 조회
      * @return resultList
-     * @throws Exception
      */
     @PostMapping("/watchListFiltering")
     @ResponseBody
     @Operation(summary = "[WLF(WatchList Filtering) 조회]")
-    public List<AmlQueryResponseDTO> watchListFiltering(ReqAmlQueryResponseDTO param) throws Exception {
+    public List<ResAmlQueryResponseDTO> watchListFiltering(ReqAmlQueryResponseDTO param) throws Exception {
         Map<String, Object> pMap = new HashMap<>();
         pMap.put("fromDt",param.getFromDt());
         pMap.put("toDt",param.getToDt());
@@ -43,7 +43,13 @@ public class AmlQueryResponseController {
 
         log.info("param :: " + param.toString());
 
-        List<AmlQueryResponseDTO> resultList = amlQueryResponseService.getWatchListFilteringList(pMap);
+        List<ResAmlQueryResponseDTO> resultList = new ArrayList<>();
+
+        try {
+             resultList = amlQueryResponseService.getWatchListFilteringList(pMap);
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
 
         return resultList;
     }
@@ -51,12 +57,11 @@ public class AmlQueryResponseController {
     /**
      * RA(Risk Assessment) 조회
      * @return resultList
-     * @throws Exception
      */
     @PostMapping("/riskAssessment")
     @ResponseBody
     @Operation(summary = "[RA(Risk Assessment) 조회]")
-    public List<AmlQueryResponseDTO> riskAssessment(ReqAmlQueryResponseDTO param) throws Exception {
+    public List<ResAmlQueryResponseDTO> riskAssessment(ReqAmlQueryResponseDTO param) throws Exception {
         Map<String, Object> pMap = new HashMap<>();
         pMap.put("fromDt",param.getFromDt());
         pMap.put("toDt",param.getToDt());
@@ -65,7 +70,13 @@ public class AmlQueryResponseController {
         pMap.put("accNo", param.getAccNo());
         pMap.put("bizNo", param.getBizNo());
 
-        List<AmlQueryResponseDTO> resultList = amlQueryResponseService.getRiskAssessmentList(pMap);
+        List<ResAmlQueryResponseDTO> resultList = new ArrayList<>();
+
+        try {
+            resultList = amlQueryResponseService.getRiskAssessmentList(pMap);
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
 
         return resultList;
     }
@@ -73,12 +84,11 @@ public class AmlQueryResponseController {
     /**
      * AML 인증 결과 조회
      * @return resultList
-     * @throws Exception
      */
     @PostMapping("/amlAuthResult")
     @ResponseBody
     @Operation(summary = "[AML 인증 결과 조회]")
-    public List<AmlQueryResponseDTO> amlAuthResult(ReqAmlQueryResponseDTO param) throws Exception {
+    public List<ResAmlQueryResponseDTO> amlAuthResult(ReqAmlQueryResponseDTO param) throws Exception {
         Map<String, Object> pMap = new HashMap<>();
         pMap.put("fromDt",param.getFromDt());
         pMap.put("toDt",param.getToDt());
@@ -87,8 +97,50 @@ public class AmlQueryResponseController {
         pMap.put("accNo", param.getAccNo());
         pMap.put("bizNo", param.getBizNo());
 
-        List<AmlQueryResponseDTO> resultList = amlQueryResponseService.getAmlAuthResultList(pMap);
+        List<ResAmlQueryResponseDTO> resultList = new ArrayList<>();
+
+        try {
+            resultList = amlQueryResponseService.getAmlAuthResultList(pMap);
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
 
         return resultList;
     }
+
+    /**
+     * AML KYC 인증 등록요청 ( INC -> AML )
+     * @return resultList
+     */
+    @PostMapping("/amlKycAuthRegister")
+    @ResponseBody
+    @Operation(summary = "[AML KYC 인증 등록요청]")
+    public List<ResAmlQueryResponseDTO> amlKycAuthRegister(ReqAmlQueryResponseDTO param) throws Exception {
+        Map<String, Object> pMap = new HashMap<>();
+        Map<String, Object> resMap = new HashMap<>();
+        Map<String, Object> resKycMap = new HashMap<>();
+        pMap.put("fromDt",param.getFromDt());
+        pMap.put("toDt",param.getToDt());
+
+        pMap.put("bnkCd", param.getBnkCd());
+        pMap.put("accNo", param.getAccNo());
+        pMap.put("bizNo", param.getBizNo());
+
+        List<ResAmlQueryResponseDTO> resultList = new ArrayList<>();
+
+        try {
+            resultList = amlQueryResponseService.getAmlKycAuthRegister(pMap);
+
+            log.info("resKycMap :: " + resKycMap);
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
+
+        resMap.put("resCode", ResultCode.OK);
+        resMap.put("resMessage", "AML 정상 등록요청 되었습니다.");
+
+        return resultList;
+    }
+
+
 }

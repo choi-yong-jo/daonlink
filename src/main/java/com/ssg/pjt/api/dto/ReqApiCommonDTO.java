@@ -10,6 +10,8 @@ import lombok.Setter;
 @Setter
 public class ReqApiCommonDTO {
 
+    private String transactionId;
+
     private String apiKey;
 
     private String token;

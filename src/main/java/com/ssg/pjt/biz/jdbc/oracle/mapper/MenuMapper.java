@@ -4,8 +4,8 @@ import com.ssg.pjt.biz.dto.MenuMasterDTO;
 import org.apache.ibatis.annotations.Mapper;
 import org.springframework.stereotype.Component;
 
-import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 @Mapper
 @Component
@@ -16,5 +16,5 @@ public interface MenuMapper {
      * @param param
      * @return
      */
-    List<MenuMasterDTO> selectMenuList(HashMap<String, Object> param);
+    List<MenuMasterDTO> selectMenuList(Map<String, Object> param);
 }

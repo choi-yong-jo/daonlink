@@ -15,6 +15,10 @@
         , aagm.MODI_DTTM
         , (SELECT count(1) FROM ADMIN_MST am WHERE am.ADMIN_AUTH_GRP_UUID = aagm.ADMIN_AUTH_GRP_UUID) AS GRP_USER_CNT
         FROM ADMIN_AUTH_GRP_MST aagm
+        where 1 = 1
+        <if test="srchAdminAuthGrpNm != null and srchAdminAuthGrpNm != ''">
+            and aagm.ADMIN_AUTH_GRP_NM like '%' || #{srchAdminAuthGrpNm} || '%'
+        </if>
     </sql>
 
     <!-- 권한그룹상세 -->
@@ -107,7 +111,7 @@
                 FN_GET_UNIQUE_UUID,
                 S.ADMIN_AUTH_GRP_NM,
                 S.ADMIN_AUTH_GRP_DESC,
-                S.DEL_YN,
+                nvl(S.DEL_YN, 'N'),
                 S.CRTR_UUID,
                 SYSDATE,
                 S.MODR_UUID,
@@ -153,7 +157,7 @@
                 S.ADMIN_AUTH_GRP_UUID,
                 S.ADMIN_AUTH_DESC,
                 S.ADMIN_AUTH_NM,
-                S.DEL_YN,
+                nvl(S.DEL_YN, 'N'),
                 S.CRTR_UUID,
                 SYSDATE,
                 S.MODR_UUID,

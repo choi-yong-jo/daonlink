@@ -17,4 +17,19 @@
         order by SORT_SEQ
     </select>
 
+    <!-- 화면 권한별 버튼 YN 여부 조회 -->
+    <select id="selectPageAuthBtnYn" resultType="com.ssg.pjt.biz.dto.AuthMenuMppDTO">
+        SELECT amm.VIEW_YN
+             , amm.SRCH_YN
+             , amm.SAVE_YN
+             , amm.REQ_YN
+             , amm.APPR_YN
+             , amm.PRINT_YN
+          FROM ADMIN_MST am
+          JOIN AUTH_MENU_MPP amm
+               ON am.ADMIN_AUTH_UUID = amm.ADMIN_AUTH_UUID
+         WHERE am.ADMIN_UUID = #{srchAdminUuid}
+           AND amm.MENU_UUID = #{srchMenuUuid}
+    </select>
+
 </mapper>

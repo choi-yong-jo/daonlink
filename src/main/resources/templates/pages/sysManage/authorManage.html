@@ -222,9 +222,11 @@
             return {
                 editable        : false,                 // 편집 가능
                 formatter       : function(cellvalue, options, rowObject) {
-                    let menuDept	= rowObject["menuDept"];
+                    let menuDept		= rowObject["menuDept"];
+					let colModelName	= options.colModel.name;
 
-                    if(menuDept === "1") return "";
+                    if(menuDept === "1" && (colModelName === "saveYnChk" || colModelName === "reqYnChk"))
+                        return "";
 
                     cellvalue = rowObject[hiddenColName];
                     let checked = (cellvalue === "Y" || cellvalue === "1" || cellvalue === true) ? "checked" : "";
@@ -245,8 +247,9 @@
         //******************************************************************
         function fnSearch001() {
             $("#grid001").setGridParam({
-                url         : "/api/bo/sysManage/authorManage/selectAdminAuthGrpMstList",
-                datatype	: "json"
+                url         : "/api/bo/sysManage/authorManage/getAdminAuthGrpMstList",
+                datatype	: "json",
+				postData	: $("#searchForm").serialize()
             }).trigger("reloadGrid");
 
             $("#grid002").jqGrid("clearGridData");
@@ -258,7 +261,7 @@
         //******************************************************************
         function fnSearch002(srchAdminAuthGrpUuid) {
             $("#grid002").setGridParam({
-                url     	: "/api/bo/sysManage/authorManage/selectAdminAuthGrpDtlList",
+                url     	: "/api/bo/sysManage/authorManage/getAdminAuthGrpDtlList",
 				postData	: {
                     srchAdminAuthGrpUuid : srchAdminAuthGrpUuid
 				},
@@ -273,7 +276,7 @@
         //******************************************************************
         function fnSearch003(adminAuthUuid) {
             $("#grid003").setGridParam({
-                url     	: "/api/bo/sysManage/authorManage/selectAuthMenuMppList",
+                url     	: "/api/bo/sysManage/authorManage/getAuthMenuMppList",
                 postData	: {
                     adminAuthUuid : adminAuthUuid
                 },
@@ -355,30 +358,20 @@
 <body>
 <div class="container">
 	<!-- 검색 조건 영역 추가 -->
-	<div class="search-bar">
-		<label for="groupName">그룹명:</label>
-		<select id="groupName">
-			<option value="">선택</option>
-			<option value="group1">그룹1</option>
-			<option value="group2">그룹2</option>
-			<option value="group3">그룹3</option>
-		</select>
+	<form id="searchForm" name="searchForm" method="post" onsubmit="return false;">
+		<div class="search-bar">
+			<label for="srchAdminAuthGrpNm">권한그룹명</label>
+			<input type="text" name="srchAdminAuthGrpNm" id="srchAdminAuthGrpNm">
 
-		<label for="useStatus">사용여부:</label>
-		<select id="useStatus">
-			<option value="">선택</option>
-			<option value="Y">사용</option>
-			<option value="N">미사용</option>
-		</select>
-
-		<button id="searchBtn" onclick="fnSearch001();">검색</button>
-	</div>
+			<button id="searchBtn" onclick="fnSearch001();">검색</button>
+		</div>
+	</form>
 
 	<!-- 상단 긴 그리드 -->
 	<div class="top-grid">
 		<div class="button-bar">
 			<button class="add" onclick="fnGridAddRow001();">추가</button>
-			<button class="save" onclick="fnSave001();">저장</button>
+			<button class="save btnSave" onclick="fnSave001();">저장</button>
 		</div>
 		<div class="grid-content">
 			<table id="grid001"></table>
@@ -391,7 +384,7 @@
 		<div class="left-grid">
 			<div class="button-bar">
 				<button class="add" onclick="fnGridAddRow002();">추가</button>
-				<button class="save" onclick="fnSave002();">저장</button>
+				<button class="save btnSave" onclick="fnSave002();">저장</button>
 			</div>
 			<div class="grid-content">
 				<table id="grid002"></table>
@@ -401,7 +394,7 @@
 		<!-- 오른쪽 그리드 -->
 		<div class="right-grid">
 			<div class="button-bar">
-				<button class="save" onclick="fnSave003();">저장</button>
+				<button class="save btnSave" onclick="fnSave003();">저장</button>
 			</div>
 			<div class="grid-content">
 				<table id="grid003"></table>

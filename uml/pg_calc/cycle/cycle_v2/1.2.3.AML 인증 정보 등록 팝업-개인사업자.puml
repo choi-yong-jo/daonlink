@@ -1,0 +1,79 @@
+'VERSION 1.4
+'History :
+' 2025-06-10 : 전체 플로우 재 정의
+
+@startuml
+'https://plantuml.com/sequence-diagram
+
+autonumber 1.0.0
+
+
+participant "BackOffice" as BO
+database "Database" as DB
+participant "AML" as AML
+participant "External" as EXTERNAL
+
+title AML 인증 정보 등록 팝업 - 개인사업자
+
+BO -> BO : AML KYC 인증 등록 정보 화면 노출
+
+alt 기 등록된 정보 없을 경우
+BO -> EXTERNAL : 사업자 인증 요청
+BO <-- EXTERNAL : 사업자 인증 요청 응답
+BO -> BO : 다음 or 저장 버튼 클릭
+BO -> DB : 사업자 인증 처리 정보 저장
+note over DB
+- AML가맹정정보
+end note
+BO <-- DB : 사업자 인증 처리 정보 저장 결과
+end '기 등록된 정보 없을 경우
+
+BO -> BO : CDD 정보 입력 화면 노출
+BO -> BO : CDD 정보 입력
+BO -> BO : 다음 or 저장 버튼 클릭
+BO -> DB : CDD 정보 저장
+note over DB
+- AML가맹정정보
+end note
+BO <-- DB : CDD 정보 저장 결과
+BO -> BO : EDD 정보 입력 화면 노출
+BO -> BO : EDD 정보 입력
+BO -> BO : 다음 or 저장 버튼 클릭
+BO -> DB : EDD 정보 저장
+note over DB
+- AML가맹정정보
+end note
+BO <-- DB : EDD 정보 저장 결과
+BO -> BO : 계좌 정보 입력 화면 노출
+BO -> BO : 계좌 정보 입력
+BO -> EXTERNAL : 계좌 인증 요청
+BO <-- EXTERNAL : 계좌 인증 요청 응답
+BO -> BO : 다음 or 저장 버튼 클릭
+BO -> DB : 계좌 정보 저장
+note over DB
+- AML가맹정정보
+- AML계좌정보
+end note
+BO <-- DB : 계좌 정보 저장 결과
+BO -> BO : 첨부 자료 등록 입력 화면 노출
+BO -> BO : 저장 or 제출 버튼 클릭
+BO -> DB : 첨부 자료 저장
+note over DB
+- AML가맹정정보
+end note
+BO <-- DB : 첨부 자료 저장 결과
+
+opt 제출 버튼 클릭
+
+BO -> AML : ALM KYC 인증 정보 전송
+BO <-- AML : ALM KYC 인증 정보 전송 응답
+BO -> DB : AML KYC 인증 결과 업데이트
+note over DB
+- AML가맹정정보
+- AML인증정보
+end note
+BO <-- DB : AML KYC 인증 결과 업데이트 결과
+end
+
+
+@enduml

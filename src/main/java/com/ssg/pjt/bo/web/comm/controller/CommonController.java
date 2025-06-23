@@ -1,6 +1,7 @@
 package com.ssg.pjt.bo.web.comm.controller;
 
 import com.ssg.pjt.biz.dto.AdminMstDTO;
+import com.ssg.pjt.biz.dto.AuthMenuMppDTO;
 import com.ssg.pjt.biz.dto.CommonCodeDTO;
 import com.ssg.pjt.bo.web.comm.service.CommonService;
 import com.ssg.pjt.core.utils.CookieUtils;
@@ -28,7 +29,7 @@ public class CommonController {
     private CommonService commonService;
 
     /**
-     * 화면 호출
+     * commonHtml 화면 호출
      * @return
      * @throws Exception
      */
@@ -42,7 +43,7 @@ public class CommonController {
     }
 
     /**
-     * 화면 호출
+     * componentInput 화면 호출
      * @return
      * @throws Exception
      */
@@ -77,15 +78,27 @@ public class CommonController {
     }
 
     /**
-     * Retrieves the logged-in user information based on the request.
+     * 요청에 따라 로그인된 사용자 정보를 검색합니다.
      *
-     * @param request the HTTP request containing the user's authentication information
-     * @return a ResponseEntity containing a CommonResponse of type AdminMstDTO with the login user information
-     * @throws Exception if an error occurs during retrieval of user information
+     * @param request 사용자 인증 정보가 포함된 HTTP 요청
+     * @return 로그인 사용자 정보가 포함된 AdminMstDTO 유형의 CommonResponse를 포함하는 ResponseEntity
+     * @throws Exception 정보 검색 중 오류 발생 시 예외 발생
      */
     @RequestMapping(value = "/common/getLoginUserInfo")
     public ResponseEntity<CommonResponse<AdminMstDTO>> getLoginUserInfo(HttpServletRequest request) throws Exception {
         return ResponseUtil.ok(CookieUtils.getLoginUserInfo(request));
+    }
+
+    /**
+     * 화면 권한별 버튼 YN 여부 조회
+     * @param params
+     * @return
+     * @throws Exception
+     */
+    @ResponseBody
+    @RequestMapping(value = "/common/getPageAuthBtnYn")
+    public AuthMenuMppDTO getPageAuthBtnYn(HttpServletRequest request, @RequestBody Map<String, Object> params) throws Exception {
+        return commonService.getPageAuthBtnYn(request, params);
     }
 
 }

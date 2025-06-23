@@ -46,8 +46,8 @@ public class AuthorManageController {
      * @throws Exception 요청 처리 중 오류가 발생한 경우 예외를 발생시킵니다.
      */
     @ResponseBody
-    @RequestMapping(value = "/api/bo/sysManage/authorManage/selectAdminAuthGrpMstList")
-    public Map<String, Object> selectAdminAuthGrpMstList(@RequestParam Map<String, Object> params) throws Exception {
+    @RequestMapping(value = "/api/bo/sysManage/authorManage/getAdminAuthGrpMstList")
+    public Map<String, Object> getAdminAuthGrpMstList(@RequestParam Map<String, Object> params) throws Exception {
         Map<String, Object> result = new HashMap<>();
 
         List<AdminAuthGrpMstDTO> list    = authorManageService.selectAdminAuthGrpMstList(params);
@@ -64,8 +64,8 @@ public class AuthorManageController {
      * @throws Exception 작업 중 오류가 발생한 경우 예외를 발생시킵니다.
      */
     @ResponseBody
-    @RequestMapping(value = "/api/bo/sysManage/authorManage/selectAdminAuthGrpDtlList")
-    public Map<String, Object> selectAdminAuthGrpDtlList(@RequestParam Map<String, Object> params) throws Exception {
+    @RequestMapping(value = "/api/bo/sysManage/authorManage/getAdminAuthGrpDtlList")
+    public Map<String, Object> getAdminAuthGrpDtlList(@RequestParam Map<String, Object> params) throws Exception {
         Map<String, Object> result = new HashMap<>();
 
         List<AdminAuthGrpDtlDTO> list    = authorManageService.selectAdminAuthGrpDtlList(params);
@@ -82,8 +82,8 @@ public class AuthorManageController {
      * @throws Exception 조회 과정에서 오류가 발생한 경우 예외를 발생시킵니다.
      */
     @ResponseBody
-    @RequestMapping(value = "/api/bo/sysManage/authorManage/selectAuthMenuMppList")
-    public Map<String, Object> selectAuthMenuMppList(@RequestParam Map<String, Object> params) throws Exception {
+    @RequestMapping(value = "/api/bo/sysManage/authorManage/getAuthMenuMppList")
+    public Map<String, Object> getAuthMenuMppList(@RequestParam Map<String, Object> params) throws Exception {
         Map<String, Object> result = new HashMap<>();
 
         List<AuthMenuMppDTO> list    = authorManageService.selectAuthMenuMppList(params);
@@ -152,8 +152,6 @@ public class AuthorManageController {
     @ResponseBody
     @RequestMapping(value = "/api/bo/sysManage/authorManage/saveAuthMenuMpp")
     public ResponseEntity<Map<String, Object>> saveAuthMenuMpp(HttpServletRequest request, @RequestBody Map<String, Object> params) throws Exception {
-        Map<String, Object> result = new HashMap<>();
-
         int resultCnt    = authorManageService.saveAuthMenuMpp(request, params);
 
         // 결과 데이터를 저장할 Map 생성

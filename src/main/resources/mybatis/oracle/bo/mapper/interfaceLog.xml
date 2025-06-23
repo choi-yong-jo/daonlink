@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.ssg.pjt.biz.jdbc.oracle.mapper.InterfaceLogMapper" >
+    <insert id="insertInterfaceLog" parameterType="com.ssg.pjt.api.dto.InterfaceLogDTO">
+        /** com.ssg.pjt.biz.jdbc.oracle.mapper.InterfaceLogMapper.insertInterfaceLog 로그 저장*/
+        insert into api_log(
+        API_LOG_UUID
+        ,TRANSACTION_ID
+        ,API_TYP_CD
+        ,URL
+        ,USER_AGENT
+        ,ACCESS_TYP_CD
+        ,RQST_DTTM
+        ,RQST_HDR_VAL
+        ,RQST_PAYLOAD
+        ,RSPS_DTTM
+        ,RSPS_HDR_VAL
+        ,RSPS_PAYLOAD
+        ,RSLT_CD
+        ,RSLT_MSG
+        ,CRTR_UUID
+        ,CRTN_DTTM
+        ,MODR_UUID
+        ,MODI_DTTM
+        )
+        values(
+            (REGEXP_REPLACE(RAWTOHEX(SYS_GUID()), '([A-F0-9]{8})([A-F0-9]{4})([A-F0-9]{4})([A-F0-9]{4})([A-F0-9]{12})', '\1-\2-\3-\4-\5'))
+            ,nvl(#{transactionId},'')
+            ,nvl(#{apiTypCd},'')
+            ,nvl(#{url},'')
+            ,nvl(#{userAgent},'')
+            ,nvl(#{accessTypCd},'')
+            ,nvl(#{rqstDttm},'')
+            ,nvl(#{rqstHdrVal},'')
+            ,nvl(#{rqstPayload},'')
+            ,nvl(#{rspsDttm},'')
+            ,nvl(#{rspsHdrVal},'')
+            ,nvl(#{rspsPayload},'')
+            ,nvl(#{rsltCd},'')
+            ,nvl(#{rsltMsg},'')
+            ,nvl(#{crtrUuid},'')
+            ,sysdate
+            ,nvl(#{modrUuid},'')
+            ,sysdate
+        )
+    </insert>
+
+</mapper>
