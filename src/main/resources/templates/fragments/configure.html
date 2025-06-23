@@ -14,7 +14,7 @@
     <title>TEST</title>
 
     <!--  sweetalert2  -->
-    <script type="text/javaScript" th:src="@{https://cdn.jsdelivr.net/npm/sweetalert2@11}"></script>
+    <script type="text/javaScript" th:src="@{/static/js/sweetalert2.js}"></script>
     <script type="text/javaScript" th:src="@{/static/js/utils/do_swal_utils.js}" ></script>
 
     <!-- jQuery -->
@@ -30,7 +30,7 @@
     <script type="text/javaScript" th:src="@{/static/js/modules/do_closure.js}" ></script>
 
     <link th:href="@{/static/css/styles.css}" rel="stylesheet" />
-    <script src="https://use.fontawesome.com/releases/v6.3.0/js/all.js" crossorigin="anonymous"></script>
+    <!-- <script src="https://use.fontawesome.com/releases/v6.3.0/js/all.js" crossorigin="anonymous"></script> -->
 
     <!-- toastui-editor -->
     <link rel="stylesheet" href="/static/css/editor/toastui-editor.min.css">
@@ -46,9 +46,18 @@
     <!-- jqChart JS -->
     <script src="/static/js/jqueryChart.js"></script>
 
+    <!-- jsTree JS -->
+    <link rel="stylesheet" type="text/css" media="screen" href="/static/css/jsTree/style.css" />
+    <script src="/static/js/jsTree/jstree.js"></script>
+
     <!-- <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.4/css/bootstrap.min.css">  -->
     <!-- <link rel="stylesheet" type="text/css" media="screen" href="../../../css/trirand/ui.jqgrid-bootstrap.css" /> -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+    <script type="text/javaScript" th:src="@{/static/js/bootstrap.bundle.min.js}"></script>
+
+    <!-- common style -->
+    <link rel="stylesheet" type="text/css" media="screen" th:href="@{/static/css/common.css}" />
+    <link rel="stylesheet" type="text/css" media="screen" th:href="@{/static/css/login.css}" />
+    <link rel="stylesheet" type="text/css" media="screen" th:href="@{/static/css/reset.css}" />
 </head>
 
 </html>

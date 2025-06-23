@@ -1,3 +1,7 @@
+'VERSION 1.4
+'History :
+' 2025-06-10 : 전체 플로우 재 정의
+
 @startuml
 'https://plantuml.com/sequence-diagram
 
@@ -6,6 +10,7 @@ autonumber 1.0.0
 
 actor USER as USER
 actor SELLER as SELLER
+actor ADMIN as ADMIN
 participant "이커머스플랫폼" as COMMERCE
 participant "PG" as PG
 participant "INC" as INC
@@ -19,15 +24,16 @@ participant "펌뱅킹" as BANK
 participant "AML" as AML
 participant "금융사" as PAYMENT
 
-title 지불지시 처리 프로세스
-SELLER -> COMMERCE : 판매자 가입
-COMMERCE -> COMMERCE : 판매자 등록
-COMMERCE -> COMMERCE : 판매자 상품정보 등록
-COMMERCE -> COMMERCE : 판매자 상품정보 전시
+title P-TF 시스템 개발 전체 Flow
 
-COMMERCE -> COMMERCE : 판매자 PG 가맹점 등록
-COMMERCE -> PG : 판매자 PG 가맹점 등록
-COMMERCE <- PG : 판매자 PG 가맹점 등록 결과
+SELLER -> COMMERCE : 판매자 가입
+'COMMERCE -> COMMERCE : 판매자 등록
+'COMMERCE -> COMMERCE : 판매자 상품정보 등록
+'COMMERCE -> COMMERCE : 판매자 상품정보 전시
+
+'COMMERCE -> COMMERCE : 판매자 PG 가맹점 등록
+'COMMERCE -> PG : 판매자 PG 가맹점 등록
+'COMMERCE <- PG : 판매자 PG 가맹점 등록 결과
 
 alt 이커머스플랫폼에서 판매자 등록하기
 COMMERCE -> INC : 판매자 정보 등록 팝업 요청

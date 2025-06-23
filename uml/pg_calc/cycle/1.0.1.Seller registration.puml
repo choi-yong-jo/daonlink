@@ -19,46 +19,36 @@ participant "펌뱅킹" as BANK
 participant "AML" as AML
 participant "금융사" as PAYMENT
 
-title 판매자 정보 등록 처리
-SELLER -> COMMERCE : 판매자 가입
-COMMERCE -> COMMERCE : 판매자 등록
-COMMERCE -> COMMERCE : 판매자 상품정보 등록
-COMMERCE -> COMMERCE : 판매자 상품정보 전시
+title P-TF 시스템 개발 전체 Flow
 
-COMMERCE -> COMMERCE : 판매자 PG 가맹점 등록
-COMMERCE -> PG : 판매자 PG 가맹점 등록
-COMMERCE <- PG : 판매자 PG 가맹점 등록 결과
+SELLER -> COMMERCE : 판매자 ESM+ 접속
+COMMERCE -> INC : [API] AML Checker API (KYC 대상 조회) 요청
+note over COMMERCE, INC
+1. KYC 인증 여부 확인
+2. 최근 7일 1천만원 이상 지급 확인
+3. KYC 인증 대상 인 경우 KYC 인증 요청 정보 입력 팝업 URL 제공
+end note
+COMMERCE <-- INC : [API] AML Checker API (KYC 대상 조회) 요청 응답
 
-alt 이커머스플랫폼에서 판매자 등록하기
-COMMERCE -> INC : 판매자 정보 등록 팝업 요청
-COMMERCE <-- INC : 판매자 정보 등록 팝업 제공
-COMMERCE -> COMMERCE : 판매자 정보 입력
-COMMERCE -> API : 계좌 인증
-API -> BANK : 계좌인증 요청
-API <-- BANK : 계좌인증 요청 응답
-COMMERCE <-- API : 계좌 인증 응답
-COMMERCE -> INC : 판매자 정보 등록
-INC -> DB : 판매자 정보 등록
+alt KYC 인증 대상 인 경우
+COMMERCE -> INC : KYC 인증 정보 등록 팝업 호출
+INC -> INC : KYC 인증 정보 등록 팝업 제공
+SELLER --> INC : KYC 인증 정보 입력
+INC -> EXTERNAL : [API] 본인 인증 요청
+INC <-- EXTERNAL : [API] 본인 인증 요청 결과
+INC -> BANK : [API] 계좌 인증 요청
+INC <-- BANK : [API 계좌 인증 요청 응답
+INC -> INC : KYC 인증 정보 등록
+INC -> DB : KYC 인증 정보 등록
+INC <-- DB : KYC 인증 정보 등록 결과
+COMMERCE <-- INC : KYC 인증 정보 등록 팝업 종료
+end
 
-'else #red PG사에서 판매자 정보 제공 받기
-'note over COMMERCE, BANK
-'2025.05.30 삭제
-'end note
-'PG -> API : 판매자 정보 전송
-'API -> DB : 판매자 정보 등록
-'API <-- DB : 판매자 정보 등록 결과
-'PG <- API : 판매자 정보 전송 결과
-
-else 판매자 정보 수기 등록시
-
-
-BO -> BO : 판매자 정보 입력
-BO -> API : 계좌 인증
-API -> BANK : 계좌인증 요청
-API <-- BANK : 계좌인증 요청 응답
-BO <-- API : 계좌 인증 응답
-BO -> BO : 판매자 정보 등록
-BO -> DB : 판매자 정보 등록
+opt KYC 인증 상태 조회
+COMMERCE -> COMMERCE : KYC 인증 상태 조회
+COMMERCE -> INC : KYC 인증 상태 팝업 호출
+INC -> DB : KYC 인증 상태 조회
+INC <-- DB : KYC 인증 상태 조회 결과
 
 end
 

@@ -1,5 +1,6 @@
 package com.ssg.pjt.bo.login.service;
 
+import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.stereotype.Service;
 
@@ -10,10 +11,11 @@ public interface LoginService {
 
     /**
      * 로그인 처리
+     * @param request
      * @param response
      * @param pMap
      * @return
      */
-    Map<String, Object> loginProcess(HttpServletResponse response, Map<String, Object> pMap);
+    Map<String, Object> loginProcess(HttpServletRequest request, HttpServletResponse response, Map<String, Object> pMap);
 
 }

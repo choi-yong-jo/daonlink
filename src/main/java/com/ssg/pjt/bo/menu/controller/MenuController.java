@@ -10,8 +10,10 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseBody;
+import org.springframework.web.bind.annotation.RequestParam;
 
 import java.util.HashMap;
 import java.util.List;
@@ -19,14 +21,17 @@ import java.util.Map;
 
 @Slf4j
 @Controller
-@RequestMapping(value = "/api/1.0.0/menu")
 public class MenuController{
 
     @Autowired
     private MenuService menuService;
 
-    @Operation(summary = "메뉴", description = "메뉴")
-    @PostMapping("/list")
+    /**
+     * LNB 메뉴 조회
+     * @return
+     * @throws Exception
+     */
+    @PostMapping("/api/bo/menu/list")
     @ResponseBody
     public ResponseEntity<CommonResponse<List<MenuMasterDTO>>> menuList() throws Exception {
         Map<String, Object> pMap = new HashMap<>();

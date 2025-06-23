@@ -30,7 +30,7 @@
         </encoder>
     </appender>
 
-    <!-- service 용 로그 -->
+    <!-- service 용 로그 1-->
     <appender name="SERVICE" class="ch.qos.logback.core.ConsoleAppender">
         <encoder>
             <charset> UTF-8 </charset>

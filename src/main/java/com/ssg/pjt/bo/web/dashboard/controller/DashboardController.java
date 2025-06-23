@@ -2,7 +2,10 @@ package com.ssg.pjt.bo.web.dashboard.controller;
 
 import com.ssg.pjt.biz.dto.MenuMasterDTO;
 import com.ssg.pjt.bo.web.dashboard.service.DashboardService;
+import com.ssg.pjt.core.utils.CookieUtils;
 import com.ssg.pjt.core.utils.ExcelUtils;
+import com.ssg.pjt.core.utils.JwtUtils;
+import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -31,10 +34,12 @@ public class DashboardController {
      * @throws Exception
      */
     @RequestMapping( value = "/view/dashboard" )
-    public ModelAndView dashboard() throws Exception {
-        ModelAndView mav = new ModelAndView("pages/dashboard/dashboard");
+    public ModelAndView dashboard(HttpServletRequest request) throws Exception {
+        ModelAndView mav = new ModelAndView();
 
-        return mav;
+        mav.getModel();
+
+        return new ModelAndView("pages/dashboard/dashboard");
     }
 
     /**
@@ -43,7 +48,7 @@ public class DashboardController {
      * @throws Exception
      */
     @ResponseBody
-    @RequestMapping(value = "/api/1.0.0/test/getDataTableExampleList")
+    @RequestMapping(value = "/api/bo/test/getDataTableExampleList")
     public Map<String, Object> getDataTableExampleList(@RequestParam Map<String, Object> params) throws Exception {
         Map<String, Object> result = new HashMap<>();
 
@@ -63,19 +68,18 @@ public class DashboardController {
      */
     @RequestMapping(value = "/api/1.0.0/test/getDataTableExampleListExcel")
     public void getDataTableExampleListExcel(HttpServletResponse response, @RequestParam Map<String, Object> params) throws Exception {
-        String[] columns  = {"메뉴코드", "업무구분", "메뉴명", "페이지명", "페이지 코드", "메뉴URL", "메뉴깊이"};
+        String[] columns  = {"메뉴코드", "메뉴명", "상위 메뉴 코드", "메뉴 설명", "메뉴URL", "메뉴깊이"};
 
         // 배열을 List<String>으로 변환
         List<String> headers  = Arrays.asList(columns);
 
         Map<String, String> headerToDbMap = new LinkedHashMap<>();
-        headerToDbMap.put("메뉴코드","menu_cd");
-        headerToDbMap.put("업무구분", "work_scope");
-        headerToDbMap.put("메뉴명", "menu_nm");
-        headerToDbMap.put("페이지명", "page_nm");
-        headerToDbMap.put("페이지 코드", "page_cd");
-        headerToDbMap.put("메뉴URL", "menu_url");
-        headerToDbMap.put("메뉴깊이", "menu_dept");
+        headerToDbMap.put("메뉴코드","MENU_CODE");
+        headerToDbMap.put("메뉴명", "MENU_NM");
+        headerToDbMap.put("상위 메뉴 코드", "UPPER_MENU_CD");
+        headerToDbMap.put("메뉴 설명", "MENU_DESC");
+        headerToDbMap.put("메뉴URL", "MENU_URL");
+        headerToDbMap.put("메뉴깊이", "MENU_DEPT");
 
         List<Map<String, Object>> dtoList    = dashboardService.getDataTableExampleListExcel(params);
 

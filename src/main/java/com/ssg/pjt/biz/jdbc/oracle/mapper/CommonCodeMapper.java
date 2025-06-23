@@ -1,61 +1,49 @@
 package com.ssg.pjt.biz.jdbc.oracle.mapper;
 
+import com.ssg.pjt.biz.dto.CommonCodeDTO;
+import org.apache.ibatis.annotations.Mapper;
+import org.apache.ibatis.annotations.Param;
+
 import java.util.List;
 
-import org.apache.ibatis.annotations.Mapper;
-
-import com.ssg.pjt.biz.dto.CommonCodeDTO;
-import com.ssg.pjt.biz.dto.SrchCommonCodeDTO;
-
 /**
- * 공통코드 Mapper
- *
+ * 공통 코드 Mapper
  */
 @Mapper
 public interface CommonCodeMapper {
 
     /**
-    * 공통코드정보 등록처리
-    * @param CommonCodeDTO : 공통코드DTO
-    * @throws Exception
-    */
-    public void insertCommonCode( CommonCodeDTO pCommonCodeDTO ) throws Exception;
-    /**
-     * 공통코드정보 수정처리
-     * @param CommonCodeDTO : 공통코드DTO
-     * @throws Exception
+     * 공통 코드 목록 조회 by 그룹 코드 UUID
      */
-    public void updateCommonCode( CommonCodeDTO pCommonCodeDTO ) throws Exception;
-    /**
-     * 공통코드정보 삭제처리
-     * @param CommonCodeDTO : 공통코드DTO
-     * @throws Exception
-     */
-    public void deleteCommonCode( CommonCodeDTO pCommonCodeDTO ) throws Exception;
-    /**
-     * 공통코드정보조회
-     * @param SrchCommonCodeDTO : 공통코드 조회 조건 DTO
-     * @param SrchCommonCodeDTO.srchCommCdGrpCd : 공통코드그룹코드
-     * @param SrchCommonCodeDTO.srchCommCd : 공통코드
-     * @throws Exception
-     */
-    public CommonCodeDTO selectCommonCodeInfo( SrchCommonCodeDTO pSrchCommonCodeDTO ) throws Exception;
-    /**
-     * 공통코드정보목록조회
-     * @param SrchCommonCodeDTO : 공통코드 조회 조건 DTO
-     * @param SrchCommonCodeDTO.srchCommCdGrpCd : 공통코드그룹코드
-     * @param SrchCommonCodeDTO.srchCommCdNm : 공통코드명
-     * @throws Exception
-     */
-    public List<CommonCodeDTO> selectCommonCodeList( SrchCommonCodeDTO pSrchCommonCodeDTO ) throws Exception;
+    List<CommonCodeDTO> selectCommonCodesByCommCdGrpUuid(String commCdGrpUuid);
 
     /**
-     * 공통코드 Count 조회
-     * @param SrchCommonCodeDTO : 공통코드 조회 조건 DTO
-     * @param SrchCommonCodeDTO.srchCommCdGrpCd : 공통코드그룹코드
-     * @param SrchCommonCodeDTO.srchCommCd : 공통코드
-     * @return
-     * @throws Exception
+     * 공통 코드 추가
      */
-    public int selectCommonCodeCnt( SrchCommonCodeDTO pSrchCommonCodeDTO ) throws Exception;
+    void insertCommonCode(CommonCodeDTO commonCodeDTO);
+
+    /**
+     * 공통 코드 수정
+     */
+    void updateCommonCode(CommonCodeDTO commonCodeDTO);
+
+    /**
+     * 공통 코드 일괄 삭제 by UUIDs
+     */
+    void updateCommonCodesDelYnByUuids(@Param("commCdDtlUuids") List<String> commCdDtlUuids,
+                                       @Param("modrUuid") String modrUuid);
+
+    /**
+     * 공통 코드 일괄 삭제
+     */
+    void updateCommonCodesDelYnByCommCdGrpUuids(@Param("commCdGrpUuids") List<String> commCdGrpUuids,
+                                                @Param("modrUuid") String modrUuid);
+
+    /**
+     * 공통 코드 아이디와 이름 중복 건수 조회
+     */
+    int countByCommCdIdOrCommCdNm(@Param("commCdGrpUuid") String commCdGrpUuid,
+                                  @Param("commCdDtlUuid") String commCdDtlUuid,
+                                  @Param("commCd") String commCd,
+                                  @Param("commCdNm") String commCdNm);
 }

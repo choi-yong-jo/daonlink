@@ -3,16 +3,12 @@
 # main 함수에서 datasources 값 암호화 후 적용
 spring:
   multi-datasources:
-    postgre-sql:
-      driver-class-name: ENC(4nXWayj7W97TfdVIaEqjOTXI2/jW7ZUKQzlpq63baOSh+9bq3WFv5sxms3Qt6u7wZ+1Is2Fdp1IHOIm36YmXLszn7YwCyy5f46gJG4dcA5A=)
-      jdbc-url: ENC(AAwIw9JAuNUZQnzqWwROOYKg3S7cULjdqn3GfqoM9gbrEezqo/c3b+3LRQxo51lG9ufAU+/hss4NelquGjjAHUsOZNWXkv2pthAOzuKH6egpZFRuYeR4gQ2VvtdjylkrCmq/zPiAA5G3RMidMfwpMw==)
-      username: ENC(qZ0NcZ02H52z5reRJTqowYIV8PAYlvB3h2vhjVHeh/Btje22Hq9iIBWTKZK9uki/)
-      password: ENC(UcKkTOzqTGWVO1hABAS87HbZsBVwTxV+Ws7OofNcD1/sIE7/ifoRVrkx1TG+9pFZ)
-    oracle-gift-user:
-      driver-class-name: ENC(SUm7SDP4GSuqfmoHUgWR3OaC3EjuJw2nY7CXVBJz2iu+TzQsUS9GfqJVrvqfrrxJ5WJUjAfp9JXLGXENVLBeRb6N/0CIG4cl11gG8Q5u58M=)
-      jdbc-url: ENC(LLEOjGQzmDeMuhFeB1ZVCBcXutUXN13MDElOkVZ/HhuZq3fpBnHlMEu2gshmMyVtw0K3zFDsj3Bu8C0ZS/hWEoBvdQEvlOwHvuHkJMbu5Pw=)
-      username: ENC(QdP93hkd1LiY8Es4u1pknQcNMTL9UWLVlNvUJ/DPufRVMLr3ynJymJqH6Tr7xyK/)
-      password: ENC(8zadK/fCeibnaGSKuvOdHCGo3rn9yUEEbMKlL3JF6CCiOQIlJE/D0FY4Uuqd6T+g)
+    oracle-bo:
+      driver-class-name: ENC(JQDy0u94h/3kj3/jTApGWjHSBXnWlzSVrXaQfNEVEXbnO4XtY36dWiHo9kQIgLflOfN07poZGkltaBzfH9eYgt0/GP4YdMhrNIDZzeHKyVw=)
+      jdbc-url: ENC(SwQQfpYy1SuTTmJct+HYcmkTaOAMPD8G6lDxZpqmoyfBUOE5ScG9liUBTUq/VED4xSCMWXYZ/vKWwnsgHbE4pQDftma3kJKuJlKF1t746u2Ih7sey6koTrpyeiHYfnR2)
+      username: ENC(i4UbXIv5hu0YNH3aa2psw9jz9qJq/eT1v08+Itlnb2FCGtl+1XuCrHAlXJJi9bxU)
+      password: ENC(foIdpHJDfKhdsisKT2aGKQYjeeXR6PIaGsxK1h7hVAaQr3ZS8RdZITD3xeHbFSLe)
+
 
 # 암복호화용
 encrypt:

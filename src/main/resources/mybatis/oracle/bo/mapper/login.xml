@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.ssg.pjt.biz.jdbc.oracle.mapper.LoginMapper" >
+
+    <!-- 로그인 사용자 조회 -->
+    <select id="selectAdminMOne" resultType="java.util.Map">
+        select ADMIN_UUID
+        , ADMIN_LOGIN_ID
+        , ADMIN_PW
+        , ADMIN_NM
+        , MOBILE_NO
+        , EMAIL_REG_TYPE_CD
+        , EMAIL_ID
+        , EMAIL_ADDR_CD
+        , FULL_EMAIL_ADDR
+        , FA_AUTH_YN
+        , FA_AUTH_TYPE_CD
+        , LAST_LOGIN_DTTM
+        , LAST_PW_MODI_DTTM
+        , PW_EXPR_DTTM
+        , ADMIN_STAT_CD
+        , ADMIN_AUTH_GRP_UUID
+        , ADMIN_AUTH_UUID
+        , DEL_YN
+        , CRTR_UUID
+        , CRTN_DTTM
+        , MODR_UUID
+        , MODI_DTTM
+        from ADMIN_MST
+        where ADMIN_LOGIN_ID = #{sUserId}
+    </select>
+    
+    <!-- 로그인 이력 등록 -->
+    <insert id="insertLoginLog">
+        /*+ LOGIN_LOG 테이블에 데이터를 삽입하는 쿼리 */
+        INSERT INTO LOGIN_LOG (
+        LOGIN_LOG_UUID
+        , ADMIN_LOGIN_ID
+        , IP_ADDR
+        , RSLT_CD
+        , RSLT_MSG
+        , CRTR_UUID
+        , CRTN_DTTM
+        , MODR_UUID
+        , MODI_DTTM
+        ) VALUES (
+        FN_GET_UNIQUE_UUID
+        , #{sUserId}
+        , #{ipAddr}
+        , #{rsltCd}
+        , #{rsltMsg}
+        , #{crtrUuid}
+        , sysdate
+        , #{modrUuid}
+        , sysdate
+        )
+    </insert>
+
+
+</mapper>

@@ -1,9 +1,7 @@
 package com.ssg.pjt.biz.dto;
 
 import lombok.*;
-
 import java.time.LocalDateTime;
-
 
 @Getter
 @Setter
@@ -12,29 +10,28 @@ import java.time.LocalDateTime;
 @RequiredArgsConstructor
 /**
  * Class: MenuMasterDTO
- * <p>
  * 설명:
+ * - 메뉴 정보를 담는 DTO
  *
- * @author Daonlink
- * @version 2025-05-29
+ * @author
+ * @version
  */
 @Data
 public class MenuMasterDTO {
-    private String menuCd;        // 메뉴코드
-    private String workScope;     // 업무구분
-    private String menuNm;        // 메뉴명
-    private String pageNm;        // 페이지명
-    private String pageCd;        // 페이지 코드
-    private String menuUrl;       // 메뉴URL
-    private String menuDept;      // 메뉴깊이
-    private String menuDesc;      // 메뉴설명
-    private String upperMenuCd;   // 상위 메뉴 코드
-    private String viewYn;        // 노출여부
-    private Integer sortNo;       // 정렬순서
-    private String useYn;         // 사용여부
-    private String instId;        // 등록자
-    private LocalDateTime instDttm; // 등록일시
-    private String updtId;        // 수정자
-    private LocalDateTime updtDttm; // 수정일시
-
+    private String menuUuid;          // 메뉴고유ID
+    private String menuCode;          // 메뉴코드
+    private String menuNm;            // 메뉴명
+    private String menuDesc;          // 메뉴설명
+    private String menuIconImgPath;   // 메뉴아이콘이미지경로
+    private String menuUrl;           // 메뉴URL
+    private String menuDept;         // 메뉴깊이
+    private String upperMenuUuid;     // 상위메뉴고유ID
+    private String upperMenuCd;       // 상위메뉴코드
+    private Integer sortSeq;          // 정렬순서
+    private String delYn;             // 삭제여부 (Y/N)
+    private String viewYn;            // 노출여부 (Y/N)
+    private String crtrUuid;          // 생성자 고유ID
+    private LocalDateTime crtnDttm;   // 생성일시
+    private String modrUuid;          // 수정자 고유ID
+    private LocalDateTime modiDttm;   // 수정일시
 }

@@ -1,45 +1,53 @@
 <!DOCTYPE html>
 <html lang="ko" xmlns:th="http://www.thymeleaf.org" th:fragment="LeftFragment">
-
-<!--Left 영역 입니다.-->
-
+<body>
+<!-- Sidebar 영역 -->
 <script type="text/javascript">
     $(document).ready(function () {
         $.ajax({
-            url: "/api/1.0.0/menu/list",
+            url: "/api/bo/menu/list",
             method: "POST",
             contentType: "application/json",
             success: function (res) {
                 if (res.data.resultCode === 200) {
                     let rsdata = res.data.resultData;
-                    let preScope = '';
-
+                    // 대메뉴와 하위 메뉴 동적 삽입
                     rsdata.forEach(el => {
-                        if (preScope !== el.workScope) {
-                            $('.sb-sidenav-menu > .nav').append('<div class="sb-sidenav-menu-heading">' + el.menuNm + '</div>');
-                            preScope = el.workScope;
-                        }
                         if (el.menuDept === '1') {
-                            let elHtml = '<a class="nav-link collapsed" href="#" data-bs-toggle="collapse" data-bs-target="#collapse'
-                                + el.menuCd
-                                + '" aria-expanded="false" aria-controls="collapse'
-                                + el.menuCd
-                                + 'Layouts"><div class="sb-nav-link-icon"><i class="fas fa-columns"></i></div>'
-                                + el.menuNm
-                                + '<div class="sb-sidenav-collapse-arrow"><i class="fas fa-angle-down"></i></div></a>';
-                            $('.sb-sidenav-menu > .nav').append(elHtml);
-                        }
-
-                        if (el.menuDept === '2') {
-                            var elHtml = '<div class="collapse" id="collapse'
-                                + el.upperMenuCd
-                                + '" aria-labelledby="headingOne" data-bs-parent="#sidenavAccordion"><nav class="sb-sidenav-menu-nested nav"><a class="nav-link" href="'
-                                + el.menuUrl + '">'
-                                + el.menuNm + '</a></nav></div>';
-                            $('.sb-sidenav-menu > .nav').append(elHtml);
+                            // 대메뉴 생성
+                            const dep1Menu = `
+                                <li class="dep1-li" id="menu-${el.menuCode}">
+                                    <a class="dep1-a" href="${el.menuUrl || '#'}">
+                                        <img src="/static/images/icon_menu_${el.menuCode}.svg" alt="" class="menu-ico">
+                                            ${el.menuNm}
+                                    </a>
+                                </li>
+                            `;
+                            $('#sidebar-nav > .dep1-ul').append(dep1Menu);
                         }
                     });
 
+                    rsdata.forEach(el => {
+                        if (el.menuDept === '2') {
+                            const $parent = $(`#menu-${el.upperMenuCd}`);
+
+                            // 부모 메뉴가 있는 경우
+                            if ($parent.length) {
+                                // 하위 메뉴 UL 생성
+                                if ($parent.find('.dep2-ul').length === 0) {
+                                    $parent.append('<ul class="dep2-ul"></ul>');
+                                }
+
+                                // 하위 메뉴 추가
+                                const dep2Menu = `
+                                    <li class="dep2-li">
+                                        <a class="dep2-a" href="${el.menuUrl}">${el.menuNm}</a>
+                                    </li>
+                                `;
+                                $parent.find('.dep2-ul').append(dep2Menu);
+                            }
+                        }
+                    });
                 } else {
 
                 }
@@ -50,20 +58,53 @@
             }
         });
 
+        // LNB 토글 이벤트
+        $('#sidebar-nav').on('click', '.dep1-a', function (e) {
+            const $this = $(this);
+            const $subMenu = $this.siblings('.dep2-ul');
+
+            if ($subMenu.length > 0) {
+                e.preventDefault();
+                $this.toggleClass('on');
+                $subMenu.stop().slideToggle(300);
+            }
+        });
     });
 </script>
 
-<div id="layoutSidenav_nav">
-    <nav class="sb-sidenav accordion sb-sidenav-dark" id="sidenavAccordion">
-        <div class="sb-sidenav-menu">
-            <div class="nav">
-
-            </div>
-        </div>
-        <div class="sb-sidenav-footer">
-            <div class="small">Logged in as:</div>
-            Start Bootstrap
-        </div>
-    </nav>
+<div id="sidebar-area">
+	<h1 class="sidebar-logo">
+		<a href="/">
+			<img src="/static/images/logo.svg" alt="로고">
+			<p class="sidebar-logo__text">
+				신세계 정산 시스템
+				<strong>Back office</strong>
+			</p>
+		</a>
+	</h1>
+	<nav id="sidebar-nav">
+		<ul class="dep1-ul">
+            <li class="dep1-li" id="">
+                <a class="dep1-a" href="/view/dashboard">
+                    <img src="" alt="" class="menu-ico">
+                    Dashboard
+                </a>
+            </li>
+			<li class="dep1-li" id="">
+				<a class="dep1-a" href="/view/commons/commonHtml">
+					<img src="" alt="" class="menu-ico">
+					공통 HTML
+				</a>
+			</li>
+			<li class="dep1-li" id="">
+				<a class="dep1-a" href="/view/commons/componentInput">
+					<img src="" alt="" class="menu-ico">
+					공통 input
+				</a>
+			</li>
+        </ul>
+	</nav>
 </div>
+
+</body>
 </html>

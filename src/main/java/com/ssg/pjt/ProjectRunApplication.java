@@ -6,7 +6,9 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.boot.autoconfigure.jdbc.DataSourceAutoConfiguration;
 
 /**
- * exclude = { DataSourceAutoConfiguration.class } : DataSourceAutoConfiguration 제외 (DB를 사용안한다는 의미)
+ * exclude = { DataSourceAutoConfiguration.class } : DataSourceAutoConfiguration 제외 (DB를 사용안한다는 의미)      2
+ * 999
+ * exclude = { DataSourceAutoConfiguration.class } : DataSourceAutoConfiguration 제외 (DB를 사용안한다는 의미) 333
  */
 @SpringBootApplication
 public class ProjectRunApplication {

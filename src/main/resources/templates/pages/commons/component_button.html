@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ko"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{/layouts/layout_default}"
+      layout:fragment="Content"
+>
+<body>
+<!--
+    06.19 퍼블
+    Button 컴포넌트 정의
+    필요에 따라 복사해 사용해주시면 됩니다.
+-->
+<main class="main-content">
+    <div class="component-container">
+        <div class="component-box mB20">
+            <div class="mB10"><strong>Page Nation</strong></div>
+            <div class="pagination">
+                <ol class="pagination__list">
+                    <li><a href="#" class="page-btn"><img src="/static/images/icon_paging_first.svg" alt="맨처음"></a></li>
+                    <li><a href="#" class="page-btn"><img src="/static/images/icon_paging_prev.svg" alt="이전"></a></li>
+                    <li><a href="#" class="page-num">1</a></li>
+                    <li><a href="#" class="page-num on">2</a></li>
+                    <li><a href="#" class="page-num">3</a></li>
+                    <li><a href="#" class="page-num">4</a></li>
+                    <li><a href="#" class="page-num">5</a></li>
+                    <li><a href="#" class="page-btn"><img src="/static/images/icon_paging_next.svg" alt="다음"></a></li>
+                    <li><a href="#" class="page-btn"><img src="/static/images/icon_paging_last.svg" alt="맨끝"></a></li>
+                </ol>
+            </div>
+        </div><!-- component-box end -->
+        
+        <div class="component-box mB20">
+            <div class="mB10"><strong>Check Box</strong></div>
+            <span class="custom-ck">
+                    <input type="checkbox" name="" id="ck_01" disabled>
+                    <label for="ck_01"></label>
+                </span>
+            <span class="custom-ck">
+                    <input type="checkbox" name="" id="ck_02" disabled checked>
+                    <label for="ck_02"></label>
+                </span>
+            <span class="custom-ck">
+                    <input type="checkbox" name="" id="ck_03">
+                    <label for="ck_03"></label>
+                </span>
+            <span class="custom-ck">
+                    <input type="checkbox" name="" id="ck_04">
+                    <label for="ck_04"><span class="label-text">Label</span></label>
+                </span>
+        </div><!-- component-box end -->
+        
+        <div class="component-box mB20">
+            <div class="mB10"><strong>Radio Btn</strong></div>
+            <span class="custom-radio">
+                    <input type="radio" name="radio_group" id="radio_01" disabled>
+                    <label for="radio_01"></label>
+                </span>
+            <span class="custom-radio">
+                    <input type="radio" name="radio_group" id="radio_02" disabled checked>
+                    <label for="radio_02"></label>
+                </span>
+            <span class="custom-radio">
+                    <input type="radio" name="radio_group" id="radio_03">
+                    <label for="radio_03"></label>
+                </span>
+            <span class="custom-radio">
+                    <input type="radio" name="radio_group" id="radio_04">
+                    <label for="radio_04"><span class="label-text">Label</span></label>
+                </span>
+        </div><!-- component-box end -->
+        
+        <div class="component-box mB20">
+            <div class="mB10"><strong>Botton</strong></div>
+            <div class="mB20">
+                <button class="btn" disabled>버튼</button>
+                <button class="btn">버튼</button>
+                <button class="btn btn--line">버튼</button>
+                <button class="btn btn--primary">버튼</button>
+                <button class="btn btn--secondary">버튼</button>
+            </div>
+            <div class="mB20">
+                <button class="btn btn--ico" disabled><img src="/static/images/icon_btn_search.svg" alt="검색"></button>
+                <button class="btn btn--ico"><img src="/static/images/icon_btn_search.svg" alt="검색"></button>
+                <button class="btn btn--ico btn--line"><img src="/static/images/icon_btn_search.svg" alt="검색"></button>
+                <button class="btn btn--ico btn--primary"><img src="/static/images/icon_btn_search.svg" alt="검색"></button>
+                <button class="btn btn--ico btn--secondary"><img src="/static/images/icon_btn_user.svg" alt="추가"></button>
+            </div>
+            <div class="mB20">
+                <button class="btn" disabled><img src="/static/images/icon_btn_user.svg" alt=""><span>버튼</span></button>
+                <button class="btn"><img src="/static/images/icon_btn_user.svg" alt=""><span>버튼</span></button>
+                <button class="btn btn--line"><img src="/static/images/icon_btn_user.svg" alt=""><span>버튼</span></button>
+                <button class="btn btn--primary"><img src="/static/images/icon_btn_user.svg" alt=""><span>버튼</span></button>
+                <button class="btn btn--secondary"><img src="/static/images/icon_btn_user.svg" alt=""><span>버튼</span></button>
+            </div>
+            <div>
+                <button class="btn btn--reverse" disabled><img src="/static/images/icon_btn_user.svg" alt=""><span>버튼</span></button>
+                <button class="btn btn--reverse"><img src="/static/images/icon_btn_user.svg" alt=""><span>버튼</span></button>
+                <button class="btn btn--line btn--reverse"><img src="/static/images/icon_btn_user.svg" alt=""><span>버튼</span></button>
+                <button class="btn btn--primary btn--reverse"><img src="/static/images/icon_btn_user.svg" alt=""><span>버튼</span></button>
+                <button class="btn btn--secondary btn--reverse"><img src="/static/images/icon_btn_user.svg" alt=""><span>버튼</span></button>
+            </div>
+        </div><!-- component-box end -->
+        
+        <div class="component-box mB20">
+            <div class="mB10"><strong>Popup Button</strong></div>
+            <div>
+                <button class="btn btn--cancel" disabled>취소</button>
+                <button class="btn btn--cancel">취소</button>
+                <button class="btn btn--confirm" disabled>확인</button>
+                <button class="btn btn--confirm">확인</button>
+            </div>
+        </div><!-- component-box end -->
+    </div>
+</main>
+
+</body>
+</html>

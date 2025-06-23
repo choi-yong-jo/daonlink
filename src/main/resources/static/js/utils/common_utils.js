@@ -286,7 +286,7 @@ let do_utils = {
      * 공통코드 기반으로 select 태그에 콤보박스를 동적으로 생성하는 함수
      *
      * @param {string} selectID           - 콤보박스를 생성할 select 태그의 ID
-     * @param {string} srchCcommCdMId     - 공통코드 상위코드 ID
+     * @param {string} srchCommCdGrpId  - 공통코드 상위코드 ID
      * @param {string} defaultOptionText  - 기본 옵션 텍스트 (예: "전체", "선택", "선택 안 함" 등)
      *
      * 사용 예:
@@ -294,13 +294,13 @@ let do_utils = {
      * → ID가 "test01"인 select 박스에 상위코드가 "userStatus"인 공통코드 목록을 조회하고
      *   "전체" 항목을 기본 옵션으로 추가한 콤보박스를 생성
      */
-    createCommCdCombo: function(selectID, srchCcommCdMId, defaultOptionText) {
+    createCommCdCombo: function(selectID, srchCommCdGrpId, defaultOptionText) {
         // 공통코드 조회 API URL
         let url = "/common/getCommonCodeList";
 
         // 요청 파라미터: 공통코드 상위코드
         let params = {
-            srchCcommCdMId: srchCcommCdMId
+            srchCommCdGrpId: srchCommCdGrpId
         };
 
         // 콜백 함수: 조회된 데이터를 select 박스에 세팅
@@ -342,5 +342,26 @@ let do_utils = {
 
         // Ajax 요청 실행
         do_ajax.ajax(url, params, callbackFn);
+    },
+    /**
+     * 서버에서 로그인 사용자 정보를 가져옵니다.
+     * 현재 로그인한 사용자의 관리자 정보를 AJAX 호출을 통해 가져옵니다
+     *
+     * @function
+     * @returns {Object|null} 현재 로그인된 사용자의 관리자 정보 또는 정보가 없을 경우 null을 반환합니다.
+     */
+    getLoginUserInfo : function() {
+        // 로그인 사용자 정보추출 URL
+        let url = "/common/getLoginUserInfo";
+        let adminInfo = null;
+
+        // 콜백 함수
+        let callbackFn = function(result) {
+            adminInfo   = result.data.resultData;
+        };
+
+        do_ajax.ajax(url, null, callbackFn, false);
+
+        return adminInfo;
     }
 }

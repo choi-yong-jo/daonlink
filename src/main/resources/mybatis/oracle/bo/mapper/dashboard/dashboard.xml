@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ssg.pjt.biz.jdbc.oracle.mapper.DashboardMapper">
+
+    <sql id="includeList001">
+        select MENU_UUID
+             , MENU_CODE
+             , MENU_NM
+             , MENU_DESC
+             , MENU_ICON_IMG_PATH
+             , MENU_URL
+             , MENU_DEPT
+             , UPPER_MENU_UUID
+             , UPPER_MENU_CD
+             , SORT_SEQ
+             , DEL_YN
+             , CRTR_UUID
+             , CRTN_DTTM
+             , MODR_UUID
+             , MODI_DTTM
+             , VIEW_YN
+        from settlepay.menu_mst
+    </sql>
+
+    <!-- 목록 조회 -->
+    <select id="selectMenuMList" resultType="com.ssg.pjt.biz.dto.MenuMasterDTO">
+        <include refid="includeList001"/>
+        ORDER BY MENU_UUID
+        OFFSET ${offset} ROWS FETCH NEXT ${limit} ROWS ONLY
+    </select>
+
+    <!-- 목록 총 카운트 -->
+    <select id="selectMenuMCount" resultType="int">
+        select count(1)
+          from (<include refid="includeList001"/>) a1
+    </select>
+
+    <!-- 엑셀용 조회 -->
+    <select id="selectMenuMListExcel" resultType="java.util.Map">
+        <include refid="includeList001"/>
+        ORDER BY MENU_UUID
+    </select>
+
+</mapper>
