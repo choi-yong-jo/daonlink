@@ -3,16 +3,16 @@ package com.ssg.pjt.api.controller;
 import com.ssg.pjt.api.dto.ReqAmlSettlementHoldAccountDTO;
 import com.ssg.pjt.api.dto.ReqAmlSettlementHoldDTO;
 import com.ssg.pjt.api.service.AmlSettlementHoldService;
+import com.ssg.pjt.api.service.InterfaceLogService;
 import com.ssg.pjt.biz.dto.AmlSettlementHoldDTO;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 @Slf4j
 @Controller
@@ -22,6 +22,8 @@ public class AmlSettlementHoldController {
     @Autowired
     private AmlSettlementHoldService amlSettlementHoldService;
 
+    @Autowired
+    private InterfaceLogService interfaceLogService;
     /**
      *
      * @return
@@ -29,12 +31,19 @@ public class AmlSettlementHoldController {
      */
     @PostMapping("/settlementHold")
     @ResponseBody
-    public List<AmlSettlementHoldDTO> settlementHold(ReqAmlSettlementHoldDTO param) throws Exception {
+    public List<AmlSettlementHoldDTO> settlementHold(HttpServletRequest request, HttpServletResponse response, ReqAmlSettlementHoldDTO param) throws Exception {
+        Date startDt = new Date();
         Map<String, Object> pMap = new HashMap<>();
         pMap.put("fromDt",param.getFromDt());
         pMap.put("toDt",param.getToDt());
         List<AmlSettlementHoldDTO> resultList = amlSettlementHoldService.getAmlSettlementHoldList(pMap);
 
+        interfaceLogService.saveLog(request,response,param.getTransactionId(),startDt,"IN","00","성공","user");
+
+//
+//        for(Map.Entry<String,String> entry : headers.entrySet()){
+//            System.out.println("key: " + entry.getKey() + " value: " + entry.getValue());
+//        }
 
         return resultList;
     }

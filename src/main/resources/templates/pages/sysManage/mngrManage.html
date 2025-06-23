@@ -436,7 +436,20 @@
                         </select>
                     </div>
                 </div>
-
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="adminAuthGrpCombo">관리자 권한 그룹</label>
+                        <select id="adminAuthGrpCombo" name="adminAuthGrpId" required onchange="handleAuthGrpChange()">
+                            <option value="">선택</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="adminAuthCombo">관리자 권한</label>
+                        <select id="adminAuthCombo" name="adminAuthId" required>
+                            <option value="">선택</option>
+                        </select>
+                    </div>
+                </div>
                 <div class="form-row">
                     <div class="form-group">
                         <label for="modalEmailId">이메일ID</label>
@@ -983,6 +996,9 @@
             // 기본값 설정
             $('#modalAdminStatCd').val('');
             $('#modalFaAuthYn').val('N');
+            fetchAdminAuthGrpList().then(() => {
+                document.getElementById('adminAuthCombo').innerHTML = '<option value="">선택</option>';
+            });
 
             $('#adminModal').show();
         } else if (mode === 'edit' && rowData) {
@@ -1177,7 +1193,10 @@
             fullEmailAddr: $('#modalFullEmailAddr').val().trim(), /* 전체이메일주소 */
             adminStatCd: $('#modalAdminStatCd').val(), /* 관리자상태코드 */
             faAuthYn: $('#modalFaAuthYn').val() /* faAuthYn */
+
             ,delYn: "N" /* 삭제여부 */
+            ,adminAuthGrpUuid: $('#adminAuthGrpCombo').val() /* 권한그룹관리고유ID */
+            ,adminAuthUuid: $('#adminAuthId').val() /* 관리자권한고유ID */
 
         };
 
@@ -1261,6 +1280,105 @@
         var mobileRegex = /^01[0-9]-\d{4}-\d{4}$/;
         return mobileRegex.test(mobile);
     }
+    // 권한 그룹 옵션 로드
+    function fetchAdminAuthGrpList(selectedGrpId) {
+        return fetch('/api/bo/sysManage/authorManage/selectAdminAuthGrpMstList')
+            .then(res => res.json())
+            .then(data => {
+                const grpSel = document.getElementById('adminAuthGrpCombo');
+                console.log("권한그룹 data:", data);
+                let AuthGrp = data.data;
+                grpSel.innerHTML = '<option value="">선택</option>';
+                if (AuthGrp.rows) {
+                    AuthGrp.rows.forEach(grp => {
+                        const opt = document.createElement('option');
+                        opt.value = grp.adminAuthGrpUuid;
+                        opt.textContent = grp.authGrpNm || grp.adminAuthGrpNm || grp.name;
+                        if (selectedGrpId && String(grp.adminAuthGrpUuid) === String(selectedGrpId)) {
+                            opt.selected = true;
+                        }
+                        grpSel.appendChild(opt);
+                    });
+                }
+            });
+    }
+
+    // 권한 옵션 로드 (선택된 권한그룹 기준)
+    function fetchAdminAuthList(grpId, selectedAuthId) {
+        const authSel = document.getElementById('adminAuthCombo');
+        authSel.innerHTML = '<option value="">선택</option>';
+        if (!grpId) return Promise.resolve();
+
+
+        return fetch('/api/bo/sysManage/authorManage/selectAdminAuthGrpDtlList?srchAdminAuthGrpUuid=' + encodeURIComponent(grpId),{
+            method: 'GET'
+            })
+            .then(res => res.json())
+            .then(data => {
+                console.log("권한 data:", data);
+                adminAuthData = data.data;
+                if (adminAuthData.rows) {
+
+                    adminAuthData.rows.forEach(auth => {
+                        const opt = document.createElement('option');
+                        opt.value = auth.adminAuthUuid;
+                        opt.textContent = auth.adminAuthNm;
+                        if (selectedAuthId && String(auth.adminAuthId) === String(selectedAuthId)) {
+                            opt.selected = true;
+                        }
+                        authSel.appendChild(opt);
+                    });
+                }
+            });
+    }
+
+    // 권한 그룹 변경 시 권한 콤보 옵션 변경
+    function handleAuthGrpChange() {
+        const grpId = document.getElementById('adminAuthGrpCombo').value;
+        console.log("grpId:", grpId);
+        fetchAdminAuthList(grpId);
+    }
+
+    // 등록용 - 폼 리셋 & 콤보박스 초기화
+    function openAdminAddModal() {
+        document.getElementById('adminForm').reset();
+        document.getElementById('adminModalTitle').textContent = '관리자 등록';
+        fetchAdminAuthGrpList().then(() => {
+            document.getElementById('adminAuthCombo').innerHTML = '<option value="">선택</option>';
+        });
+        document.getElementById('adminModal').style.display = 'block';
+    }
+
+    // 수정용 - 값 세팅 후 콤보박스 세팅
+    function openAdminEditModal(data) {
+        // data: { adminAuthGrpId, adminAuthId, ... }
+        document.getElementById('adminForm').reset();
+        document.getElementById('adminModalTitle').textContent = '관리자 수정';
+        // 예시로 추가필드: document.getElementById('adminName').value = data.adminName || "";
+
+        fetchAdminAuthGrpList(data.adminAuthGrpId).then(() => {
+            fetchAdminAuthList(data.adminAuthGrpId, data.adminAuthId);
+        });
+        document.getElementById('adminModal').style.display = 'block';
+    }
+
+    // 모달 닫기
+    function closeAdminModal() {
+        document.getElementById('adminModal').style.display = 'none';
+    }
+
+    // 저장 예시
+    function doSaveAdmin() {
+        // 저장 로직을 여기에 구현
+        // const formData = new FormData(document.getElementById('adminForm'));
+        closeAdminModal();
+    }
+
+    // // 진입시 권한그룹 미리 불러오고 싶으면 아래 사용
+    // document.addEventListener('DOMContentLoaded', function () {
+    //     fetchAdminAuthGrpList();
+    // });
+
 </script>
 
 </body>

@@ -5,7 +5,7 @@
 <script type="text/javascript">
     $(document).ready(function () {
         $.ajax({
-            url: "/api/bo/menu/list",
+            url: "/api/bo/menu/adminAuthMenulist",
             method: "POST",
             contentType: "application/json",
             success: function (res) {
@@ -17,7 +17,7 @@
                             // 대메뉴 생성
                             const dep1Menu = `
                                 <li class="dep1-li" id="menu-${el.menuCode}">
-                                    <a class="dep1-a" href="${el.menuUrl || '#'}">
+                                    <a class="dep1-a" href="#">
                                         <img src="/static/images/icon_menu_${el.menuCode}.svg" alt="" class="menu-ico">
                                             ${el.menuNm}
                                     </a>
@@ -41,7 +41,7 @@
                                 // 하위 메뉴 추가
                                 const dep2Menu = `
                                     <li class="dep2-li">
-                                        <a class="dep2-a" href="${el.menuUrl}">${el.menuNm}</a>
+                                        <a class="dep2-a" href="#" onclick="fnMenuPageGo('${el.menuUuid}', '${el.menuUrl}');">${el.menuNm}</a>
                                     </li>
                                 `;
                                 $parent.find('.dep2-ul').append(dep2Menu);
@@ -70,7 +70,23 @@
             }
         });
     });
+
+    //******************************************************************
+    //* 메뉴 페이지 이동
+    //******************************************************************
+    function fnMenuPageGo(menuUuid, menuUrl) {
+        let $form	= $("#menuPageForm");
+
+        $form.attr("action", menuUrl);
+        $form.find("#menuUuid").val(menuUuid);
+        $form.submit();
+	}
 </script>
+
+<!-- 메뉴 Form -->
+<form id="menuPageForm" method="post">
+	<input type="hidden" id="menuUuid" name="menuUuid" value="">
+</form>
 
 <div id="sidebar-area">
 	<h1 class="sidebar-logo">

@@ -11,7 +11,7 @@ import java.util.Map;
 public interface PaymentService {
 
     /**
-     * 지급 지시
+     * 지급  지시
      * @param pMap
      * @return
      */

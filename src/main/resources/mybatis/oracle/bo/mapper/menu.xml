@@ -2,30 +2,36 @@
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
 
 <mapper namespace="com.ssg.pjt.biz.jdbc.oracle.mapper.MenuMapper" >
+
+    <!-- 사용자별 권한 메뉴 트리구조 -->
     <select id="selectMenuList" >
         /** menu.xml */
-        SELECT
-        MENU_UUID /* 메뉴고유ID */
-        , MENU_CODE /* 메뉴코드 */
-        , MENU_NM /* 메뉴명 */
-        , MENU_DESC /* 메뉴설명 */
-        , MENU_ICON_IMG_PATH /* 메뉴아이콘이미지경로 */
-        , MENU_URL /* 메뉴URL */
-        , MENU_DEPT /* 메뉴깊이 */
-        , UPPER_MENU_UUID /* 상위메뉴고유ID */
-        , UPPER_MENU_CD /* 상위메뉴코드 */
-        , SORT_SEQ /* 정렬순서 */
-        , VIEW_YN/* 노출여부 */
-        , DEL_YN /* 삭제여부 */
-        , LEVEL AS DEPTH
-        , SYS_CONNECT_BY_PATH(TO_CHAR(SORT_SEQ, 'FM000'), '/') AS SNO
-        FROM
-        MENU_MST  /* 메뉴 마스터 */
-        WHERE DEL_YN='N' AND VIEW_YN='Y'
-        START WITH
-        MENU_DEPT = '1'
-        CONNECT BY
-        PRIOR MENU_CODE = UPPER_MENU_CD
-        ORDER BY SNO
+        SELECT mm.MENU_UUID /* 메뉴고유ID */
+             , mm.MENU_CODE /* 메뉴코드 */
+             , mm.MENU_NM /* 메뉴명 */
+             , mm.MENU_DESC /* 메뉴설명 */
+             , mm.MENU_ICON_IMG_PATH /* 메뉴아이콘이미지경로 */
+             , mm.MENU_URL /* 메뉴URL */
+             , mm.MENU_DEPT /* 메뉴깊이 */
+             , mm.UPPER_MENU_UUID /* 상위메뉴고유ID */
+             , mm.UPPER_MENU_CD /* 상위메뉴코드 */
+             , mm.SORT_SEQ /* 정렬순서 */
+             , mm.VIEW_YN/* 노출여부 */
+             , mm.DEL_YN /* 삭제여부 */
+             , LEVEL AS DEPTH
+             , SYS_CONNECT_BY_PATH(TO_CHAR(mm.SORT_SEQ, 'FM000'), '/') AS SNO
+          FROM ADMIN_MST am
+          JOIN AUTH_MENU_MPP amm
+               ON am.ADMIN_AUTH_UUID = amm.ADMIN_AUTH_UUID
+               AND amm.VIEW_YN = 'Y'
+          JOIN MENU_MST mm
+               ON amm.MENU_UUID = mm.MENU_UUID
+               AND mm.DEL_YN = 'N'
+               AND mm.VIEW_YN = 'Y'
+         WHERE am.ADMIN_UUID = #{srchAdminUuid}
+         START WITH MENU_DEPT = '1'
+         CONNECT BY PRIOR mm.MENU_CODE = mm.UPPER_MENU_CD
+         ORDER BY SNO
     </select>
+
 </mapper>

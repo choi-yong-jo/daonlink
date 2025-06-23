@@ -1,13 +1,9 @@
 package com.ssg.pjt.biz.dto;
 
-import lombok.*;
+import lombok.Data;
+
 import java.time.LocalDateTime;
 
-@Getter
-@Setter
-@Builder
-@AllArgsConstructor
-@RequiredArgsConstructor
 /**
  * Class: MenuMasterDTO
  * 설명:

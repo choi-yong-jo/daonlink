@@ -1,5 +1,6 @@
 package com.ssg.pjt.bo.web.comm.mapper;
 
+import com.ssg.pjt.biz.dto.AuthMenuMppDTO;
 import com.ssg.pjt.biz.dto.CommonCodeDTO;
 import org.springframework.stereotype.Repository;
 
@@ -15,5 +16,12 @@ public interface CommonMapper {
      * @return
      */
     List<CommonCodeDTO> selectCommonCodeList(Map<String, Object> params);
+
+    /**
+     * 화면 권한별 버튼 YN 여부 조회
+     * @param params
+     * @return
+     */
+    AuthMenuMppDTO selectPageAuthBtnYn(Map<String, Object> params);
 
 }

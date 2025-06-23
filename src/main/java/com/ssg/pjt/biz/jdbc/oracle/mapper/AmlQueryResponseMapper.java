@@ -1,6 +1,6 @@
 package com.ssg.pjt.biz.jdbc.oracle.mapper;
 
-import com.ssg.pjt.biz.dto.AmlQueryResponseDTO;
+import com.ssg.pjt.api.dto.ResAmlQueryResponseDTO;
 import org.apache.ibatis.annotations.Mapper;
 import org.springframework.stereotype.Component;
 
@@ -16,20 +16,29 @@ public interface AmlQueryResponseMapper {
      * @param param
      * @return
      */
-    List<AmlQueryResponseDTO> selectWatchListFilteringList(Map<String, Object> param);
+    List<ResAmlQueryResponseDTO> selectWatchListFilteringList(Map<String, Object> param);
 
     /**
      * RA(Risk Assessment) 조회
      * @param param
      * @return
      */
-    List<AmlQueryResponseDTO> selectRiskAssessmentList(Map<String, Object> param);
+    List<ResAmlQueryResponseDTO> selectRiskAssessmentList(Map<String, Object> param);
 
     /**
      * AML 인증 결과 조회
      * @param param
      * @return
      */
-    List<AmlQueryResponseDTO> selectAmlAuthResultList(Map<String, Object> param);
+    List<ResAmlQueryResponseDTO> selectAmlAuthResultList(Map<String, Object> param);
+
+
+    /**
+     * AML KYC 인증 등록요청 ( INC -> AML )
+     * @param param
+     * @return
+     */
+    List<ResAmlQueryResponseDTO> selectAmlKycAuthRegister(Map<String, Object> param);
+
 
 }

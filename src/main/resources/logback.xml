@@ -140,6 +140,8 @@
             <appender-ref ref="QUERY" />
         </logger>
 
+        <logger name="jdbc.resultsettable" level="INFO" appender-ref="console-infolog" />
+
     </springProfile>
 
     <root level="INFO">

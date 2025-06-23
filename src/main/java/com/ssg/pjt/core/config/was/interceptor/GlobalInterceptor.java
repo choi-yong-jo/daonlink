@@ -2,6 +2,7 @@ package com.ssg.pjt.core.config.was.interceptor;
 
 import com.ssg.pjt.biz.dto.AdminMstDTO;
 import com.ssg.pjt.core.utils.CookieUtils;
+import com.ssg.pjt.core.utils.StringUtils;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import lombok.extern.slf4j.Slf4j;
@@ -69,6 +70,8 @@ public class GlobalInterceptor implements HandlerInterceptor{
     @Override
     public void postHandle(HttpServletRequest request, HttpServletResponse response, Object handler, ModelAndView modelAndView) throws Exception {
         if (modelAndView != null) {
+            modelAndView.addObject("menuUuid", StringUtils.nullToBlank(request.getParameter("menuUuid")));
+
             // AdminMstDTO 객체를 쿠키에서 가져옴
             AdminMstDTO adminInfo = CookieUtils.getLoginUserInfo(request);
             modelAndView.addObject("adminInfo", adminInfo);

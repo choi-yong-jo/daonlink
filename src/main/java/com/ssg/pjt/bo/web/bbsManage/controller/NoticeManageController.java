@@ -7,7 +7,7 @@ import org.springframework.web.servlet.ModelAndView;
 
 @Slf4j
 @Controller
-@RequestMapping(value = "/view/sysManage/noticeManage")
+@RequestMapping(value = "/view/bbsManage/noticeManage")
 public class NoticeManageController {
 
 
@@ -18,7 +18,7 @@ public class NoticeManageController {
      */
     @RequestMapping( value = "/page" )
     public ModelAndView viewPage() throws Exception {
-        ModelAndView mav = new ModelAndView("pages/sysManage/noticeManage");
+        ModelAndView mav = new ModelAndView("pages/bbsManage/noticeManage");
 
         return mav;
     }
