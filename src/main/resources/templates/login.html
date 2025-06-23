@@ -4,59 +4,94 @@
       xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
       layout:decorate="~{/layouts/layout_one}"
       layout:fragment="Content">
+<head>
+    <!-- 로그인 CSS -->
+    <link th:href="@{/static/css/login.css}" rel="stylesheet" />
+</head>
 <body>
-<script type="text/javascript">
-    //******************************************************************
-    //* 로그인 버큰 클릭 이벤트
-    //******************************************************************
-    function fnLoginProc() {
-        let $form   = $("#loginForm");
-        let url = "/api/1.0.0/login/loginProc";
-        let params  = {
-            sUserId : $form.find("#sUserId").val(),
-            sUserPw : $form.find("#sUserPw").val()
-        };
-        let callbackFn  = function(result) {
-            window.location.href    = "/view/dashboard";
+    <script type="text/javascript">
+        //******************************************************************
+        //* 로그인 버큰 클릭 이벤트
+        //******************************************************************
+        function fnLoginProc() {
+            let $form   = $("#loginForm");
+            let url = "/api/bo/loginProc";
+            let params  = {
+                sUserId : $form.find("#sUserId").val(),
+                sUserPw : $form.find("#sUserPw").val()
+            };
+            let callbackFn  = function(result) {
+                window.location.href    = "/view/dashboard";
+            }
+
+            do_ajax.ajax(url , params , callbackFn, false);
         }
 
-        do_ajax.ajax(url , params , callbackFn, false);
-    }
-</script>
-<div id="layoutAuthentication">
-    <div id="layoutAuthentication_content">
-        <main>
-            <div class="container">
-                <div class="row justify-content-center">
-                    <div class="col-lg-5">
-                        <div class="card shadow-lg border-0 rounded-lg mt-5">
-                            <div class="card-header"><h3 class="text-center font-weight-light my-4">Login</h3></div>
-                            <div class="card-body">
-                                <form id="loginForm">
-                                    <div class="form-floating mb-3">
-                                        <input class="form-control" id="sUserId" name="sUserId" type="text" placeholder="" />
-                                        <label for="sUserId">ID</label>
-                                    </div>
-                                    <div class="form-floating mb-3">
-                                        <input class="form-control" id="sUserPw" name="sUserPw" type="password" placeholder="Password" />
-                                        <label for="sUserPw">Password</label>
-                                    </div>
-
-                                    <div class="d-flex align-items-center justify-content-between mt-4 mb-0">
-                                        <a class="small" href="password.html">Forgot Password?</a>
-                                        <button type="button" class="btn btn-primary" id="btn_login" onclick="fnLoginProc();">Login</button>
-                                    </div>
-                                </form>
-                            </div>
-                            <div class="card-footer text-center py-3">
-                                <div class="small"><a href="register.html">Need an account? Sign up!</a></div>
-                            </div>
-                        </div>
-                    </div>
+        //******************************************************************
+        //* 공지사항 제목 클릭 이벤트
+        //******************************************************************
+        function fnNoticeClickEvent() {
+            do_swal.alert("준비중입니다.");
+        }
+    </script>
+    
+    <section id="login-container">
+        <div class="login-content">
+            <div class="login-left">
+                <div class="login-notice">
+                    <strong class="login-notice__title">공지사항</strong>
+                    <ul class="login-notice__list">
+                        <li class="login-notice__item" th:each="notice : ${noticeList}">
+                            <a href="javascript:void(0);" onclick="fnNoticeClickEvent();">
+                                <p class="login-notice__subject">
+                                    <b class="cate">[공지사항]</b>
+                                    <strong class="title" th:text="${notice.title}"></strong>
+                                    <span class="new">
+                                    <span class="new" th:if="${T(java.time.Duration).between(notice.instDttm, T(java.time.LocalDateTime).now()).toHours() < 24}">
+                                        <img src="/static/images/icon_new.svg" alt="New">
+                                    </span>
+                                </span>
+                                </p>
+                                <p class="login-notice__info">
+                                    <span class="name" th:text="${notice.instNm}"></span>
+                                    <span class="date" th:text="${T(java.time.format.DateTimeFormatter).ofPattern('yyyy-MM-dd').format(notice.instDttm)}"></span>
+                                </p>
+                            </a>
+                        </li>
+                    </ul>
                 </div>
-            </div>
-        </main>
-    </div>
-</div>
+            </div><!-- 로그인 왼쪽 영역 -->
+            
+            <div class="login-right">
+                <div class="login-right__inner">
+                    <h1 class="login-header">
+                        신세계 정산 시스템
+                        <strong>Backoffice</strong>
+                    </h1>
+                    <form id="loginForm" class="login-form">
+                        <div class="login-form__item mB20">
+                            <label for="sUserId">ID</label>
+                            <input id="sUserId" name="sUserId" type="text" placeholder="아이디를 입력하세요" />
+                        </div>
+                        <div class="login-form__item">
+                            <label for="sUserPw">Password</label>
+                            <input id="sUserPw" class="input-error" name="sUserPw" type="password" placeholder="비밀번호를 입력하세요" />
+                        </div>
+                        <p class="login-error">
+                            로그인 정보를 확인 해주세요 <br>
+                            분실 시 관리자에게 문의 해주세요
+                        </p>
+                        <button type="button" class="login-form__submit mTNo" id="btn_login" onclick="fnLoginProc();">Login</button>
+                        <!--
+                        <div>
+                            <a class="small" href="password.html">Forgot Password?</a>
+                            <a href="register.html">Need an account? Sign up!</a>
+                        </div>
+                        -->
+                    </form>
+                </div>
+            </div><!-- 로그인 오른쪽 영역 -->
+        </div>
+    </section>
 </body>
 </html>

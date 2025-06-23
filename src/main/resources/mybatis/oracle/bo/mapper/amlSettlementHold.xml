@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.ssg.pjt.biz.jdbc.oracle.mapper.AmlSettlementHoldMapper" >
+    <select id="selectAmlSettlementHoldList" parameterType="com.ssg.pjt.api.dto.ReqAmlSettlementHoldDTO">
+        /** com.ssg.pjt.biz.jdbc.oracle.mapper.AmlSettlementHoldMapper.selectAmlSettlementHoldList 정산중지해제 대상 조회*/
+        select
+            case when release_dt is null then 'N' else 'Y' end as reject_yn
+            ,a.*
+        from aml_settlement_hold a
+        where nvl(a.RELEASE_DT,'') between nvl(#{fromDt},'') and nvl(#{toDt},'')
+        or nvl(a.REJECT_DT,'') between nvl(#{fromDt},'') and nvl(#{toDt},'')
+    </select>
+    <select id="selectAmlSettlementHoldAccountList" parameterType="com.ssg.pjt.api.dto.ReqAmlSettlementHoldAccountDTO">
+        /** com.ssg.pjt.biz.jdbc.oracle.mapper.AmlSettlementHoldMapper.selectAmlSettlementHoldAccountList 건별 정산중지해제 대상 조회*/
+        select
+            case when release_dt is null then 'N' else 'Y' end as reject_yn
+            ,a.*
+        from aml_settlement_hold a
+        where bnk_cd = #{bnkCd}
+        and acc_no = #{accNo}
+        <if test='bizNo != null and bizNo != "" ' >
+            and biz_no = #{bizNo}
+        </if>
+    </select>
+</mapper>

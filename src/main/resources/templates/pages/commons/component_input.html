@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ko"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{/layouts/layout_default}"
+      layout:fragment="Content"
+>
+<body>
+    <!--
+        06.18 퍼블
+        INPUT 컴포넌트 정의
+        필요에 따라 복사해 사용해주시면 됩니다.
+    -->
+    <script type="text/javascript">
+        $(document).ready(function () {
+            $('.custom-select__btn').click(function (e) {
+                e.stopPropagation(); // 외부 클릭 이벤트 방해하지 않도록
+                const $select = $(this).closest('.custom-select');
+                
+                // 토글 버튼
+                $(this).toggleClass('on');
+                
+                // 해당 select 내 리스트만 토글
+                $select.find('.custom-select__list').stop().slideToggle(300);
+            });
+            
+            // 다른 영역 클릭 시 닫기
+            $(document).click(function () {
+                $('.custom-select__btn').removeClass('on');
+                $('.custom-select__list').slideUp(300);
+            });
+        });
+    </script>
+    
+    <main class="main-content">
+        <div class="component-container">
+            <div class="component-box mB20">
+                <div class="mB10"><strong>Dropdown</strong></div>
+                <div class="custom-select">
+                    <button class="custom-select__btn">
+                        <span class="custom-select__value">선택</span>
+                    </button>
+                    <ul class="custom-select__list">
+                        <li class="custom-select__option">목록</li>
+                        <li class="custom-select__option selected">목록</li>
+                        <li class="custom-select__option">목록</li>
+                    </ul>
+                </div>
+            </div><!-- component-box end -->
+            
+            <!--
+                06.19 퍼블
+                상단 검색 영역 시안대로 반영
+                search-area 복사해 화면에 맞는 input 요소로 변경해주시면 됩니다.
+            -->
+            <div class="component-box mB20">
+                <div class="mB10"><strong>Input</strong></div>
+                <div style="display: flex; flex-wrap: wrap; align-items: flex-end; gap: 20px;">
+                    <!-- 인풋(상태별) -->
+                    <input type="text" name="" disabled value="Disabled">
+                    <input type="text" name="" value="Default">
+                    <input type="text" name="" placeholder="placeholder">
+                    <input type="text" name="" autofocus value="Focused">
+                    
+                    <!-- 검색바 -->
+                    <div class="custom-search">
+                        <input type="text" name="" placeholder="검색어를 입력하세요" class="custom-search__input">
+                        <button class="custom-search__btn"><img src="/static/images/icon_btn_search.svg" alt="검색"></button>
+                    </div>
+                    
+                    <!-- 날짜(그룹) -->
+                    <div class="custom-date">
+                        <input type="date" name="">
+                        <span class="custom-date__dash">-</span>
+                        <input type="date" name="">
+                    </div>
+                    
+                    <!--
+                        인풋이 라벨과 함께 쓰이는 경우
+                        기본: .label-box
+                        한줄: .label-box--row 추가
+                    -->
+                    <div class="label-box">
+                        <label for="label_input">Label</label>
+                        <input type="text" id="label_input" name="" placeholder="placeholder">
+                    </div>
+                    
+                    <div class="label-box label-box--row">
+                        <label>Label</label>
+                        <div class="custom-select">
+                            <button class="custom-select__btn">
+                                <span class="custom-select__value">선택</span>
+                            </button>
+                            <ul class="custom-select__list">
+                                <li class="custom-select__option">목록</li>
+                                <li class="custom-select__option selected">목록</li>
+                                <li class="custom-select__option">목록</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div><!-- component-box end -->
+            
+            <div class="component-box">
+                <div class="mB10"><strong>상단 검색영역</strong></div>
+                <!-- 검색영역 -->
+                <div class="search-area">
+                    <div class="search-area__content">
+                        <div class="label-box">
+                            <label for="input_search">Label</label>
+                            <input type="text" id="input_search" name="" placeholder="검색어 입력" class="search-area__input">
+                        </div>
+                        
+                        <div class="label-box">
+                            <label for="date_start">Label</label>
+                            <div class="custom-date">
+                                <input type="date" id="date_start" name="">
+                                <span class="custom-date__dash">-</span>
+                                <input type="date" name="">
+                            </div>
+                        </div>
+                        
+                        <div class="label-box">
+                            <label>Label</label>
+                            <div class="custom-select">
+                                <button class="custom-select__btn">
+                                    <span class="custom-select__value">선택</span>
+                                </button>
+                                <ul class="custom-select__list">
+                                    <li class="custom-select__option">목록</li>
+                                    <li class="custom-select__option selected">목록</li>
+                                    <li class="custom-select__option">목록</li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div class="label-box">
+                            <label>Label</label>
+                            <div class="custom-select">
+                                <button class="custom-select__btn">
+                                    <span class="custom-select__value">선택</span>
+                                </button>
+                                <ul class="custom-select__list">
+                                    <li class="custom-select__option">목록</li>
+                                    <li class="custom-select__option selected">목록</li>
+                                    <li class="custom-select__option">목록</li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div class="label-box">
+                            <label>Label</label>
+                            <div class="custom-select">
+                                <button class="custom-select__btn">
+                                    <span class="custom-select__value">선택</span>
+                                </button>
+                                <ul class="custom-select__list">
+                                    <li class="custom-select__option">목록</li>
+                                    <li class="custom-select__option selected">목록</li>
+                                    <li class="custom-select__option">목록</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mLAuto">
+                        <button class="btn btn--line">검색</button>
+                    </div>
+                </div><!-- search-area end -->
+            </div><!-- component-box end -->
+        </div>
+    </main>
+</body>
+</html>

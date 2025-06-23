@@ -1,0 +1,36 @@
+/* Noto Sans CJK KR */
+@font-face {
+    font-family: 'NotoSansCJKkr';
+    src: url('./NotoSansCJKkr-Thin.woff') format('woff');
+    font-weight: 100;
+}
+
+@font-face {
+    font-family: 'NotoSansCJKkr';
+    src: url('./NotoSansCJKkr-Light.woff') format('woff');
+    font-weight: 300;
+}
+
+@font-face {
+    font-family: 'NotoSansCJKkr';
+    src: url('./NotoSansCJKkr-Regular.woff') format('woff');
+    font-weight: 400;
+}
+
+@font-face {
+    font-family: 'NotoSansCJKkr';
+    src: url('./NotoSansCJKkr-Medium.woff') format('woff');
+    font-weight: 500;
+}
+
+@font-face {
+    font-family: 'NotoSansCJKkr';
+    src: url('./NotoSansCJKkr-Bold.woff') format('woff');
+    font-weight: 700;
+}
+
+@font-face {
+    font-family: 'NotoSansCJKkr';
+    src: url('./NotoSansCJKkr-Black.woff') format('woff');
+    font-weight: 900;
+}

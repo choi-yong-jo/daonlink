@@ -10,11 +10,9 @@ import java.util.Map;
 public interface MenuService {
 
     /**
-     * 메뉴조회
-     *
+     * LNB 메뉴 조회
      * @param pMap
      * @return
      */
-    public List<MenuMasterDTO> getMenuList(Map<String, Object> pMap);
-
+    List<MenuMasterDTO> getMenuList(Map<String, Object> pMap);
 }

@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.ssg.pjt.biz.jdbc.oracle.mapper.CommonCodeMapper">
+
+    <!-- 공통 코드 조회 -->
+    <sql id="selectCommonCode">
+        SELECT
+            comm_cd_dtl_uuid
+            , comm_cd_grp_uuid
+            , comm_cd
+            , comm_cd_nm
+            , comm_cd_desc
+            , ref01
+            , ref02
+            , ref03
+            , ref04
+            , ref05
+            , ref06
+            , ref07
+            , ref08
+            , ref09
+            , ref10
+            , sort_seq
+            , del_yn
+            , crtr_uuid
+            , FN_GET_ADMIN_NAME(crtr_uuid) AS crtr_nm
+            , crtn_dttm
+            , modr_uuid
+            , modi_dttm
+        FROM
+            settlepay.comm_cd_dtl
+        WHERE
+            del_yn = 'N'
+    </sql>
+
+    <!-- 공통 코드 목록 조회 by 그룹 코드 UUID -->
+    <select id="selectCommonCodesByCommCdGrpUuid" parameterType="String" resultType="com.ssg.pjt.biz.dto.CommonCodeDTO">
+        <include refid="selectCommonCode"/>
+        AND comm_cd_grp_uuid = #{commCdGrpUuid}
+        ORDER BY comm_cd_nm
+    </select>
+
+
+    <!-- 공통 코드 아이디와 이름 중복 건수 조회 -->
+    <select id="countByCommCdIdOrCommCdNm" resultType="int">
+        SELECT
+            COUNT(*)
+        FROM
+            settlepay.comm_cd_dtl
+        WHERE (
+            UPPER(comm_cd) = UPPER(#{commCd})
+            OR UPPER(comm_cd_nm) = UPPER(#{commCdNm})
+        )
+        <if test="commCdGrpUuid != null and commCdGrpUuid != ''">
+            AND comm_cd_grp_uuid = #{commCdGrpUuid}
+        </if>
+        <if test="commCdDtlUuid != null and commCdDtlUuid != ''">
+            AND comm_cd_dtl_uuid != #{commCdDtlUuid}
+        </if>
+    </select>
+
+    <!-- 공통 코드 추가 -->
+    <insert id="insertCommonCode">
+        INSERT INTO settlepay.comm_cd_dtl (
+            comm_cd_dtl_uuid
+            , comm_cd_grp_uuid
+            , comm_cd
+            , comm_cd_nm
+            , ref01
+            , ref02
+            , del_yn
+            , crtr_uuid
+            , crtn_dttm
+            , modr_uuid
+            , modi_dttm
+        )
+        VALUES (
+            FN_GET_UNIQUE_UUID()
+            , #{commCdGrpUuid}
+            , #{commCd}
+            , #{commCdNm}
+            , #{ref01}
+            , #{ref02}
+            , 'N'
+            , #{crtrUuid}
+            , SYSDATE
+            , #{modrUuid}
+            , SYSDATE
+        )
+    </insert>
+
+    <!-- 공통 코드 수정 -->
+    <update id="updateCommonCode">
+        UPDATE settlepay.comm_cd_dtl
+        SET
+            comm_cd = #{commCd}
+            , comm_cd_nm = #{commCdNm}
+            , ref01 = #{ref01}
+            , ref02 = #{ref02}
+            , modr_uuid = #{modrUuid}
+            , modi_dttm = SYSDATE
+        WHERE comm_cd_dtl_uuid = #{commCdDtlUuid}
+    </update>
+
+    <!-- 공통 코드 일괄 삭제 by UUIDs : 삭제 플래그만 update -->
+    <update id="updateCommonCodesDelYnByUuids">
+        UPDATE settlepay.comm_cd_dtl
+        SET
+            del_yn = 'Y'
+            , modr_uuid = #{modrUuid}
+            , modi_dttm = SYSDATE
+        WHERE comm_cd_dtl_uuid IN
+        <foreach collection="commCdDtlUuids" item="commCdDtlUuid" open="(" separator="," close=")">
+            #{commCdDtlUuid}
+        </foreach>
+    </update>
+
+    <!-- 공통 코드 일괄 삭제 by 그룹 코드 UUIDs : 삭제 플래그만 update -->
+    <update id="updateCommonCodesDelYnByCommCdGrpUuids">
+        UPDATE settlepay.comm_cd_dtl
+        SET
+            del_yn = 'Y'
+            , modr_uuid = #{modrUuid}
+            , modi_dttm = SYSDATE
+        WHERE comm_cd_grp_uuid IN
+        <foreach collection="commCdGrpUuids" item="commCdGrpUuid" open="(" separator="," close=")">
+            #{commCdGrpUuid}
+        </foreach>
+    </update>
+
+</mapper>

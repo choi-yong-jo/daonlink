@@ -1,0 +1,39 @@
+'VERSION 1.4
+'History :
+' 2025-06-10 : 전체 플로우 재 정의
+
+@startuml
+'https://plantuml.com/sequence-diagram
+
+autonumber 1.0.0
+
+participant "이커머스플랫폼" as COMMERCE
+participant "BackOffice" as BO
+database "Database" as DB
+participant "AML" as AML
+
+title AML WLF 요청 Flow
+
+COMMERCE -> BO : AML KYC 인증 등록 팝업 호출
+BO -> BO :  AML KYC 인증 정보 입력
+
+opt 제출 버튼 클릭
+BO -> AML : [API] ALM WLF 요청
+BO <-- AML : [API] ALM WLF 응답
+
+alt 정상
+
+BO -> AML : [API] AML RA 요청
+BO <-- AML : [API] AML RA 응답
+
+end
+
+BO -> DB : AML KYC 인증 결과 업데이트
+note over DB
+- AML가맹정정보
+- AML인증정보
+end note
+BO <-- DB : AML KYC 인증 결과 업데이트 결과
+end
+
+@enduml

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ssg.pjt.bo.web.comm.mapper.CommonMapper">
+
+    <!-- 공통 코드 목록 조회 -->
+    <select id="selectCommonCodeList" resultType="com.ssg.pjt.biz.dto.CommonCodeDTO">
+        select ccd.COMM_CD_DTL_UUID
+             , ccd.comm_cd
+             , ccd.comm_cd_nm
+             , ccd.SORT_SEQ
+        from COMM_CD_MST ccm
+                 LEFT JOIN COMM_CD_DTL ccd
+                           ON ccm.COMM_CD_GRP_UUID = ccd.COMM_CD_GRP_UUID
+                               AND ccd.DEL_YN = 'N'
+        where CCM.DEL_YN = 'N'
+          and ccm.COMM_CD_GRP_ID = #{srchCommCdGrpId}
+        order by SORT_SEQ
+    </select>
+
+</mapper>

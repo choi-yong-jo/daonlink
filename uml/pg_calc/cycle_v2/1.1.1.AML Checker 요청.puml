@@ -1,0 +1,97 @@
+'VERSION 1.4
+'History :
+' 2025-06-10 : 전체 플로우 재 정의
+
+@startuml
+'https://plantuml.com/sequence-diagram
+
+autonumber 1.0.0
+
+
+actor SELLER as SELLER
+participant "이커머스플랫폼" as COMMERCE
+participant "API" as API
+participant "BackOffice" as BO
+database "Database" as DB
+
+title 판매자 ESM+ NewCo2 인증 정보 등록 Process
+
+SELLER -> COMMERCE : 판매자 ESM+ 접속
+COMMERCE -> API : [API] AML Checker API (KYC 대상 조회) 요청
+'BO -> DB : 판매처 정보 조회
+'note over DB
+'판매처 정보
+'end note
+'BO <-- DB : 판매처 정보 조회 결과
+
+note over COMMERCE, API
+* 기준 Key
+- 개인 : 사업자번호 (X) + 계좌번호(O) + 은행사(O)
+> G마켓 / 옥션 별도의 이커머스로 개인 판매자 정보가 다건 올라올 수 있음
+> CI인증은 별도로 진행
+- 개인사업자 : 사업자번호 (O) + 계좌번호(O) + 은행사(O)
+- 법인사업자 : 사업자번호 (O) + 계좌번호(X) + 은행사(X)
+end note
+
+COMMERCE <-- API : [API] AML Checker API (KYC 대상 조회) 요청 응답
+note over COMMERCE, API
+- ESM+ 로그인시 로그인한 판매자의 개인사업자, 법인사업자 그룹 관리 한다.
+- 복수개 계정의 경우 개인+개인사업자 / 개인+법인사업자
+- 이커머스 플랫폼에서 복수개의 창을 띄우든, 각각 띄워서 등록 진행 한다.
+- 팝업 URL은 개인/개인사업자/법인사업자 별도로 화면 호출 한다.
+end note
+
+
+COMMERCE -> COMMERCE : [API] AML Checker API 응답 결과가 다건일 경우 목록으로 결과 노출
+note over COMMERCE, API
+- 인증 대상 선택하여 등록 팝업 호출 한다.
+end note
+
+alt KYC 인증 대상 선택
+COMMERCE -> BO : KYC 인증 정보 등록 팝업 호출
+BO -> BO : KYC 인증 정보 등록 팝업 제공 및 등록 처리 진행
+BO -> BO : KYC 인증 정보 등록 완료
+
+else KYC 인증 상태 확인
+COMMERCE -> BO : 인증 상태 팝업 호출
+BO -> BO : 인증 상태 팝업 제공 및 정보 노출
+BO -> BO : 인증 상태 노출
+end
+
+'COMMERCE -> BO : 등록 팝업 호출
+'alt 기존 저장된 판매처
+'BO -> DB : 저장된 판매처 정보 조회
+'note over DB
+'판매처 정보
+'end note
+'BO <-- DB : 저장된 판매처 정보 조회 결과
+'end
+
+'alt 개인
+'BO -> EXTERNAL : CI인증 요청
+'BO <-- EXTERNAL : CI인증 요청 응답
+
+'else 개인/법인사업자
+'BO -> EXTERNAL : 사업자번호 인증 요청
+'BO <-- EXTERNAL : 사업자번호 인증 요청 응답
+'end
+
+'BO -> DB : 판매처 정보 등록
+'note over DB
+'판매처 정보
+'end note
+'BO <-- DB : 판매처 정보 등록 결과
+
+'BO -> BO : 등록 완료 화면
+
+'else 인증 상태 조회
+'COMMERCE -> BO : 인증 상태 조회 팝업 호출
+'BO -> DB : 인증 상태 조회
+'note over DB
+'판매처 정보
+'end note
+'BO <-- DB : 인증 상태 조회 결과
+'BO -> BO : KYC 인증 상태 노출
+'end
+
+@enduml

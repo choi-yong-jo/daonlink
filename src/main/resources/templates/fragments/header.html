@@ -1,35 +1,54 @@
 <!DOCTYPE html>
 <html
-        lang="ko"
-        xmlns:th="http://www.thymeleaf.org"
-        th:fragment="HeaderFragment"
+    lang="ko"
+    xmlns:th="http://www.thymeleaf.org"
+    th:fragment="HeaderFragment"
 >
+<body>
+    <!-- Header 영역 -->
+    <script type="text/javascript">
+        //******************************************************************
+        //* window.onload
+        //******************************************************************
+        $(document).ready(function() {
+            $('.my-menu__btn').click(function () {
+                $(this).toggleClass('on');
+                $('.my-menu__list').stop().fadeToggle(300);
+            });
+        });
 
-<!--Header 영역 입니다.-->
-<nav class="sb-topnav navbar navbar-expand navbar-dark bg-dark">
-        <!-- Navbar Brand-->
-        <a class="navbar-brand ps-3" href="index.html">System System</a>
-        <!-- Sidebar Toggle-->
-        <button class="btn btn-link btn-sm order-1 order-lg-0 me-4 me-lg-0" id="sidebarToggle" href="#!"><i class="fas fa-bars"></i></button>
-        <!-- Navbar Search-->
-        <form class="d-none d-md-inline-block form-inline ms-auto me-0 me-md-3 my-2 my-md-0">
-        <div class="input-group">
-                <!--<input class="form-control" type="text" placeholder="Search for..." aria-label="Search for..." aria-describedby="btnNavbarSearch" />
-                <button class="btn btn-primary" id="btnNavbarSearch" type="button"><i class="fas fa-search"></i></button>-->
-        </div>
-        </form>
-        <!-- Navbar-->
-        <ul class="navbar-nav ms-auto ms-md-0 me-3 me-lg-4">
-                <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle" id="navbarDropdown" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="fas fa-user fa-fw"></i></a>
-                        <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown">
-                        <li><a class="dropdown-item" href="#!">Settings</a></li>
-                        <li><a class="dropdown-item" href="#!">Activity Log</a></li>
-                        <li><hr class="dropdown-divider" /></li>
-                        <li><a class="dropdown-item" href="#!">Logout</a></li>
-                        </ul>
+        //******************************************************************
+        //* 로그아웃
+        //******************************************************************
+        function fnLogout() {
+            let url = "/api/bo/logOut";
+            let callbackFn = function(result) {
+                if(result.httpStatus === 200) {
+                    do_swal.alert("로그아웃 되었습니다.", function() {
+                        location.href = "/";
+                    });
+                }
+            };
+
+            do_ajax.ajax(url, null, callbackFn, false);
+        }
+    </script>
+    
+    <header id="hd">
+        <div class="my-menu">
+            <div class="my-menu__head">
+                <span class="my-menu__img"><img src="/static/images/icon_profile.svg" alt=""></span>
+                <button class="my-menu__btn" th:text="${adminInfo.adminNm}"></button>
+            </div>
+            <ul class="my-menu__list">
+                <li class="my-menu__item">
+                    <a href="#" class="on" onclick="fnLogout();">로그아웃</a>
                 </li>
-        </ul>
-</nav>
-
+                <li class="my-menu__item">
+                    <a href="#">로그인 이력</a>
+                </li>
+            </ul>
+        </div>
+    </header>
+</body>
 </html>

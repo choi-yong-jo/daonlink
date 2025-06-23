@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.ssg.pjt.biz.jdbc.oracle.mapper.PaymentMapper" >
+    <select id="selectPaymentOrderList" parameterType="com.ssg.pjt.api.dto.ReqPaymentOrderDTO">
+        /** com.ssg.pjt.biz.jdbc.oracle.mapper.PaymentMapper.selectPaymentOrderList 지급 지시 */
+        SELECT
+               CASE WHEN RELEASE_DT IS NULL THEN 'N'
+                    ELSE 'Y'
+                END AS reject_yn
+             , A.*
+         FROM  AML_SETTLEMENT_HOLD A
+        WHERE 1=1
+    </select>
+
+    <select id="selectPaymentResultList" parameterType="com.ssg.pjt.api.dto.ReqPaymentResultDTO">
+        /** com.ssg.pjt.biz.jdbc.oracle.mapper.PaymentMapper.selectPaymentResultList 지급 지시 결과 */
+        SELECT
+        CASE WHEN RELEASE_DT IS NULL THEN 'N'
+        ELSE 'Y'
+        END AS reject_yn
+        , A.*
+        FROM  AML_SETTLEMENT_HOLD A
+        WHERE 1=1
+    </select>
+
+</mapper>

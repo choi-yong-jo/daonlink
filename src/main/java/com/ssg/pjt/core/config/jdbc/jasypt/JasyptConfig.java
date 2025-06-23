@@ -110,9 +110,9 @@ public class JasyptConfig {
 
     public static void main(String[] args) {
         jasyptEncrypt("net.sf.log4jdbc.sql.jdbcapi.DriverSpy");
-        jasyptEncrypt("jdbc:log4jdbc:postgresql://13.209.46.105:5432/daonplan");
-        jasyptEncrypt("daonplan");
-        jasyptEncrypt("Daonplan!#@$");
+        jasyptEncrypt("jdbc:log4jdbc:oracle:thin:@10.253.17.139:1521:PGDEV");
+        jasyptEncrypt("settlepay");
+        jasyptEncrypt("tlstprP1!");
     }
 
 

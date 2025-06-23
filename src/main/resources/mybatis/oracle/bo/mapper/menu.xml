@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.ssg.pjt.biz.jdbc.oracle.mapper.MenuMapper" >
+    <select id="selectMenuList" >
+        /** menu.xml */
+        SELECT
+        MENU_UUID /* 메뉴고유ID */
+        , MENU_CODE /* 메뉴코드 */
+        , MENU_NM /* 메뉴명 */
+        , MENU_DESC /* 메뉴설명 */
+        , MENU_ICON_IMG_PATH /* 메뉴아이콘이미지경로 */
+        , MENU_URL /* 메뉴URL */
+        , MENU_DEPT /* 메뉴깊이 */
+        , UPPER_MENU_UUID /* 상위메뉴고유ID */
+        , UPPER_MENU_CD /* 상위메뉴코드 */
+        , SORT_SEQ /* 정렬순서 */
+        , VIEW_YN/* 노출여부 */
+        , DEL_YN /* 삭제여부 */
+        , LEVEL AS DEPTH
+        , SYS_CONNECT_BY_PATH(TO_CHAR(SORT_SEQ, 'FM000'), '/') AS SNO
+        FROM
+        MENU_MST  /* 메뉴 마스터 */
+        WHERE DEL_YN='N' AND VIEW_YN='Y'
+        START WITH
+        MENU_DEPT = '1'
+        CONNECT BY
+        PRIOR MENU_CODE = UPPER_MENU_CD
+        ORDER BY SNO
+    </select>
+</mapper>
