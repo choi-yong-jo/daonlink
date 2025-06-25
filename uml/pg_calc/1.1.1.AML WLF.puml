@@ -30,7 +30,7 @@ end
 
 BO -> DB : AML KYC 인증 결과 업데이트
 note over DB
-- AML가맹정정보
+- AML가맹점정보
 - AML인증정보
 end note
 BO <-- DB : AML KYC 인증 결과 업데이트 결과

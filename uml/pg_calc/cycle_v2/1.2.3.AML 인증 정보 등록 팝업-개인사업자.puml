@@ -18,62 +18,81 @@ title AML 인증 정보 등록 팝업 - 개인사업자
 BO -> BO : AML KYC 인증 등록 정보 화면 노출
 
 alt 기 등록된 정보 없을 경우
+
+alt 국내사업장
 BO -> EXTERNAL : 사업자 인증 요청
 BO <-- EXTERNAL : 사업자 인증 요청 응답
+else 국외사업장
+BO -> BO : 정보 입력
+note over BO,DB #red
+국외사업장인 경우 입력 정보 확인 필요
+end note
+
+end '국내사업장
+
 BO -> BO : 다음 or 저장 버튼 클릭
 BO -> DB : 사업자 인증 처리 정보 저장
 note over DB
-- AML가맹정정보
+- AML가맹점정보
 end note
 BO <-- DB : 사업자 인증 처리 정보 저장 결과
 end '기 등록된 정보 없을 경우
 
 BO -> BO : CDD 정보 입력 화면 노출
 BO -> BO : CDD 정보 입력
-BO -> BO : 다음 or 저장 버튼 클릭
-BO -> DB : CDD 정보 저장
-note over DB
-- AML가맹정정보
-end note
-BO <-- DB : CDD 정보 저장 결과
-BO -> BO : EDD 정보 입력 화면 노출
-BO -> BO : EDD 정보 입력
-BO -> BO : 다음 or 저장 버튼 클릭
-BO -> DB : EDD 정보 저장
-note over DB
-- AML가맹정정보
-end note
-BO <-- DB : EDD 정보 저장 결과
-BO -> BO : 계좌 정보 입력 화면 노출
 BO -> BO : 계좌 정보 입력
 BO -> EXTERNAL : 계좌 인증 요청
 BO <-- EXTERNAL : 계좌 인증 요청 응답
-BO -> BO : 다음 or 저장 버튼 클릭
-BO -> DB : 계좌 정보 저장
-note over DB
-- AML가맹정정보
-- AML계좌정보
-end note
-BO <-- DB : 계좌 정보 저장 결과
-BO -> BO : 첨부 자료 등록 입력 화면 노출
-BO -> BO : 저장 or 제출 버튼 클릭
-BO -> DB : 첨부 자료 저장
-note over DB
-- AML가맹정정보
-end note
-BO <-- DB : 첨부 자료 저장 결과
 
+opt 임시저장 버튼 클릭
+BO -> DB : CDD 정보 저장
+note over DB
+- AML가맹점정보
+end note
+BO <-- DB : CDD 정보 저장 결과
+
+end '임시저장 버튼 클릭
 opt 제출 버튼 클릭
+BO -> DB : CDD 정보 저장
+note over DB
+- AML가맹점정보
+end note
+BO <-- DB : CDD 정보 저장 결과
 
 BO -> AML : ALM KYC 인증 정보 전송
+note over BO, DB #red
+AML KYC 인증결과 바로 오는지 학인 필요
+end note
 BO <-- AML : ALM KYC 인증 정보 전송 응답
 BO -> DB : AML KYC 인증 결과 업데이트
 note over DB
-- AML가맹정정보
-- AML인증정보
+* AML가맹점정보
+> CDD 인증 완료 된 경우
+- 심사 승인 처리
+> EDD 정보 필요 한 경우
+- 화면에서 EDD 정보 추가 입력 항목 노출
+- 심사 미승인 처리
+※ BO 심사 화면에서 승인 후  KYC 인증 진행
+* AML인증정보
 end note
-BO <-- DB : AML KYC 인증 결과 업데이트 결과
-end
+BO <-- DB : AML WLF 인증 결과 업데이트 결과
+end '제출 버튼 클릭
 
+opt EDD 추가 입력 필요
+BO -> BO : EDD 정보 입력 화면 노출
+BO -> BO : EDD 정보 입력
+note over BO, DB
+- EDD 항목 :
+- 첨부 파일 :
+end note
+BO -> DB : EDD 정보 저장
+note over DB
+- AML가맹점정보
+end note
+BO <-- DB : EDD 정보 저장 결과
+
+end 'EDD 추가 입력 필요
+
+BO -> BO : 등록 완료 화면 이동
 
 @enduml
