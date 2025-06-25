@@ -1,0 +1,56 @@
+'VERSION 1.4
+'History :
+'2025-06-10 : 전체 플로우 재 정의
+
+@startuml
+'https://plantuml.com/sequence-diagram
+
+autonumber 1.0.0
+
+participant "ADMIN" as ADMIN
+participant "BackOffice" as BO
+database "Database" as DB
+
+title AML 현황
+ADMIN -> BO : AML 현황 화면 이동
+
+BO -> DB : AML가맹점/개인 정보 조회
+note over DB
+* AML가맹점정보
+* AML개인정보
+* AML인증정보
+end note
+BO <-- DB : AML가맹점/개인 정보 조회 결과
+BO -> BO : AML 현황 목록 출력
+note over BO,DB
+* 개인
+- 심사 승인 안된 건 심사 처리 진행
+* 개인/법인사업자
+- 심사 처리 진행
+end note
+
+opt 심사 - 승인 버튼 클릭
+BO -> AML : ALM KYC 인증 정보 전송
+note over BO, DB #red
+AML KYC 인증결과 바로 오는지 학인 필요
+end note
+BO <-- AML : ALM KYC 인증 정보 전송 응답
+BO -> DB : AML KYC 인증 결과 업데이트
+note over DB
+* AML가맹점정보
+* AML개인정보
+* AML인증정보
+end note
+BO <-- DB : AML KYC 인증 결과 업데이트 결과
+
+else 심사 - 거절 버튼 클릭
+BO -> BO : 거절 사유 입력
+BO -> DB : AML 심사 거절 상태 변경
+note over DB
+* AML가맹점정보
+* AML개인정보
+end note
+BO <-- DB : AML 심사 거절 상태 변경 결과
+end
+
+@enduml
