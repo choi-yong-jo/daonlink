@@ -49,6 +49,15 @@ end note
 API <-- DB : 요청 데이터 등록 정보 조회 결과
 end
 
+alt 등록 정보 없을 경우
+API -> DB : 요청 정보 등록
+note over DB
+- AML가맹점정보
+- AML개인정보
+end note
+API <-- DB : 요청 정보 등록 결과
+end
+
 note over API,DB
 * CDD 대상여부 :
 - Y : 대상, N : 미대상, I : 심사중, KR : KYC 거래 거절

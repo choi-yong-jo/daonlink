@@ -1,0 +1,25 @@
+'VERSION 1.4
+'History :
+'2025-06-10 : 전체 플로우 재 정의
+
+@startuml
+'https://plantuml.com/sequence-diagram
+
+autonumber 1.0.0
+
+
+participant "이커머스플랫폼" as COMMERCE
+participant "API" as API
+database "Database" as DB
+
+title 지급 지시 결과 확인 API
+
+COMMERCE -> API : 지급 결과 확인 요청
+API -> DB : 지급 지시 결과 조회
+note over DB
+확정 지급 지시 요청 정보
+end note
+API <-- DB : 지급 지시 결과 조회 결과
+COMMERCE <-- API : 지급 결과 확인 요청 응답
+
+@enduml
