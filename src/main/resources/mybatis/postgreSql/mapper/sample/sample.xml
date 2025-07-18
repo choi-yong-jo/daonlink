@@ -1,101 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<mapper namespace="com.ssg.pjt.bo.sample.mapper.SampleMapper">
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
 
-    <insert id="insertSample" parameterType="com.ssg.pjt.bo.sample.dto.ReqSampleDTO">
-        INSERT INTO iot.board_m(
-            board_seq,
-            category,
-            view_typ_cd,
-            urg_yn,
-            stt_dt,
-            stt_tm,
-            stp_dt,
-            stp_tm,
-            title,
-            cntnt,
-            view_yn,
-            use_yn,
-            inst_id,
-            inst_dttm,
-            updt_id,
-            updt_dttm
-        ) VALUES (
-             nextval('board_seq'),
-             #{category},
-             #{viewTypCd},
-             #{urgYn},
-             #{sttDt},
-             #{sttTm},
-             #{stpDt},
-             #{stpTm},
-             #{title},
-             #{cntnt},
-             #{viewYn},
-             #{useYn},
-             #{instId},
-             CURRENT_TIMESTAMP,
-             #{updtId},
-             CURRENT_TIMESTAMP
-        )
-    </insert>
+<mapper namespace="com.ssg.pjt.biz.sample.mapper.BizSampleMapper" >
 
-    <select id="selectSample" parameterType="com.ssg.pjt.bo.sample.dto.ReqSampleDTO" resultType="com.ssg.pjt.bo.sample.dto.ResSampleDTO">
-        SELECT board_seq,
-               category,
-               view_typ_cd,
-               urg_yn,
-               stt_dt,
-               stt_tm,
-               stp_dt,
-               stp_tm,
-               title,
-               cntnt,
-               view_yn,
-               use_yn,
-               inst_id,
-               inst_dttm,
-               updt_id,
-               updt_dttm
-        FROM iot.board_m
-        WHERE board_seq = #{boardSeq}
+    <select id="selectSampleInfo" resultType="string">
+    /** test.xml com.ssg.pjt.biz.sample.mapper.BizSampleMapper.selectSampleInfo */
+
+	SELECT 'a'    
+
     </select>
-
-    <select id="selectSampleList" parameterType="com.ssg.pjt.bo.sample.dto.ReqSampleDTO" resultType="com.ssg.pjt.bo.sample.dto.ResSampleDTO">
-        SELECT board_seq,
-               category,
-               view_typ_cd,
-               urg_yn,
-               stt_dt,
-               stt_tm,
-               stp_dt,
-               stp_tm,
-               title,
-               cntnt,
-               view_yn,
-               use_yn,
-               inst_id,
-               inst_dttm,
-               updt_id,
-               updt_dttm
-        FROM iot.board_m
-        WHERE 1=1
-    </select>
-
-    <update id="updateSample" parameterType="com.ssg.pjt.bo.sample.dto.ReqSampleDTO">
-        UPDATE
-            iot.board_m
-        SET title = #{title}
-            ,updt_id = #{updtId}
-            ,updt_dttm = CURRENT_TIMESTAMP
-        WHERE board_seq = #{boardSeq}
-    </update>
-
-    <delete id="deleteSample" parameterType="com.ssg.pjt.bo.sample.dto.ReqSampleDTO">
-        DELETE
-        FROM iot.board_m
-        WHERE board_seq = #{boardSeq}
-    </delete>
 
 
 </mapper>
