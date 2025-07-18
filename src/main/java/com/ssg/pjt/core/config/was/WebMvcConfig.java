@@ -35,7 +35,7 @@ public class WebMvcConfig implements WebMvcConfigurer {
      * ViewResolvers 설정
      * 2024.10.17 | kys | 최초작성
      */
-    @Order(value = 1)
+    @Order(value = 2)
     @Override
     public void configureViewResolvers(ViewResolverRegistry registry) {
         registry.jsp("/WEB-INF/view/", ".jsp");

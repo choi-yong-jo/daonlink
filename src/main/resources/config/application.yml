@@ -44,7 +44,7 @@ mybatis:
     # 예: User가 Posts를 가지고 있을 때, Posts는 실제로 접근할 때 로딩됨
 
   # TypeAlias를 스캔할 패키지 위치
-  type-aliases-package: com.ssg.domain
+  # type-aliases-package: com.ssg.domain
   # 예: com.ssg.domain.User 클래스를 매퍼 XML에서 그냥 'User'로 짧게 사용 가능
 
 # jsapt 암/복호화 설정

@@ -32,10 +32,8 @@ import java.util.Map;
 @RestController(value = "BackOffice")
 public class LoginController{
     
-    @Autowired
     private final LoginService loginService;
 
-    @Autowired
     private final NoticeManageService noticeManageService;
 
     /**

@@ -46,10 +46,10 @@ public class ThymeLeafConfig {
     }
 
     @Bean
-    @Order(value = 0)
+    @Order(value = 1)
     public ThymeleafViewResolver thymeleafViewResolver() {
         ThymeleafViewResolver viewResolver = new ThymeleafViewResolver();
-        viewResolver.setTemplateEngine(templateEngine());
+        viewResolver.setTemplateEngine( templateEngine() );
         viewResolver.setCharacterEncoding("UTF-8"); // 한글 깨짐 방지
         return viewResolver;
     }

@@ -12,13 +12,14 @@ import org.springframework.http.server.ServerHttpRequest;
 import org.springframework.http.server.ServerHttpResponse;
 import org.springframework.http.server.ServletServerHttpResponse;
 import org.springframework.web.bind.annotation.ControllerAdvice;
+import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.context.request.RequestContextHolder;
 import org.springframework.web.context.request.ServletRequestAttributes;
 import org.springframework.web.servlet.mvc.method.annotation.ResponseBodyAdvice;
 
 
 @Slf4j
-@ControllerAdvice
+@RestControllerAdvice
 public class ResponseHandler implements ResponseBodyAdvice<Object> {
 
     @Override
@@ -32,7 +33,6 @@ public class ResponseHandler implements ResponseBodyAdvice<Object> {
 
     }
 
-    @SuppressWarnings("static-access")
     @Override
     public Object beforeBodyWrite(Object body, MethodParameter returnType, MediaType selectedContentType,
             Class<? extends HttpMessageConverter<?>> selectedConverterType, ServerHttpRequest request,
@@ -66,10 +66,9 @@ public class ResponseHandler implements ResponseBodyAdvice<Object> {
         if ( resolve.is2xxSuccessful() ) {
 
             /** application/json */
-            if( selectedContentType.equals( MediaType.APPLICATION_JSON ) )
-            {
-                log.info( sOperation + " " + MediaType.APPLICATION_JSON + " body ["+body+"]" );
-                return ApiResponse.response( HttpStatus.OK , ResultCode.OK, ResultCode.OK_MSG, body);
+            if( selectedContentType.equals( MediaType.APPLICATION_JSON ) ) {
+                log.info(sOperation + " " + MediaType.APPLICATION_JSON + " body [" + body + "]");
+                return ApiResponse.response(HttpStatus.OK, ResultCode.OK, ResultCode.OK_MSG, body);
             }
         }
 
