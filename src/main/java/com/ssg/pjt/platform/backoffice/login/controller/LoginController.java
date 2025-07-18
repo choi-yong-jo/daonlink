@@ -22,6 +22,7 @@ import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.servlet.ModelAndView;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -45,7 +46,7 @@ public class LoginController{
      * @throws Exception 공지사항 목록을 가져오는 중 에러가 발생한 경우 발생합니다.
      */
     @RequestMapping( value = "/index" )
-    public ModelAndView index() throws Exception {
+    public String index() throws Exception {
         ModelAndView mav = new ModelAndView("login");
 
         // 공지사항 목록 조회
@@ -55,10 +56,10 @@ public class LoginController{
         boardParams.put("srchLoginViewYn",  "Y");
         boardParams.put("offset",           0);
         boardParams.put("limit",            5);
-        List<BoardDTO> noticeList   = noticeManageService.selectBoardList(boardParams);
-        mav.addObject("noticeList", noticeList);
+//        List<BoardDTO> noticeList   = noticeManageService.selectBoardList(boardParams);
+        mav.addObject("noticeList", new ArrayList<>());
 
-        return mav;
+        return "login";
     }
 
     /**

@@ -13,6 +13,7 @@ import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.config.annotation.authentication.configuration.AuthenticationConfiguration;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
+import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
 import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.crypto.factory.PasswordEncoderFactories;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -67,11 +68,11 @@ public class SecurityConfig {
                 /**
                  * basic auth 사용하지 않음
                  */
-                .httpBasic( httpBasic -> httpBasic.disable() )
+                .httpBasic(AbstractHttpConfigurer::disable)
                 /**
                  * csrf 보안 사용하지 않음
                  */
-                .csrf(csrf -> csrf.disable())
+                .csrf(AbstractHttpConfigurer::disable)
                 .authorizeHttpRequests((authorize) -> {
                     authorize.requestMatchers( new AntPathRequestMatcher( "/" )).permitAll();
                     authorize.requestMatchers( new AntPathRequestMatcher( "/favicon.ico" )).permitAll();

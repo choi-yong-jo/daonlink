@@ -4,6 +4,7 @@ import com.ssg.pjt.core.config.was.interceptor.GlobalInterceptor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.core.annotation.Order;
 import org.springframework.web.servlet.config.annotation.*;
 
 /**
@@ -34,6 +35,7 @@ public class WebMvcConfig implements WebMvcConfigurer {
      * ViewResolvers 설정
      * 2024.10.17 | kys | 최초작성
      */
+    @Order(value = 1)
     @Override
     public void configureViewResolvers(ViewResolverRegistry registry) {
         registry.jsp("/WEB-INF/view/", ".jsp");

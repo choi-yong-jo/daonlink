@@ -46,7 +46,7 @@ public class ThymeLeafConfig {
     }
 
     @Bean
-    @Order(value = 1)
+    @Order(value = 0)
     public ThymeleafViewResolver thymeleafViewResolver() {
         ThymeleafViewResolver viewResolver = new ThymeleafViewResolver();
         viewResolver.setTemplateEngine(templateEngine());
