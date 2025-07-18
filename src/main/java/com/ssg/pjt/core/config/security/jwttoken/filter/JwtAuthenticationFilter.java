@@ -1,26 +1,25 @@
 package com.ssg.pjt.core.config.security.jwttoken.filter;
 
-import com.ssg.pjt.core.api.constant.ResultCode;
 import com.ssg.pjt.core.config.security.jwttoken.provider.JwtTokenProvider;
 import com.ssg.pjt.core.utils.StringUtils;
 import com.ssg.pjt.core.utils.logs.LogUtils;
-import io.jsonwebtoken.ExpiredJwtException;
-import io.jsonwebtoken.MalformedJwtException;
-import io.jsonwebtoken.UnsupportedJwtException;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.core.annotation.Order;
 import org.springframework.security.core.Authentication;
-import org.springframework.security.core.AuthenticationException;
 import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
 
 import java.io.IOException;
 
 @Slf4j
+@Order(0)
+@Component
 @RequiredArgsConstructor
 public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
@@ -59,23 +58,27 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
                 Authentication cAuthentication = cJwtTokenProvider.getAuthentication( jwtAuthToken );
                 SecurityContextHolder.getContext().setAuthentication(cAuthentication);
             }
-
-        } catch (SecurityException | MalformedJwtException e) {
-            log.error("Invalid JWT Token", e);
-            request.setAttribute("exception", ResultCode.E9001);
-        } catch (ExpiredJwtException e) {
-            log.error("Expired JWT Token", e);
-            request.setAttribute("exception", ResultCode.E9002);
-        } catch (UnsupportedJwtException e) {
-            log.error("Unsupported JWT Token", e);
-            request.setAttribute("exception", ResultCode.E9003);
-        } catch (IllegalArgumentException e) {
-            log.error("JWT claims string is empty.", e);
-            request.setAttribute("exception", ResultCode.E9004);
-        } catch (AuthenticationException e) {
-            log.error("JWT claims Authentication is empty", e);
-            request.setAttribute("exception", ResultCode.E9005);
+        } catch ( Exception e ) {
+            log.error("Exception JWT Token Filter", e);
+            request.setAttribute("exception", e);
         }
+
+//        } catch (SecurityException | MalformedJwtException e) {
+//            log.error("Invalid JWT Token", e);
+//            request.setAttribute("exception", ResultCode.E9001);
+//        } catch (ExpiredJwtException e) {
+//            log.error("Expired JWT Token", e);
+//            request.setAttribute("exception", ResultCode.E9002);
+//        } catch (UnsupportedJwtException e) {
+//            log.error("Unsupported JWT Token", e);
+//            request.setAttribute("exception", ResultCode.E9003);
+//        } catch (IllegalArgumentException e) {
+//            log.error("JWT claims string is empty.", e);
+//            request.setAttribute("exception", ResultCode.E9004);
+//        } catch (AuthenticationException e) {
+//            log.error("JWT claims Authentication is empty", e);
+//            request.setAttribute("exception", ResultCode.E9005);
+//        }
 
         filterChain.doFilter(request, response);
 

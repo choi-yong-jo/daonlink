@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<mapper namespace="com.ssg.pjt.bo.web.comm.mapper.CommonMapper">
+<mapper namespace="com.ssg.pjt.platform.backoffice.web.comm.mapper.CommonMapper">
 
     <!-- 공통 코드 목록 조회 -->
     <select id="selectCommonCodeList" resultType="com.ssg.pjt.biz.dto.CommonCodeDTO">

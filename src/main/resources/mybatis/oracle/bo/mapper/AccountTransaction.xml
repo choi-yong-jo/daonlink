@@ -3,7 +3,7 @@
 
 <mapper namespace="com.ssg.pjt.biz.jdbc.oracle.mapper.AccountTransactionMapper" >
 
-    <select id="selectAccountTransaction" parameterType="com.ssg.pjt.api.dto.ReqAccountTransactionDTO">
+    <select id="selectAccountTransaction" parameterType="com.ssg.pjt.platform.api.dto.ReqAccountTransactionDTO">
 
         /** com.ssg.pjt.biz.jdbc.oracle.mapper.AccountTransactionMapper.selectAccountTransaction 통장 입출금 내역 조회 요청 */
 

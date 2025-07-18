@@ -4,8 +4,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
-import com.ssg.pjt.core.api.constant.InitStatus;
-import com.ssg.pjt.core.api.constant.ResultCode;
+import com.ssg.pjt.core.config.api.constant.InitStatus;
+import com.ssg.pjt.core.config.api.constant.ResultCode;
 import com.ssg.pjt.core.config.exception.ValidationCheckException;
 import org.springframework.stereotype.Service;
 
@@ -15,7 +15,6 @@ import com.ssg.pjt.biz.dto.SrchCommonCodeDTO;
 import com.ssg.pjt.biz.jdbc.oracle.mapper.CommonCodeGrpMapper;
 import com.ssg.pjt.biz.jdbc.oracle.mapper.CommonCodeMapper;
 import com.ssg.pjt.biz.service.BizCommonCode;
-import com.ssg.pjt.core.utils.ConvertUtils;
 import com.ssg.pjt.core.utils.StringUtils;
 
 import lombok.RequiredArgsConstructor;

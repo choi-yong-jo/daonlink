@@ -1,7 +1,7 @@
 package com.ssg.pjt.biz.jdbc.oracle.mapper;
 
-import com.ssg.pjt.api.dto.ResPaymentOrderDTO;  //지불지시응답 dto
-import com.ssg.pjt.api.dto.ResPaymentResultDTO; //지불지시결과응답  dto
+import com.ssg.pjt.platform.api.dto.ResPaymentOrderDTO;  //지불지시응답 dto
+import com.ssg.pjt.platform.api.dto.ResPaymentResultDTO; //지불지시결과응답  dto
 import org.apache.ibatis.annotations.Mapper;
 import org.springframework.stereotype.Component;
 

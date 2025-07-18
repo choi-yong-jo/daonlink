@@ -1,7 +1,7 @@
 package com.ssg.pjt.core.config.security;
 
 import com.ssg.pjt.core.config.security.cors.CorsConfig;
-import com.ssg.pjt.core.config.security.exception.CustomAuthenticationEntryPoint;
+import com.ssg.pjt.core.config.security.jwttoken.entrypoint.CustomAuthenticationEntryPoint;
 import com.ssg.pjt.core.config.security.jwttoken.filter.JwtAuthenticationFilter;
 import com.ssg.pjt.core.config.security.jwttoken.provider.JwtTokenProvider;
 import com.ssg.pjt.core.utils.logs.LogUtils;
@@ -16,15 +16,36 @@ import org.springframework.security.config.annotation.web.configuration.EnableWe
 import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.crypto.factory.PasswordEncoderFactories;
 import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.security.web.AuthenticationEntryPoint;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 import org.springframework.security.web.util.matcher.AntPathRequestMatcher;
 
+
+/**
+ * SecurityConfig.java
+ * Spring boot Security 관련 설정
+ *
+ * @author 김윤섭
+ * @since 2025-07-18
+ * @version 1.0
+ * @see
+ *
+ * <pre>
+ * << 개정이력(Modification Information) >>
+ *
+ *   수정일      수정자           수정내용
+ *  -------    -------------    ----------------------
+ *   2025-07-18	김윤섭				최초 작성 - Sample 코드
+ * </pre>
+ */
 @Slf4j
 @Configuration
 @EnableWebSecurity
 @RequiredArgsConstructor
 public class SecurityConfig {
+
+    private final CustomAuthenticationEntryPoint customAuthenticationEntryPoint;
 
     private final JwtTokenProvider cJwtTokenProvider;
 
@@ -56,14 +77,11 @@ public class SecurityConfig {
                     authorize.requestMatchers( new AntPathRequestMatcher( "/favicon.ico" )).permitAll();
                     authorize.requestMatchers( new AntPathRequestMatcher( "/static/**" )).permitAll();
 
-                    // Sample Api
-
-
                     authorize.requestMatchers( new AntPathRequestMatcher( "/index" )).permitAll();
                     authorize.requestMatchers( new AntPathRequestMatcher( "/view/**" )).permitAll();    // BO 화면용
                     authorize.requestMatchers( new AntPathRequestMatcher( "/logout" )).permitAll();
 
-                    authorize.requestMatchers( new AntPathRequestMatcher("/api/v1.0/sample/**")).permitAll();
+                    authorize.requestMatchers( new AntPathRequestMatcher("/api/v1.0/sample/**")).permitAll();   // Sample Api
                     authorize.requestMatchers( new AntPathRequestMatcher( "/api/if/**" )).permitAll(); // 외부 인터페이스 API 용
                     authorize.requestMatchers( new AntPathRequestMatcher( "/api/bo/**" )).permitAll(); // 내부 BO API 용
 
@@ -89,7 +107,7 @@ public class SecurityConfig {
 
                     authorize.anyRequest().authenticated(); // 인증 필요 설정
                 })
-                .exceptionHandling(exception -> exception.authenticationEntryPoint( new CustomAuthenticationEntryPoint() ) )
+                .exceptionHandling(exception -> exception.authenticationEntryPoint( customAuthenticationEntryPoint ) )
 
                 /**
                  * SessionCreationPolicy.IF_REQUIRED : Spirng Security가 필요시 생성 ( Default )

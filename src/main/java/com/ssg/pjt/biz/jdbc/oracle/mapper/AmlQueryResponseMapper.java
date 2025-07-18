@@ -1,6 +1,6 @@
 package com.ssg.pjt.biz.jdbc.oracle.mapper;
 
-import com.ssg.pjt.api.dto.ResAmlQueryResponseDTO;
+import com.ssg.pjt.platform.api.dto.ResAmlQueryResponseDTO;
 import org.apache.ibatis.annotations.Mapper;
 import org.springframework.stereotype.Component;
 

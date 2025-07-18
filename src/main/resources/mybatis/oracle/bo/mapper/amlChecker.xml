@@ -3,7 +3,7 @@
 
 <mapper namespace="com.ssg.pjt.biz.jdbc.oracle.mapper.AmlCheckerMapper" >
 
-    <select id="selectAmlChecker" parameterType="com.ssg.pjt.api.dto.ReqAmlCheckerDTO">
+    <select id="selectAmlChecker" parameterType="com.ssg.pjt.platform.api.dto.ReqAmlCheckerDTO">
 
         /** com.ssg.pjt.biz.jdbc.oracle.mapper.AmlCheckerMapper.selectAmlChecker AML Checker API (KYC 대상 조회) */
 

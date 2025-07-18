@@ -13,6 +13,23 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.web.servlet.config.annotation.ResourceHandlerRegistry;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
+
+/**
+ * SwaggerConfig.java
+ * Swagger 설정 관련
+ * @author 김윤섭
+ * @since 2025-07-18
+ * @version 1.0
+ * @see
+ *
+ * <pre>
+ * << 개정이력(Modification Information) >>
+ *
+ *   수정일      수정자           수정내용
+ *  -------    -------------    ----------------------
+ *   2025-07-18	김윤섭				최초 작성 - Sample 코드
+ * </pre>
+ */
 @Configuration
 @OpenAPIDefinition(
         info = @Info(
