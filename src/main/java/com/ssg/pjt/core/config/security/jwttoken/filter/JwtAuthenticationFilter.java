@@ -2,7 +2,6 @@ package com.ssg.pjt.core.config.security.jwttoken.filter;
 
 import com.ssg.pjt.core.api.constant.ResultCode;
 import com.ssg.pjt.core.config.security.jwttoken.provider.JwtTokenProvider;
-import com.ssg.pjt.core.exception.AuthenticationException;
 import com.ssg.pjt.core.utils.StringUtils;
 import com.ssg.pjt.core.utils.logs.LogUtils;
 import io.jsonwebtoken.ExpiredJwtException;
@@ -15,6 +14,7 @@ import jakarta.servlet.http.HttpServletResponse;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.security.core.Authentication;
+import org.springframework.security.core.AuthenticationException;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.filter.OncePerRequestFilter;
 

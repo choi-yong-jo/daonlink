@@ -1,24 +1,31 @@
 package com.ssg.pjt.core.api.handler;
 
-import com.ssg.pjt.core.api.dto.ApiResult;
-import com.ssg.pjt.core.exception.AuthenticationException;
-import com.ssg.pjt.core.exception.BadRequestException;
-import com.ssg.pjt.core.exception.ValidationCheckException;
+import com.ssg.pjt.core.config.exception.AuthenticationException;
+import com.ssg.pjt.core.config.exception.BadRequestException;
+import com.ssg.pjt.core.config.exception.ValidationCheckException;
+import com.ssg.pjt.core.config.message.LocaleMessageUtils;
+import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.core.annotation.Order;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.ControllerAdvice;
+import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.context.request.WebRequest;
 import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExceptionHandler;
+
+import java.util.Arrays;
 
 /**
  * Exception 발생시 특정 Exception 처리 응답 처리 진행 한다.
  */
 @Slf4j
 @Order(value = 0)
-@ControllerAdvice
+@RestControllerAdvice
+@RequiredArgsConstructor
 public class ExceptionResponseHandler extends ResponseEntityExceptionHandler {
 
     /**
@@ -27,18 +34,11 @@ public class ExceptionResponseHandler extends ResponseEntityExceptionHandler {
     * @return
     */
     @ExceptionHandler( BadRequestException.class )
-    public ResponseEntity<Object> handleBadRequestException( BadRequestException e )
+    public ResponseEntity<Object> handleBadRequestException( BadRequestException e, WebRequest request )
     {
         log.error( "### BadRequestException" + e.getMsg() == null ? e.getMessage() : e.getMsg() );
-
-        return new ResponseEntity<Object>(
-                    new ApiResult().builder()
-                    .httpStatus(HttpStatus.BAD_REQUEST.value())
-                    .resultCode(e.getCode())
-                    .resultMsg( e.getMsg())
-                    .data(null)
-                    .build()
-                , new HttpHeaders(), HttpStatus.BAD_REQUEST );
+        String sErrMsg = LocaleMessageUtils.getLocaleMessage(e.getCode(), null, request.getLocale());
+        return ApiResponse.response(HttpStatus.BAD_REQUEST, e.getCode(), sErrMsg, null );
     }
 
     /**
@@ -48,18 +48,11 @@ public class ExceptionResponseHandler extends ResponseEntityExceptionHandler {
      * @return
      */
     @ExceptionHandler( ValidationCheckException.class )
-    public ResponseEntity<Object> handleBadRequestException( ValidationCheckException e )
+    public ResponseEntity<Object> handleValidationCheckException( ValidationCheckException e, WebRequest request )
     {
         log.error( "### ValidationCheckException" + e.getMsg() == null ? e.getMessage() : e.getMsg() );
-
-        return new ResponseEntity<Object>(
-                new ApiResult().builder()
-                .httpStatus( HttpStatus.BAD_REQUEST.value() )
-                .resultCode( e.getCode() )
-                .resultMsg( e.getMsg() )
-                .data( null )
-                .build()
-                , new HttpHeaders(), HttpStatus.BAD_REQUEST );
+        String sErrMsg = LocaleMessageUtils.getLocaleMessage(e.getCode(), null, request.getLocale());
+        return ApiResponse.response(HttpStatus.BAD_REQUEST, e.getCode(), sErrMsg, null );
     }
 
     /**
@@ -69,20 +62,31 @@ public class ExceptionResponseHandler extends ResponseEntityExceptionHandler {
      * @return
      */
     @ExceptionHandler( AuthenticationException.class )
-    public ResponseEntity<Object> handleBadRequestException( AuthenticationException e )
+    public ResponseEntity<Object> handleAuthenticationException( AuthenticationException e, WebRequest request  )
     {
         log.error( "### AuthenticationException" + e.getMsg() == null ? e.getMessage() : e.getMsg() );
-
-        return new ResponseEntity<Object>(
-                new ApiResult().builder()
-                        .httpStatus( HttpStatus.UNAUTHORIZED.value() )
-                        .resultCode( e.getCode() )
-                        .resultMsg( e.getMsg() )
-                        .data( null )
-                        .build()
-                , new HttpHeaders(), HttpStatus.UNAUTHORIZED );
+        String sErrMsg = LocaleMessageUtils.getLocaleMessage(e.getCode(), null, request.getLocale());
+        return ApiResponse.response(HttpStatus.UNAUTHORIZED, e.getCode(), sErrMsg, null );
     }
 
+    /**
+     * MethodArgumentNotValidException 응답 handler
+     * @Valid 에러 발생시 호출
+     * @param ex
+     * @param headers
+     * @param status
+     * @param request
+     * @return
+     */
+    @Override
+    protected ResponseEntity<Object> handleMethodArgumentNotValid(MethodArgumentNotValidException ex, HttpHeaders headers, HttpStatusCode status, WebRequest request) {
+        String errorMessage = ex.getBindingResult().getFieldErrors().get(0).getDefaultMessage();
+        log.info( "### MethodArgumentNotValidException" + ex.getBindingResult() );
+        log.info( "### MethodArgumentNotValidException" + errorMessage );
 
-
+        String arrErr[] = errorMessage.split(",");
+        String arrErrMsg[] = Arrays.copyOfRange(arrErr, 1, arrErr.length);
+        String sErrMsg = LocaleMessageUtils.getLocaleMessage(arrErr[0], arrErrMsg, request.getLocale());
+        return ApiResponse.response(HttpStatus.BAD_REQUEST, arrErr[0], sErrMsg, null );
+    }
 }

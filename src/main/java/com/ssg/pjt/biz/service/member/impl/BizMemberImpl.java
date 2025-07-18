@@ -5,7 +5,7 @@ import java.util.Map;
 
 import com.ssg.pjt.biz.service.member.BizMember;
 import com.ssg.pjt.core.api.constant.ResultCode;
-import com.ssg.pjt.core.exception.ValidationCheckException;
+import com.ssg.pjt.core.config.exception.ValidationCheckException;
 import org.springframework.stereotype.Service;
 
 import com.ssg.pjt.core.utils.StringUtils;

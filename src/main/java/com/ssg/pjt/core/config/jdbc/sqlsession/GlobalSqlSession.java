@@ -1,9 +1,9 @@
 package com.ssg.pjt.core.config.jdbc.sqlsession;
 
+import com.ssg.pjt.core.config.exception.BizServiceException;
 import org.apache.ibatis.session.SqlSession;
 import org.apache.ibatis.session.SqlSessionFactory;
 
-import com.ssg.pjt.core.exception.BizServiceException;
 import com.ssg.pjt.core.utils.logs.LogUtils;
 
 import lombok.extern.slf4j.Slf4j;

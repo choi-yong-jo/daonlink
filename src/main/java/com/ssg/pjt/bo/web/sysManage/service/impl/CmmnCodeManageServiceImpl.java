@@ -6,7 +6,7 @@ import com.ssg.pjt.biz.dto.SrchCommonCodeMasterDTO;
 import com.ssg.pjt.biz.jdbc.oracle.mapper.CommonCodeMapper;
 import com.ssg.pjt.biz.jdbc.oracle.mapper.CommonCodeMasterMapper;
 import com.ssg.pjt.bo.web.sysManage.service.CmmnCodeManageService;
-import com.ssg.pjt.core.exception.BadRequestException;
+import com.ssg.pjt.core.config.exception.BadRequestException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 

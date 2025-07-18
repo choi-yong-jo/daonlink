@@ -27,7 +27,7 @@ end note
 
 alt 개인
 API -> DB : 요청 데이터 등록 정보 조회
-note over API, DB
+note over DB
 - AML개인정보
 - AML계좌정보
 - AML인증정보
@@ -41,7 +41,7 @@ API <-- DB : 요청 데이터 등록 정보 조회 결과
 else 개인/법인사업자
 
 API -> DB : 요청 데이터 등록 정보 조회
-note over API,DB
+note over DB
 - AML가맹점정보
 - AML계좌정보
 - AML인증정보

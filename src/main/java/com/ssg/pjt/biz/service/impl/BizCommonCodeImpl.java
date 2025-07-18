@@ -6,7 +6,7 @@ import java.util.Map;
 
 import com.ssg.pjt.core.api.constant.InitStatus;
 import com.ssg.pjt.core.api.constant.ResultCode;
-import com.ssg.pjt.core.exception.ValidationCheckException;
+import com.ssg.pjt.core.config.exception.ValidationCheckException;
 import org.springframework.stereotype.Service;
 
 import com.ssg.pjt.biz.dto.CommonCodeDTO;
@@ -35,7 +35,7 @@ public class BizCommonCodeImpl implements BizCommonCode {
     private  CommonCodeMapper cCommonCodeMapper;	// 공통코드Mapper
     /**
     * 공통 코드 그룹 목록 조회
-    * @param pCommonCodeGrpDTO
+    * @param pSrchCommonCodeDTO
     * @return
     * @throws Exception
     */
@@ -95,7 +95,7 @@ public class BizCommonCodeImpl implements BizCommonCode {
 
     /**
      * 공통 코드 목록 조회
-     * @param SrchCommonCodeDTO
+     * @param pCommCdGrpCd
      * @return pCommCdGrpCd : 공통코드그룹코드
      * @throws Exception
      */
@@ -111,8 +111,10 @@ public class BizCommonCodeImpl implements BizCommonCode {
                 .srchCommCdGrpCd(pCommCdGrpCd)
                 .build();
 
-        return cCommonCodeMapper.selectCommonCodeList( cSrchCommonCodeDTO );
+//        return cCommonCodeMapper.selectCommonCodeList( cSrchCommonCodeDTO );
+        return null;
     }
+
 
     /**
      * 공통 코드 정보 조회
@@ -134,13 +136,14 @@ public class BizCommonCodeImpl implements BizCommonCode {
                 .srchCommCd(pCommCd)
                 .build();
 
-        return cCommonCodeMapper.selectCommonCodeInfo( cSrchCommonCodeDTO );
+        return null;
+//        return cCommonCodeMapper.selectCommonCodeInfo( cSrchCommonCodeDTO );
     }
 
     /**
      * Query 조건 유효성 검사
-     * @param pCommCdGrpCd : 공통코드그룹코드
-     * @param pCommCd : 공통코드
+     * @param pParams1 : 공통코드그룹코드
+     * @param pParams2 : 공통코드
      * @return
      * @throws Exception
      */
@@ -153,7 +156,7 @@ public class BizCommonCodeImpl implements BizCommonCode {
 
     /**
      * 공통 코드 등록
-     * @param CommonCodeDTO
+     * @param pCommonCodeDTO
      * @throws Exception
      */
     private void createCommonCode(CommonCodeDTO pCommonCodeDTO) throws Exception {
@@ -162,7 +165,7 @@ public class BizCommonCodeImpl implements BizCommonCode {
 
     /**
      * 공통 코드 수정
-     * @param CommonCodeDTO
+     * @param pCommonCodeDTO
      * @throws Exception
      */
     private void modifyCommonCode(CommonCodeDTO pCommonCodeDTO) throws Exception {
@@ -181,12 +184,12 @@ public class BizCommonCodeImpl implements BizCommonCode {
         if( StringUtils.isNull(pCommCdGrpId) )
             throw new ValidationCheckException(ResultCode.E9100, "공통코드그룹ID값이 없습니다.");
 
-        CommonCodeDTO cCommonCodeDTO = CommonCodeDTO.builder()
-                .commCdGrpId(pCommCdGrpId)
-                .commCdId(pCommCdId)
-                .build();
+//        CommonCodeDTO cCommonCodeDTO = CommonCodeDTO.builder()
+////                .commCdGrpId(pCommCdGrpId)
+////                .commCdId(pCommCdId)
+//                .build();
 
-        cCommonCodeMapper.deleteCommonCode( cCommonCodeDTO );
+//        cCommonCodeMapper.deleteCommonCode( cCommonCodeDTO );
     }
 
     /**
@@ -207,7 +210,8 @@ public class BizCommonCodeImpl implements BizCommonCode {
                 .srchCommCd(pCommCd)
                 .build();
 
-        return cCommonCodeMapper.selectCommonCodeCnt( cSrchCommonCodeDTO );
+        return 0;
+//        return cCommonCodeMapper.selectCommonCodeCnt( cSrchCommonCodeDTO );
     }
 
 
@@ -237,9 +241,9 @@ public class BizCommonCodeImpl implements BizCommonCode {
 
         for( Map<String, Object> mMap : pAlCommCdList )
         {
-            String sCommCdId = ConvertUtils.toStr( mMap.get("commCdId") );
-            String sCommCd = ConvertUtils.toStr( mMap.get("commCd") );
-            String sCommCdNm = ConvertUtils.toStr( mMap.get("commCdNm") );
+            String sCommCdId = StringUtils.toStr( mMap.get("commCdId") );
+            String sCommCd = StringUtils.toStr( mMap.get("commCd") );
+            String sCommCdNm = StringUtils.toStr( mMap.get("commCdNm") );
 
             // 공통코드 유효성검사
             if( StringUtils.isNull( sCommCd ) )
@@ -284,49 +288,49 @@ public class BizCommonCodeImpl implements BizCommonCode {
         List<CommonCodeDTO> alCommonCodeDTO = new ArrayList<>();
         for( Map<String, Object> mMap : pCommCdList )
         {
-            String sInitStatus = ConvertUtils.toStr( mMap.get("initStatus") );
-            String sCommCdId = ConvertUtils.toStr( mMap.get("commCdId") );
-            String sCommCd = ConvertUtils.toStr( mMap.get("commCd") );
-            String sCommCdNm = ConvertUtils.toStr( mMap.get("commCdNm") );
-            String sCommCdDesc = ConvertUtils.toStr( mMap.get("commCdDesc") );
-            String sEtc1 = ConvertUtils.toStr( mMap.get("etc1") );
-            String sEtc2 = ConvertUtils.toStr( mMap.get("etc2") );
-            String sEtc3 = ConvertUtils.toStr( mMap.get("etc3") );
-            String sEtc4 = ConvertUtils.toStr( mMap.get("etc4") );
-            String sEtc5 = ConvertUtils.toStr( mMap.get("etc5") );
-            String sEtc6 = ConvertUtils.toStr( mMap.get("etc6") );
-            String sEtc7 = ConvertUtils.toStr( mMap.get("etc7") );
-            String sEtc8 = ConvertUtils.toStr( mMap.get("etc8") );
-            String sEtc9 = ConvertUtils.toStr( mMap.get("etc9") );
-            String sEtc10 = ConvertUtils.toStr( mMap.get("etc10") );
-            String sSortKey = ConvertUtils.toStr( mMap.get("sortKey") );
-            String sUseYn = ConvertUtils.toStr( mMap.get("useYn") );
+            String sInitStatus = StringUtils.toStr( mMap.get("initStatus") );
+            String sCommCdId = StringUtils.toStr( mMap.get("commCdId") );
+            String sCommCd = StringUtils.toStr( mMap.get("commCd") );
+            String sCommCdNm = StringUtils.toStr( mMap.get("commCdNm") );
+            String sCommCdDesc = StringUtils.toStr( mMap.get("commCdDesc") );
+            String sEtc1 = StringUtils.toStr( mMap.get("etc1") );
+            String sEtc2 = StringUtils.toStr( mMap.get("etc2") );
+            String sEtc3 = StringUtils.toStr( mMap.get("etc3") );
+            String sEtc4 = StringUtils.toStr( mMap.get("etc4") );
+            String sEtc5 = StringUtils.toStr( mMap.get("etc5") );
+            String sEtc6 = StringUtils.toStr( mMap.get("etc6") );
+            String sEtc7 = StringUtils.toStr( mMap.get("etc7") );
+            String sEtc8 = StringUtils.toStr( mMap.get("etc8") );
+            String sEtc9 = StringUtils.toStr( mMap.get("etc9") );
+            String sEtc10 = StringUtils.toStr( mMap.get("etc10") );
+            String sSortKey = StringUtils.toStr( mMap.get("sortKey") );
+            String sUseYn = StringUtils.toStr( mMap.get("useYn") );
 
-            CommonCodeDTO cCommonCodeDTO = CommonCodeDTO
-                    .builder()
-                    .initStatus(sInitStatus)
-                    .commCdGrpId(pCommCdGrpId)
-                    .commCdGrpCd(pCommCdGrpCd)
-                    .commCdId(sCommCdId)
-                    .commCd(sCommCd)
-                    .commCdNm(sCommCdNm)
-                    .commCdDesc(sCommCdDesc)
-                    .etc1(sEtc1)
-                    .etc2(sEtc2)
-                    .etc3(sEtc3)
-                    .etc4(sEtc4)
-                    .etc5(sEtc5)
-                    .etc6(sEtc6)
-                    .etc7(sEtc7)
-                    .etc8(sEtc8)
-                    .etc9(sEtc9)
-                    .etc10(sEtc10)
-                    .sortKey(sSortKey)
-                    .useYn(sUseYn)
-                    .adminId(pAdminId)	// 관리자ID
-                    .build();
+//            CommonCodeDTO cCommonCodeDTO = CommonCodeDTO
+//                    .builder()
+////                    .initStatus(sInitStatus)
+//                    .commCdGrpId(pCommCdGrpId)
+//                    .commCdGrpCd(pCommCdGrpCd)
+//                    .commCdId(sCommCdId)
+//                    .commCd(sCommCd)
+//                    .commCdNm(sCommCdNm)
+//                    .commCdDesc(sCommCdDesc)
+//                    .etc1(sEtc1)
+//                    .etc2(sEtc2)
+//                    .etc3(sEtc3)
+//                    .etc4(sEtc4)
+//                    .etc5(sEtc5)
+//                    .etc6(sEtc6)
+//                    .etc7(sEtc7)
+//                    .etc8(sEtc8)
+//                    .etc9(sEtc9)
+//                    .etc10(sEtc10)
+//                    .sortKey(sSortKey)
+//                    .useYn(sUseYn)
+//                    .adminId(pAdminId)	// 관리자ID
+//                    .build();
 
-            alCommonCodeDTO.add(cCommonCodeDTO);
+//            alCommonCodeDTO.add(cCommonCodeDTO);
         }
 
         return alCommonCodeDTO;
@@ -341,39 +345,39 @@ public class BizCommonCodeImpl implements BizCommonCode {
     @Override
     public boolean executeSaveCommonCodeProc( List<CommonCodeDTO> pAlCommonCodeDTO ) throws Exception
     {
-        if( pAlCommonCodeDTO.size() > 0 )
-        {
-            for( CommonCodeDTO cCommonCodeDTO : pAlCommonCodeDTO )
-            {
-                /**
-                * 공통코드ID가 Null 혹은 공백인경우 등록처리 진행, 존재 할 경우 수정 처리 진행
-                */
-                if( InitStatus.INSERT.equals( cCommonCodeDTO.getInitStatus() ) )
-                {
-                    /**
-                    * 등록 처리
-                    */
-                    this.createCommonCode(cCommonCodeDTO);
-
-                }
-                else if( InitStatus.UPDATE.equals( cCommonCodeDTO.getInitStatus() ) )
-                {
-                    /**
-                    * 수정 처리
-                    */
-                    this.modifyCommonCode(cCommonCodeDTO);
-
-                }
-                else if( InitStatus.DELETE.equals( cCommonCodeDTO.getInitStatus() ) )
-                {
-                    /**
-                    * 삭제 처리
-                    * 공통코드그룹ID, 공통코드ID
-                    */
-                    this.removeCommonCode(cCommonCodeDTO.getCommCdGrpId(), cCommonCodeDTO.getCommCdId());
-                }
-            }
-        }
+//        if( pAlCommonCodeDTO.size() > 0 )
+//        {
+//            for( CommonCodeDTO cCommonCodeDTO : pAlCommonCodeDTO )
+//            {
+//                /**
+//                * 공통코드ID가 Null 혹은 공백인경우 등록처리 진행, 존재 할 경우 수정 처리 진행
+//                */
+//                if( InitStatus.INSERT.equals( cCommonCodeDTO.getInitStatus() ) )
+//                {
+//                    /**
+//                    * 등록 처리
+//                    */
+//                    this.createCommonCode(cCommonCodeDTO);
+//
+//                }
+//                else if( InitStatus.UPDATE.equals( cCommonCodeDTO.getInitStatus() ) )
+//                {
+//                    /**
+//                    * 수정 처리
+//                    */
+//                    this.modifyCommonCode(cCommonCodeDTO);
+//
+//                }
+//                else if( InitStatus.DELETE.equals( cCommonCodeDTO.getInitStatus() ) )
+//                {
+//                    /**
+//                    * 삭제 처리
+//                    * 공통코드그룹ID, 공통코드ID
+//                    */
+//                    this.removeCommonCode(cCommonCodeDTO.getCommCdGrpId(), cCommonCodeDTO.getCommCdId());
+//                }
+//            }
+//        }
 
         return true;
     }
@@ -387,11 +391,11 @@ public class BizCommonCodeImpl implements BizCommonCode {
     public void validationSaveCommonCodeGrpData( Map<String, Object> pMap ) throws Exception {
 
         // 공통코드그룹ID
-        String sCommCdGrpId = ConvertUtils.toStr( pMap.get("commCdGrpId") );
+        String sCommCdGrpId = StringUtils.toStr( pMap.get("commCdGrpId") );
         // 공통코드그룹코드
-        String sCommCdGrpCd = ConvertUtils.toStr( pMap.get("commCdGrpCd") );
+        String sCommCdGrpCd = StringUtils.toStr( pMap.get("commCdGrpCd") );
         // 공통코드그룹명
-        String sCommCdGrpNm = ConvertUtils.toStr( pMap.get("commCdGrpNm") );
+        String sCommCdGrpNm = StringUtils.toStr( pMap.get("commCdGrpNm") );
 
         // 공통코드그룹코드 유효성검사
         if( StringUtils.isNull( sCommCdGrpCd ) )
@@ -427,21 +431,21 @@ public class BizCommonCodeImpl implements BizCommonCode {
     @Override
     public CommonCodeGrpDTO makeCommonCodeGrpSaveData(String pAdminId, Map<String, Object> pMap) throws Exception {
 
-        String sInitStatus = ConvertUtils.toStr( pMap.get("initStatus") );
-        String sCommCdGrpId = ConvertUtils.toStr( pMap.get("commCdGrpId") );
-        String sCommCdGrpCd = ConvertUtils.toStr( pMap.get("commCdGrpCd") );
-        String sCommCdGrpNm = ConvertUtils.toStr( pMap.get("commCdGrpNm") );
-        String sCommCdGrpDesc = ConvertUtils.toStr( pMap.get("commCdGrpDesc") );
-        String sEtc1 = ConvertUtils.toStr( pMap.get("etc1") );
-        String sEtc2 = ConvertUtils.toStr( pMap.get("etc2") );
-        String sEtc3 = ConvertUtils.toStr( pMap.get("etc3") );
-        String sEtc4 = ConvertUtils.toStr( pMap.get("etc4") );
-        String sEtc5 = ConvertUtils.toStr( pMap.get("etc5") );
-        String sEtc6 = ConvertUtils.toStr( pMap.get("etc6") );
-        String sEtc7 = ConvertUtils.toStr( pMap.get("etc7") );
-        String sEtc8 = ConvertUtils.toStr( pMap.get("etc8") );
-        String sEtc9 = ConvertUtils.toStr( pMap.get("etc9") );
-        String sEtc10 = ConvertUtils.toStr( pMap.get("etc10") );
+        String sInitStatus = StringUtils.toStr( pMap.get("initStatus") );
+        String sCommCdGrpId = StringUtils.toStr( pMap.get("commCdGrpId") );
+        String sCommCdGrpCd = StringUtils.toStr( pMap.get("commCdGrpCd") );
+        String sCommCdGrpNm = StringUtils.toStr( pMap.get("commCdGrpNm") );
+        String sCommCdGrpDesc = StringUtils.toStr( pMap.get("commCdGrpDesc") );
+        String sEtc1 = StringUtils.toStr( pMap.get("etc1") );
+        String sEtc2 = StringUtils.toStr( pMap.get("etc2") );
+        String sEtc3 = StringUtils.toStr( pMap.get("etc3") );
+        String sEtc4 = StringUtils.toStr( pMap.get("etc4") );
+        String sEtc5 = StringUtils.toStr( pMap.get("etc5") );
+        String sEtc6 = StringUtils.toStr( pMap.get("etc6") );
+        String sEtc7 = StringUtils.toStr( pMap.get("etc7") );
+        String sEtc8 = StringUtils.toStr( pMap.get("etc8") );
+        String sEtc9 = StringUtils.toStr( pMap.get("etc9") );
+        String sEtc10 = StringUtils.toStr( pMap.get("etc10") );
 
         return CommonCodeGrpDTO
               .builder()
@@ -488,14 +492,14 @@ public class BizCommonCodeImpl implements BizCommonCode {
             this.modifyCommonCodeGrp( pCommonCodeGrpDTO );
 
             // 공통코드그룹 변경시 공통코드 테이블의 공통코드그룹코드 정보도 같이 변경 처리 진행
-            CommonCodeDTO cCommonCodeDTO = CommonCodeDTO.builder()
-                    .commCdGrpId( pCommonCodeGrpDTO.getCommCdGrpId() )
-                    .commCdGrpCd( pCommonCodeGrpDTO.getCommCdGrpCd() )
-                    .adminId( pCommonCodeGrpDTO.getAdminId() )
-                    .build();
+//            CommonCodeDTO cCommonCodeDTO = CommonCodeDTO.builder()
+//                    .commCdGrpId( pCommonCodeGrpDTO.getCommCdGrpId() )
+//                    .commCdGrpCd( pCommonCodeGrpDTO.getCommCdGrpCd() )
+//                    .adminId( pCommonCodeGrpDTO.getAdminId() )
+//                    .build();
 
             // 공통코드변경
-            this.modifyCommonCode( cCommonCodeDTO );
+//            this.modifyCommonCode( cCommonCodeDTO );
         }
         else if( InitStatus.DELETE.equals( pCommonCodeGrpDTO.getInitStatus() ) )
         {

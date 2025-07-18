@@ -113,7 +113,11 @@ public class JasyptConfig {
         jasyptEncrypt("jdbc:log4jdbc:oracle:thin:@10.253.17.139:1521:PGDEV");
         jasyptEncrypt("settlepay");
         jasyptEncrypt("tlstprP1!");
-    }
 
+//        jasyptEncrypt("net.sf.log4jdbc.sql.jdbcapi.DriverSpy");
+//        jasyptEncrypt("jdbc:log4jdbc:postgresql://localhost:5432/dev_iot?currentSchema=sample");
+//        jasyptEncrypt("postgres");
+//        jasyptEncrypt("q1w2e3r4");
+    }
 
 }

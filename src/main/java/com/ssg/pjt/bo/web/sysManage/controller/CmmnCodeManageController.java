@@ -4,7 +4,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.ssg.pjt.biz.dto.*;
 import com.ssg.pjt.bo.web.sysManage.service.CmmnCodeManageService;
 import com.ssg.pjt.core.api.constant.ResultCode;
-import com.ssg.pjt.core.exception.BadRequestException;
+import com.ssg.pjt.core.config.exception.BadRequestException;
 import com.ssg.pjt.core.utils.CookieUtils;
 import jakarta.servlet.http.HttpServletRequest;
 import lombok.extern.slf4j.Slf4j;

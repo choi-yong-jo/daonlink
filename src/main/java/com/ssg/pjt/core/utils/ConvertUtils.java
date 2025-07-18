@@ -1,24 +1,18 @@
 package com.ssg.pjt.core.utils;
 
-import java.io.BufferedReader;
-import java.io.InputStream;
-import java.io.InputStreamReader;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Iterator;
-import java.util.List;
-import java.util.Map;
-import java.util.Set;
-import java.util.stream.Stream;
-
+import com.ssg.pjt.core.config.exception.BizServiceException;
+import com.ssg.pjt.core.utils.logs.LogUtils;
+import lombok.extern.slf4j.Slf4j;
+import org.apache.commons.text.StringEscapeUtils;
 import org.json.simple.JSONArray;
 import org.json.simple.JSONObject;
 import org.json.simple.parser.JSONParser;
 
-import com.ssg.pjt.core.exception.BizServiceException;
-import com.ssg.pjt.core.utils.logs.LogUtils;
-
-import lombok.extern.slf4j.Slf4j;
+import java.io.BufferedReader;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.util.*;
+import java.util.stream.Stream;
 
 /**
  *
@@ -86,7 +80,7 @@ public final class ConvertUtils {
         String sOperation = LogUtils.getOperation(ConvertUtils.class,"convertToMap");
         Map<String, Object> rsMap = new HashMap<String, Object>();
 
-        String sStr = toStr( pStr );
+        String sStr = StringUtils.toStr( pStr );
 
         if(  StringUtils.isNull( sStr ) )
             return rsMap;
@@ -108,17 +102,17 @@ public final class ConvertUtils {
 
             if( oVal instanceof Map )
             {
-                String sValue = toStr( json.get( sKey ) );
+                String sValue = StringUtils.toStr( json.get( sKey ) );
                 rsMap.put( sKey , convertToMap( sValue ) ) ;
             }
             else if( oVal instanceof List )
             {
-                String sValue = toStr( json.get( sKey ) );
+                String sValue = StringUtils.toStr( json.get( sKey ) );
                 rsMap.put( sKey , convertToList( sValue ) );
             }
             else
             {
-                String sValue = toStr( json.get( sKey ) );
+                String sValue = StringUtils.toStr( json.get( sKey ) );
                 rsMap.put( sKey , sValue );
             }
         }
@@ -128,7 +122,7 @@ public final class ConvertUtils {
 
     /**
      * JSON String => List<Object> 변환
-     * @param sStr
+     * @param pStr
      * @return
      */
     @SuppressWarnings("unchecked")
@@ -137,7 +131,7 @@ public final class ConvertUtils {
         String sOperation = LogUtils.getOperation(ConvertUtils.class,"convertToList");
         JSONArray jsonArray =  null;
 
-        String sStr = toStr( pStr );
+        String sStr = StringUtils.toStr( pStr );
 
         if( "".equals( sStr ))
             throw new BizServiceException(sOperation + "json parse String is null");
@@ -155,23 +149,23 @@ public final class ConvertUtils {
             Object oVal = cIter.next();
             if( oVal instanceof String )
             {
-                String sValue = toStr( oVal );
+                String sValue = StringUtils.toStr( oVal );
                 list.add( sValue );
             }
             else if( oVal instanceof Integer )
             {
-                String sValue = toStr( oVal );
+                String sValue = StringUtils.toStr( oVal );
                 int iValue = toInt( sValue );
                 list.add( iValue );
             }
             else if( oVal instanceof Map )
             {
-                String sValue = toStr( oVal );
+                String sValue = StringUtils.toStr( oVal );
                 list.add( convertToMap( sValue ) );
             }
             else if( oVal instanceof List )
             {
-                String sValue = toStr( oVal );
+                String sValue = StringUtils.toStr( oVal );
                 list.add( convertToList( sValue ) );
             }
         }
@@ -181,32 +175,209 @@ public final class ConvertUtils {
 
     /**
      * String => int 변환
-     * @param pStr
-     * @return
-     */
-    public static int toInt( Object pObj ) throws Exception
-    {
-        String sOperation = LogUtils.getOperation(ConvertUtils.class,"toInt");
-
-        String sStr = toStr( pObj );
-
-        int rsInt = 0;
-
-        if( "".equals( sStr ) || !sStr.matches("^(0|[-]?[1-9]\\d*)$") )
-            throw new BizServiceException(sOperation +  "["+sStr+"]" + " is Not Number" );
-
-        rsInt = Integer.parseInt( sStr );
-
-        return rsInt;
-    }
-    /**
-     * Object => String 변환
      * @param pObj
      * @return
      */
-    public static String toStr( Object pObj )
+    public static int toInt( Object pObj )
     {
-        return StringUtils.nullToBlank( pObj );
+        String sOperation = LogUtils.getOperation(ConvertUtils.class,"toInt");
+        int rsInt = 0;
+        try {
+        	String sStr = StringUtils.toStr( pObj );
+
+            if( "".equals( sStr ) || !sStr.matches("^(0|[-]?[1-9]\\d*)$") )
+                throw new BizServiceException(sOperation +  "["+sStr+"]" + " is Not Number" );
+
+            rsInt = Integer.parseInt( sStr );
+		} catch (Exception e) {
+			log.error( e.getLocalizedMessage() );
+		}
+
+        return rsInt;
+    }
+
+    /**
+     * JSON DATA escapeHtml 처리 Utils
+     * @param pJsonStr
+     * @return
+     */
+    public static String escapeHtmlToJson( String pJsonStr )
+    {
+    	JSONObject rsJSONObject = new JSONObject();
+    	try {
+    		JSONObject json = (JSONObject) new JSONParser().parse( pJsonStr );
+    		rsJSONObject = makeEscapeJSONObject( json );
+		} catch (Exception e) {
+			log.error(e.getLocalizedMessage());
+		}
+    			
+        return rsJSONObject.toJSONString();
+    }
+
+    /**
+     * String escape 처리 로직
+     * @param pJsonStr
+     * @return
+     * @throws Exception
+     * 2025-07-17 kys 최초 작성
+     */
+    private static String escapeHtmlToString( String pJsonStr ) {
+        return StringEscapeUtils.escapeHtml4(  pJsonStr );
+    }
+
+    /**
+     * JSONArray escape 처리 로직
+     * @param pJsonStr
+     * @return
+     * @throws Exception
+     * 2025-07-17 kys 최초 작성
+     */
+    private static JSONArray escapeHtmlToJsonArray( String pJsonStr ){
+        JSONArray rsJsonArray = new JSONArray();
+        try {
+        	JSONArray jsonArray = (JSONArray) new JSONParser().parse( pJsonStr );
+
+            Iterator<Object> iterator = jsonArray.iterator();
+            while(iterator.hasNext()){
+                JSONObject rsJSONObejct = makeEscapeJSONObject( (JSONObject) iterator.next() );
+                rsJsonArray.add( rsJSONObejct );
+            }
+		} catch (Exception e) {
+			log.error(e.getLocalizedMessage());
+		}
+        
+        return rsJsonArray;
+    }
+
+    /**
+     * [공통] JSON escape 처리 로직
+     * @param jsonObject
+     * @return
+     * @throws Exception
+     * 2025-07-17 kys 최초 작성
+     */
+    private static JSONObject makeEscapeJSONObject( JSONObject jsonObject )
+    {
+        JSONObject rsObject = new JSONObject();
+        
+        try {
+        	Iterator<String> sIter = jsonObject.keySet().iterator();
+            while( sIter.hasNext() ){
+                String sKey = StringUtils.toStr( sIter.next() );
+                Object objJsonValue = jsonObject.get( sKey );
+                if( objJsonValue  instanceof String  ) {
+                    rsObject.put( sKey, escapeHtmlToString( StringUtils.toStr( objJsonValue ) ) );
+                }
+                else if( objJsonValue instanceof JSONObject ) {
+                	JSONObject pJSONObejct = (JSONObject) objJsonValue;
+                	rsObject.put( sKey, makeEscapeJSONObject( pJSONObejct ) );
+                }
+                else if( objJsonValue instanceof JSONArray ) {
+                    rsObject.put( sKey, escapeHtmlToJsonArray( StringUtils.toStr( objJsonValue ) ) );
+                }
+                else {
+                    rsObject.put( sKey, objJsonValue );
+                }
+            }
+		} catch (Exception e) {
+			log.error(e.getLocalizedMessage());
+		}
+        
+        
+        return rsObject;
+    }
+    
+    
+    /**
+     * JSON DATA unescapeHtml 처리 Utils
+     * @param pJsonStr
+     * @return
+     */
+    public static String unescapeHtmlToJson( String pJsonStr )
+    {
+    	JSONObject rsJSONObject = new JSONObject();
+    	try {
+    		JSONObject json = (JSONObject) new JSONParser().parse( pJsonStr );
+    		rsJSONObject = makeUnescapeJSONObject( json );
+            
+		} catch (Exception e) {
+			log.error(e.getLocalizedMessage());
+		}
+    	return rsJSONObject.toJSONString();
+    }
+    
+    
+    /**
+     * [공통] JSON unescape 처리 로직
+     * @param jsonObject
+     * @return
+     * @throws Exception
+     * 2025-07-17 kys 최초 작성
+     */
+    private static JSONObject makeUnescapeJSONObject( JSONObject jsonObject )
+    {
+    	JSONObject rsObject = new JSONObject();
+    	try {
+    		
+    		Iterator<String> sIter = jsonObject.keySet().iterator();
+            while( sIter.hasNext() ){
+                String sKey = StringUtils.toStr( sIter.next() );
+                Object objJsonValue = jsonObject.get( sKey );
+                if( objJsonValue  instanceof String  ) {
+                    rsObject.put( sKey, unescapeHtmlToString( StringUtils.toStr( objJsonValue ) ) );
+                }
+                else if( objJsonValue instanceof JSONObject ) {
+                	JSONObject pJSONObejct = (JSONObject) objJsonValue;
+                	rsObject.put( sKey, makeUnescapeJSONObject( pJSONObejct ) );
+                }
+                else if( objJsonValue instanceof JSONArray ) {
+                    rsObject.put( sKey, unescapeHtmlToJsonArray( StringUtils.toStr( objJsonValue ) ) );
+                }
+                else {
+                    rsObject.put( sKey, objJsonValue );
+                }
+            }
+            
+		} catch (Exception e) {
+			log.error(e.getLocalizedMessage());
+		}
+        
+        return rsObject;
+    }
+    
+    /**
+     * String unescape 처리 로직
+     * @param pJsonStr
+     * @return
+     * @throws Exception
+     * 2025-07-17 kys 최초 작성
+     */
+    private static String unescapeHtmlToString( String pJsonStr ) {
+        return StringEscapeUtils.unescapeHtml4(  pJsonStr );
+    }
+    
+    /**
+     * JSONArray escape 처리 로직
+     * @param pJsonStr
+     * @return
+     * @throws Exception
+     * 2025-07-17 kys 최초 작성
+     */
+    private static JSONArray unescapeHtmlToJsonArray( String pJsonStr ){
+        JSONArray rsJsonArray = new JSONArray();
+        try {
+        	JSONArray jsonArray = (JSONArray) new JSONParser().parse( pJsonStr );
+
+            Iterator<Object> iterator = jsonArray.iterator();
+            while(iterator.hasNext()){
+                JSONObject rsJSONObejct = makeUnescapeJSONObject( (JSONObject) iterator.next() );
+                rsJsonArray.add( rsJSONObejct );
+            }
+		} catch (Exception e) {
+			log.error( e.getLocalizedMessage() );
+		}
+        
+        return rsJsonArray;
     }
 
 

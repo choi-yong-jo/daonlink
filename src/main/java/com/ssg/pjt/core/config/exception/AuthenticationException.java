@@ -1,4 +1,4 @@
-package com.ssg.pjt.core.exception;
+package com.ssg.pjt.core.config.exception;
 
 import org.springframework.lang.Nullable;
 

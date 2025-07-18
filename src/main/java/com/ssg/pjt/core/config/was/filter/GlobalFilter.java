@@ -56,7 +56,7 @@ public class GlobalFilter implements Filter{
     public boolean isConvertJsonData( ServletRequest cRequest )
     {
         // Request Content-Type
-        String sContentType = ConvertUtils.toStr( cRequest.getContentType() );
+        String sContentType = StringUtils.toStr( cRequest.getContentType() );
 
         if( sContentType.startsWith( MediaType.APPLICATION_JSON_VALUE  )
                 || sContentType.startsWith( MediaType.APPLICATION_FORM_URLENCODED_VALUE ) )
@@ -80,7 +80,7 @@ public class GlobalFilter implements Filter{
     public boolean isMultipartFile( ServletRequest cRequest )
     {
         // Request Content-Type
-        String sContentType = ConvertUtils.toStr( cRequest.getContentType() );
+        String sContentType = StringUtils.toStr( cRequest.getContentType() );
 
         if( sContentType.startsWith( MediaType.MULTIPART_FORM_DATA_VALUE  ) )
         {

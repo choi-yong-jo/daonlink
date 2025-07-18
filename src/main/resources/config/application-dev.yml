@@ -8,7 +8,11 @@ spring:
       jdbc-url: ENC(SwQQfpYy1SuTTmJct+HYcmkTaOAMPD8G6lDxZpqmoyfBUOE5ScG9liUBTUq/VED4xSCMWXYZ/vKWwnsgHbE4pQDftma3kJKuJlKF1t746u2Ih7sey6koTrpyeiHYfnR2)
       username: ENC(i4UbXIv5hu0YNH3aa2psw9jz9qJq/eT1v08+Itlnb2FCGtl+1XuCrHAlXJJi9bxU)
       password: ENC(foIdpHJDfKhdsisKT2aGKQYjeeXR6PIaGsxK1h7hVAaQr3ZS8RdZITD3xeHbFSLe)
-
+    postgre-sql:
+      driver-class-name: ENC(LL9DX9bIbk9C2TgBpdmKFDTG+ZHujdhPzl00hQ/Z8xt9s3OYE5Z6DmfWyo4fFBrSBNO4q6ek9jWU+1b/fDvT7pwUVNTHldiF8oDjJuwWtZk=)
+      jdbc-url: ENC(5UFGrj2F3zjEP5p4+TwqTtk3x1cFENLJDlXrL7kHD8AHI2relO/fwCIpAcGo/NA7lhZRM7/nertbIILWxPzFkmPTT4VnCgoxu0Pk2v9K8dfqLWCW3LbF5PWtivufNTMk3o4Y1XJN5aWb50AV4OLAUA==)
+      username: ENC(FSnODaShe7Vdqn6Rm45WIDZoN8LYEnal65ontWwrSbU+cJVaYHKJ8rChb//orim7)
+      password: ENC(P5J2XtpdrCBu+d/dm+Ivca3O52vcwOWgui0RhZKBvkFg0/f/1ba6BGX2w7OlHuh7)
 
 # 암복호화용
 encrypt:

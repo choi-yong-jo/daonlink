@@ -1,30 +1,23 @@
 package com.ssg.pjt.core.config.was.filter.wrapper;
 
-import java.io.BufferedReader;
-import java.io.ByteArrayInputStream;
-import java.io.IOException;
-import java.io.InputStreamReader;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.Enumeration;
-import java.util.Iterator;
-import java.util.LinkedHashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.Set;
-
-import org.json.simple.JSONArray;
-import org.json.simple.JSONObject;
-import org.springframework.http.MediaType;
-
 import com.ssg.pjt.core.utils.ConvertUtils;
+import com.ssg.pjt.core.utils.StringUtils;
 import com.ssg.pjt.core.utils.logs.LogUtils;
-
 import jakarta.servlet.ReadListener;
 import jakarta.servlet.ServletInputStream;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletRequestWrapper;
 import lombok.extern.slf4j.Slf4j;
+import org.apache.commons.text.StringEscapeUtils;
+import org.json.simple.JSONArray;
+import org.json.simple.JSONObject;
+import org.springframework.http.MediaType;
+
+import java.io.BufferedReader;
+import java.io.ByteArrayInputStream;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.util.*;
 
 @Slf4j
 public class RequestWrapper extends HttpServletRequestWrapper {
@@ -47,15 +40,17 @@ public class RequestWrapper extends HttpServletRequestWrapper {
         String sOperation = LogUtils.getOperation( RequestWrapper.class , "init");
 
         // Content type 정보 추출
-        String sContextType = ConvertUtils.toStr( super.getContentType() );
+        String sContextType = StringUtils.toStr( super.getContentType() );
 
         try {
 
             // application/json
             if( sContextType.startsWith( MediaType.APPLICATION_JSON_VALUE ) )
             {
-                sBody = ConvertUtils.convertToString( super.getInputStream() );
-                String sLogJson = LogUtils.getJsonLog( sBody );
+                String sInputStream = ConvertUtils.convertToString( super.getInputStream() );
+                String sXSS = ConvertUtils.escapeHtmlToJson( sInputStream );
+                sBody = sXSS;
+                String sLogJson = LogUtils.getJsonLog( sXSS );
 
                 log.info("request parameters " + sContextType + " : \n" + sLogJson );
             }
@@ -71,14 +66,8 @@ public class RequestWrapper extends HttpServletRequestWrapper {
                     JSONObject json = new JSONObject();
                     while (cEnumeration.hasMoreElements())
                     {
-                        String sKey = String.valueOf( cEnumeration.nextElement() );
+                        String sKey = StringUtils.toStr( cEnumeration.nextElement() );
                         String[] sValue = super.getParameterValues( sKey );
-
-//                        for( int i=0; i<sValue.length; i++ )
-//                        {
-//                            log.info(sOperation + "sValue["+sValue[i]+"]");
-//                            sValue[i] = HtmlUtils.htmlEscape( sValue[i] );
-//                        }
 
                         if( sValue.length == 1 )
                         {
@@ -155,7 +144,7 @@ public class RequestWrapper extends HttpServletRequestWrapper {
         Set<String> cSet = rsMap.keySet();
         Iterator<String> cIterator = cSet.iterator();
         while ( cIterator.hasNext() ) {
-            String sKey = cIterator.next();
+            String sKey = StringEscapeUtils.escapeJava( cIterator.next() );
             cList.add( sKey );
         }
 
@@ -171,30 +160,15 @@ public class RequestWrapper extends HttpServletRequestWrapper {
     @Override
     public String getParameter( String sName ) {
 
-        // if( StringUtils.isNull( rsMap ) ) return null;
+        if( StringUtils.isNull( rsMap ) ) return null;
 
         String[] sValues =  rsMap.get( sName );
-        return sValues != null && sValues.length > 0 ? sValues[0] : null;
+        return sValues != null && sValues.length > 0 ? StringEscapeUtils.escapeJava( sValues[0] ) : null;
     }
 
     @Override
     public String[] getParameterValues(String sName) {
-
-        if (this.rsMap == null) {
-            return super.getParameterValues(sName);  // 또는 새로운 Map 초기화
-        }
-        Object value = this.rsMap.get(sName);
-        if (value == null) {
-            return null;
-        }
-        if (value instanceof String[]) {
-            return (String[]) value;
-        }
-        if (value instanceof String) {
-            return new String[] {(String) value};
-        }
-        return null;
-
+        return rsMap.get( sName );
     }
 
 }

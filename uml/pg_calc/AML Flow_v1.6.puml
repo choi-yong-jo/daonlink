@@ -1,0 +1,31 @@
+'VERSION 1.4
+'History :
+' 2025-06-10 : 전체 플로우 재 정의
+
+@startuml
+'https://plantuml.com/sequence-diagram
+
+autonumber 1.0.0
+
+actor SELLER as SELLER
+participant "이커머스플랫폼" as COMMERCE
+participant "NewCo2" as NewCo2
+database "Database" as DB
+participant "Interior" as INTERIOR
+participant "External" as EXTERNAL
+participant "AML" as AML
+participant "펌뱅킹" as BANK
+participant "금융사" as PAYMENT
+
+title P-TF 시스템 개발 - 이커머스 플랫폼 Flow
+
+COMMERCE -> COMMERCE : 판매자 ESM+ 접속
+COMMERCE <-> NewCo2 : [API] AML Checker API (KYC 대상 조회) 요청/응답
+
+COMMERCE -> NewCo2 : AML KYC 인증 정보 등록 팝업 호출
+NewCo2 -> NewCo2 : AML KYC 인증 정보 등록 화면 제공
+NewCo2 <-> AML : 제출 : AML KYC 인증 요청/응답
+NewCo2 -> NewCo2 : AML KYC 인증 정보 입력 및 등록
+NewCo2 -> NewCo2 : 등록 완료 화면
+
+@enduml

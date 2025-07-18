@@ -6,7 +6,7 @@ import java.util.Calendar;
 import java.util.Date;
 import java.util.List;
 
-import com.ssg.pjt.core.exception.BizServiceException;
+import com.ssg.pjt.core.config.exception.BizServiceException;
 import com.ssg.pjt.core.utils.logs.LogUtils;
 
 /**
@@ -88,8 +88,8 @@ public final class DateUtils {
     {
         String sOperation = LogUtils.getOperation(DateUtils.class,"getCalcDate");
 
-        String sDate = ConvertUtils.toStr( pDate ).replaceAll("[.]", "").replaceAll("-", "");
-        String sFormat = ConvertUtils.toStr( pFormat );
+        String sDate = StringUtils.toStr( pDate ).replaceAll("[.]", "").replaceAll("-", "");
+        String sFormat = StringUtils.toStr( pFormat );
 
         if( "".equals( sDate ) )
             throw new BizServiceException( sOperation + "Date is null" );
@@ -120,7 +120,7 @@ public final class DateUtils {
     {
         String sOperation = LogUtils.getOperation(DateUtils.class,"getDate");
 
-        String sFormat = ConvertUtils.toStr( pFormat );
+        String sFormat = StringUtils.toStr( pFormat );
 
         if( cDate == null )
             throw new BizServiceException(sOperation + "Date is null");
@@ -144,8 +144,8 @@ public final class DateUtils {
 
     String sOperation = LogUtils.getOperation(DateUtils.class,"getCalcDateMonth");
 
-       String sDate = ConvertUtils.toStr( pDate ).replaceAll("[.]", "").replaceAll("-", "");
-       String sFormat = ConvertUtils.toStr( pFormat );
+       String sDate = StringUtils.toStr( pDate ).replaceAll("[.]", "").replaceAll("-", "");
+       String sFormat = StringUtils.toStr( pFormat );
 
        if( "".equals( sDate ) )
         throw new BizServiceException( sOperation + "date string is null" );
@@ -178,18 +178,18 @@ public final class DateUtils {
    public static List<String> getBeforeDateList( String pDate, int iDate )throws Exception
    {
     String sOperation = LogUtils.getOperation(DateUtils.class,"getBeforeDateList");
-        String sDate = ConvertUtils.toStr( pDate ).replaceAll( "-" , "");
+        String sDate = StringUtils.toStr( pDate ).replaceAll( "-" , "");
 
         if( "".equals( sDate ) )
             throw new BizServiceException( sOperation + "Date is null");
 
         List<String> rsList = new ArrayList<String>();
-        String sDays = ConvertUtils.toStr( ( ( iDate - 1 ) * - 1 ) );
+        String sDays = StringUtils.toStr( ( ( iDate - 1 ) * - 1 ) );
         String sBeforeDate = DateUtils.getDate( sDate , sDays, "yyyyMMdd" );
 
         for( int i=0; i<iDate; i++ )
         {
-            rsList.add( DateUtils.getDate( sBeforeDate , ConvertUtils.toStr( i ), "yyyyMMdd" ) );
+            rsList.add( DateUtils.getDate( sBeforeDate , StringUtils.toStr( i ), "yyyyMMdd" ) );
         }
     return rsList;
    }
@@ -203,7 +203,7 @@ public final class DateUtils {
    public static String getLastDay( String pDate ) throws Exception
    {
         String sOperation = LogUtils.getOperation(DateUtils.class,"getLastDay");
-        String sDate = ConvertUtils.toStr( pDate ).replaceAll( "-" , "");
+        String sDate = StringUtils.toStr( pDate ).replaceAll( "-" , "");
 
         if( "".equals( sDate ) )
             throw new BizServiceException( sOperation + "Date is null");
@@ -220,7 +220,7 @@ public final class DateUtils {
         cCalendar.set( Calendar.DATE, 1);
 
         int iLastDay = cCalendar.getActualMaximum( cCalendar.DATE );
-        return ConvertUtils.toStr( iLastDay );
+        return StringUtils.toStr( iLastDay );
    }
 
    /**

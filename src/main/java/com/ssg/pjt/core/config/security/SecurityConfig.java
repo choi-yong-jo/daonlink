@@ -56,17 +56,21 @@ public class SecurityConfig {
                     authorize.requestMatchers( new AntPathRequestMatcher( "/favicon.ico" )).permitAll();
                     authorize.requestMatchers( new AntPathRequestMatcher( "/static/**" )).permitAll();
 
+                    // Sample Api
+
+
                     authorize.requestMatchers( new AntPathRequestMatcher( "/index" )).permitAll();
                     authorize.requestMatchers( new AntPathRequestMatcher( "/view/**" )).permitAll();    // BO 화면용
                     authorize.requestMatchers( new AntPathRequestMatcher( "/logout" )).permitAll();
+
+                    authorize.requestMatchers( new AntPathRequestMatcher("/api/v1.0/sample/**")).permitAll();
                     authorize.requestMatchers( new AntPathRequestMatcher( "/api/if/**" )).permitAll(); // 외부 인터페이스 API 용
                     authorize.requestMatchers( new AntPathRequestMatcher( "/api/bo/**" )).permitAll(); // 내부 BO API 용
 
                     authorize.requestMatchers( new AntPathRequestMatcher("/api/sample/**")).permitAll();
                     authorize.requestMatchers( new AntPathRequestMatcher("/common/**")).permitAll();    // 공통
 
-//                authorize.requestMatchers( new AntPathRequestMatcher( "/*.html" )).permitAll();
-//              authorize.requestMatchers( new AntPathRequestMatcher( "/swagger-ui/**" )).permitAll(); // Swagger 설정
+                    // Swagger 설정
                     authorize.requestMatchers(
                             "/daon/swagger-ui/**",
                             "/daon/swagger-ui.html",
@@ -75,20 +79,9 @@ public class SecurityConfig {
                             "/v3/api-docs/**",
                             "/swagger-resources/**"
                     ).permitAll();
+
                     authorize.requestMatchers("/js/**","/css/**","/images/**","/static/**","/editor/**", "/ssgTest/**").permitAll();
 
-//                authorize.requestMatchers( new AntPathRequestMatcher( "/daon/api-docs/**" )).permitAll(); // Swagger 설정
-//                authorize.requestMatchers( new AntPathRequestMatcher( "/swagger-resources/**" )).permitAll(); // Swagger 설정
-//                authorize.requestMatchers( new AntPathRequestMatcher( "/error" )).permitAll(); // Swagger 설정
-//
-//                // authorize.requestMatchers( new AntPathRequestMatcher( "/api/1.0.0/login/**" )).permitAll();
-//                authorize.requestMatchers( new AntPathRequestMatcher( "/api/1.0.0/system" )).permitAll(); // 시스템관리
-//                authorize.requestMatchers( new AntPathRequestMatcher( "/CCW/**" )).permitAll(); // 24DCM API CallCenterWeb
-//
-//                authorize.requestMatchers( new AntPathRequestMatcher( "/*.jsp" )).permitAll();
-
-//                authorize.requestMatchers( new AntPathRequestMatcher( "/api/1.0.0/**" )).permitAll();
-//                authorize.requestMatchers( new AntPathRequestMatcher( "/nexa/api/1.0.0/**" )).permitAll();
                     /**
                      * 20241024 넥사크로 Excel Import/Export
                      */

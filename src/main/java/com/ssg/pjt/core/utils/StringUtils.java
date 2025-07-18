@@ -1,8 +1,9 @@
 package com.ssg.pjt.core.utils;
 
 import com.ssg.pjt.core.utils.logs.LogUtils;
-
 import lombok.extern.slf4j.Slf4j;
+
+import java.nio.charset.StandardCharsets;
 
 /**
  * 문자열 관련 Utils
@@ -23,16 +24,16 @@ public final class StringUtils {
     /**
      * 문자 조합
      * parameter 2개 문자열 1자리씩 문자 조합
-     * @param sFirstData
-     * @param sSecondData
+     * @param pFirstData
+     * @param pSecondData
      * @return 문자 조합
      */
     public static String combine( String pFirstData, String pSecondData )
     {
         String sOperation = LogUtils.getOperation(StringUtils.class, "combine" );
 
-        String sFirstData = ConvertUtils.toStr(pFirstData);
-        String sSecondData = ConvertUtils.toStr(pSecondData);
+        String sFirstData = toStr(pFirstData);
+        String sSecondData = toStr(pSecondData);
 
         if( "".equals( sFirstData ) )
             throw new RuntimeException(sOperation + "first string is null");
@@ -56,14 +57,14 @@ public final class StringUtils {
     }
     /**
      * CamelCase 처리
-     * @param sStr
+     * @param pStr
      * @return
      */
     public static String camelToString( String pStr )
     {
         String sOperation = LogUtils.getOperation(StringUtils.class, "camelToString" );
 
-        String sStr = ConvertUtils.toStr( pStr );
+        String sStr = toStr( pStr );
         if( "".equals( sStr ) )
             throw new RuntimeException(sOperation + "camel target string is null");
 
@@ -72,10 +73,10 @@ public final class StringUtils {
         for( int i=0; i< sStr.length(); i++ )
         {
             char c = sStr.charAt( i );
-            String s = ConvertUtils.toStr( c );
+            String s = toStr( c );
             if( s.equals( "_" ) )
             {
-                s = ConvertUtils.toStr( sStr.charAt( i + 1 ) ).toUpperCase();
+                s = toStr( sStr.charAt( i + 1 ) ).toUpperCase();
                 sb.append( s );
                 i++;
             }
@@ -107,7 +108,7 @@ public final class StringUtils {
         if( obj == null ) return true;
         else if( obj  instanceof String )
         {
-            String sStr = ConvertUtils.toStr( obj );
+            String sStr = toStr( obj );
             if( "".equals( sStr ) ) return true;
         }
         else if( obj  instanceof java.util.Map )
@@ -140,7 +141,7 @@ public final class StringUtils {
     {
         String sOperation = LogUtils.getOperation(StringUtils.class, "encodeUS7ASCII" );
 
-        String sStr = ConvertUtils.toStr( pStr );
+        String sStr = toStr( pStr );
         if( "".equals( sStr ) ) return "";
 
         String rsStr = "";
@@ -163,7 +164,7 @@ public final class StringUtils {
     {
         String sOperation = LogUtils.getOperation(StringUtils.class, "decodeUS7ASCII" );
 
-        String sStr = ConvertUtils.toStr( pStr );
+        String sStr = toStr( pStr );
         if( "".equals( sStr ) ) return "";
 
         String rsStr = "";
@@ -181,7 +182,6 @@ public final class StringUtils {
      * LPAD 특정 길이 문자 채움
      * @param pStr
      * @param iLength
-     * @param pPattern
      * @return default space
      */
     public static String lPad( String pStr, int iLength ) throws Exception
@@ -193,13 +193,13 @@ public final class StringUtils {
      * LPAD 특정 길이 문자 채움
      * @param pStr
      * @param iLength
-     * @param pPattern
+     * @param pS
      * @return default space
      */
     public static String lPad( String pStr, int iLength, char pS )
     {
         String sOperation = LogUtils.getOperation(StringUtils.class,"lPad");
-        String sStr = ConvertUtils.toStr( pStr );
+        String sStr = toStr( pStr );
 
         if( "".equals( sStr ) )
             throw new RuntimeException(sOperation + "LPad Target String is null");
@@ -214,8 +214,8 @@ public final class StringUtils {
 
         for( char c : sFormatStr.toCharArray() )
         {
-            String s = ConvertUtils.toStr( c );
-            String sPattern = ConvertUtils.toStr( pS );
+            String s = toStr( c );
+            String sPattern = toStr( pS );
             if( !"".equals( sPattern ) )
             {
                 if( " ".equals( s ))
@@ -233,7 +233,6 @@ public final class StringUtils {
      * RPAD 특정 길이 문자 채움
      * @param pStr
      * @param iLength
-     * @param pPattern
      * @return default space
      */
     public static String rPad( String pStr, int iLength) throws Exception
@@ -244,14 +243,14 @@ public final class StringUtils {
      * RPAD 특정 길이 문자 채움
      * @param pStr
      * @param iLength
-     * @param pPattern
+     * @param pS
      * @return default space
      */
     public static String rPad( String pStr, int iLength, char pS )
     {
         String sOperation = LogUtils.getOperation(StringUtils.class,"rPad");
 
-        String sStr = ConvertUtils.toStr( pStr );
+        String sStr = toStr( pStr );
 
         if( "".equals( sStr ) )
             throw new RuntimeException(sOperation + "RPad Target String is null");
@@ -266,8 +265,8 @@ public final class StringUtils {
 
         for( char c : sFormatStr.toCharArray() )
         {
-            String s = ConvertUtils.toStr( c );
-            String sPattern = ConvertUtils.toStr( pS );
+            String s = toStr( c );
+            String sPattern = toStr( pS );
             if( !"".equals( sPattern ) )
             {
                 if( " ".equals( s ))
@@ -281,7 +280,50 @@ public final class StringUtils {
         return sb.toString();
     }
 
+    /**
+     *
+     * @param sUserId
+     * @return
+     */
     public static boolean isBlank(String sUserId) {
         return false;
     }
+
+    /**
+     * 특정 바이트로 문자 자르기
+     * @param input
+     * @param maxBytes
+     * @return
+     */
+    public static String trimToByteLength(String input, int maxBytes) {
+        if (input == null) {
+            return null;
+        }
+
+        byte[] bytes = input.getBytes(StandardCharsets.UTF_8);
+        if (bytes.length <= maxBytes) {
+            return input; // 이미 4000 바이트 이하라면 자를 필요 없음
+        }
+
+        int length = 0;
+        for (int i = 0; i < input.length(); i++) {
+            length += input.substring(i, i + 1).getBytes(StandardCharsets.UTF_8).length;
+            if (length > maxBytes) {
+                return input.substring(0, i); // 최대 바이트 길이에 도달하면 자르기
+            }
+        }
+        return input;
+    }
+
+
+    /**
+     * Object => String 변환
+     * @param pObj
+     * @return
+     */
+    public static String toStr( Object pObj )
+    {
+        return nullToBlank( pObj );
+    }
+
 }

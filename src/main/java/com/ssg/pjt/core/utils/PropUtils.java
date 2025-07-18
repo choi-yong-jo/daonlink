@@ -3,11 +3,11 @@ package com.ssg.pjt.core.utils;
 import java.io.Reader;
 import java.util.Properties;
 
+import com.ssg.pjt.core.config.exception.BizServiceException;
 import org.apache.ibatis.io.Resources;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
-import com.ssg.pjt.core.exception.BizServiceException;
 import com.ssg.pjt.core.utils.logs.LogUtils;
 
 import lombok.extern.slf4j.Slf4j;
@@ -21,7 +21,7 @@ public final class PropUtils {
     @Value("${spring.profiles.active:local}")
     public void setProfiles( String value)
     {
-        profile = ConvertUtils.toStr( value );
+        profile = StringUtils.toStr( value );
     }
 
     /**
@@ -65,6 +65,6 @@ public final class PropUtils {
                 cReader.close();
         }
 
-        return ConvertUtils.toStr( cProperties.get( sKey ) );
+        return StringUtils.toStr( cProperties.get( sKey ) );
     }
 }

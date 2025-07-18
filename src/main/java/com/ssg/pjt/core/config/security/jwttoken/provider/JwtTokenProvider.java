@@ -6,7 +6,7 @@ import java.util.Date;
 import java.util.stream.Collectors;
 
 import com.ssg.pjt.core.api.constant.ResultCode;
-import com.ssg.pjt.core.exception.AuthenticationException;
+import com.ssg.pjt.core.config.exception.AuthenticationException;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;

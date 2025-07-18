@@ -17,8 +17,8 @@ import org.springframework.core.io.support.PathMatchingResourcePatternResolver;
 import javax.sql.DataSource;
 
 @Slf4j
-@Configuration
-@MapperScan(basePackages = {"com.ssg.pjt.**.mapper"}, sqlSessionFactoryRef = "jdbcOracleBoSessionFactory")
+//@Configuration
+//@MapperScan(basePackages = {"com.ssg.pjt.**.mapper"}, sqlSessionFactoryRef = "jdbcOracleBoSessionFactory")
 public class OracleBoConfig {
 
     @Bean(name = "jdbcOracleBoConfig")
