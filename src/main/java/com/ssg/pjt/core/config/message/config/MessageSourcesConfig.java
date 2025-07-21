@@ -36,12 +36,11 @@ public class MessageSourcesConfig {
     public MessageSource messageSource() {
 
         ReloadableResourceBundleMessageSource messageSource = new ReloadableResourceBundleMessageSource();
-        messageSource.setBasename("classpath:message/message-common");
-//        messageSource.setBasenames(
+        //messageSource.setBasename("file:src/main/resources/message/message-common.properties");
+        messageSource.setBasenames(
 //                "classpath:message/message-common"
-//                , "classpath:message/message-common_en"
-//                , "classpath:message/message-common_ko"
-//        );
+                "file:src/main/resources/message/message-common"
+        );
 
         messageSource.setDefaultEncoding("UTF-8");
         messageSource.setCacheSeconds(5);
