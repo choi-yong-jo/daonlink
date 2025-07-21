@@ -36,19 +36,26 @@ public class MessageSourcesConfig {
     public MessageSource messageSource() {
 
         ReloadableResourceBundleMessageSource messageSource = new ReloadableResourceBundleMessageSource();
-        //messageSource.setBasename("file:src/main/resources/message/message-common.properties");
+        /**
+         * classpath 자원의 경우는 reload기능이 적용디지 않는다
+         * reload대상 메시지는 classpath가 아닌 파일 자원을 이용해야 한다.
+         * file:~~~~~
+         */
         messageSource.setBasenames(
-//                "classpath:message/message-common"
                 "file:src/main/resources/message/message-common"
         );
 
         messageSource.setDefaultEncoding("UTF-8");
-        messageSource.setCacheSeconds(5);
-        // locale에 해당하는 file이 없을 경우 system locale을 사용
+        /**
+         * CacheSeconds
+         * -1 : reload 하지않음
+         * 설정된 시간마다 message properties 파일을 reload 한다
+         */
+        messageSource.setCacheSeconds(30);
+        /**
+         * locale에 해당하는 file이 없을 경우 system locale을 사용
+         */
         messageSource.setFallbackToSystemLocale(false);
-        log.info(" ### MessageSourcesService ### messageSource : "+messageSource);
-        log.info("message : {}", messageSource.getMessage("E9001", null, Locale.getDefault()));
-
 
         return messageSource;
     }
