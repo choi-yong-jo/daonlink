@@ -7,6 +7,7 @@ import com.ssg.pjt.core.utils.StringUtils;
 import jakarta.annotation.PostConstruct;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.context.MessageSource;
 import org.springframework.context.support.AbstractMessageSource;
 import org.springframework.stereotype.Component;
 
@@ -41,6 +42,8 @@ import java.util.Map;
 public class MessageSourcesProvider extends AbstractMessageSource {
 
 	private final BizLocaleMessage cBizLocaleMessage;
+
+	private final MessageSource messageSource;
 	
 	private static final String DEFAULT_LOCALE_CODE = Locale.getDefault().toString();
 
@@ -55,7 +58,7 @@ public class MessageSourcesProvider extends AbstractMessageSource {
 
 		MessageFormat messageFormat = this.messageMap.get( code );
 
-		log.info("### MessageSourcesService ### : {}" , messageFormat.getLocale().getLanguage() );
+		log.info("### MessageSourcesService ### messageFormat : {}" , messageFormat );
 
 		if( StringUtils.isNull( messageFormat ) ) {
 
@@ -63,27 +66,33 @@ public class MessageSourcesProvider extends AbstractMessageSource {
 			if (StringUtils.isNotNull(sMsg)) {
 				messageMap.put(code, createMessageFormat(sMsg, locale));
 				return messageMap.get(code);
-			} else {
-				log.info(" ### MessageSourcesConfig ### message format empty ### ");
-				return createMessageFormat("no message", locale);
 			}
-
+			else {
+				log.info(" ### MessageSourcesConfig ### message format empty ### ");
+				/**
+				 * DB message 코드 없을 경우 properties 파일 메시지 코드 조회
+				 */
+				String sMessage = messageSource.getMessage(code, null, locale);
+				log.info(" sMessage : {} ", sMessage);
+				return createMessageFormat( sMessage , locale);
+			}
 		}
 
 		/**
 		 * 메모리에 있는 locale 와 요청된 locale 이 다를경우 언어 바꿔서 메시지 변경
+		 * PostConstruct 전체 메시지 메모리 저장 진행 - 2025-07-21
 		 */
-		if( !messageFormat.getLocale().getLanguage().equals( locale.getLanguage() ) )
-		{
-			String sMsg = cBizLocaleMessage.getLocaleMessage( code, locale.getLanguage() );
-			if( StringUtils.isNotNull( sMsg ) ) {
-				messageMap.put(code, createMessageFormat(sMsg, locale));
-				return messageMap.get( code );
-			} else {
-				log.info(" ### MessageSourcesConfig ### message format empty ### ");
-				return createMessageFormat( "no message", locale );
-			}
-		}
+//		if( !messageFormat.getLocale().getLanguage().equals( -ocale.getLanguage() ) )
+//		{
+//			String sMsg = cBizLocaleMessage.getLocaleMessage( code, locale.getLanguage() );
+//			if( StringUtils.isNotNull( sMsg ) ) {
+//				messageMap.put(code, createMessageFormat(sMsg, locale));
+//				return messageMap.get( code );
+//			} else {
+//				log.info(" ### MessageSourcesConfig ### message format empty ### ");
+//				return createMessageFormat( "no message", locale );
+//			}
+//		}
 
 		log.info(" ### MessageSourcesConfig ### messageFormat >>>> : "+messageFormat);
 

@@ -90,7 +90,7 @@
     <logger name="jdbc" level="OFF" />
 
     <logger name="org.springframework" additivity="false">
-        <level value="INFO" />
+        <level value="DEBUG" />
         <appender-ref ref="CONSOLE" />
     </logger>
 
@@ -105,22 +105,22 @@
     </logger>
 
     <!-- Nexacro xapi jar 파일 내부 Log -->
-    <logger name="com.nexacro.java.xapi" additivity="false">
-        <level value="DEBUG" />
-        <appender-ref ref="CONSOLE" />
-    </logger>
-    <logger name="com.nexacro.java.xapi.data" additivity="false">
-        <level value="DEBUG" />
-        <appender-ref ref="CONSOLE" />
-    </logger>
-    <logger name="com.nexacro.java.xeni" additivity="false">
-        <level value="DEBUG" />
-        <appender-ref ref="CONSOLE" />
-    </logger>
-    <logger name="com.nexacro.uiadapter" additivity="false">
-        <level value="DEBUG" />
-        <appender-ref ref="CONSOLE" />
-    </logger>
+<!--    <logger name="com.nexacro.java.xapi" additivity="false">-->
+<!--        <level value="DEBUG" />-->
+<!--        <appender-ref ref="CONSOLE" />-->
+<!--    </logger>-->
+<!--    <logger name="com.nexacro.java.xapi.data" additivity="false">-->
+<!--        <level value="DEBUG" />-->
+<!--        <appender-ref ref="CONSOLE" />-->
+<!--    </logger>-->
+<!--    <logger name="com.nexacro.java.xeni" additivity="false">-->
+<!--        <level value="DEBUG" />-->
+<!--        <appender-ref ref="CONSOLE" />-->
+<!--    </logger>-->
+<!--    <logger name="com.nexacro.uiadapter" additivity="false">-->
+<!--        <level value="DEBUG" />-->
+<!--        <appender-ref ref="CONSOLE" />-->
+<!--    </logger>-->
 
     <!-- Nexacro xapi jar 파일 내부 Log -->
 
