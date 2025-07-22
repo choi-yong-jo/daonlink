@@ -48,7 +48,7 @@ public class MessageSourcesProvider extends AbstractMessageSource {
 	private static final String DEFAULT_LOCALE_CODE = Locale.getDefault().toString();
 
 	// MessageSource 값 memory 저장용
-	private Map<String, MessageFormat> messageMap = new HashMap<>();
+	private final Map<String, MessageFormat> messageMap = new HashMap<>();
 	
 	@Override
 	protected MessageFormat resolveCode(String code, Locale locale) {
@@ -70,7 +70,7 @@ public class MessageSourcesProvider extends AbstractMessageSource {
 			else {
 				log.info(" ### MessageSourcesConfig ### message format empty ### ");
 				/**
-				 * DB message 코드 없을 경우 properties 파일 메시지 코드 조회
+				 * DB message 코드 없을 경우 properties 파일 메시지 코드 조회ㅜ
 				 */
 				String sMessage = messageSource.getMessage(code, null, locale);
 				log.info(" sMessage : {} ", sMessage);

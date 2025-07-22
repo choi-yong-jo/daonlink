@@ -1,4 +1,4 @@
-package com.ssg.pjt.core.config.message;
+package com.ssg.pjt.core.config.message.support;
 
 
 import com.ssg.pjt.core.config.message.utils.LocaleMessageUtils;

@@ -1,6 +1,7 @@
 package com.ssg.pjt.platform.api.sample.service.impl;
 
 import com.ssg.pjt.biz.sample.BizSample;
+import com.ssg.pjt.platform.api.sample.dto.ResSampleDTO;
 import com.ssg.pjt.platform.api.sample.service.ApiSampleService;
 import lombok.RequiredArgsConstructor;
 import org.slf4j.Logger;
@@ -18,11 +19,14 @@ public class ApiSampleServiceImpl implements ApiSampleService {
 	private final BizSample cBizSample;
 	
 	@Override
-	public Map<String, Object> getSampleInfo() throws Exception {
+	public ResSampleDTO getSampleInfo() throws Exception {
 		
 		LOGGER.info("####");
+		cBizSample.getSampleInfo();
 		
-		return cBizSample.getSampleInfo();
+		return ResSampleDTO.builder()
+				.sampleId("2222")
+				.build();
 	}
 
 	

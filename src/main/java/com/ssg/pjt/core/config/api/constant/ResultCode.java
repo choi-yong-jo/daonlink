@@ -1,10 +1,21 @@
 package com.ssg.pjt.core.config.api.constant;
 
 /**
- * @create 2024.10.17
- * @description Api Result Code Contant
- * @history
- * 2024.10.17 | kys |
+ * ResultCode.java
+ * [공통] API 응답 코드 상수 설정
+ * Message 문구는 DB or Message properties 에서 문구 가져옴
+ * @author 김윤섭
+ * @since 2025-07-22
+ * @version 1.0
+ * @see
+ *
+ * <pre>
+ * << 개정이력(Modification Information) >>
+ *
+ *   수정일      수정자           수정내용
+ *  -------    -------------    ----------------------
+ *   2025-07-22	김윤섭		    E9998 코드 추가
+ * </pre>
  */
 public class ResultCode {
 
@@ -32,4 +43,8 @@ public class ResultCode {
 
     public static final String E9005= "E9005";
     public static final String E9005_MSG = "권한 정보가 없는 토큰입니다.";
+
+    public static final String E9998 = "E9998";
+    public static final String E9998_MSG = "Message Code 정보가 없습니다.";
+
 }

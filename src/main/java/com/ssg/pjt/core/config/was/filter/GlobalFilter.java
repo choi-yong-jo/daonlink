@@ -40,8 +40,6 @@ public class GlobalFilter implements Filter{
         {
             chain.doFilter( request, response);
         }
-
-
     }
 
     /**
