@@ -133,6 +133,10 @@ public class RequestWrapper extends HttpServletRequestWrapper {
 
     @Override
     public Map<String, String[]> getParameterMap() {
+        if( StringUtils.isNull( rsMap ) ){
+            rsMap = new HashMap<>();
+        }
+
         return rsMap;
     }
 
