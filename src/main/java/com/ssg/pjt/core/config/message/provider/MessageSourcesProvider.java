@@ -18,7 +18,7 @@ import java.util.Locale;
 import java.util.Map;
 
 /**
- * MessageSourcesService.java
+ * MessageSourcesProvider.java
  * [공통] 다국어 언어 메시지 설정 관련
  *
  *
@@ -48,27 +48,49 @@ public class MessageSourcesProvider extends AbstractMessageSource {
 	private static final String DEFAULT_LOCALE_CODE = Locale.getDefault().toString();
 
 	// MessageSource 값 memory 저장용
-	private final Map<String, MessageFormat> messageMap = new HashMap<>();
-	
+	private final Map<String, MessageFormat> messageMapKor = new HashMap<>();
+	private final Map<String, MessageFormat> messageMapEng = new HashMap<>();
+
 	@Override
 	protected MessageFormat resolveCode(String code, Locale locale) {
-		log.info(" ### MessageSourcesService ### DEFAULT_LOCALE_CODE : "+DEFAULT_LOCALE_CODE);
-		log.info(" ### MessageSourcesService ### code : "+code);
-		log.info(" ### MessageSourcesService ### locale : "+locale.getLanguage());
+		log.info(" ### MessageSourcesProvider ### code : "+code);
+		log.info(" ### MessageSourcesProvider ### locale : "+ locale );
+		log.info(" ### MessageSourcesProvider ### locale : "+locale.getLanguage());
+		log.info(" ### MessageSourcesProvider ### locale : "+Locale.KOREA.getLanguage());
+		log.info(" ### MessageSourcesProvider ### locale : "+Locale.ENGLISH.getLanguage());
 
-		MessageFormat messageFormat = this.messageMap.get( code );
+		MessageFormat messageFormat = null;
+		if( locale.getLanguage().equals( Locale.KOREA.getLanguage()) )
+		{
+			messageFormat = this.messageMapKor.get( code );
+			log.info("### MessageSourcesProvider ### messageMapKor : {}" , messageFormat );
+		}
+		else if( locale.getLanguage().equals( Locale.ENGLISH.getLanguage()) )
+		{
+			messageFormat = this.messageMapEng.get( code );
+			log.info("### MessageSourcesProvider ### messageMapEng : {}" , messageFormat );
+		}
 
-		log.info("### MessageSourcesService ### messageFormat : {}" , messageFormat );
+		log.info("### MessageSourcesProvider ### messageFormat : {}" , messageFormat );
 
 		if( StringUtils.isNull( messageFormat ) ) {
 
 			String sMsg = cBizLocaleMessage.getLocaleMessage(code, locale.getLanguage());
-			if (StringUtils.isNotNull(sMsg)) {
-				messageMap.put(code, createMessageFormat(sMsg, locale));
-				return messageMap.get(code);
+
+			if ( StringUtils.isNotNull(sMsg) ) {
+				if( locale.getLanguage().equals( Locale.KOREA.getLanguage()) )
+				{
+					messageMapKor.put(code, createMessageFormat(sMsg, locale));
+					return messageMapKor.get(code);
+				}
+				else if( locale.getLanguage().equals( Locale.ENGLISH.getLanguage()) )
+				{
+					messageMapEng.put(code, createMessageFormat(sMsg, locale));
+					return messageMapEng.get(code);
+				}
 			}
 			else {
-				log.info(" ### MessageSourcesConfig ### message format empty ### ");
+				log.info(" ### MessageSourcesProvider ### message format empty ### ");
 				/**
 				 * DB message 코드 없을 경우 properties 파일 메시지 코드 조회ㅜ
 				 */
@@ -94,23 +116,24 @@ public class MessageSourcesProvider extends AbstractMessageSource {
 //			}
 //		}
 
-		log.info(" ### MessageSourcesConfig ### messageFormat >>>> : "+messageFormat);
-
         return messageFormat;
     }
 
+	/**
+	 * Spring boot 실행시 memory 상수 등록??
+	 */
 	@PostConstruct
 	private void loadMessages() {
 		List<LocaleMessageDTO> localeMessageDTOList = cBizLocaleMessage.findAll();
 		localeMessageDTOList.forEach(localeMessageDTO -> {
-			log.info("### loadMessages ###  Locale.getDefault() : " + Locale.getDefault());
-			log.info("### loadMessages ###  localeMessageDTO : " + localeMessageDTO.getMsgCd() );
-			log.info("### loadMessages ###  localeMessageDTO : " + localeMessageDTO.getMsgKo() );
-			log.info("### loadMessages ###  localeMessageDTO : " + localeMessageDTO.getMsgEn() );
+			log.info("### MessageSourcesProvider loadMessages ###  Locale.getDefault() : " + Locale.getDefault());
+			log.info("### MessageSourcesProvider loadMessages ###  getMsgCd : " + localeMessageDTO.getMsgCd() );
+			log.info("### MessageSourcesProvider loadMessages ###  getMsgKo : " + localeMessageDTO.getMsgKo() );
+			log.info("### MessageSourcesProvider loadMessages ###  getMsgEn : " + localeMessageDTO.getMsgEn() );
 			String sKorMsg = LocaleMessageUtils.makeLocaleMessage(localeMessageDTO.getMsgCd(), localeMessageDTO.getMsgKo(), localeMessageDTO.getMsgEn(), Locale.KOREA.getLanguage() );
-			this.messageMap.put( localeMessageDTO.getMsgCd(), createMessageFormat( sKorMsg, Locale.KOREA ) );
+			this.messageMapKor.put( localeMessageDTO.getMsgCd(), createMessageFormat( sKorMsg, Locale.KOREA ) );
 			String sEngMsg = LocaleMessageUtils.makeLocaleMessage(localeMessageDTO.getMsgCd(), localeMessageDTO.getMsgKo(), localeMessageDTO.getMsgEn(), Locale.ENGLISH.getLanguage() );
-			this.messageMap.put( localeMessageDTO.getMsgCd(), createMessageFormat( sEngMsg, Locale.ENGLISH ) );
+			this.messageMapEng.put( localeMessageDTO.getMsgCd(), createMessageFormat( sEngMsg, Locale.ENGLISH ) );
 		});
 	}
 

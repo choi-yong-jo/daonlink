@@ -37,7 +37,7 @@ public class CustomReloadableResourceBundleMessageSource extends ReloadableResou
      */
     @Override
     protected MessageFormat resolveCode(String code, Locale locale) {
-        log.debug("Resolving code {} for locale {}", code, locale);
+        log.info("Resolving code {} for locale {}", code, locale);
         return super.resolveCode(code, locale);
     }
 
@@ -52,7 +52,7 @@ public class CustomReloadableResourceBundleMessageSource extends ReloadableResou
      */
     @Override
     protected String resolveCodeWithoutArguments(String code, Locale locale) {
-        log.debug("Resolving code without arguments {}", code);
+        log.info("Resolving code without arguments code {} for locale {}", code, locale);
         return LocaleMessageUtils.getLocaleMessage(ResultCode.E9998, null, locale);
     }
 }

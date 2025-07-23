@@ -3,7 +3,9 @@ package com.ssg.pjt.core.config.message.utils;
 import com.ssg.pjt.core.utils.BeanUtils;
 import org.springframework.context.MessageSource;
 
+import java.text.MessageFormat;
 import java.util.Locale;
+import java.util.Map;
 
 public class LocaleMessageUtils {
 
@@ -35,5 +37,25 @@ public class LocaleMessageUtils {
          */
         MessageSource cMessageSource = ( MessageSource ) BeanUtils.getBean("messageSourceDB");
         return cMessageSource.getMessage(code, args, locale);
+    }
+
+    /**
+     * localeMessageMap MessageFormat 가져오기
+     * @param map : localeMessageMap KOR / ENG
+     * @param code : message code
+     * @param locale : 국가 ko / en
+     * @return MessageFormat
+     */
+    public static MessageFormat getLocaleMessageMap(Map<String, MessageFormat> map, String code, Locale locale ) {
+        MessageFormat messageFormat = null;
+        if( locale.equals( Locale.KOREA) )
+        {
+            messageFormat = map.get( code );
+        }
+        else if( locale.equals( Locale.ENGLISH) )
+        {
+            messageFormat = map.get( code );
+        }
+        return messageFormat;
     }
 }
