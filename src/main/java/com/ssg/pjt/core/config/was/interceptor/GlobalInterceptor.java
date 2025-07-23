@@ -33,6 +33,8 @@ public class GlobalInterceptor implements HandlerInterceptor{
     public boolean preHandle(HttpServletRequest request, HttpServletResponse response, Object handler) throws Exception {
         String sUri = request.getRequestURI();
 
+        log.info("GlobalInterceptor preHandle");
+
         /**
          * URL / 호출 되었을 경우
          * 진행 안함
@@ -69,6 +71,8 @@ public class GlobalInterceptor implements HandlerInterceptor{
      */
     @Override
     public void postHandle(HttpServletRequest request, HttpServletResponse response, Object handler, ModelAndView modelAndView) throws Exception {
+        log.info("GlobalInterceptor postHandle");
+
         if (modelAndView != null) {
             modelAndView.addObject("menuUuid", StringUtils.nullToBlank(request.getParameter("menuUuid")));
 

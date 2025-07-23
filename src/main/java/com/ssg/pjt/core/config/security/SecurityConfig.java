@@ -82,7 +82,7 @@ public class SecurityConfig {
                     authorize.requestMatchers( new AntPathRequestMatcher( "/view/**" )).permitAll();    // BO 화면용
                     authorize.requestMatchers( new AntPathRequestMatcher( "/logout" )).permitAll();
 
-                    authorize.requestMatchers( new AntPathRequestMatcher("/api/v1.0/sample/**")).permitAll();   // Sample Api
+                    // authorize.requestMatchers( new AntPathRequestMatcher("/api/v1.0/sample/**")).permitAll();   // Sample Api
                     authorize.requestMatchers( new AntPathRequestMatcher( "/api/if/**" )).permitAll(); // 외부 인터페이스 API 용
                     authorize.requestMatchers( new AntPathRequestMatcher( "/api/bo/**" )).permitAll(); // 내부 BO API 용
 

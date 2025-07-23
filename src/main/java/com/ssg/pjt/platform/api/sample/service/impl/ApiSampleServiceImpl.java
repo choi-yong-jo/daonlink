@@ -21,9 +21,8 @@ public class ApiSampleServiceImpl implements ApiSampleService {
 	@Override
 	public ResSampleDTO getSampleInfo() throws Exception {
 		
-		LOGGER.info("####");
-		cBizSample.getSampleInfo();
-		
+//		cBizSample.getSampleInfo();
+
 		return ResSampleDTO.builder()
 				.sampleId("2222")
 				.build();

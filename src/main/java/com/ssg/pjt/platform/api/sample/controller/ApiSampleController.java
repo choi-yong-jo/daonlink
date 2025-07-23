@@ -55,9 +55,7 @@ public class ApiSampleController {
     @PostMapping("/sampleInfo")
     public ResSampleDTO sampleInfo(HttpServletRequest request, HttpServletResponse response, HttpSession session
             , @Valid @RequestBody SrchSampleDTO pSrchSampleDTO) throws Exception{
-        cApiSampleService.getSampleInfo();
-        Map<String, Object> map = new HashMap<>();
-        map.put("status","success");
+        log.info("sampleInfo method called");
         return cApiSampleService.getSampleInfo();
     }
 	
