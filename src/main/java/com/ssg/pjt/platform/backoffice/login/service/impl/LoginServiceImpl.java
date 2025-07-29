@@ -8,6 +8,7 @@ import com.ssg.pjt.core.utils.JwtUtils;
 import com.ssg.pjt.core.utils.StringUtils;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseCookie;
@@ -23,13 +24,12 @@ import java.util.UUID;
 
 @Slf4j
 @Service
+@RequiredArgsConstructor
 public class LoginServiceImpl implements LoginService {
 
-    @Autowired
-    LoginMapper loginMapper;
+    private final LoginMapper loginMapper;
 
-    @Autowired
-    private AuthenticationManager authenticationManager;
+    private final AuthenticationManager authenticationManager;
 
     /**
      * 로그인 처리
@@ -46,11 +46,8 @@ public class LoginServiceImpl implements LoginService {
 
         // 사용자 정보 없을 경우
         if (StringUtils.isNull(memberMap)) {
-            String rsltCd = ResultCode.E9100;
-            String rsltMsg = "로그인 실패: 사용자 정보가 없습니다.";
-
-            recordLoginHistory(pMap, ipAddr, rsltCd, rsltMsg, "FAIL");
-            throw new ValidationCheckException(rsltCd, rsltMsg);
+            recordLoginHistory(pMap, ipAddr, ResultCode.E9101, ResultCode.E9101_MSG, "FAIL");
+            throw new ValidationCheckException( ResultCode.E9101, ResultCode.E9101_MSG );
         }
 
         String loginId = StringUtils.nullToBlank(pMap.get("sUserId"));

@@ -1,5 +1,6 @@
 package com.ssg.pjt.core.config.api.handler;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.ssg.pjt.core.config.api.constant.ResultCode;
 import com.ssg.pjt.core.config.api.dto.ApiResult;
 import com.ssg.pjt.core.utils.logs.LogUtils;
@@ -59,9 +60,11 @@ public class ResponseHandler implements ResponseBodyAdvice<Object> {
             return "";
         }
 
-        log.info( sOperation + " selectedContentType ["+selectedContentType+"]" );
-        log.info( sOperation + " body ["+body+"]" );
-        log.info( sOperation + " resolve.is2xxSuccessful() ["+resolve.is2xxSuccessful()+"]" );
+        log.info( sOperation + " status {}", status );
+        log.info( sOperation + " resolve {}", resolve );
+        log.info( sOperation + " selectedContentType {}", selectedContentType );
+        log.info( sOperation + " body {}", body );
+        log.info( sOperation + " is2xxSuccessful {}", resolve.is2xxSuccessful() );
 
         /**
          * response 가 정상인 경우 공통 response json 적용
@@ -81,7 +84,6 @@ public class ResponseHandler implements ResponseBodyAdvice<Object> {
         }
 
         return body;
-
     }
 
 

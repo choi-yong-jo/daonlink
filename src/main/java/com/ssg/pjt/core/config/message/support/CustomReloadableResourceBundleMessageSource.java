@@ -53,6 +53,7 @@ public class CustomReloadableResourceBundleMessageSource extends ReloadableResou
     @Override
     protected String resolveCodeWithoutArguments(String code, Locale locale) {
         log.info("Resolving code without arguments code {} for locale {}", code, locale);
-        return LocaleMessageUtils.getLocaleMessage(ResultCode.E9998, null, locale);
+//        return LocaleMessageUtils.getLocaleMessage(ResultCode.E9998, null, locale);
+        return super.resolveCodeWithoutArguments(code, locale);
     }
 }

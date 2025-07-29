@@ -92,11 +92,11 @@ public class MessageSourcesProvider extends AbstractMessageSource {
 			else {
 				log.info(" ### MessageSourcesProvider ### message format empty ### ");
 				/**
-				 * DB message 코드 없을 경우 properties 파일 메시지 코드 조회ㅜ
+				 * DB message 코드 없을 경우 properties 파일 메시지 코드 조회
 				 */
-				String sMessage = messageSource.getMessage(code, null, locale);
-				log.info(" sMessage : {} ", sMessage);
-				return createMessageFormat( sMessage , locale);
+				// String sMessage = messageSource.getMessage(code, null, locale);
+				// log.info(" sMessage : {} ", sMessage);
+				return createMessageFormat( "" , locale);
 			}
 		}
 

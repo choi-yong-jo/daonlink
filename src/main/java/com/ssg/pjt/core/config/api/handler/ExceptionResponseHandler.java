@@ -66,11 +66,12 @@ public class ExceptionResponseHandler extends ResponseEntityExceptionHandler {
     @Override
     protected ResponseEntity<Object> handleMethodArgumentNotValid(MethodArgumentNotValidException ex, HttpHeaders headers, HttpStatusCode status, WebRequest request) {
         String errorMessage = ex.getBindingResult().getFieldErrors().get(0).getDefaultMessage();
-        log.info( "### MethodArgumentNotValidException" + ex.getBindingResult() );
-        log.info( "### MethodArgumentNotValidException" + errorMessage );
+        log.info("### MethodArgumentNotValidException{}", ex.getBindingResult());
+        log.info("### MethodArgumentNotValidException{}", errorMessage);
 
-        String arrErr[] = errorMessage.split(",");
-        String arrErrMsg[] = Arrays.copyOfRange(arrErr, 1, arrErr.length);
+        assert errorMessage != null;
+        String[] arrErr = errorMessage.split(",");
+        String[] arrErrMsg = Arrays.copyOfRange(arrErr, 1, arrErr.length);
         String sErrMsg = LocaleMessageUtils.getLocaleMessage(arrErr[0], arrErrMsg, request.getLocale());
         return ApiResponse.response(HttpStatus.BAD_REQUEST, arrErr[0], sErrMsg, null );
     }

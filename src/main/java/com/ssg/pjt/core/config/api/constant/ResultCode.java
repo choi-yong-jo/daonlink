@@ -28,6 +28,9 @@ public class ResultCode {
     public static final String E9100= "E9100";
     public static final String E9100_MSG = "필수값이 없습니다.";
 
+    public static final String E9101= "E9101";
+    public static final String E9101_MSG = "등록되지 않은 사용자 입니다.";
+
 
     public static final String E9001= "E9001";
     public static final String E9001_MSG = "유효하지 않는 토큰입니다.";

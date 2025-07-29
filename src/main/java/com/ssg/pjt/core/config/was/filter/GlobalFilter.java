@@ -55,6 +55,7 @@ public class GlobalFilter implements Filter{
     {
         // Request Content-Type
         String sContentType = StringUtils.toStr( cRequest.getContentType() );
+        log.info("sContentType : {}", sContentType);
 
         if( sContentType.startsWith( MediaType.APPLICATION_JSON_VALUE  )
                 || sContentType.startsWith( MediaType.APPLICATION_FORM_URLENCODED_VALUE ) )
@@ -108,7 +109,7 @@ public class GlobalFilter implements Filter{
         chain.doFilter( cRequestWrapper, cResponseWrapper);
 
         String sResponseBody = cResponseWrapper.getDataStreamToString();
-        log.info("response parameters sResponseBody : \n" + sResponseBody );
+        log.info("GlobalFilter sResponseBody : \n" + sResponseBody );
         /**
          * Response body 값 JSON 변경
          */
@@ -124,7 +125,7 @@ public class GlobalFilter implements Filter{
          */
         if( StringUtils.isNotNull( sLogJson ) )
         {
-            log.info("response parameters : \n" + sLogJson );
+            log.info("GlobalFilter parameters : \n" + sLogJson );
 
             byte[] responseMessageBytes = sResponseBody.getBytes( StandardCharsets.UTF_8 );
             int contentLength = responseMessageBytes.length;

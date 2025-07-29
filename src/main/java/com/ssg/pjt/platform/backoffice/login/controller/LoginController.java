@@ -43,22 +43,22 @@ public class LoginController{
      * @return "login"이라는 뷰 이름과 공지사항 목록을 포함하는 {@code ModelAndView} 객체를 반환합니다.
      * @throws Exception 공지사항 목록을 가져오는 중 에러가 발생한 경우 발생합니다.
      */
-    @RequestMapping( value = "/index" )
-    public ModelAndView index() throws Exception {
-        ModelAndView mav = new ModelAndView("login");
-
-        // 공지사항 목록 조회
-        Map<String, Object> boardParams = new HashMap<>();
-        boardParams.put("srchDelYn",        "N");
-        boardParams.put("srchBoardCtgryCd", "00");
-        boardParams.put("srchLoginViewYn",  "Y");
-        boardParams.put("offset",           0);
-        boardParams.put("limit",            5);
-//        List<BoardDTO> noticeList   = noticeManageService.selectBoardList(boardParams);
-        mav.addObject("noticeList", new ArrayList<>());
-
-        return mav;
-    }
+//    @RequestMapping( value = "/index" )
+//    public ModelAndView index() throws Exception {
+//        ModelAndView mav = new ModelAndView("login");
+//
+//        // 공지사항 목록 조회
+//        Map<String, Object> boardParams = new HashMap<>();
+//        boardParams.put("srchDelYn",        "N");
+//        boardParams.put("srchBoardCtgryCd", "00");
+//        boardParams.put("srchLoginViewYn",  "Y");
+//        boardParams.put("offset",           0);
+//        boardParams.put("limit",            5);
+////        List<BoardDTO> noticeList   = noticeManageService.selectBoardList(boardParams);
+//        mav.addObject("noticeList", new ArrayList<>());
+//
+//        return mav;
+//    }
 
     /**
      * 사용자의 자격 증명을 인증하고 액세스 토큰을 생성하여 로그인 프로세스를 처리합니다.

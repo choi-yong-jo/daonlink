@@ -21,7 +21,7 @@
                 sUserPw : $form.find("#sUserPw").val()
             };
             let callbackFn  = function(result) {
-                window.location.href    = "/view/dashboard";
+                window.location.href    = "/view/dashboard/dashboard";
             }
 
             do_ajax.ajax(url , params , callbackFn, false);
