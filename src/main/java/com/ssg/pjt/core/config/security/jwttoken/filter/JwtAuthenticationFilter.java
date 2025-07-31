@@ -63,23 +63,6 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
             request.setAttribute("exception", e);
         }
 
-//        } catch (SecurityException | MalformedJwtException e) {
-//            log.error("Invalid JWT Token", e);
-//            request.setAttribute("exception", ResultCode.E9001);
-//        } catch (ExpiredJwtException e) {
-//            log.error("Expired JWT Token", e);
-//            request.setAttribute("exception", ResultCode.E9002);
-//        } catch (UnsupportedJwtException e) {
-//            log.error("Unsupported JWT Token", e);
-//            request.setAttribute("exception", ResultCode.E9003);
-//        } catch (IllegalArgumentException e) {
-//            log.error("JWT claims string is empty.", e);
-//            request.setAttribute("exception", ResultCode.E9004);
-//        } catch (AuthenticationException e) {
-//            log.error("JWT claims Authentication is empty", e);
-//            request.setAttribute("exception", ResultCode.E9005);
-//        }
-
         filterChain.doFilter(request, response);
 
     }

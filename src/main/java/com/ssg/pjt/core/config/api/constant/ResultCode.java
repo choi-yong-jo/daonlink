@@ -28,10 +28,19 @@ public class ResultCode {
     public static final String E9100= "E9100";
     public static final String E9100_MSG = "필수값이 없습니다.";
 
+    /** Login  관련 Error Code */
     public static final String E9101= "E9101";
     public static final String E9101_MSG = "등록되지 않은 사용자 입니다.";
 
+    public static final String E9102= "E9102";
+    public static final String E9102_MSG = "로그인 정보가 잘못되었습니다.";
 
+    public static final String E9103= "E9103";
+    public static final String E9103_MSG = "자격 증명에 실패하였습니다.";
+
+    /** Login  관련 Error Code End */
+
+    /** Login  Jwt Token 관련 Error Code */
     public static final String E9001= "E9001";
     public static final String E9001_MSG = "유효하지 않는 토큰입니다.";
 
@@ -46,6 +55,8 @@ public class ResultCode {
 
     public static final String E9005= "E9005";
     public static final String E9005_MSG = "권한 정보가 없는 토큰입니다.";
+
+    /** Login  Jwt Token 관련 Error Code End */
 
     public static final String E9998 = "E9998";
     public static final String E9998_MSG = "Message Code 정보가 없습니다.";

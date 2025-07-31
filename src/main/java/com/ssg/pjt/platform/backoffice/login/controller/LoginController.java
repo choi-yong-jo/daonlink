@@ -2,7 +2,8 @@ package com.ssg.pjt.platform.backoffice.login.controller;
 
 import com.ssg.pjt.biz.dto.AdminMstDTO;
 import com.ssg.pjt.biz.dto.BoardDTO;
-import com.ssg.pjt.platform.backoffice.login.dto.ResLoginDTO;
+
+import com.ssg.pjt.platform.backoffice.api.login.dto.ResLoginDTO;
 import com.ssg.pjt.platform.backoffice.login.service.LoginService;
 import com.ssg.pjt.platform.backoffice.web.bbsManage.service.NoticeManageService;
 import com.ssg.pjt.core.config.api.constant.ResultCode;

@@ -52,9 +52,9 @@ public class ApiSampleController {
      * @throws Exception
      */
     @Operation(summary = "Sample용 단건 조회 API", description = "Sample용 단건 조회 API")
-    @PostMapping("/sampleInfo")
-    public ResSampleDTO sampleInfo(HttpServletRequest request, HttpServletResponse response, HttpSession session
-            , @Valid @RequestBody SrchSampleDTO pSrchSampleDTO) throws Exception{
+    @PostMapping( "/sampleInfo" )
+    public ResSampleDTO sampleInfo( HttpServletRequest request, HttpServletResponse response, HttpSession session
+            , @Valid @RequestBody SrchSampleDTO pSrchSampleDTO ) throws Exception {
         log.info("sampleInfo method called");
         return cApiSampleService.getSampleInfo();
     }

@@ -70,7 +70,7 @@ public final class AES256 {
             byte[] bKey = sKey.getBytes("UTF-8");
             byte[] bIv = sIv.getBytes("UTF-8");
 
-            Cipher cipher = Cipher.getInstance("AES/CBC/PKCS5Padding");
+            Cipher cipher = Cipher.getInstance("AES/GCM/PKCS5Padding");
             SecretKeySpec keySpec = new SecretKeySpec( bKey, "AES");
             IvParameterSpec ivParamSpec = new IvParameterSpec(bIv);
             cipher.init(Cipher.ENCRYPT_MODE, keySpec, ivParamSpec);
@@ -103,7 +103,7 @@ public final class AES256 {
             byte[] bKey = sKey.getBytes("UTF-8");
             byte[] bIv = sIv.getBytes("UTF-8");
 
-            Cipher cipher = Cipher.getInstance("AES/CBC/PKCS5Padding");
+            Cipher cipher = Cipher.getInstance("AES/GCM/PKCS5Padding");
             SecretKeySpec keySpec = new SecretKeySpec(bKey, "AES");
             IvParameterSpec ivParamSpec = new IvParameterSpec(bIv);
             cipher.init(Cipher.DECRYPT_MODE, keySpec, ivParamSpec);

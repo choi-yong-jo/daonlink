@@ -1,6 +1,10 @@
 package com.ssg.pjt.core.config.security.jwttoken.service;
 
+import com.ssg.pjt.biz.common.admin.BizAdmin;
+import com.ssg.pjt.biz.common.admin.dto.BizAdminDTO;
+import com.ssg.pjt.biz.common.admin.mapper.BizAdminMapper;
 import com.ssg.pjt.biz.jdbc.oracle.mapper.LoginMapper;
+import com.ssg.pjt.core.config.api.constant.ADMIN_ROLE;
 import com.ssg.pjt.core.utils.StringUtils;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -19,8 +23,7 @@ import java.util.Map;
 @RequiredArgsConstructor
 public class GlobalUserDetailsService implements UserDetailsService {
 
-    @Autowired
-    LoginMapper loginMapper;
+    private final BizAdmin cBizAdmin;
 
     /**
      *
@@ -30,22 +33,26 @@ public class GlobalUserDetailsService implements UserDetailsService {
      */
     @Override
     public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
-        Map<String, Object> pMap = new HashMap<>();
-        pMap.put("sUserId", username);
-
-        return createUserDetails(loginMapper.selectAdminMOne(pMap));
+        UserDetails cUserDetails = null;
+        log.info("username:{}",username);
+        try {
+            cUserDetails = createUserDetails( cBizAdmin.findOneByLoginId( username ) );
+        } catch (Exception e) {
+            log.error("loadUserByUsername :: {}", e.getLocalizedMessage() );
+        }
+        return cUserDetails;
     }
 
     /**
      *
-     * @param pMap
+     * @param bizAdminDTO
      * @return
      */
-    private UserDetails createUserDetails(Map<String, Object> pMap) {
-        String userId = StringUtils.nullToBlank(pMap.get("ADMIN_LOGIN_ID"));
-        String passwd = StringUtils.nullToBlank(pMap.get("ADMIN_PW"));
+    private UserDetails createUserDetails( BizAdminDTO bizAdminDTO ) {
 
-        return User.builder().username(userId).password(passwd).roles("USER_ROLE").build();
+        log.info("bizAdminDTO.getAdminLoginId() : {}", bizAdminDTO.getAdminLoginId());
+        log.info("bizAdminDTO.getAdminPw() : {}", bizAdminDTO.getAdminPw());
+        return User.builder().username( bizAdminDTO.getAdminLoginId() ).password( bizAdminDTO.getAdminPw() ).roles(ADMIN_ROLE.ADMIN).build();
     }
 
 }

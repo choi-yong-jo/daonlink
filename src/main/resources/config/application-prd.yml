@@ -14,18 +14,22 @@ spring:
       username: ENC(FSnODaShe7Vdqn6Rm45WIDZoN8LYEnal65ontWwrSbU+cJVaYHKJ8rChb//orim7)
       password: ENC(P5J2XtpdrCBu+d/dm+Ivca3O52vcwOWgui0RhZKBvkFg0/f/1ba6BGX2w7OlHuh7)
 
+
 # 암복호화용
 encrypt:
-  fix1: slduyqld
-  fix2: 0897424a
+  fix1: a8f8wosF
+  fix2: c9as8d1h
+  ivfix1: a0sd9cjf
+  ivfix2: 10298uez
   
 # JWT Token 생성 Key
 jwt:
-  tokenKey: 9^CM!C#7S6s8@
+  tokenKey: asF51Gd5fUdfofA2
+  systemCode : daon-link
   
 # 공통 상수
 const:
-  jsayptPassKey: j09121j209js9dqoaps90
+  jsayptPassKey: j01029u4hjasdjqidioaps90
   serviceName: 백오피스 API 
   apiVersion: 1.0.0 
   apiDescription: 백오피스에서 사용하는 API 입니다.

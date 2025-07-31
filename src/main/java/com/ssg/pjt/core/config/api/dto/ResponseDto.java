@@ -7,6 +7,7 @@ import lombok.*;
 @Builder
 @AllArgsConstructor
 @RequiredArgsConstructor
+@ToString
 public class ResponseDto {
 
     private Object data;

@@ -5,6 +5,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 import com.ssg.pjt.core.utils.constant.ExpireTime;
+import lombok.Setter;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
@@ -26,14 +27,19 @@ import lombok.extern.slf4j.Slf4j;
  */
 @Slf4j
 @Component
-public final class JwtUtils {
+public class JwtUtils {
 
     private static String jwtTokenKey;
+    private static String jwtSystemCode;
 
     @Value("${jwt.tokenKey}")
-    public void setJwtTokenKey( String sJwtTokenKey )
-    {
-        jwtTokenKey = sJwtTokenKey;
+    public void setJwtTokenKey(String jwtTokenKey) {
+        JwtUtils.jwtTokenKey = jwtTokenKey;
+    }
+
+    @Value("${jwt.systemCode}")
+    public void setJwtSystemCode(String jwtSystemCode) {
+        JwtUtils.jwtSystemCode = jwtSystemCode;
     }
 
     /**
@@ -41,9 +47,27 @@ public final class JwtUtils {
      * @param addPayload
      * @return
      */
+    public static String getRefreshToken(String pSubject, Map<String, Object> addPayload, long expireTime )
+    {
+        return getJwtToken(pSubject, addPayload, expireTime);
+    }
+    /**
+     *
+     * @param addPayload
+     * @return
+     */
     public static String getRefreshToken(String pSubject, Map<String, Object> addPayload )
     {
-        return getJwtToken(pSubject, addPayload, ExpireTime.MONTH);
+        return getJwtToken(pSubject, addPayload, ExpireTime.DAY);
+    }
+    /**
+     *
+     * @param addPayload
+     * @return
+     */
+    public static String getAccessToken( String pSubject, Map<String, Object> addPayload,  long expireTime )
+    {
+        return getJwtToken(pSubject, addPayload, expireTime );
     }
     /**
      *
@@ -52,7 +76,7 @@ public final class JwtUtils {
      */
     public static String getAccessToken( String pSubject, Map<String, Object> addPayload )
     {
-        return getJwtToken(pSubject, addPayload, ExpireTime.MIN * 5);
+        return getJwtToken(pSubject, addPayload, ExpireTime.MIN * 3 );
     }
 
     /**
@@ -110,7 +134,7 @@ public final class JwtUtils {
 
         long liat = System.currentTimeMillis()/1000L;
 
-        rsMap.put("systemCode", "csms");
+        rsMap.put("systemCode", jwtSystemCode );
         rsMap.put("iat", liat);
 
         if( !StringUtils.isNull( pMap ) )

@@ -52,7 +52,7 @@ public class MessageSourcesConfig {
          * -1 : reload 하지않음
          * 설정된 시간마다 message properties 파일을 reload 한다
          */
-        messageSource.setCacheSeconds(30);
+        messageSource.setCacheSeconds(600);
         /**
          * locale에 해당하는 file이 없을 경우 system locale을 사용
          */
