@@ -1,5 +1,6 @@
 package com.ssg.pjt.platform.backoffice.api.login.dto;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.ssg.pjt.core.extend.dto.CommonDTO;
 import io.swagger.v3.oas.annotations.media.Schema;
@@ -27,10 +28,11 @@ import java.io.Serializable;
  */
 @Setter
 @Getter
+@ToString
 @Builder
 @AllArgsConstructor
 @RequiredArgsConstructor
-@ToString
+@JsonIgnoreProperties(ignoreUnknown = true)
 public class ReqLoginDTO extends CommonDTO implements Serializable {
     private static final long serialVersionUID = 1L;
 

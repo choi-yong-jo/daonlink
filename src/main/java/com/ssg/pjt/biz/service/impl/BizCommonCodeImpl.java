@@ -26,7 +26,7 @@ import lombok.extern.slf4j.Slf4j;
  *
  */
 @Slf4j
-@Service
+@Service(value = "BizCommonCodeImpl")
 @RequiredArgsConstructor
 public class BizCommonCodeImpl implements BizCommonCode {
 

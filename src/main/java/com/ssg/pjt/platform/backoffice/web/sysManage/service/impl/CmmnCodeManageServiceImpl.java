@@ -88,11 +88,11 @@ public class CmmnCodeManageServiceImpl implements CmmnCodeManageService {
     @Override
     public void saveCommonCode(CommonCodeDTO commonCodeDTO) {
         validateDuplicateCommonCode(commonCodeDTO);
-        if (isNewCommonCode(commonCodeDTO.getCommCdDtlUuid())) {
-            commonCodeMapper.insertCommonCode(commonCodeDTO);
-        } else {
-            commonCodeMapper.updateCommonCode(commonCodeDTO);
-        }
+//        if (isNewCommonCode(commonCodeDTO.getCommCdDtlUuid())) {
+//            commonCodeMapper.insertCommonCode(commonCodeDTO);
+//        } else {
+//            commonCodeMapper.updateCommonCode(commonCodeDTO);
+//        }
     }
 
     /**
@@ -133,26 +133,26 @@ public class CmmnCodeManageServiceImpl implements CmmnCodeManageService {
      * 공통 코드 중복 검증
      */
     private void validateDuplicateCommonCode(CommonCodeDTO commonCodeDTO) {
-        String commCdGrpUuid = commonCodeDTO.getCommCdGrpUuid();
-        String commCdDtlUuid = commonCodeDTO.getCommCdDtlUuid();
-        String commCd = commonCodeDTO.getCommCd();
-        String commCdNm = commonCodeDTO.getCommCdNm();
-
-        // 중복 검증을 위한 필수값 검증
-        if (commCdGrpUuid == null || commCdDtlUuid == null || commCd == null || commCdNm == null) {
-            throw new BadRequestException(E9100);
-        }
-
-        // 코드, 코드명 중복 검증
-        int existingCount = commonCodeMapper.countByCommCdIdOrCommCdNm(
-                commCdGrpUuid,
-                commCdDtlUuid,
-                commCd,
-                commCdNm
-        );
-        if (existingCount > 0) {
-            throw new BadRequestException(E9999, "이미 존재하는 코드 또는 코드명입니다.");
-        }
+//        String commCdGrpUuid = commonCodeDTO.getCommCdGrpUuid();
+//        String commCdDtlUuid = commonCodeDTO.getCommCdDtlUuid();
+//        String commCd = commonCodeDTO.getCommCd();
+//        String commCdNm = commonCodeDTO.getCommCdNm();
+//
+//        // 중복 검증을 위한 필수값 검증
+//        if (commCdGrpUuid == null || commCdDtlUuid == null || commCd == null || commCdNm == null) {
+//            throw new BadRequestException(E9100);
+//        }
+//
+//        // 코드, 코드명 중복 검증
+//        int existingCount = commonCodeMapper.countByCommCdIdOrCommCdNm(
+//                commCdGrpUuid,
+//                commCdDtlUuid,
+//                commCd,
+//                commCdNm
+//        );
+//        if (existingCount > 0) {
+//            throw new BadRequestException(E9999, "이미 존재하는 코드 또는 코드명입니다.");
+//        }
     }
 
     /**

@@ -109,8 +109,8 @@ public class CmmnCodeManageController {
         List<CommonCodeDTO> CommonCodeDTOs = upsertList.stream()
                 .map(item -> {
                     CommonCodeDTO commonCodeDTO = objectMapper.convertValue(item, CommonCodeDTO.class);
-                    commonCodeDTO.setCrtrUuid(loginUser.getAdminUuid());
-                    commonCodeDTO.setModrUuid(loginUser.getAdminUuid());
+//                    commonCodeDTO.setCrtrUuid(loginUser.getAdminUuid());
+//                    commonCodeDTO.setModrUuid(loginUser.getAdminUuid());
                     return commonCodeDTO;
                 })
                 .toList();

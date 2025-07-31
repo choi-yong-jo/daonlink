@@ -7,13 +7,13 @@ import lombok.*;
  * 공통 코드
  */
 @JsonIgnoreProperties(ignoreUnknown = true)
-@Data
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
 public class CommonCodeDTO {
     private String commCdDtlUuid; // 공통코드상세고유ID
     private String commCdGrpUuid; // 공통코드그룹고유ID
+    private String commCdGrpId; // 공통코드그룹ID
     private String commCd; // 공통코드
     private String commCdNm; // 공통코드명
     private String commCdDesc; // 공통코드설명

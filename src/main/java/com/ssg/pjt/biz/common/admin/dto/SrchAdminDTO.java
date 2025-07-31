@@ -11,6 +11,7 @@ import java.io.Serializable;
 @Builder
 @AllArgsConstructor
 @RequiredArgsConstructor
+@ToString
 public class SrchAdminDTO extends CommonDTO implements Serializable {
     private static final long serialVersionUID = 1L;
 

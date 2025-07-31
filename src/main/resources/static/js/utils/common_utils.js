@@ -296,7 +296,7 @@ let do_utils = {
      */
     createCommCdCombo: function(selectID, srchCommCdGrpId, defaultOptionText) {
         // 공통코드 조회 API URL
-        let url = "/common/getCommonCodeList";
+        let url = "/api/CommonCode/getCommonCodeList";
 
         // 요청 파라미터: 공통코드 상위코드
         let params = {

@@ -129,10 +129,10 @@
         function fnSearch(gridId) {
             let $grid = $("#" + gridId);
 
-            $grid.setGridParam({
-                url         : "/api/bo/test/getDataTableExampleList",
-                datatype  : "json"
-            }).trigger("reloadGrid");
+            // $grid.setGridParam({
+            //     url         : "/api/bo/test/getDataTableExampleList",
+            //     datatype  : "json"
+            // }).trigger("reloadGrid");
         }
 
         //******************************************************************
@@ -197,8 +197,8 @@
         //* 공통유틸에서 세션가져오기
         //******************************************************************
         function getSessionData() {
-            let adminInfo = do_utils.getLoginUserInfo();
-            $("#getLoginUserInfo").text(adminInfo.adminNm + ", " + adminInfo.adminLoginId);
+            //let adminInfo = do_utils.getLoginUserInfo();
+            //$("#getLoginUserInfo").text(adminInfo.adminNm + ", " + adminInfo.adminLoginId);
         }
     </script>
 
