@@ -1,13 +1,11 @@
 package com.ssg.pjt.core.config.api.handler;
 
 import com.ssg.pjt.biz.common.login.BizLoginLog;
-import com.ssg.pjt.biz.common.login.dto.BizLoginLogDTO;
-import com.ssg.pjt.core.config.api.constant.ResultCode;
 import com.ssg.pjt.core.config.exception.BadRequestException;
 import com.ssg.pjt.core.config.exception.LoginException;
 import com.ssg.pjt.core.config.exception.ValidationCheckException;
 import com.ssg.pjt.core.config.message.utils.LocaleMessageUtils;
-import com.ssg.pjt.platform.backoffice.api.login.dto.ReqLoginDTO;
+import com.ssg.pjt.platform.backoffice.api.common.login.dto.ReqLoginDTO;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.core.annotation.Order;

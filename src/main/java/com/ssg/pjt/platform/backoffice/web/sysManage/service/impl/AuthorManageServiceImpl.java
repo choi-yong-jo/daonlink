@@ -65,7 +65,7 @@ public class AuthorManageServiceImpl implements AuthorManageService {
 	public int saveAdminAuthGrpMst(HttpServletRequest request, Map<String, Object> params) throws Exception {
 		int resultCnt	= 0;
 
-		AdminMstDTO adminMstDTO	= CookieUtils.getLoginUserInfo(request);
+		AdminMstDTO adminMstDTO	= null;
 
 		// list001 데이터를 LinkedHashMap으로 가져온 후 처리
 		List<Map<String, Object>> rawList = (List<Map<String, Object>>) params.get("gridList");
@@ -94,7 +94,7 @@ public class AuthorManageServiceImpl implements AuthorManageService {
 	public int saveAdminAuthGrpDtl(HttpServletRequest request, Map<String, Object> params) throws Exception {
 		int resultCnt	= 0;
 
-		AdminMstDTO adminMstDTO	= CookieUtils.getLoginUserInfo(request);
+		AdminMstDTO adminMstDTO	= null;
 
 		// list002 데이터를 LinkedHashMap으로 가져온 후 처리
 		List<Map<String, Object>> rawList = (List<Map<String, Object>>) params.get("gridList");
@@ -123,7 +123,7 @@ public class AuthorManageServiceImpl implements AuthorManageService {
 	public int saveAuthMenuMpp(HttpServletRequest request, Map<String, Object> params) throws Exception {
 		int resultCnt	= 0;
 
-		AdminMstDTO adminMstDTO	= CookieUtils.getLoginUserInfo(request);
+		AdminMstDTO adminMstDTO	= null;
 
 		// list003 데이터를 LinkedHashMap으로 가져온 후 처리
 		List<Map<String, Object>> rawList = (List<Map<String, Object>>) params.get("gridList");

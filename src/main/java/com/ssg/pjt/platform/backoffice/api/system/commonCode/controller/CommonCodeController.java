@@ -1,13 +1,6 @@
 package com.ssg.pjt.platform.backoffice.api.system.commonCode.controller;
 
-import com.ssg.pjt.biz.dto.AdminMstDTO;
-import com.ssg.pjt.biz.dto.CommonCodeDTO;
-import com.ssg.pjt.core.config.api.constant.ResultCode;
-import com.ssg.pjt.core.utils.CookieUtils;
-import com.ssg.pjt.core.utils.RequestUtils;
-import com.ssg.pjt.platform.backoffice.api.login.dto.ReqLoginDTO;
-import com.ssg.pjt.platform.backoffice.api.login.dto.ResLoginDTO;
-import com.ssg.pjt.platform.backoffice.api.login.service.LoginService;
+import com.ssg.pjt.core.config.api.dto.ApiHeaderDTO;
 import com.ssg.pjt.platform.backoffice.api.system.commonCode.dto.ResCommonCodeDTO;
 import com.ssg.pjt.platform.backoffice.api.system.commonCode.dto.SrchCommonCodeDTO;
 import com.ssg.pjt.platform.backoffice.api.system.commonCode.service.CommonCodeService;
@@ -18,13 +11,7 @@ import jakarta.servlet.http.HttpSession;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.http.ResponseCookie;
-import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
 
 @Slf4j
 @RequiredArgsConstructor
@@ -47,9 +34,9 @@ public class CommonCodeController {
     @PostMapping(value = "/getCommonCodeList")
     @Operation(summary = "공통코드", description = "공통코드")
     public ResCommonCodeDTO getCommonCodeList(HttpServletRequest request, HttpServletResponse response, HttpSession session
-                                                    ,@Valid @RequestBody SrchCommonCodeDTO cSrchCommonCodeDTO ) throws Exception {
+                                                    ,@Valid @RequestBody SrchCommonCodeDTO cSrchCommonCodeDTO, @RequestBody ApiHeaderDTO cApiHeaderDTO ) throws Exception {
 
-
+        log.info("cApiHeaderDTO {} ", cApiHeaderDTO);
         return commonCodeService.getCommonCodeList(cSrchCommonCodeDTO);
     }
 }

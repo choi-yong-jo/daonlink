@@ -1,4 +1,4 @@
-package com.ssg.pjt.platform.backoffice.api.login.dto;
+package com.ssg.pjt.platform.backoffice.api.common.login.dto;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonProperty;

@@ -23,7 +23,7 @@ public class BizAdminImpl implements BizAdmin {
      * @throws Exception
      */
     @Override
-    public BizAdminDTO findOne(String adminMstUUID) throws Exception {
+    public BizAdminDTO findOneByAdminMstUUID(String adminMstUUID) throws Exception {
         SrchAdminDTO srchAdminDTO = SrchAdminDTO.builder()
                 .srchAdminUuid(adminMstUUID)
                 .build();

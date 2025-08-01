@@ -4,28 +4,17 @@ import com.ssg.pjt.biz.common.admin.BizAdmin;
 import com.ssg.pjt.biz.common.admin.dto.BizAdminDTO;
 import com.ssg.pjt.biz.common.login.BizLogin;
 import com.ssg.pjt.biz.common.login.BizLoginLog;
-import com.ssg.pjt.biz.common.login.dto.BizLoginLogDTO;
-import com.ssg.pjt.core.config.api.constant.ADMIN_ROLE;
 import com.ssg.pjt.core.config.api.constant.ResultCode;
 import com.ssg.pjt.core.config.exception.LoginException;
-import com.ssg.pjt.core.config.exception.ValidationCheckException;
-import com.ssg.pjt.core.utils.JwtUtils;
-import com.ssg.pjt.core.utils.StringUtils;
-import com.ssg.pjt.platform.backoffice.api.login.dto.ReqLoginDTO;
-import com.ssg.pjt.platform.backoffice.api.login.dto.ResLoginDTO;
+import com.ssg.pjt.platform.backoffice.api.common.login.dto.ReqLoginDTO;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.http.ResponseCookie;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
-
-import java.util.HashMap;
-import java.util.Map;
-import java.util.UUID;
 
 @Slf4j
 @Service

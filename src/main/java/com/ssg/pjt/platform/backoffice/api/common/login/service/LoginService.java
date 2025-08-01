@@ -1,10 +1,8 @@
-package com.ssg.pjt.platform.backoffice.api.login.service;
+package com.ssg.pjt.platform.backoffice.api.common.login.service;
 
-import com.ssg.pjt.platform.backoffice.api.login.dto.ReqLoginDTO;
-import com.ssg.pjt.platform.backoffice.api.login.dto.ResLoginDTO;
-import jakarta.servlet.http.HttpServletRequest;
+import com.ssg.pjt.platform.backoffice.api.common.login.dto.ReqLoginDTO;
+import com.ssg.pjt.platform.backoffice.api.common.login.dto.ResLoginDTO;
 import jakarta.servlet.http.HttpServletResponse;
-import org.springframework.stereotype.Service;
 
 public interface LoginService {
 

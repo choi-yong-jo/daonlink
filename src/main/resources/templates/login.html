@@ -24,7 +24,6 @@
                 do_utils.csLogDev("login callbackFn", result);
                 if( result.resultCode === "0000" )
                 {
-                    do_ACCESS_TOKEN.set( result.accessToken );
                     window.location.href = "/view/dashboard/dashboard";
                 }
                 else

@@ -1,9 +1,7 @@
 package com.ssg.pjt.biz.common.login;
 
 import com.ssg.pjt.biz.common.admin.dto.BizAdminDTO;
-import com.ssg.pjt.biz.common.admin.dto.SrchAdminDTO;
-import com.ssg.pjt.platform.backoffice.api.login.dto.ReqLoginDTO;
-import com.ssg.pjt.platform.backoffice.api.login.dto.ResLoginDTO;
+import com.ssg.pjt.platform.backoffice.api.common.login.dto.ReqLoginDTO;
 
 public interface BizLogin {
 

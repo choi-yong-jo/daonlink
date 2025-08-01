@@ -1,7 +1,6 @@
 package com.ssg.pjt.biz.common.login;
 
-import com.ssg.pjt.biz.common.login.dto.BizLoginLogDTO;
-import com.ssg.pjt.platform.backoffice.api.login.dto.ReqLoginDTO;
+import com.ssg.pjt.platform.backoffice.api.common.login.dto.ReqLoginDTO;
 
 /**
  * 로그인 이력 관리

@@ -1,6 +1,12 @@
 package com.ssg.pjt.core.config.was.filter.wrapper;
 
+import com.ssg.pjt.biz.common.jwt.BizJwtToken;
+import com.ssg.pjt.biz.common.jwt.dto.BizJwtTokenDTO;
+import com.ssg.pjt.biz.common.jwt.impl.BizJwtTokenImpl;
+import com.ssg.pjt.core.config.security.constant.SecurityConst;
 import com.ssg.pjt.core.utils.ConvertUtils;
+import com.ssg.pjt.core.utils.JwtUtils;
+import com.ssg.pjt.core.utils.RequestUtils;
 import com.ssg.pjt.core.utils.StringUtils;
 import com.ssg.pjt.core.utils.logs.LogUtils;
 import jakarta.servlet.ReadListener;
@@ -11,6 +17,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.text.StringEscapeUtils;
 import org.json.simple.JSONArray;
 import org.json.simple.JSONObject;
+import org.json.simple.parser.JSONParser;
 import org.springframework.http.MediaType;
 
 import java.io.BufferedReader;
@@ -43,12 +50,39 @@ public class RequestWrapper extends HttpServletRequestWrapper {
         String sContextType = StringUtils.toStr( super.getContentType() );
 
         try {
+            BizJwtToken cBizJwtToken = new BizJwtTokenImpl();
+            BizJwtTokenDTO cBizJwtTokenDTO = cBizJwtToken.getRefreshTokenHeader( (HttpServletRequest) super.getRequest() );
+
+            String sUserAgent = RequestUtils.getUserAgent( (HttpServletRequest) super.getRequest() );
+            String sClientIp = RequestUtils.getClientIp( (HttpServletRequest) super.getRequest() );
+
+            String sAuthorization = ((HttpServletRequest) super.getRequest()).getHeader(SecurityConst.AUTHORIZATION);
+            String sToken = JwtUtils.reserveToken( (HttpServletRequest) super.getRequest() );
 
             // application/json
             if( sContextType.startsWith( MediaType.APPLICATION_JSON_VALUE ) )
             {
                 String sInputStream = ConvertUtils.convertToString( super.getInputStream() );
-                String sXSS = ConvertUtils.escapeHtmlToJson( sInputStream );
+                JSONObject json = new JSONObject();
+                if( StringUtils.isNotNull( sInputStream ))
+                {
+                    json = (JSONObject) new JSONParser().parse( sInputStream );
+                }
+
+                if( cBizJwtTokenDTO != null )
+                {
+                    json.put("adminUuid", cBizJwtTokenDTO.getAdminUuid());
+                    json.put("adminLoginId", cBizJwtTokenDTO.getAdminLoginId());
+                    json.put("adminNm", cBizJwtTokenDTO.getAdminNm());
+                }
+
+                json.put("userAgent", sUserAgent);
+                json.put("clientIp", sClientIp);
+                json.put("authorization", sAuthorization);
+                json.put("accessToken", sToken);
+
+                String sXSS = ConvertUtils.escapeHtmlToJson( json.toJSONString() );
+
                 sBody = sXSS;
                 String sLogJson = LogUtils.getJsonLog( sXSS );
 
@@ -69,6 +103,20 @@ public class RequestWrapper extends HttpServletRequestWrapper {
                         String sKey = StringUtils.toStr( cEnumeration.nextElement() );
                         String[] sValue = super.getParameterValues( sKey );
 
+//                        if( sValue.length == 1 )
+//                        {
+//                            json.put( sKey , sValue[0]);
+//                        }
+//                        else
+//                        {
+//                            JSONArray jsonArray = new JSONArray();
+//                            for( String sStr : sValue )
+//                            {
+//                                jsonArray.add( sStr );
+//                            }
+//                            json.put( sKey , jsonArray );
+//                        }
+
                         if( sValue.length == 1 )
                         {
                             json.put( sKey , sValue[0]);
@@ -87,10 +135,26 @@ public class RequestWrapper extends HttpServletRequestWrapper {
                     }
 
                     rsMap =  Collections.unmodifiableMap( mTemp );
-                    sBody = new JSONObject().toJSONString( rsMap );
 
-                    String sLogJson = LogUtils.getJsonLog( json.toJSONString() );
+                    String sJsonMap = new JSONObject().toJSONString(rsMap);
+                    json = (JSONObject) new JSONParser().parse( sJsonMap );
+
+                    if( cBizJwtTokenDTO != null )
+                    {
+                        json.put("adminUuid", cBizJwtTokenDTO.getAdminUuid());
+                        json.put("adminLoginId", cBizJwtTokenDTO.getAdminLoginId());
+                        json.put("adminNm", cBizJwtTokenDTO.getAdminNm());
+                    }
+
+                    json.put("userAgent", sUserAgent);
+                    json.put("clientIp", sClientIp);
+                    json.put("authorization", sAuthorization);
+                    json.put("accessToken", sToken);
+
+                    sBody = json.toJSONString();
+                    String sLogJson = LogUtils.getJsonLog( sBody );
                     log.info("request parameters : \n" + sLogJson );
+
                 }
             }
         } catch (Exception e) {

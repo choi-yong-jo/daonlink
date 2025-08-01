@@ -4,59 +4,60 @@
 <!-- Sidebar 영역 -->
 <script type="text/javascript">
     $(document).ready(function () {
-        $.ajax({
-            url: "/api/bo/menu/adminAuthMenulist",
-            method: "POST",
-            contentType: "application/json",
-            success: function (res) {
-                if (res.data.resultCode === 200) {
-                    let rsdata = res.data.resultData;
-                    // 대메뉴와 하위 메뉴 동적 삽입
-                    rsdata.forEach(el => {
-                        if (el.menuDept === '1') {
-                            // 대메뉴 생성
-                            const dep1Menu = `
-                                <li class="dep1-li" id="menu-${el.menuCode}">
-                                    <a class="dep1-a" href="#">
-                                        <img src="/static/images/icon_menu_${el.menuCode}.svg" alt="" class="menu-ico">
-                                            ${el.menuNm}
-                                    </a>
-                                </li>
-                            `;
-                            $('#sidebar-nav > .dep1-ul').append(dep1Menu);
-                        }
-                    });
 
-                    rsdata.forEach(el => {
-                        if (el.menuDept === '2') {
-                            const $parent = $(`#menu-${el.upperMenuCd}`);
-
-                            // 부모 메뉴가 있는 경우
-                            if ($parent.length) {
-                                // 하위 메뉴 UL 생성
-                                if ($parent.find('.dep2-ul').length === 0) {
-                                    $parent.append('<ul class="dep2-ul"></ul>');
-                                }
-
-                                // 하위 메뉴 추가
-                                const dep2Menu = `
-                                    <li class="dep2-li">
-                                        <a class="dep2-a" href="#" onclick="fnMenuPageGo('${el.menuUuid}', '${el.menuUrl}');">${el.menuNm}</a>
-                                    </li>
-                                `;
-                                $parent.find('.dep2-ul').append(dep2Menu);
-                            }
-                        }
-                    });
-                } else {
-
-                }
-            },
-            error: function (xhr) {
-                const err = xhr.responseJSON;
-                alert(err?.detail || "서버 오류가 발생했습니다.");
-            }
-        });
+		// $.ajax({
+        //     url: "/api/bo/menu/adminAuthMenulist",
+        //     method: "POST",
+        //     contentType: "application/json",
+        //     success: function (res) {
+        //         if (res.data.resultCode === 200) {
+        //             let rsdata = res.data.resultData;
+        //             // 대메뉴와 하위 메뉴 동적 삽입
+        //             rsdata.forEach(el => {
+        //                 if (el.menuDept === '1') {
+        //                     // 대메뉴 생성
+        //                     const dep1Menu = `
+        //                         <li class="dep1-li" id="menu-${el.menuCode}">
+        //                             <a class="dep1-a" href="#">
+        //                                 <img src="/static/images/icon_menu_${el.menuCode}.svg" alt="" class="menu-ico">
+        //                                     ${el.menuNm}
+        //                             </a>
+        //                         </li>
+        //                     `;
+        //                     $('#sidebar-nav > .dep1-ul').append(dep1Menu);
+        //                 }
+        //             });
+		//
+        //             rsdata.forEach(el => {
+        //                 if (el.menuDept === '2') {
+        //                     const $parent = $(`#menu-${el.upperMenuCd}`);
+		//
+        //                     // 부모 메뉴가 있는 경우
+        //                     if ($parent.length) {
+        //                         // 하위 메뉴 UL 생성
+        //                         if ($parent.find('.dep2-ul').length === 0) {
+        //                             $parent.append('<ul class="dep2-ul"></ul>');
+        //                         }
+		//
+        //                         // 하위 메뉴 추가
+        //                         const dep2Menu = `
+        //                             <li class="dep2-li">
+        //                                 <a class="dep2-a" href="#" onclick="fnMenuPageGo('${el.menuUuid}', '${el.menuUrl}');">${el.menuNm}</a>
+        //                             </li>
+        //                         `;
+        //                         $parent.find('.dep2-ul').append(dep2Menu);
+        //                     }
+        //                 }
+        //             });
+        //         } else {
+		//
+        //         }
+        //     },
+        //     error: function (xhr) {
+        //         const err = xhr.responseJSON;
+        //         alert(err?.detail || "서버 오류가 발생했습니다.");
+        //     }
+        // });
 
         // LNB 토글 이벤트
         $('#sidebar-nav').on('click', '.dep1-a', function (e) {

@@ -113,7 +113,7 @@ public class MngrManageController {
     ) throws Exception {
         log.info("관리자 등록 요청 - {}", adminDto);
         // 로그인 사용자 정보 확인
-        AdminMstDTO loginUser = CookieUtils.getLoginUserInfo(request);
+        AdminMstDTO loginUser = null;
 //        if (loginUser == null) {}
         Map<String, Object> result = new HashMap<>();
 
@@ -219,7 +219,7 @@ public class MngrManageController {
 
         try {
             // 로그인 사용자 정보 확인
-            AdminMstDTO loginUser = CookieUtils.getLoginUserInfo(request);
+            AdminMstDTO loginUser = null;
             String currentUserUuid = (loginUser != null) ? loginUser.getAdminUuid() : "SYSTEM";
 
             // 로그인ID 중복 체크 (자신 제외)
@@ -284,7 +284,7 @@ public class MngrManageController {
             }
 
             // 로그인 사용자 정보 확인
-            AdminMstDTO loginUser = CookieUtils.getLoginUserInfo(request);
+            AdminMstDTO loginUser = null;
             String currentUserUuid = (loginUser != null) ? loginUser.getAdminUuid() : "SYSTEM";
 
             // 자기 자신 삭제 방지

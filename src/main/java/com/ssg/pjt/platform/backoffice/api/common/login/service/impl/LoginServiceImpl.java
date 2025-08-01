@@ -1,19 +1,16 @@
-package com.ssg.pjt.platform.backoffice.api.login.service.impl;
+package com.ssg.pjt.platform.backoffice.api.common.login.service.impl;
 
 import com.ssg.pjt.biz.common.admin.dto.BizAdminDTO;
 import com.ssg.pjt.biz.common.jwt.BizJwtToken;
 import com.ssg.pjt.biz.common.login.BizLogin;
 import com.ssg.pjt.biz.common.login.BizLoginLog;
-import com.ssg.pjt.biz.common.login.dto.BizLoginLogDTO;
-import com.ssg.pjt.core.config.api.constant.ADMIN_ROLE;
 import com.ssg.pjt.core.config.api.constant.ResultCode;
-import com.ssg.pjt.core.utils.JwtUtils;
+import com.ssg.pjt.core.config.security.constant.SecurityConst;
 import com.ssg.pjt.core.utils.constant.ExpireTime;
 import com.ssg.pjt.core.utils.logs.LogUtils;
-import com.ssg.pjt.platform.backoffice.api.login.service.LoginService;
-import com.ssg.pjt.platform.backoffice.api.login.dto.ReqLoginDTO;
-import com.ssg.pjt.platform.backoffice.api.login.dto.ResLoginDTO;
-import jakarta.servlet.http.HttpServletRequest;
+import com.ssg.pjt.platform.backoffice.api.common.login.service.LoginService;
+import com.ssg.pjt.platform.backoffice.api.common.login.dto.ReqLoginDTO;
+import com.ssg.pjt.platform.backoffice.api.common.login.dto.ResLoginDTO;
 import jakarta.servlet.http.HttpServletResponse;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -21,9 +18,7 @@ import org.springframework.http.ResponseCookie;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.stereotype.Service;
 
-import java.util.HashMap;
 import java.util.Map;
-import java.util.UUID;
 
 @Slf4j
 @Service(value = "BackofficeLoginService")
@@ -60,7 +55,7 @@ public class LoginServiceImpl implements LoginService {
         String sAccessToken = cBizJwtToken.createAccessToken( rsBizAdminDTO );
 
         // 브라우져 secure cookie 에 refresh token 생성
-        ResponseCookie cookie = ResponseCookie.from("RefToken", sRefreshToken)
+        ResponseCookie cookie = ResponseCookie.from(SecurityConst.REFRESH_TOKEN_HEADER, sRefreshToken)
                 .maxAge( ExpireTime.DAY )
                 .secure(true)
                 .httpOnly(true)

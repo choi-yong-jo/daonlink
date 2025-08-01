@@ -45,7 +45,7 @@ public class MenuManageController {
     public ResponseEntity<CommonResponse<MenuMasterDTO>> createMenu(
             @RequestBody MenuMasterDTO menuMasterDTO,  HttpServletRequest request)
     {
-        AdminMstDTO loginUser = CookieUtils.getLoginUserInfo(request);
+        AdminMstDTO loginUser = null;
         menuMasterDTO.setCrtrUuid(loginUser.getAdminUuid());
         menuMasterDTO.setModrUuid(loginUser.getAdminUuid());
         log.info("menuMasterDTO : {}", menuMasterDTO);
@@ -57,7 +57,7 @@ public class MenuManageController {
     public ResponseEntity<CommonResponse<MenuMasterDTO>> updateMenu(
             @RequestBody MenuMasterDTO menuMasterDTO,  HttpServletRequest request
     ) {
-        AdminMstDTO loginUser = CookieUtils.getLoginUserInfo(request);
+        AdminMstDTO loginUser = null;
         menuMasterDTO.setModrUuid(loginUser.getAdminUuid());
         log.info("menuMasterDTO : {}", menuMasterDTO);
 

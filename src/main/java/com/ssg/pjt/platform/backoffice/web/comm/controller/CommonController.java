@@ -64,7 +64,7 @@ public class CommonController {
      */
     @RequestMapping(value = "/common/getLoginUserInfo")
     public ResponseEntity<CommonResponse<AdminMstDTO>> getLoginUserInfo(HttpServletRequest request) throws Exception {
-        return ResponseUtil.ok(CookieUtils.getLoginUserInfo(request));
+        return null;
     }
 //
 //    /**

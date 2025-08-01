@@ -78,12 +78,12 @@ public class SecurityConfig {
                     authorize.requestMatchers( new AntPathRequestMatcher( "/favicon.ico" )).permitAll();
                     authorize.requestMatchers( new AntPathRequestMatcher( "/static/**" )).permitAll();
 
-
                     authorize.requestMatchers( new AntPathRequestMatcher( "/index" )).permitAll();
                     authorize.requestMatchers( new AntPathRequestMatcher( "/view/**" )).permitAll();    // BO 화면용
                     authorize.requestMatchers( new AntPathRequestMatcher( "/logout" )).permitAll();
 
                     authorize.requestMatchers( new AntPathRequestMatcher( "/api/login/loginProc" )).permitAll(); // 로그인 처리
+                    authorize.requestMatchers( new AntPathRequestMatcher( "/api/jwt/getAccessToken" )).permitAll(); // 로그인 처리
 
                     authorize.requestMatchers( new AntPathRequestMatcher("/api/v1.0/sample/**")).permitAll();   // Sample Api
                     authorize.requestMatchers( new AntPathRequestMatcher( "/api/if/**" )).permitAll(); // 외부 인터페이스 API 용

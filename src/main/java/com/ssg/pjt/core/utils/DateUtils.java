@@ -23,7 +23,6 @@ public final class DateUtils {
 
     /**
      *
-     * @param cDate
      * @param pFormat
      * @return
      */
@@ -172,7 +171,7 @@ public final class DateUtils {
    /**
     * 특정 일자 이전 -X일 날자 생성
     * @param pDate
-    * @param pDays
+    * @param iDate
     * @return
     */
    public static List<String> getBeforeDateList( String pDate, int iDate )throws Exception
@@ -225,7 +224,7 @@ public final class DateUtils {
 
    /**
     * timestamp pk sequence 생성
-    * @param pPreFix
+    * @param pPrefix
     * @return default 20 length
     * @throws Exception
     */
@@ -235,7 +234,8 @@ public final class DateUtils {
    }
    /**
     * timestamp pk sequence 생성
-    * @param pPreFix
+    * @param pPrefix
+    * @param pLenth
     * @return
     * @throws Exception
     */
@@ -269,5 +269,10 @@ public final class DateUtils {
        Thread.sleep(100);
        SimpleDateFormat mdyFormat = new SimpleDateFormat( pFormat );
        return mdyFormat.format( System.currentTimeMillis() );
+   }
+
+   public static String getDateToString( long pLong, String pFormat ) {
+       SimpleDateFormat mdyFormat = new SimpleDateFormat( pFormat );
+       return mdyFormat.format( new Date( pLong ) );
    }
 }

@@ -1,14 +1,13 @@
-package com.ssg.pjt.platform.backoffice.api.login.controller;
+package com.ssg.pjt.platform.backoffice.api.common.login.controller;
 
+import com.ssg.pjt.biz.common.jwt.BizJwtToken;
 import com.ssg.pjt.biz.dto.AdminMstDTO;
 import com.ssg.pjt.core.config.api.constant.ResultCode;
 import com.ssg.pjt.core.utils.CookieUtils;
 import com.ssg.pjt.core.utils.RequestUtils;
-import com.ssg.pjt.core.utils.constant.ExpireTime;
-import com.ssg.pjt.platform.api.sample.dto.SrchSampleDTO;
-import com.ssg.pjt.platform.backoffice.api.login.dto.ReqLoginDTO;
-import com.ssg.pjt.platform.backoffice.api.login.dto.ResLoginDTO;
-import com.ssg.pjt.platform.backoffice.api.login.service.LoginService;
+import com.ssg.pjt.platform.backoffice.api.common.login.dto.ReqLoginDTO;
+import com.ssg.pjt.platform.backoffice.api.common.login.dto.ResLoginDTO;
+import com.ssg.pjt.platform.backoffice.api.common.login.service.LoginService;
 import io.swagger.v3.oas.annotations.Operation;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
@@ -20,7 +19,6 @@ import org.springframework.http.ResponseCookie;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import java.net.InetAddress;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -69,7 +67,7 @@ public class LoginController {
     @ResponseBody
     public ResponseEntity<Map<String, Object>> logOut(HttpServletRequest request, HttpServletResponse response) throws Exception {
         // 로그인 사용자 정보 확인
-        AdminMstDTO loginUser = CookieUtils.getLoginUserInfo(request);
+        AdminMstDTO loginUser = null;
 
         // 결과 데이터를 저장할 Map 생성
         Map<String, Object> responseMap = new HashMap<>();

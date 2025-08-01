@@ -34,7 +34,7 @@ public class MenuController{
     @PostMapping("/api/bo/menu/adminAuthMenulist")
     @ResponseBody
     public ResponseEntity<CommonResponse<List<MenuMasterDTO>>> adminAuthMenulist(HttpServletRequest request) throws Exception {
-        AdminMstDTO adminMstDTO = CookieUtils.getLoginUserInfo(request);
+        AdminMstDTO adminMstDTO = null;
 
         Map<String, Object> pMap = new HashMap<>();
         pMap.put("srchAdminUuid", StringUtils.nullToBlank(adminMstDTO.getAdminUuid()));

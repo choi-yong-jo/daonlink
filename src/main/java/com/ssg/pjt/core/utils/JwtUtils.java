@@ -115,7 +115,7 @@ public class JwtUtils {
     * JWT Header 생성
     * @return
     */
-    protected static Map<String, Object> getJwtHeader()
+    private static Map<String, Object> getJwtHeader()
     {
         Map<String, Object> rsMap = new HashMap<String, Object>();
 
@@ -128,7 +128,7 @@ public class JwtUtils {
     * JWT Header 생성
     * @return
     */
-    protected static Map<String, Object> getJwtPayload(Map<String, Object> pMap)
+    private static Map<String, Object> getJwtPayload(Map<String, Object> pMap)
     {
         Map<String, Object> rsMap = new HashMap<String, Object>();
 
@@ -209,10 +209,11 @@ public class JwtUtils {
     public static String reserveToken( HttpServletRequest request )
     {
         String bearerToken = request.getHeader( SecurityConst.AUTHORIZATION );
-        if( bearerToken.startsWith( SecurityConst.AUTH_HEADER_PREFIX  ) )
+        if( bearerToken != null && bearerToken.startsWith( SecurityConst.AUTH_HEADER_PREFIX ) )
         {
-            return bearerToken.substring( 7 );
+            return bearerToken.replace(SecurityConst.AUTH_HEADER_PREFIX,"");
         }
+
 
         return "";
     }

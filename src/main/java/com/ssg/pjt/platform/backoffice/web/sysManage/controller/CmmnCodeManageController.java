@@ -87,7 +87,7 @@ public class CmmnCodeManageController {
     @RequestMapping("/api/bo/sysManage/cmmnCodeManage/addCommonCodeMaster")
     public void addCommonCodeMaster(@RequestBody CommonCodeMasterDTO commonCodeMasterDTO,
                                     HttpServletRequest request) {
-        AdminMstDTO loginUser = CookieUtils.getLoginUserInfo(request);
+        AdminMstDTO loginUser = null;
         commonCodeMasterDTO.setCrtrUuid(loginUser.getAdminUuid());
         commonCodeMasterDTO.setModrUuid(loginUser.getAdminUuid());
 
@@ -103,7 +103,7 @@ public class CmmnCodeManageController {
                                 HttpServletRequest request) {
         @SuppressWarnings("unchecked")
         List<Map<String, Object>> upsertList = (List<Map<String, Object>>) params.get("gridList");
-        AdminMstDTO loginUser = CookieUtils.getLoginUserInfo(request);
+        AdminMstDTO loginUser = null;
         ObjectMapper objectMapper = new ObjectMapper();
 
         List<CommonCodeDTO> CommonCodeDTOs = upsertList.stream()
@@ -125,7 +125,7 @@ public class CmmnCodeManageController {
     @RequestMapping("/api/bo/sysManage/cmmnCodeManage/updateCommonCodeMaster")
     public void updateCommonCodeMaster(@RequestBody CommonCodeMasterDTO commonCodeMasterDTO,
                                        HttpServletRequest request) {
-        AdminMstDTO loginUser = CookieUtils.getLoginUserInfo(request);
+        AdminMstDTO loginUser = null;
         commonCodeMasterDTO.setCrtrUuid(loginUser.getAdminUuid());
         commonCodeMasterDTO.setModrUuid(loginUser.getAdminUuid());
 
@@ -141,7 +141,7 @@ public class CmmnCodeManageController {
                                            HttpServletRequest request) {
         @SuppressWarnings("unchecked")
         List<String> commCdGrpUuids = (List<String>) params.get("commCdGrpUuids");
-        AdminMstDTO loginUser = CookieUtils.getLoginUserInfo(request);
+        AdminMstDTO loginUser = null;
 
         cmmnCodeManageService.deleteCommonCodeMasters(commCdGrpUuids, loginUser.getAdminUuid());
     }
@@ -155,7 +155,7 @@ public class CmmnCodeManageController {
                                      HttpServletRequest request) {
         @SuppressWarnings("unchecked")
         List<String> commCdDtlUuids = (List<String>) params.get("commCdDtlUuids");
-        AdminMstDTO loginUser = CookieUtils.getLoginUserInfo(request);
+        AdminMstDTO loginUser = null;
 
         cmmnCodeManageService.deleteCommonCodes(commCdDtlUuids, loginUser.getAdminUuid());
     }

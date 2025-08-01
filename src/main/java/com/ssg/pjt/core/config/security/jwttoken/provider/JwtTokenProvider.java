@@ -7,6 +7,7 @@ import java.util.stream.Collectors;
 
 import com.ssg.pjt.core.config.api.constant.ResultCode;
 import com.ssg.pjt.core.config.exception.AuthenticationException;
+import com.ssg.pjt.core.utils.JwtUtils;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
@@ -71,13 +72,13 @@ public class JwtTokenProvider {
         // Jwt 토큰 복호화
         Claims claims = parseClaims(accessToken);
 
-        if (claims.get("auth") == null) {
+        if (claims.get("role") == null) {
             log.error("권한 정보가 없는 토큰입니다.");
             throw new AuthenticationException( ResultCode.E9005, ResultCode.E9005_MSG );
         }
 
         // 클레임에서 권한 정보 가져오기
-        Collection<? extends GrantedAuthority> authorities = Arrays.stream(claims.get("auth").toString().split(","))
+        Collection<? extends GrantedAuthority> authorities = Arrays.stream(claims.get("role").toString().split(","))
                 .map(SimpleGrantedAuthority::new)
                 .collect(Collectors.toList());
 
@@ -113,13 +114,7 @@ public class JwtTokenProvider {
      */
     public static String reserveToken( HttpServletRequest request )
     {
-        String bearerToken = request.getHeader( SecurityConst.AUTHORIZATION );
-        if( StringUtils.isNotNull( bearerToken ) && bearerToken.startsWith( SecurityConst.AUTH_HEADER_PREFIX  ) )
-        {
-            return bearerToken.substring( 7 );
-        }
-
-        return "";
+        return JwtUtils.reserveToken( request );
     }
 
 }

@@ -10,7 +10,7 @@ public interface BizAdmin {
      * @return
      * @throws Exception
      */
-    public BizAdminDTO findOne(String adminMstUUID) throws Exception;
+    public BizAdminDTO findOneByAdminMstUUID(String adminMstUUID) throws Exception;
 
 
     /**

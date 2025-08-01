@@ -13,13 +13,14 @@
         //******************************************************************
         $(document).ready(function () {
             loadGrid();
-            fnSearch("grid");
+            // fnSearch("grid");
             areaChartExample();
             barChartExample();
             createEditor();
+            //do_utils.getToken();
             do_utils.createCommCdCombo("test001", "BANK", "전체");
             fnTree();
-            getSessionData();
+            // getSessionData();
         });
 
         //******************************************************************
@@ -129,10 +130,10 @@
         function fnSearch(gridId) {
             let $grid = $("#" + gridId);
 
-            // $grid.setGridParam({
-            //     url         : "/api/bo/test/getDataTableExampleList",
-            //     datatype  : "json"
-            // }).trigger("reloadGrid");
+            $grid.setGridParam({
+                url         : "/api/bo/test/getDataTableExampleList",
+                datatype  : "json"
+            }).trigger("reloadGrid");
         }
 
         //******************************************************************

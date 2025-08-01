@@ -305,6 +305,8 @@ let do_utils = {
 
         // 콜백 함수: 조회된 데이터를 select 박스에 세팅
         let callbackFn = function(result) {
+
+
             // jQuery로 select 요소 선택
             let $select = $("#" + selectID);
 
@@ -327,7 +329,7 @@ let do_utils = {
              *   { "codeId": "003", "codeName": "탈퇴" }
              * ]
              */
-            let rows    = result.data.rows;
+            let rows    = result.resultData.commCdDtlList;
             if (Array.isArray(rows)) {
                 rows.forEach(function(item) {
                     $select.append($("<option>", {
@@ -341,7 +343,8 @@ let do_utils = {
         };
 
         // Ajax 요청 실행
-        do_ajax.ajax(url, params, callbackFn);
+        // do_ajax.ajax(url, params, callbackFn);
+        do_ajax.tokenAjax(url, params, callbackFn);
     },
     /**
      * 서버에서 로그인 사용자 정보를 가져옵니다.
@@ -363,5 +366,19 @@ let do_utils = {
         do_ajax.ajax(url, null, callbackFn, false);
 
         return adminInfo;
+    }
+
+    /**
+     * Jwt Access Token 정보 가져오기
+     */
+    , getToken : function(executeCallBackFn){
+        let url = "/api/jwt/getAccessToken";
+        // 콜백 함수
+        let callbackFn = function(result) {
+            do_ACCESS_TOKEN.set(result.resultData.accessToken);
+            typeof executeCallBackFn === "function" && executeCallBackFn();
+        };
+
+        do_ajax.ajax(url, null, callbackFn, false);
     }
 }
