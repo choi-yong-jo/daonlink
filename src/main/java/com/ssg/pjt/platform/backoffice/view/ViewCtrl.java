@@ -4,7 +4,23 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
-
+/**
+ * ViewCtrl.java
+ * 화면 연결 Controller
+ *
+ * @author 김윤섭
+ * @since 2025-08-04
+ * @version 1.0
+ * @see
+ *
+ * <pre>
+ * << 개정이력(Modification Information) >>
+ *
+ *   수정일      수정자           수정내용
+ *  -------    -------------    ----------------------
+ *   2025-08-04	김윤섭				최초 작성
+ * </pre>
+ */
 @Slf4j
 @Controller
 public class ViewCtrl {
@@ -32,6 +48,19 @@ public class ViewCtrl {
     @RequestMapping( value = "/view/{folder}/{pages}" )
     public String viewPage(@PathVariable("folder") String folder, @PathVariable("pages") String pages) throws Exception {
         return "pages/"+folder+"/"+pages;
+    }
+
+    /**
+     * 화면 URL cjfl
+     * @param folder : PathVariable
+     * @param middle : PathVariable
+     * @param pages : PathVariable
+     * @return
+     * @throws Exception
+     */
+    @RequestMapping( value = "/view/{folder}/{middle}/{pages}" )
+    public String viewPage(@PathVariable("folder") String folder, @PathVariable("middle") String middle, @PathVariable("pages") String pages) throws Exception {
+        return "pages/"+folder+"/"+middle+"/"+pages;
     }
 
 }

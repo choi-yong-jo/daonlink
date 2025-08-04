@@ -346,6 +346,7 @@ let do_utils = {
         // do_ajax.ajax(url, params, callbackFn);
         do_ajax.tokenAjax(url, params, callbackFn);
     },
+
     /**
      * 서버에서 로그인 사용자 정보를 가져옵니다.
      * 현재 로그인한 사용자의 관리자 정보를 AJAX 호출을 통해 가져옵니다
@@ -366,12 +367,12 @@ let do_utils = {
         do_ajax.ajax(url, null, callbackFn, false);
 
         return adminInfo;
-    }
+    },
 
     /**
      * Jwt Access Token 정보 가져오기
      */
-    , getToken : function(executeCallBackFn){
+    getToken : function(executeCallBackFn){
         let url = "/api/jwt/getAccessToken";
         // 콜백 함수
         let callbackFn = function(result) {
@@ -380,5 +381,84 @@ let do_utils = {
         };
 
         do_ajax.ajax(url, null, callbackFn, false);
+    },
+
+    /**
+     * Enter 키를 눌렀을 때 검색 함수를 실행하기 위해 지정된 선택자에 이벤트 리스너를 바인딩합니다.
+     *
+     * @param {string} selector - Enter 키 이벤트를 바인딩할 요소의 선택자입니다.
+     * @param {Function} searchFunction - Enter 키를 눌렀을 때 실행할 함수입니다.
+     * @return {void} 아무것도 반환하지 않습니다.
+     */
+    fnBindEnterSearch(selector, searchFunction) {
+        $(document).on("keydown", selector, function(e) {
+            if(e.key === "Enter" || e.keyCode === 13) {
+                e.preventDefault(); // 폼제출방지
+                if(typeof searchFunction === "function") {
+                    searchFunction();
+                }
+            }
+        });
+    },
+
+    /**
+     * 쉼표를 천 단위 구분 기호로 추가하여 숫자를 형식화합니다.
+     *
+     * @param {number|string} number - 형식을 지정할 숫자입니다. 숫자 또는 숫자를 나타내는 문자열일 수 있습니다.
+     * @return {string} 쉼표를 천 단위 구분 기호로 사용하여 형식화된 문자열입니다.
+     */
+    fnAddCommas(number) {
+        return number.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+    },
+
+    /**
+     * 이스케이프 공통 함수
+     * @param value
+     * @returns {string}
+     */
+    fnEscapeHtml(value) {
+        return String(value)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    },
+
+    /**
+     * 비밀번호 정규식 (연속된 숫자X, 대문자, 소문자, 숫자, 특수문자를 포함한 8자리이상)
+     * @param password - 변경할 비밀번호
+     */
+    fnPasswordCheck(password) {
+        const lengthRegex = /^.{8,}$/;
+        const upperCaseRegex = /[A-Z]/;
+        const lowerCaseRegex = /[a-z]/;
+        const numberRegex = /[0-9]/;
+        const specialCharRegex = /[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]/;
+
+        // 0,1,2 | 1,2,3 같이 연속된 숫자 검사
+        const sequenceRegex = /(\d)\1{2}/;
+
+        if(!lengthRegex.test(password)) {
+            do_swal.alert("8자리 이상이어야 합니다.");
+            return false;
+        } else if(!upperCaseRegex.test(password)) {
+            do_swal.alert("대문자를 포함하여야 합니다.");
+            return false;
+        } else if(!lowerCaseRegex.test(password)) {
+            do_swal.alert("소문자를 포함하여야 합니다.");
+            return false;
+        } else if(!numberRegex.test(password)) {
+            do_swal.alert("숫자를 포함하여야 합니다.");
+            return false;
+        } else if(!specialCharRegex.test(password)) {
+            do_swal.alert("특수를 포함하여야 합니다.");
+            return false;
+        } else if(sequenceRegex.test(password)) {
+            do_swal.alert("동일한 숫자는 사용할수 없습니다.");
+            return false;
+        }
+
+        return true;
     }
 }

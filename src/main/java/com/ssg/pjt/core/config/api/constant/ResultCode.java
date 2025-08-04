@@ -40,6 +40,16 @@ public class ResultCode {
 
     /** Login  관련 Error Code End */
 
+    /** LNB 메뉴 목록 조회 관련 Error Code */
+    public static final String E9151= "E9151";
+    public static final String E9151_MSG= "관리자 권한 설정 정보가 없습니다.";
+
+    public static final String E9152 = "E9152";
+    public static final String E9152_MSG = "메뉴 고유ID 정보가 없습니다.";
+    /** LNB 메뉴 목록 조회 관련 Error Code */
+
+
+
     /** Login  Jwt Token 관련 Error Code */
     public static final String E9001= "E9001";
     public static final String E9001_MSG = "유효하지 않는 토큰입니다.";

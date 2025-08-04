@@ -77,6 +77,7 @@ public class SecurityConfig {
                     authorize.requestMatchers( new AntPathRequestMatcher( "/" )).permitAll();
                     authorize.requestMatchers( new AntPathRequestMatcher( "/favicon.ico" )).permitAll();
                     authorize.requestMatchers( new AntPathRequestMatcher( "/static/**" )).permitAll();
+                    authorize.requestMatchers( new AntPathRequestMatcher( "/publish/**" )).permitAll();    // publisher 사용
 
                     authorize.requestMatchers( new AntPathRequestMatcher( "/index" )).permitAll();
                     authorize.requestMatchers( new AntPathRequestMatcher( "/view/**" )).permitAll();    // BO 화면용

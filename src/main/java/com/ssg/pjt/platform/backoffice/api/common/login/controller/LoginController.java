@@ -1,7 +1,6 @@
 package com.ssg.pjt.platform.backoffice.api.common.login.controller;
 
 import com.ssg.pjt.biz.common.jwt.BizJwtToken;
-import com.ssg.pjt.biz.dto.AdminMstDTO;
 import com.ssg.pjt.core.config.api.constant.ResultCode;
 import com.ssg.pjt.core.utils.CookieUtils;
 import com.ssg.pjt.core.utils.RequestUtils;
@@ -65,37 +64,38 @@ public class LoginController {
      */
     @RequestMapping("/api/bo/logOut")
     @ResponseBody
-    public ResponseEntity<Map<String, Object>> logOut(HttpServletRequest request, HttpServletResponse response) throws Exception {
+    public String logOut(HttpServletRequest request, HttpServletResponse response) throws Exception {
         // 로그인 사용자 정보 확인
-        AdminMstDTO loginUser = null;
+//        AdminMstDTO loginUser = null;
+//
+//        // 결과 데이터를 저장할 Map 생성
+//        Map<String, Object> responseMap = new HashMap<>();
+//
+//        if (loginUser == null) {
+//            // 만약 로그인된 사용자가 없는 경우
+//            log.warn("로그아웃 실패: 로그인된 사용자 정보 없음");
+//            responseMap.put("resultCode",      ResultCode.E9001);
+//            responseMap.put("resultMessage",   ResultCode.E9001_MSG);
+//            return ResponseEntity.ok(responseMap);
+//        }
+//
+//        // 로그아웃 처리 (예: 세션 무효화, 쿠키 삭제 등)
+//        ResponseCookie deleteCookie = ResponseCookie.from("RefToken", "")
+//                .maxAge(0) // 만료 시간 0으로 설정
+//                .secure(true)
+//                .httpOnly(true)
+//                .sameSite("None")
+//                .path("/")
+//                .domain("localhost")
+//                .build();
+//        response.setHeader("Set-Cookie", deleteCookie.toString());
+//
+//        // 성공 시 응답에 결과 추가
+//        responseMap.put("resultCode",      ResultCode.OK);
+//        responseMap.put("resultMessage",   "로그아웃 성공");
 
-        // 결과 데이터를 저장할 Map 생성
-        Map<String, Object> responseMap = new HashMap<>();
-
-        if (loginUser == null) {
-            // 만약 로그인된 사용자가 없는 경우
-            log.warn("로그아웃 실패: 로그인된 사용자 정보 없음");
-            responseMap.put("resultCode",      ResultCode.E9001);
-            responseMap.put("resultMessage",   ResultCode.E9001_MSG);
-            return ResponseEntity.ok(responseMap);
-        }
-
-        // 로그아웃 처리 (예: 세션 무효화, 쿠키 삭제 등)
-        ResponseCookie deleteCookie = ResponseCookie.from("RefToken", "")
-                .maxAge(0) // 만료 시간 0으로 설정
-                .secure(true)
-                .httpOnly(true)
-                .sameSite("None")
-                .path("/")
-                .domain("localhost")
-                .build();
-        response.setHeader("Set-Cookie", deleteCookie.toString());
-
-        // 성공 시 응답에 결과 추가
-        responseMap.put("resultCode",      ResultCode.OK);
-        responseMap.put("resultMessage",   "로그아웃 성공");
-
-        return ResponseEntity.ok(responseMap);
+//        return ResponseEntity.ok(responseMap);
+        return "";
     }
 
 }

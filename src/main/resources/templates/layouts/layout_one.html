@@ -4,10 +4,10 @@
         xmlns:th="http://www.thymeleaf.org"
         xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
 >
-<head th:replace="fragments/configure :: ConfigureFragment">
-    <title></title>
-</head>
+<head th:replace="fragments/configure :: ConfigureFragment"></head>
 <body>
-<th:block layout:fragment="Content" ></th:block>
+    <main class="main-content">
+        <th:block layout:fragment="Content" ></th:block>
+    </main>
 </body>
 </html>

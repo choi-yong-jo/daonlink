@@ -5,7 +5,6 @@ import com.ssg.pjt.biz.common.commonCode.dto.BizCommonCodeMstDTO;
 import com.ssg.pjt.platform.backoffice.api.system.commonCode.dto.SrchCommonCodeDTO;
 
 import java.util.List;
-import java.util.Map;
 
 public interface BizCommonCode {
 

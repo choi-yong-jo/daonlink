@@ -1,7 +1,6 @@
 package com.ssg.pjt.biz.common.commonCode.mapper;
 
 import com.ssg.pjt.biz.common.commonCode.dto.BizCommonCodeMstDTO;
-import com.ssg.pjt.biz.dto.CommonCodeGrpDTO;
 import com.ssg.pjt.platform.backoffice.api.system.commonCode.dto.SrchCommonCodeDTO;
 import org.apache.ibatis.annotations.Mapper;
 
@@ -34,10 +33,10 @@ public interface BizCommonCodeMstMapper {
 
     /**
      * 공통 코드 그룹 삭제 처리
-     * @param pCommonCodeGrpDTO
+     * @param cBizCommonCodeMstDTO
      * @throws Exception
      */
-    void deleteCommonCodeGrp( CommonCodeGrpDTO pCommonCodeGrpDTO ) throws Exception;
+    void deleteCommonCodeGrp( BizCommonCodeMstDTO cBizCommonCodeMstDTO ) throws Exception;
 
     /**
      * 공통코드그룹코드 Count 조회

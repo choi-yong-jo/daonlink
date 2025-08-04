@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ko"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layouts/layout_default}"
+      layout:fragment="Content"
+>
+<body>
+<!-- Page::메뉴관리 -->
+
+<script type="text/javascript">
+    $(function () {
+        // 토글 이벤트
+        $('.toggle-btn').on('click', function () {
+            const toggleKey = $(this).data('toggle'); // data-toggle 값
+            const $target = $(`.toggle-box[data-toggle="${toggleKey}"]`);
+            
+            // 버튼
+            $(this).toggleClass('on');
+            
+            // 콘텐츠
+            $target.toggleClass('hidden');
+        
+            // 타이틀
+            const isHidden = $target.hasClass('hidden');
+            $(this).attr('title', isHidden ? '열기' : '닫기');
+        });
+    });
+</script>
+
+<main class="main-content">
+    <div class="search-area mB20">
+        <div class="search-area__content">
+            <div class="label-box">
+                <label for="input_search">메뉴명</label>
+                <input type="text" id="input_search" name="" placeholder="검색어 입력">
+            </div>
+            <button class="btn btn--line">검색</button>
+            <button class="btn btn--primary">하위 메뉴 추가</button>
+        </div>
+    </div>
+    
+    <!-- 토글 버튼과 영역에 동일한 data-toggle 값을 부여해주세요. -->
+    <div class="content-row content-row--toggle">
+        <button class="toggle-btn" data-toggle="menuTree" title="닫기">
+            <img src="/static/images/icon_arrow_left.svg" alt="" />
+        </button>
+        
+        <div class="content-row__left toggle-box" data-toggle="menuTree">
+            <div style="background: #f5f5f5; padding: 30px; height: 100%;">
+                메뉴트리 영역
+            </div>
+        </div>
+        
+        <div class="content-row__right">
+            <div class="btn-group mB20">
+                <button class="btn btn--secondary">저장</button>
+            </div>
+            
+            <div class="custom-table">
+                <table>
+                    <tr>
+                        <th>
+                            <label for="">상위 메뉴</label>
+                        </th>
+                        <td colspan="3">
+                            <input type="text" name="" id="">
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>
+                            <label for=""><span class="label-required">*</span>메뉴명</label>
+                        </th>
+                        <td colspan="3">
+                            <input type="text" name="" id="">
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>
+                            <label for="">메뉴 설명</label>
+                        </th>
+                        <td colspan="3">
+                            <textarea id="" required=""></textarea>
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>
+                            <label for="">메뉴 URL</label>
+                        </th>
+                        <td colspan="3">
+                            <input type="text" name="" id="">
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>
+                            <label for="">정렬 순서</label>
+                        </th>
+                        <td colspan="3">
+                            <input type="text" name="" id="">
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>
+                            <label for="">노출 여부</label>
+                        </th>
+                        <td>
+                            <span class="custom-ck">
+                                <input type="checkbox" name="" id="ck1">
+                                <label for="ck1">노출 여부</label>
+                            </span>
+                        </td>
+                        <th>
+                            <label for="">삭제 여부</label>
+                        </th>
+                        <td>
+                            <span class="custom-ck">
+                                <input type="checkbox" name="" id="ck2">
+                                <label for="ck2">삭제 여부</label>
+                            </span>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+    </div>
+</main>
+
+</body>
+</html>

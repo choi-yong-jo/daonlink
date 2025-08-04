@@ -5,21 +5,15 @@ import com.ssg.pjt.biz.common.commonCode.dto.BizCommonCodeDtlDTO;
 import com.ssg.pjt.biz.common.commonCode.dto.BizCommonCodeMstDTO;
 import com.ssg.pjt.biz.common.commonCode.mapper.BizCommonCodeDtlMapper;
 import com.ssg.pjt.biz.common.commonCode.mapper.BizCommonCodeMstMapper;
-import com.ssg.pjt.biz.dto.CommonCodeDTO;
-import com.ssg.pjt.biz.dto.CommonCodeGrpDTO;
-import com.ssg.pjt.core.config.api.constant.InitStatus;
 import com.ssg.pjt.core.config.api.constant.ResultCode;
 import com.ssg.pjt.core.config.exception.ValidationCheckException;
 import com.ssg.pjt.core.utils.StringUtils;
 import com.ssg.pjt.platform.backoffice.api.system.commonCode.dto.SrchCommonCodeDTO;
-import com.ssg.pjt.platform.backoffice.api.system.commonCode.service.CommonCodeService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
-import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
 
 
 @Slf4j
@@ -114,7 +108,7 @@ public class BizCommonCodeImpl implements BizCommonCode {
 
     /**
      * 공통 코드 목록 조회
-     * @param sCommCdGrpId 공통코드그룹ID
+     * @param sSrchCommCdGrpId 공통코드그룹ID
      * @return
      * @throws Exception
      */
