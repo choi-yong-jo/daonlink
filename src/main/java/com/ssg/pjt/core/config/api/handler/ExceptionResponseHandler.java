@@ -1,8 +1,11 @@
 package com.ssg.pjt.core.config.api.handler;
 
+import com.ssg.pjt.biz.common.login.BizLoginLog;
 import com.ssg.pjt.core.config.exception.BadRequestException;
+import com.ssg.pjt.core.config.exception.LoginException;
 import com.ssg.pjt.core.config.exception.ValidationCheckException;
 import com.ssg.pjt.core.config.message.utils.LocaleMessageUtils;
+import com.ssg.pjt.platform.backoffice.api.common.login.dto.ReqLoginDTO;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.core.annotation.Order;
@@ -26,6 +29,8 @@ import java.util.Arrays;
 @RestControllerAdvice
 @RequiredArgsConstructor
 public class ExceptionResponseHandler extends ResponseEntityExceptionHandler {
+
+    private final BizLoginLog cBizLoginLog;
 
     /**
     * BadRequestException api 응답 handler
@@ -53,6 +58,34 @@ public class ExceptionResponseHandler extends ResponseEntityExceptionHandler {
         String sErrMsg = LocaleMessageUtils.getLocaleMessage(e.getCode(), null, request.getLocale());
         return ApiResponse.response(HttpStatus.BAD_REQUEST, e.getCode(), sErrMsg, null );
     }
+ /**
+     * LoginException api 응답 handler
+     * 필수값 체크시 없는 경우 요청 한다.
+     * @param e
+     * @return
+     */
+    @ExceptionHandler( LoginException.class )
+    public ResponseEntity<Object> handleLoginException( LoginException e, WebRequest request )
+    {
+        log.error( "### LoginException" + e.getMsg() == null ? e.getMessage() : e.getMsg() );
+        String sErrMsg = LocaleMessageUtils.getLocaleMessage(e.getCode(), null, request.getLocale());
+
+        if( e.getData() != null )
+        {
+            try {
+                ReqLoginDTO cReqLoginDTO = ( ReqLoginDTO ) e.getData();
+                // 로그인 이력 관리 등록 처리
+                cBizLoginLog.saveLoginLog( cReqLoginDTO.getLoginId(), e.getCode(), sErrMsg, cReqLoginDTO );
+            }catch (Exception ex){
+                log.error( "### LoginException : {}" , ex.getMessage() );
+            }
+        }
+
+
+
+
+        return ApiResponse.response(HttpStatus.BAD_REQUEST, e.getCode(), sErrMsg, null );
+    }
 
     /**
      * MethodArgumentNotValidException 응답 handler
@@ -66,11 +99,12 @@ public class ExceptionResponseHandler extends ResponseEntityExceptionHandler {
     @Override
     protected ResponseEntity<Object> handleMethodArgumentNotValid(MethodArgumentNotValidException ex, HttpHeaders headers, HttpStatusCode status, WebRequest request) {
         String errorMessage = ex.getBindingResult().getFieldErrors().get(0).getDefaultMessage();
-        log.info( "### MethodArgumentNotValidException" + ex.getBindingResult() );
-        log.info( "### MethodArgumentNotValidException" + errorMessage );
+        log.info("### MethodArgumentNotValidException{}", ex.getBindingResult());
+        log.info("### MethodArgumentNotValidException{}", errorMessage);
 
-        String arrErr[] = errorMessage.split(",");
-        String arrErrMsg[] = Arrays.copyOfRange(arrErr, 1, arrErr.length);
+        assert errorMessage != null;
+        String[] arrErr = errorMessage.split(",");
+        String[] arrErrMsg = Arrays.copyOfRange(arrErr, 1, arrErr.length);
         String sErrMsg = LocaleMessageUtils.getLocaleMessage(arrErr[0], arrErrMsg, request.getLocale());
         return ApiResponse.response(HttpStatus.BAD_REQUEST, arrErr[0], sErrMsg, null );
     }

@@ -13,13 +13,14 @@
         //******************************************************************
         $(document).ready(function () {
             loadGrid();
-            fnSearch("grid");
+            // fnSearch("grid");
             areaChartExample();
             barChartExample();
             createEditor();
+            //do_utils.getToken();
             do_utils.createCommCdCombo("test001", "BANK", "전체");
             fnTree();
-            getSessionData();
+            // getSessionData();
         });
 
         //******************************************************************
@@ -197,8 +198,8 @@
         //* 공통유틸에서 세션가져오기
         //******************************************************************
         function getSessionData() {
-            let adminInfo = do_utils.getLoginUserInfo();
-            $("#getLoginUserInfo").text(adminInfo.adminNm + ", " + adminInfo.adminLoginId);
+            //let adminInfo = do_utils.getLoginUserInfo();
+            //$("#getLoginUserInfo").text(adminInfo.adminNm + ", " + adminInfo.adminLoginId);
         }
     </script>
 

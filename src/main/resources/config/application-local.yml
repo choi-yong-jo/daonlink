@@ -19,9 +19,12 @@ spring:
 encrypt:
   fix1: sldkfsld
   fix2: 0811824a
+  ivfix1: a5sd18qd
+  ivfix2: D102F8dS
 # JWT Token 생성 Key
 jwt:
   tokenKey: ^C9s8M7S6C#@!
+  systemCode : daon-link
 
 # 공통 상수
 const:

@@ -1,0 +1,147 @@
+@startuml
+'https://plantuml.com/class-diagram
+
+class ProjectRunApplication
+note right of ProjectRunApplication
+    Spring boot 실행시 모든 설정 정보 실행
+end note
+class WebMvcConfig {
+addInterceptors()
+configureViewResolvers()
+addViewControllers()
+addResourceHandlers()
+}
+note right of WebMvcConfig
+    ViewResolver, Interceptor 정보 설정
+end note
+class GlobalInterceptor {
+preHandle()
+postHandle()
+}
+class LocaleConfig {
+localeResolver()
+}
+note right of LocaleConfig
+    다국어 언어 관련 Configure
+end note
+class LocaleMessageWebConfig {
+addInterceptors()
+}
+class MessageSourcesConfig <<Bean messageSource>> {
+messageSource()
+}
+class MessageSourcesProvider <<Bean MessageSourcesDB>>
+class LocaleMessageUtils {
+getLocaleMessage()
+}
+
+
+
+class PostgreSqlConfig {
+hikariConfig()
+getDataSource()
+sqlSessionFactory()
+}
+note right of PostgreSqlConfig
+    JDBC DB 접속 Configure 설정
+end note
+
+class propertis <<yml>>
+note left of propertis
+    application-xxx.yml DB 접속 정보
+end note
+
+class JasyptConfig
+note left of JasyptConfig
+    DB 접속정보 암복호화 처리
+end note
+
+class SecurityConfig
+class JwtTokenProvider
+class CustomAuthenticationEntryPoint
+
+
+class GlobalFilter
+class RequestWrapper
+class ResponseWrapper
+
+class Controller
+interface Service
+class ServiceImplement
+interface BizService
+class BizServiceImplement
+interface Mapper
+
+exception Exception
+class ExceptionResponseHandler
+class ApiResponse {
+response()
+}
+class WebAPICall <<START>>
+
+class CustomReloadableResourceBundleMessageSource
+
+MessageSourcesProvider ..> LocaleMessageUtils
+
+ProjectRunApplication ..> WebMvcConfig
+ProjectRunApplication ..> SecurityConfig
+ProjectRunApplication ..> PostgreSqlConfig
+ProjectRunApplication ..> LocaleConfig
+ProjectRunApplication ..> LocaleMessageWebConfig
+ProjectRunApplication ..> MessageSourcesConfig
+ProjectRunApplication ..> MessageSourcesProvider
+
+WebMvcConfig ..> GlobalInterceptor
+propertis ..> PostgreSqlConfig
+JasyptConfig ..> propertis
+PostgreSqlConfig ..> JasyptConfig
+PostgreSqlConfig ..> Mapper
+
+GlobalFilter --> GlobalInterceptor : 4.인터셉터 처리
+GlobalFilter ..> ResponseWrapper
+GlobalFilter ..> RequestWrapper
+
+
+GlobalInterceptor --> Controller :  5. 컨트롤러 진입
+Controller --> Service : 6. 서비스 로직 진입
+Controller ..> Exception
+Service --> ServiceImplement : 7. 서비스 로직 처리
+ServiceImplement --> BizService : 8. 비지니스 서비스 호출
+ServiceImplement ..> Exception
+BizService --> BizServiceImplement : 9. 비즈니스 서비스 로직 처리
+BizServiceImplement --> Mapper : 10. MyBatis 쿼리 Mapper 처리
+BizServiceImplement ..> Exception
+
+Controller --> ResponseHandler : 11. 정상 처리시 Response 처리
+
+Exception --> ExceptionResponseHandler
+LocaleMessageUtils ..> ExceptionResponseHandler
+ApiResponse ..> ExceptionResponseHandler
+
+
+CorsConfig ..> SecurityConfig
+SecurityConfig ..> CustomAuthenticationEntryPoint
+CustomAuthenticationEntryPoint ..> Exception
+
+JwtAuthenticationFilter ..> Exception
+LocaleMessageUtils ..> AuthenticationExceptionHandler
+
+Exception --> AuthenticationExceptionHandler
+ApiResponse ..> AuthenticationExceptionHandler
+SecurityConfig --> JwtAuthenticationFilter : 2.JWT Token 권한 필터 처리
+JwtTokenProvider ..> JwtAuthenticationFilter
+JwtAuthenticationFilter --> GlobalFilter : 3. 정상 처리시 공통 필터 처리
+
+ExceptionResponseHandler --> ResponseHandler
+AuthenticationExceptionHandler --> ResponseHandler
+ResponseHandler --> GlobalInterceptor : 12 : 응답 인터셉터 처리
+GlobalInterceptor --> GlobalFilter : 13.응답 필터 처리
+
+WebAPICall --> SecurityConfig : 1. URL 호출
+GlobalFilter --> WebAPICall : 14. 응답 메시지 전송
+
+CustomReloadableResourceBundleMessageSource ..> MessageSourcesConfig
+
+MessageSourcesConfig ..> MessageSourcesProvider
+BizService ..> MessageSourcesProvider
+@enduml

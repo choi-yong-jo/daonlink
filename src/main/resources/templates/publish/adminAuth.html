@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ko"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layouts/layout_default}"
+      layout:fragment="Content"
+>
+<body>
+<!-- Page::공통코드관리 -->
+
+<script type="text/javascript">
+    $(function () {
+        // 공통 체크박스 포맷터
+        function checkboxFormatter(cellValue, options, rowObject) {
+            const id = `${options.colModel.name}-${options.rowId}`;
+            return `
+                <span class="custom-ck">
+                    <input type="checkbox" id="${id}" ${cellValue ? "checked" : ""} />
+                    <label for="${id}"></label>
+                </span>
+            `;
+        }
+        
+        // 추가 입력행 포맷터
+        function inputOnlyForNewRow(cellValue, options) {
+            if (options.rowId === 'newRow') {
+              return `<input type="text" class="grid-input" value="${cellValue || ''}" />`;
+            }
+            return cellValue;
+        }
+        
+        // grid1 생성
+        $("#grid1").jqGrid({
+            colModel: [
+                {
+                    name: 'grid1Del',
+                    label: '삭제',
+                    width: 100,
+                    align: 'center',
+                    classes: "fS0",
+                    formatter: checkboxFormatter
+                },
+                {
+                    name: 'grid1Name',
+                    label: '권한 그룹명',
+                    width: 150,
+                    formatter: inputOnlyForNewRow
+                },
+                {
+                    name: 'grid1Desc',
+                    label: '권한 그룹 설명',
+                    width: 300,
+                    formatter: inputOnlyForNewRow
+                },
+                { name: 'grid1Count', label: '인원', width: 50 },
+                { name: 'grid1Writer', label: '최근 작성자', width: 100 },
+                { name: 'grid1dDate', label: '최근 작성일자', width: 150 }
+            ],
+            data: [
+                { grid1Del: true, grid1Name: "담당자", grid1Desc: "확인 및 검수확인 가능한 담당자", grid1Count: 7, grid1Writer: "관리자", grid1dDate: "2025-07-14 09:15:00" },
+                { grid1Del: false, grid1Name: "관리자", grid1Desc: "시스템관리자", grid1Count: 5, grid1Writer: "관리자", grid1dDate: "2025-07-14 09:15:00" }
+            ],
+            datatype: "local",
+        });
+        
+        // grid2 생성
+        $("#grid2").jqGrid({
+            colModel: [
+                {
+                    name: 'grid2Del',
+                    label: '삭제',
+                    width: 100,
+                    align: 'center',
+                    classes: "fS0",
+                    formatter: checkboxFormatter
+                },
+                { name: "grid2Name", label: "*권한명", width: 250 },
+                { name: "grid2Desc", label: "*권한설명", width: 250 },
+                { name: "grid2Count", label: "인원", width: 250 }
+            ],
+            data: [
+                { grid2Del: false, grid2Name: "담당자", grid2Desc: "담당자", grid2Count: 1 },
+                { grid2Del: true,  grid2Name: "고객사", grid2Desc: "고객사", grid2Count: 1 }
+            ],
+            datatype: "local",
+            height: 265,
+        });
+        
+        // grid3 생성
+        $("#grid3").jqGrid({
+            colModel: [
+                {
+                    name: "grid3Name",
+                    label: "메뉴명",
+                    width: 200
+                },
+                {
+                    name: 'grid3Visible',
+                    label: '노출',
+                    width: 100,
+                    align: 'center',
+                    classes: "fS0",
+                    formatter: checkboxFormatter
+                },
+                {
+                    name: 'grid3Save',
+                    label: '저장',
+                    width: 100,
+                    align: 'center',
+                    classes: "fS0",
+                    formatter: checkboxFormatter
+                },
+                {
+                    name: 'grid3Approve',
+                    label: '결재처리<br>(승인/반려)',
+                    width: 100,
+                    align: 'center',
+                    classes: "fS0",
+                    formatter: checkboxFormatter
+                },
+                {
+                    name: 'grid3Print',
+                    label: '출력',
+                    width: 100,
+                    align: 'center',
+                    classes: "fS0",
+                    formatter: checkboxFormatter
+                }
+            ],
+            data: [
+                { grid3Name: "회계관리", grid3Visible: true,  grid3Save: false,  grid3Approve: false, grid3Print: false },
+                { grid3Name: "시스템관리", grid3Visible: false, grid3Save: false, grid3Approve: false,  grid3Print: false },
+                { grid3Name: "공통코드관리", grid3Visible: false,  grid3Save: false, grid3Approve: false, grid3Print: false  },
+                { grid3Name: "권한관리", grid3Visible: false,  grid3Save: false,  grid3Approve: false,  grid3Print: false },
+                { grid3Name: "메뉴관리", grid3Visible: false, grid3Save: false,  grid3Approve: false, grid3Print: false  }
+            ],
+            datatype: "local",
+            height: 265,
+        });
+        
+        // grid1 행추가 테스트
+        $("#addRowBtn").on("click", function () {
+            $("#grid1").jqGrid("addRowData", "newRow", {
+                grid1Del: false,
+                grid1Name: "",
+                grid1Desc: "",
+                grid1Count: "",
+                grid1Writer: "",
+                grid1dDate: ""
+            }, "first");
+        });
+    });
+</script>
+
+<main class="main-content">
+    <!-- 상단 검색 -->
+    <div class="search-area">
+        <div class="search-area__content">
+            <div class="label-box label-box--lg">
+                <label for="input_search">권한그룹명</label>
+                <input type="text" id="input_search" name="" placeholder="검색어 입력">
+            </div>
+            
+            <div class="label-box">
+                <label for="notice_category">사용여부</label>
+                <select id="notice_category">
+                    <option value="">전체</option>
+                    <option value="">목록</option>
+                    <option value="">목록</option>
+                    <option value="">목록</option>
+                </select>
+            </div>
+        </div>
+        
+        <div class="mLAuto">
+            <button class="btn btn--line">검색</button>
+        </div>
+    </div>
+    
+    <div class="content-header">
+        <h3 class="sub-title">권한 그룹 목록 <span>(5)</span></h3>
+        <div class="btn-group mLAuto">
+            <button class="btn">삭제</button>
+            <button id="addRowBtn" class="btn btn--primary">추가</button>
+            <button class="btn btn--secondary">저장</button>
+        </div>
+    </div>
+    <div class="grid-container grid-maxH">
+        <table id="grid1"></table>
+    </div>
+    
+    <div class="content-row content-row--50">
+        <div class="content-row__left">
+            <div class="content-header">
+                <h3 class="sub-title">권한 목록 <span>(5)</span></h3>
+                <div class="btn-group mLAuto">
+                    <button class="btn">삭제</button>
+                    <button class="btn btn--primary">추가</button>
+                    <button class="btn btn--secondary">저장</button>
+                </div>
+            </div>
+            <div class="grid-container">
+                <table id="grid2"></table>
+            </div>
+        </div>
+        <div class="content-row__right">
+            <div class="content-header">
+                <h3 class="sub-title">권한 메뉴 관리</h3>
+                <div class="btn-group mLAuto">
+                    <button class="btn">삭제</button>
+                    <button class="btn btn--secondary">저장</button>
+                </div>
+            </div>
+            <div class="grid-container">
+                <table id="grid3"></table>
+            </div>
+        </div>
+    </div><!-- content-row end -->
+</main>
+
+</body>
+</html>

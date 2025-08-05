@@ -1,5 +1,6 @@
 package com.ssg.pjt.platform.api.sample.controller;
 
+import com.ssg.pjt.platform.api.sample.dto.ResSampleDTO;
 import com.ssg.pjt.platform.api.sample.dto.SrchSampleDTO;
 import com.ssg.pjt.platform.api.sample.service.ApiSampleService;
 import io.swagger.v3.oas.annotations.Operation;
@@ -14,6 +15,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.util.HashMap;
 import java.util.Map;
 /**
  * SampleController.java
@@ -50,17 +52,11 @@ public class ApiSampleController {
      * @throws Exception
      */
     @Operation(summary = "Sample용 단건 조회 API", description = "Sample용 단건 조회 API")
-    @PostMapping("/sampleInfo")
-    public Map<String, Object> sampleInfo(HttpServletRequest request, HttpServletResponse response, HttpSession session
-            , @Valid @RequestBody SrchSampleDTO pSrchSampleDTO) throws Exception{
-
-        log.info( request.getLocale().getLanguage() );
-
-    	Map<String, Object> rsMap = cApiSampleService.getSampleInfo();
-    	
-    	log.info("### SampleController ###" + rsMap);
-
-        return rsMap;
+    @PostMapping( "/sampleInfo" )
+    public ResSampleDTO sampleInfo( HttpServletRequest request, HttpServletResponse response, HttpSession session
+            , @Valid @RequestBody SrchSampleDTO pSrchSampleDTO ) throws Exception {
+        log.info("sampleInfo method called");
+        return cApiSampleService.getSampleInfo();
     }
 	
 }

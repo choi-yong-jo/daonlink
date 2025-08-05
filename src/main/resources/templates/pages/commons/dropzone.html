@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ko"
+    xmlns:th="http://www.thymeleaf.org"
+    xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+    layout:decorate="~{layouts/layout_default}"
+    layout:fragment="Content"
+>
+<body>
+
+    <script type="text/javascript">
+        let dropzone01  = "";
+
+        //******************************************************************
+        //* window.onload
+        //******************************************************************
+        $(function () {
+            dropzone01  = fdz.createDropzone({
+                dropzoneId      : "dropzone",
+                maxFiles        : 1,
+                acceptedFiles   : ".png,.jpg,.jpeg,.svg,.xlsx"
+            });
+            fdz.fnFileListGrid("dropzoneForm", "fileList", true);
+            fdz.fnFileSrchList("dropzoneForm", "fileList");
+        });
+
+        //******************************************************************
+        //* 업로드 버튼 클릭 이벤트
+        //******************************************************************
+        function fnFileUpload() {
+            fdz.initFileUpload(dropzone01, {
+                formId          : "dropzoneForm",
+                gridId          : "fileList"
+            }).then((combineUuid) => {
+                console.log("업로드 완료 - 반환된 UUID:", combineUuid);
+                // 추가 작업 수행
+            });
+        }
+    </script>
+    
+    <main class="main-content">
+        <form id="dropzoneForm" onsubmit="return false;">
+            <input type="hidden" id="combineUuid" name="combineUuid">
+
+            <div class="dropzone" id="dropzone"></div>
+            <button type="button" id="submit-button" onclick="fnFileUpload();">업로드</button>
+            <table id="fileList"></table>
+        </form>
+    </main>
+
+</body>
+</html>

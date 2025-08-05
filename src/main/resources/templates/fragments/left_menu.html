@@ -4,59 +4,8 @@
 <!-- Sidebar 영역 -->
 <script type="text/javascript">
     $(document).ready(function () {
-        $.ajax({
-            url: "/api/bo/menu/adminAuthMenulist",
-            method: "POST",
-            contentType: "application/json",
-            success: function (res) {
-                if (res.data.resultCode === 200) {
-                    let rsdata = res.data.resultData;
-                    // 대메뉴와 하위 메뉴 동적 삽입
-                    rsdata.forEach(el => {
-                        if (el.menuDept === '1') {
-                            // 대메뉴 생성
-                            const dep1Menu = `
-                                <li class="dep1-li" id="menu-${el.menuCode}">
-                                    <a class="dep1-a" href="#">
-                                        <img src="/static/images/icon_menu_${el.menuCode}.svg" alt="" class="menu-ico">
-                                            ${el.menuNm}
-                                    </a>
-                                </li>
-                            `;
-                            $('#sidebar-nav > .dep1-ul').append(dep1Menu);
-                        }
-                    });
-
-                    rsdata.forEach(el => {
-                        if (el.menuDept === '2') {
-                            const $parent = $(`#menu-${el.upperMenuCd}`);
-
-                            // 부모 메뉴가 있는 경우
-                            if ($parent.length) {
-                                // 하위 메뉴 UL 생성
-                                if ($parent.find('.dep2-ul').length === 0) {
-                                    $parent.append('<ul class="dep2-ul"></ul>');
-                                }
-
-                                // 하위 메뉴 추가
-                                const dep2Menu = `
-                                    <li class="dep2-li">
-                                        <a class="dep2-a" href="#" onclick="fnMenuPageGo('${el.menuUuid}', '${el.menuUrl}');">${el.menuNm}</a>
-                                    </li>
-                                `;
-                                $parent.find('.dep2-ul').append(dep2Menu);
-                            }
-                        }
-                    });
-                } else {
-
-                }
-            },
-            error: function (xhr) {
-                const err = xhr.responseJSON;
-                alert(err?.detail || "서버 오류가 발생했습니다.");
-            }
-        });
+		// lnb 메뉴 목록 조회
+		fn_getLnbMenuList();
 
         // LNB 토글 이벤트
         $('#sidebar-nav').on('click', '.dep1-a', function (e) {
@@ -71,16 +20,57 @@
         });
     });
 
+	// LNB 메뉴 목록 조회
+	let fn_getLnbMenuList = function(){
+		let url = "/api/menu/mainMenuList";
+		let callBackFn = function(result){
+			let rsMenuList = result.resultData.menuList;
+			rsMenuList.forEach(el => {
+				// 대메뉴 생성
+				let dep1Menu = `
+					<li class="dep1-li" id="menu-${el.menuUuid}">
+						<a class="dep1-a" th:href="#none;">
+							<img src="${el.menuIconImgPath}" alt="" class="menu-ico">
+								${el.menuNm}
+						</a>
+				`;
+				// 2DEPT 메뉴 생성
+				if( el.subMenuList.length > 0 )
+				{
+					dep1Menu += `<ul class="dep2-ul">`;
+					el.subMenuList.forEach(sub => {
+						// 하위 메뉴 추가
+						dep1Menu += `
+							<li class="dep2-li">
+								<a class="dep2-a" href="${sub.menuUrl}" >${sub.menuNm}</a>
+							</li>
+						`;
+					});
+					dep1Menu += `</ul>`;
+				}
+				dep1Menu += `</li>`;
+
+				$('#sidebar-nav > .dep1-ul').append(dep1Menu);
+
+			});
+
+
+		}
+		do_ajax.tokenAjax(url,null,callBackFn);
+	}
+
     //******************************************************************
     //* 메뉴 페이지 이동
     //******************************************************************
-    function fnMenuPageGo(menuUuid, menuUrl) {
-        let $form	= $("#menuPageForm");
-
-        $form.attr("action", menuUrl);
-        $form.find("#menuUuid").val(menuUuid);
-        $form.submit();
-	}
+	// 2025-08-04 삭제 : 사용안함
+    // function fnMenuPageGo(menuUuid, menuUrl) {
+    //     do_utils.csLogDev("fnMenuPageGo#", menuUuid);
+    //     do_utils.csLogDev("fnMenuPageGo#", menuUrl);
+	// 	let $form	= $("#menuPageForm");
+    //     $form.attr("action", menuUrl);
+    //     $form.find("#menuUuid").val(menuUuid);
+    //     $form.submit();
+	// }
 </script>
 
 <!-- 메뉴 Form -->
@@ -101,19 +91,19 @@
 	<nav id="sidebar-nav">
 		<ul class="dep1-ul">
             <li class="dep1-li" id="">
-                <a class="dep1-a" href="/view/dashboard">
+                <a class="dep1-a" href="/view/dashboard/dashboard">
                     <img src="" alt="" class="menu-ico">
                     Dashboard
                 </a>
             </li>
 			<li class="dep1-li" id="">
-				<a class="dep1-a" href="/view/commons/commonHtml">
+				<a class="dep1-a" href="/view/commons/component_button">
 					<img src="" alt="" class="menu-ico">
 					공통 HTML
 				</a>
 			</li>
 			<li class="dep1-li" id="">
-				<a class="dep1-a" href="/view/commons/componentInput">
+				<a class="dep1-a" href="/view/commons/component_input">
 					<img src="" alt="" class="menu-ico">
 					공통 input
 				</a>

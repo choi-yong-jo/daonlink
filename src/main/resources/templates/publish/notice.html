@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ko"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layouts/layout_default}"
+      layout:fragment="Content"
+>
+<body>
+<!-- Page::공지사항 -->
+
+<script type="text/javascript">
+    $(function () {
+        // 공지사항 그리드 생성
+        $("#grid").jqGrid({
+            colModel: [
+                {
+                    name: "",
+                    label: "",
+                    width: 60,
+                    align: "center",
+                    classes: "fS0",
+                    formatter: function (cellValue, options, rowObject) {
+                        const id = `noticeCk-${options.rowId}`;
+                        return `
+                            <span class="custom-ck">
+                                <input type="checkbox" id="${id}" ${cellValue ? "checked" : ""}/>
+                                <label for="${id}"></label>
+                            </span>
+                        `;
+                    }
+                },
+                { name: 'category', label: '구분', width: 80 },
+                { name: 'startDate', label: '시작일자', width: 100 },
+                { name: 'endDate', label: '종료일자', width: 100 },
+                { name: 'title', label: '제목', width: 300 },
+                { name: 'writer', label: '작성자', width: 100 },
+                { name: 'createdDate', label: '등록일', width: 150 }
+            ],
+            data: [
+                { noticeCk: true,  category: "일반", startDate: "2025-07-11", endDate: "2025-07-14", title: "제목 테스트", writer: "사용자", createdDate: "2025-07-11 13:00:00" },
+                { noticeCk: false, category: "일반", startDate: "2025-07-14", endDate: "2025-07-17", title: "제목 테스트", writer: "관리자", createdDate: "2025-07-14 13:00:00" }
+            ],
+            datatype: "local",
+        });
+    });
+</script>
+
+<main class="main-content">
+    <!-- 상단 검색 -->
+    <div class="search-area">
+        <div class="search-area__content">
+            <div class="label-box">
+                <label for="date_start">기간</label>
+                <div class="custom-date">
+                    <input type="date" id="date_start" name="">
+                    <span class="custom-date__dash">-</span>
+                    <input type="date" name="">
+                </div>
+            </div>
+            
+            <div class="label-box">
+                <label for="notice_category">공지구분</label>
+                <select id="notice_category">
+                    <option value="">전체</option>
+                    <option value="">목록</option>
+                    <option value="">목록</option>
+                    <option value="">목록</option>
+                </select>
+            </div>
+            
+            <div class="label-box">
+                <label for="notice_search">제목</label>
+                <input type="text" id="notice_search" name="" placeholder="검색어 입력">
+            </div>
+            
+            <div class="label-box">
+                <label for="notice_writer">작성자</label>
+                <input type="text" id="notice_writer" name="" placeholder="작성자 입력">
+            </div>
+        </div>
+        
+        <div class="btn-group mLAuto">
+            <button class="btn btn--line">초기화</button>
+            <button class="btn btn--line">검색</button>
+        </div>
+    </div>
+    
+    <!-- 공지사항 목록 -->
+    <div class="content-header">
+        <h3 class="sub-title">공지사항 목록</h3>
+        <div class="btn-group mLAuto">
+            <button class="btn">삭제</button>
+            <button class="btn btn--primary">추가</button>
+        </div>
+    </div>
+    
+    <div class="label-box label-box--row mL20 mB20">
+        <label for="rowCountSelect" class="fw-normal">출력 건수</label>
+        <select id="rowCountSelect">
+            <option value="10">10건씩 보기</option>
+            <option value="20">20건씩 보기</option>
+            <option value="50">50건씩 보기</option>
+            <option value="100">100건씩 보기</option>
+        </select>
+    </div>
+    
+    <div class="grid-container grid-maxH">
+        <table id="grid"></table>
+    </div>
+</main>
+
+</body>
+</html>

@@ -50,10 +50,6 @@ let do_ajax = {
                     }
                     else if( httpStatus === 401 ) // AuthenticationException
                     {
-
-                        // AccessToken 정보 초기화
-                        do_ACCESS_TOKEN.set(null);
-
                         do_swal.alert( resultMsg, ()=>{
                             // 로그인 화면으로 이동
                             location.href = "/";
@@ -61,6 +57,7 @@ let do_ajax = {
                     }
 
                 }, beforeSend: ( xhr ) => {
+                    do_utils.csLogDev(  "### ajax beforeSend ### url : ", url);
                     do_utils.csLogDev(  "### ajax beforeSend ### xhr : ", xhr);
                     do_utils.csLogDev(  "### ajax beforeSend ### isNotEmpty : ", do_ACCESS_TOKEN.isNotEmpty());
                     do_utils.csLogDev(  "### ajax beforeSend ### getBearerToken : ", do_ACCESS_TOKEN.getBearerToken());
@@ -71,10 +68,20 @@ let do_ajax = {
                     }
                 }
                 , complete : ( xhr, textStatus ) => {
+                    // AccessToken 정보 초기화
+                    do_ACCESS_TOKEN.set(null);
                     do_utils.csLogDev(  "### ajax complete ### xhr : ", xhr);
                     do_utils.csLogDev(  "### ajax complete ### textStatus : ", textStatus);
                 }
             });
         }
+        , tokenAjax( url , params , callbackFn){
+            let tokenCallbackFn = function(){
+                do_ajax.ajax(url, params, callbackFn);
+            }
+            do_utils.getToken(tokenCallbackFn);
+
+        }
+
 }
 

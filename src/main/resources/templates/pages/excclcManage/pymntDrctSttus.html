@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="ko"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layouts/layout_default}"
+      layout:fragment="Content"
+>
+<body>
+<script>
+    $(document).ready(function () {
+        // 날짜 필드 초기화
+        initDateGrid1();
+        initDateGrid2();
+
+        // 날짜 검증 이벤트 핸들러
+        $('#srchMasterStartAt, #srchMasterEndAt').on('change', function () {
+            if (!validateDateRange('#srchMasterStartAt', '#srchMasterEndAt')) {
+                $(this).val('');
+            }
+        });
+        $('#srchDetailStartAt, #srchDetailEndAt').on('change', function () {
+            if (!validateDateRange('#srchDetailStartAt', '#srchDetailEndAt')) {
+                $(this).val('');
+            }
+        });
+
+        // 그리드 초기화
+        setGrid1();
+        setGrid2();
+        setGrid3();
+
+        // 그리드 데이터 로딩
+        srchGrid1();
+    });
+
+    //******************************************************************
+    // 지급지시요청마스터 - 그리드 설정
+    //******************************************************************
+    function setGrid1() {
+        $("#grid1").jqGrid({
+            datatype: "local",
+            colNames: [
+                '요청일시', '가맹점', '지급예정일자', '건수', '총금액',
+                '확정자', '확정일시', '결재번호', '결재상태', '지급처리일시',
+                '지불확정마스터고유UUID(히든)',
+            ],
+            colModel: [
+                {name: 'payConfirmDttm', index: 'payConfirmDttm', width: 100, editable: false, sortable: false, align: 'center'},
+                {name: 'companyNm', index: 'companyNm', width: 150, editable: false, sortable: false, align: 'center'},
+                {name: 'payProcSchDttm', index: 'payProcSchDttm', width: 100, editable: false, sortable: false, align: 'center'},
+                {name: 'payTgtTotCnt', index: 'payTgtTotCnt', width: 60, editable: false, sortable: false, align: 'right'},
+                {name: 'payTgtTotAmt', index: 'payTgtTotAmt', width: 100, editable: false, sortable: false, align: 'right'},
+                {name: 'amlPersonUuid', index: 'amlPersonUuid', width: 100, editable: false, sortable: false, align: 'center'},
+                {name: 'payConfirmDttm2', index: 'payConfirmDttm2', width: 130, editable: false, sortable: false, align: 'center'},
+                {name: 'payProcDttm', index: 'payProcDttm', width: 130, editable: false, sortable: false, align: 'center'},
+                {name: 'blossomId', index: 'blossomId', editable: false, sortable: false, width: 100},
+                {name: 'blossomStatCd', index: 'blossomStatCd', editable: false, sortable: false, width: 100},
+                {name: 'payConfirmMstUuid', index: 'payConfirmMstUuid', hidden: true, key: true},
+            ],
+            cellEdit: true, // 셀 편집 활성화
+            rownumbers: false,
+            multiselect: true,
+            onCellSelect: function (rowId, iCol, cellcontent, e) {	// 셀 클릭 이벤트
+                if (isSkipEvent(rowId, e, this)) return;
+
+                // 지급지시요청상세 팝업 오픈
+                $("#srchPayConfirmMstUuid").val(rowId); // 현재 선택된 지급지시요청내역UUID
+                openDetailPopup();
+            }
+        });
+    }
+
+    //******************************************************************
+    // 지급지시요청상세 팝업 - 그리드 설정
+    //******************************************************************
+    function setGrid2() {
+        $("#grid2").jqGrid({
+            datatype: "local",
+            colNames: [
+                '지불구분', '거래고유번호', '구분', '판매처', '사업자번호',
+                '은행', '계좌번호', '금액',
+            ],
+            colModel: [
+                {name: 'payType', index: 'payType', width: 150, editable: false, sortable: false, align: 'center'},
+                {name: 'trdUuid', index: 'trdUuid', width: 100, editable: false, sortable: false, align: 'center'},
+                {name: 'sellerType', index: 'sellerType', width: 100, editable: false, sortable: false, align: 'center'},
+                {name: 'sellerName', index: 'sellerName', width: 150, editable: false, sortable: false, align: 'center'},
+                {name: 'bizNo', index: 'bizNo', width: 100, editable: false, sortable: false, align: 'center'},
+                {name: 'bankNm', index: 'bankNm', width: 150, editable: false, sortable: false, align: 'center'},
+                {name: 'accNo', index: 'accNo', width: 100, editable: false, sortable: false, align: 'right'},
+                {name: 'payTgtAmt', index: 'payTgtAmt', width: 150, editable: false, sortable: false, align: 'right'},
+            ],
+            height: 300,
+            cellEdit: false,
+            rownumbers: true,
+        });
+    }
+
+    //******************************************************************
+    // 가맹점조회 팝업 - 그리드 설정
+    //******************************************************************
+    function setGrid3() {
+        $("#grid3").jqGrid({
+            datatype: "local",
+            colNames: ['가맹점구분코드', '가맹점코드', '가맹점명', '사업자등록번호', '가맹점고유ID(히든)'],
+            colModel: [
+                {name: 'companyTypCd', index: 'companyTypCd', width: 100, editable: false, sortable: false, align: 'center'},
+                {name: 'companyCd', index: 'companyCd', width: 100, editable: false, sortable: false, align: 'center'},
+                {name: 'companyNm', index: 'companyNm', width: 100, editable: false, sortable: false, align: 'center'},
+                {name: 'bizNo', index: 'bizNo', width: 200, editable: false, sortable: false, align: 'center'},
+                {name: 'companyUuid', index: 'companyUuid', hidden: true},
+            ],
+            paginationEnabled: false,
+            cellEdit: false,
+            height: 300,
+            rownumbers: false,
+            onCellSelect: function (rowId, iCol, cellcontent, e) {	// 셀 클릭 이벤트
+                const rowData = $(this).jqGrid("getRowData", rowId); // 해당 행 데이터
+                $("#srchCompanyName").val(rowData.companyNm);
+                $("#srchCompanyUuid").val(rowData.companyUuid);
+                closeCompanyPopup();
+            },
+        });
+    }
+
+    //******************************************************************
+    // 그리드 공통 - 스킵이 필요한 그리드 이벤트 처리
+    //******************************************************************
+    function isSkipEvent(rowId, e, element) {
+        // "검색결과가 없습니다." 클릭 무시
+        if (rowId === 'emptyMsg') {
+            return true;
+        }
+
+        // multiselect 체크박스 클릭 시 onCellSelect 이벤트를 무시
+        const target = $(e.target);
+        if ($(element).getGridParam("multiselect")) {
+            if (target.is('input[type="checkbox"]')) {
+                $(element).jqGrid('setSelection', rowId, true);
+                return true;
+            }
+        }
+        return false;
+    }
+
+    //******************************************************************
+    // 지급지시요청마스터 - 그리드 데이터 로딩(검색)
+    //******************************************************************
+    function srchGrid1() {
+        $("#grid1").setGridParam({
+            postData: $.extend({}, jqg.fnReloadGridWithForm("grid", "srchGrid1Form"), {
+                offset: 0
+            }),
+            url: "/api/bo/excclcManage/getPymntDrctSttusList",
+            datatype: "json",
+            page: 1
+        }).trigger("reloadGrid");
+    }
+
+    //******************************************************************
+    // 지급지시요청상세 팝업 - 그리드 데이터 로딩(검색)
+    //******************************************************************
+    function srchGrid2() {
+        const srchPayConfirmMstUuid = $("#srchPayConfirmMstUuid").val(); // 현재 선택된 지급지시요청내역UUID
+        if (do_utils.isEmpty(srchPayConfirmMstUuid)) {
+            do_swal.alert("지급 지시 요청 내역을 선택하세요.");
+            return;
+        }
+
+        $("#grid2").setGridParam({
+            postData: $.extend({}, jqg.fnReloadGridWithForm("grid", "srchGrid2Form"), {
+                offset: 0,
+                srchPayConfirmMstUuid: srchPayConfirmMstUuid,
+            }),
+            url: "/api/bo/excclcManage/getPymntDrctSttusDtlList",
+            datatype: "json",
+            page: 1
+        }).trigger("reloadGrid");
+    }
+
+    //******************************************************************
+    // 가맹점조회 팝업 - 그리드 데이터 로딩
+    //******************************************************************
+    function srchGrid3() {
+        $("#grid3").setGridParam({
+            url: "/api/bo/excclcManage/getCompanyMstList",
+            datatype: "json",
+            page: 1
+        }).trigger("reloadGrid");
+    }
+
+    //******************************************************************
+    // 지급지시요청마스터 - 검색 초기화
+    //******************************************************************
+    function resetSrchGrid1() {
+        resetSrchGrid1FormFields();
+        resetSrchGrid2FormFields();
+        srchGrid1();
+        clearGrid2();
+    }
+
+    //******************************************************************
+    // 지급지시요청상세 팝업 - 검색 초기화
+    //******************************************************************
+    function resetSrchGrid2() {
+        resetSrchGrid2FormFields();
+        srchGrid2();
+    }
+
+    //******************************************************************
+    // 지급지시요청상세 팝업 - 그리드 비우기
+    //******************************************************************
+    function clearGrid2() {
+        $("#grid2").jqGrid("clearGridData");
+    }
+
+    //******************************************************************
+    // 지급지시요청상세 팝업 - 열기/닫기
+    //******************************************************************
+    function openDetailPopup() {
+        resetSrchGrid2FormFields();
+        srchGrid2();
+        $("#detailPopup").addClass('is-open');
+    }
+
+    function closeDetailPopup() {
+        resetSrchGrid2FormFields();
+        $("#detailPopup").removeClass('is-open');
+    }
+
+    //******************************************************************
+    // 지급지시요청상세 팝업 - 열기/닫기
+    //******************************************************************
+    function openCompanyPopup() {
+        srchGrid3();
+        $("#companyPopup").addClass('is-open');
+    }
+
+    function closeCompanyPopup() {
+        $("#companyPopup").removeClass('is-open');
+    }
+
+    //******************************************************************
+    // 지급 중지 팝업 - 열기/닫기
+    //******************************************************************
+    function openStopPayPopup() {
+        const stopTargetRowIds = getSelectedRowIds("grid1");
+        if (do_utils.isEmpty(stopTargetRowIds) || stopTargetRowIds.length === 0) {
+            do_swal.alert("선택된 데이터가 없습니다.");
+            return;
+        }
+        $("#stopPayPopup").addClass('is-open');
+    }
+
+    function closeStopPayPopup() {
+        $("#stopPayReason").val("");
+        $("#stopPayPopup").removeClass('is-open');
+    }
+
+    //******************************************************************
+    // 지급 중지 팝업 - 중지 처리
+    //******************************************************************
+    function stopPay() {
+        const url = "/api/bo/excclcManage/updatePayStop";
+        const params = buildStopPayParams();
+        const callbackFn = function (result) {
+            console.log(result);
+            if (result.resultCode === '0000') {
+                do_swal.alert("중지 되었습니다.", function () {
+                    closeStopPayPopup();
+                    $("#stopPayReason").val(""); //중지 사유 제거
+                    srchGrid1();
+                });
+            }
+        }
+        do_ajax.ajax(url, params, callbackFn);
+    }
+
+    //******************************************************************
+    // 중지 처리를 위한 파라미터 객체 생성
+    //******************************************************************
+    function buildStopPayParams() {
+        const result = {};
+
+        // 중지 처리할 지급지시확정마스터UUID
+        const stopPayConfirmMstUuids = getSelectedRowIds("grid1");
+        if (do_utils.isEmpty(stopPayConfirmMstUuids) || stopPayConfirmMstUuids.length === 0) {
+            do_swal.alert("선택된 데이터가 없습니다.");
+            return;
+        }
+        result.stopPayConfirmMstUuids = stopPayConfirmMstUuids;
+
+        // 중지 사유
+        const $stopPayReason = $("#stopPayReason");
+        const stopPayReason = $stopPayReason.val();
+        if (do_utils.isEmpty(stopPayReason)) {
+            do_swal.alert("중지 사유를 입력하세요.");
+            $stopPayReason.focus();
+            return;
+        }
+        result.stopPayReason = stopPayReason
+
+        return result;
+    }
+
+    //******************************************************************
+    // 그리드의 체크된 rowId 반환
+    //******************************************************************
+    function getSelectedRowIds(gridId) {
+        return $("#" + gridId).jqGrid('getGridParam', 'selarrrow');
+    }
+
+    //******************************************************************
+    // 지급지시요청마스터 - 검색 폼 필드 초기화
+    //******************************************************************
+    function resetSrchGrid1FormFields() {
+        $("#srchGrid1Form")[0].reset();
+        $("#srchPayConfirmMstUuid").val(""); // 현재 선택된 지급지시요청내역UUID
+        $("#srchCompanyName").val(""); // 가맹점명
+        $("#srchCompanyUuid").val(""); // 가맹점고유ID
+        initDateGrid1();
+    }
+
+    //******************************************************************
+    // 지급지시요청상세 팝업 - 검색 폼 필드 초기화
+    //******************************************************************
+    function resetSrchGrid2FormFields() {
+        $("#srchGrid2Form")[0].reset();
+        initDateGrid2();
+    }
+
+    //******************************************************************
+    // 지급지시요청마스터 - 날짜 필드 초기화 함수
+    //******************************************************************
+    function initDateGrid1() {
+        $('#srchMasterStartAt').val(getBeforeWeekDateStr());
+        $('#srchMasterEndAt').val(getTodayStr());
+    }
+
+    //******************************************************************
+    // 지급지시요청상세 팝업 - 날짜 필드 초기화 함수
+    //******************************************************************
+    function initDateGrid2() {
+        $('#srchDetailStartAt').val(getBeforeWeekDateStr());
+        $('#srchDetailEndAt').val(getTodayStr());
+    }
+
+    //******************************************************************
+    // 오늘 날짜 yyyy-MM-dd 문자열 반환
+    //******************************************************************
+    function getTodayStr() {
+        return getDateStr(new Date());
+    }
+
+    //******************************************************************
+    // 7일 전 날짜 yyyy-MM-dd 문자열 반환
+    //******************************************************************
+    function getBeforeWeekDateStr() {
+        const today = new Date();
+        const aWeeksAgo = new Date(today.getTime() - (7 * 24 * 60 * 60 * 1000));
+        return getDateStr(aWeeksAgo);
+    }
+
+    //******************************************************************
+    // 파라미터로 받은 날짜를 yyyy-MM-dd 문자열로 반환
+    //******************************************************************
+    function getDateStr(date) {
+        return date.toISOString().split('T')[0];
+    }
+
+    //******************************************************************
+    // 날짜 범위 검증 함수
+    //******************************************************************
+    function validateDateRange(startSelector, endSelector) {
+        const startAt = $(startSelector).val();
+        const endAt = $(endSelector).val();
+
+        if (startAt && endAt && startAt > endAt) {
+            do_swal.alert('시작일은 종료일보다 클 수 없습니다.');
+            return false;
+        }
+        return true;
+    }
+
+</script>
+<main class="main-content">
+
+    <!-- 상단 검색 -->
+    <form id="srchGrid1Form" onsubmit="return false;">
+        <div class="search-area">
+            <div class="search-area__content">
+
+                <!-- TODO 지불지시현황: 검색옵션 기간 - 스펙 확정 후 수정 -->
+                <!-- 검색옵션 - 기간 -->
+                <div class="label-box">
+                    <label for="srchMasterStartAt">기간</label>
+                    <div class="custom-date">
+                        <input type="date" id="srchMasterStartAt" name="srchMasterStartAt">
+                        <span class="custom-date__dash">-</span>
+                        <input type="date" id="srchMasterEndAt" name="srchMasterEndAt">
+                    </div>
+                </div>
+
+                <!-- TODO 지불지시현황: 검색옵션 가맹점 - 스펙 확정 후 수정 -->
+                <!-- 검색옵션 - 가맹점 -->
+                <div class="label-box">
+                    <label for="srchCompanyName">가맹점</label>
+                    <input type="text" id="srchCompanyName" name="srchCompanyName" readonly>
+                    <input type="hidden" id="srchCompanyUuid" name="srchCompanyUuid">
+                </div>
+                <button type="button" class="btn btn--line" onclick="openCompanyPopup()">가맹점조회</button>
+
+                <!-- TODO 지불지시현황: 확정여부 기간 - 스펙 확정 후 수정 -->
+                <!-- 검색옵션 - 확정여부 -->
+                <div class="label-box">
+                    <label for="confirmYn">확정여부</label>
+                    <select id="confirmYn" name="confirmYn">
+                        <option value="">전체</option>
+                        <option value="Y">확정</option>
+                        <option value="N">미확정</option>
+                    </select>
+                </div>
+
+                <!-- TODO 지불지시현황: 결재상태 기간 - 스펙 확정 후 수정 -->
+                <!-- 검색옵션 - 결재상태 -->
+                <div class="label-box">
+                    <label for="approvalStatus">결재상태</label>
+                    <select id="approvalStatus" name="approvalStatus">
+                        <option value="">전체</option>
+                        <option value="CONF">확정</option>
+                        <option value="CONF_CANCEL">확정취소</option>
+                        <option value="REQ">결재요청</option>
+                        <option value="REQ_CANCEL">결재요청취소</option>
+                    </select>
+                </div>
+            </div>
+            <div class="btn-group mLAuto">
+                <button class="btn btn--line" onclick="srchGrid1()">검색</button>
+            </div>
+        </div>
+    </form>
+
+    <!-- 지급 지시 요청 내역 목록 -->
+    <div class="content-header">
+        <h3 class="sub-title">지급 지시 요청 내역</h3>
+        <div class="btn-group mLAuto">
+            <!-- TODO 지불지시현황: 엑셀 다운로드 개발 -->
+            <!--<button class="btn">엑셀 다운받기</button>-->
+            <button class="btn btn--primary" onclick="openStopPayPopup()">중지</button>
+        </div>
+    </div>
+    <div class="grid-container grid-maxH">
+        <div id="printCnt1"></div>
+        <table id="grid1"></table>
+        <div id="pager1"></div>
+    </div>
+
+    <!-- 지급지시요청상세 팝업 -->
+    <div class="popup-layer" id="detailPopup">
+        <div class="popup-overlay" onclick="closeDetailPopup()"></div>
+        <div class="popup-box">
+            <div class="popup-header">
+                <h2 class="popup-title">지급 지시 요청 상세</h2>
+                <button class="popup-close flex-none" onclick="closeDetailPopup()">
+                    <img src="/static/images/icon_close.svg" alt="닫기">
+                </button>
+            </div>
+            <div class="popup-body">
+
+                <!-- 지급지시요청상세 검색 영역 -->
+                <form id="srchGrid2Form" onsubmit="return false;" style="display: none;">
+                    <input type="hidden" id="srchPayConfirmMstUuid"><!-- 현재 선택된 지급지시요청내역UUID -->
+                    <div class="search-area">
+                        <div class="search-area__content">
+                            <div class="label-box label-box--row">
+                                <label>기간</label>
+                                <div class="custom-date">
+                                    <input type="date" id="srchDetailStartAt" name="srchDetailStartAt" placeholder="시작일">
+                                    <span class="custom-date__dash">-</span>
+                                    <input type="date" id="srchDetailEndAt" name="srchDetailEndAt" placeholder="종료일">
+                                </div>
+                            </div>
+                            <button class="btn btn--line" onclick="srchGrid2()">검색</button>
+                            <button class="btn btn--line" onclick="resetSrchGrid2()">초기화</button>
+                        </div>
+                    </div>
+                </form>
+
+                <!-- 지급지시요청상세 그리드 -->
+                <div class="grid-container">
+                    <div id="printCnt2"></div>
+                    <table id="grid2"></table>
+                    <div id="pager2"></div>
+                </div>
+            </div>
+            <div class="popup-footer">
+                <div class="btn-group">
+                    <button type="button" class="btn btn--cancel popup-close" onclick="closeDetailPopup()">닫기</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- 가맹점 조회 팝업 -->
+    <div class="popup-layer" id="companyPopup">
+        <div class="popup-overlay" onclick="closeCompanyPopup()"></div>
+        <div class="popup-box">
+            <div class="popup-header">
+                <h2 class="popup-title">가맹점 조회</h2>
+                <button class="popup-close flex-none" onclick="closeCompanyPopup()">
+                    <img src="/static/images/icon_close.svg" alt="닫기">
+                </button>
+            </div>
+            <div class="popup-body">
+                <!-- 가맹점 그리드 -->
+                <div class="grid-container">
+                    <div id="printCnt3"></div>
+                    <table id="grid3"></table>
+                    <div id="pager3"></div>
+                </div>
+            </div>
+            <div class="popup-footer">
+                <div class="btn-group">
+                    <button type="button" class="btn btn--cancel popup-close" onclick="closeCompanyPopup()">닫기</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 지급 중지 처리 팝업 -->
+    <div class="popup-layer" id="stopPayPopup">
+        <div class="popup-overlay" onclick="closeStopPayPopup()"></div>
+        <div class="popup-box">
+            <div class="popup-header">
+                <h2 class="popup-title">지급 중지</h2>
+                <button class="popup-close flex-none" onclick="closeStopPayPopup()">
+                    <img src="/static/images/icon_close.svg" alt="닫기">
+                </button>
+            </div>
+            <div class="popup-body">
+                <div class="label-box w100">
+                    <label for="stopPayReason">중지 사유</label>
+                    <textarea id="stopPayReason" name="stopPayReason" required></textarea>
+                </div>
+            </div>
+            <div class="popup-footer">
+                <div class="btn-group">
+                    <button type="button" class="btn btn--cancel popup-close" onclick="closeStopPayPopup()">취소</button>
+                    <button type="button" class="btn btn--confirm" onclick="stopPay()">지급 중지</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</main>
+</body>
+</html>

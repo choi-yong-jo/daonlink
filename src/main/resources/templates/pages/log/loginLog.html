@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ko"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layouts/layout_default}"
+      layout:fragment="Content"
+>
+<body>
+<script type="text/javascript">
+    $(document).ready(function () {
+        $('#srchStartAt').val(getBeforeWeekDateStr());
+        $('#srchEndAt').val(getTodayStr());
+
+        // 접속환경 selectbox 생성
+        do_utils.createCommCdCombo("srchUserAgent", "USER_AGENT", "전체");
+
+        // 검색어 필드 Enter 처리
+        do_utils.fnBindEnterSearch("#srchAdminLoginId", srchGridData);
+        do_utils.fnBindEnterSearch("#srchIpAddr", srchGridData);
+
+        // 날짜 입력값이 변경될 때마다 체크
+        $('#srchStartAt, #srchEndAt').on('change', function () {
+            const srchStartAt = $('#srchStartAt').val();
+            const srchEndAt = $('#srchEndAt').val();
+
+            // 둘 다 값이 있을 때만 체크
+            if (srchStartAt && srchEndAt) {
+                if (srchStartAt > srchEndAt) {
+                    do_swal.alert('시작일은 종료일보다 클 수 없습니다.');
+                    $(this).val(''); // 사용자가 바꾼 쪽을 비움
+                }
+            }
+        });
+
+        // 그리드 세팅 & 데이터 로드
+        setGrid();
+        srchGridData();
+    });
+
+    //******************************************************************
+    // 그리드 초기화
+    //******************************************************************
+    function setGrid() {
+        $("#grid").jqGrid({
+            datatype: "local",
+            colNames: ['사용자ID', '로그인 결과', '결과 메세지', '접속 환경', 'IP', '일시'],
+            colModel: [
+                {name: 'adminLoginId', index: 'adminLoginId', width: 100, sortable: false, align: 'center'},
+                {name: 'rslt', index: 'rslt', width: 80, sortable: false, align: 'center'},
+                {name: 'rsltMsg', index: 'rsltMsg', width: 160, sortable: false, align: 'left'},
+                {name: 'userAgent', index: 'userAgent', width: 100, sortable: false, align: 'center'},
+                {name: 'ipAddr', index: 'ipAddr', width: 100, sortable: false, align: 'center'},
+                {name: 'crtnDttm', index: 'crtnDttm', width: 100, sortable: false, align: 'center'},
+            ],
+            rownumbers: false,
+        });
+    }
+
+    //******************************************************************
+    // 검색 기능
+    //******************************************************************
+    function srchGridData() {
+        $("#grid").setGridParam({
+            postData: $.extend({}, jqg.fnReloadGridWithForm("grid", "searchForm"), {
+                offset: 0
+            }),
+            url: "/api/bo/log/loginLogManage/getLoginLogList",
+            datatype: "json",
+            page: 1
+        }).trigger("reloadGrid");
+    }
+
+    //******************************************************************
+    // 오늘 날짜 yyyy-MM-dd 문자열 반환
+    //******************************************************************
+    function getTodayStr() {
+        return getDateStr(new Date());
+    }
+
+    //******************************************************************
+    // 7일 전 날짜 yyyy-MM-dd 문자열 반환
+    //******************************************************************
+    function getBeforeWeekDateStr() {
+        const today = new Date();
+        const aWeeksAgo = new Date(today.getTime() - (7 * 24 * 60 * 60 * 1000));
+        return getDateStr(aWeeksAgo);
+    }
+
+    //******************************************************************
+    // 파라미터로 받은 날짜를 yyyy-MM-dd 문자열로 반환
+    //******************************************************************
+    function getDateStr(date) {
+        return date.toISOString().split('T')[0];
+    }
+</script>
+<main class="main-content">
+
+    <!-- 상단 검색 -->
+    <form id="searchForm" onsubmit="return false;">
+        <div class="search-area">
+            <div class="search-area__content">
+                <div class="label-box">
+                    <label for="srchAdminLoginId">사용자ID</label>
+                    <input type="text" id="srchAdminLoginId" name="srchAdminLoginId">
+                </div>
+                <div class="label-box">
+                    <label for="srchIpAddr">IP</label>
+                    <input type="text" id="srchIpAddr" name="srchIpAddr">
+                </div>
+                <div class="label-box">
+                    <label for="srchUserAgent">접속환경</label>
+                    <select id="srchUserAgent" name="srchUserAgent"></select>
+                </div>
+                <div class="label-box">
+                    <label for="srchStartAt">기간</label>
+                    <div class="custom-date">
+                        <input type="date" id="srchStartAt" name="srchStartAt">
+                        <span class="custom-date__dash">-</span>
+                        <input type="date" id="srchEndAt" name="srchEndAt">
+                    </div>
+                </div>
+            </div>
+            <div class="btn-group mLAuto">
+                <button class="btn btn--line" onclick="srchGridData()">검색</button>
+            </div>
+        </div>
+    </form>
+
+    <!-- 로그인 이력 목록 -->
+    <div class="content-header">
+        <h3 class="sub-title">로그인 이력</h3>
+    </div>
+    <div class="grid-container grid-maxH">
+        <div id="printCnt"></div>
+        <table id="grid"></table>
+        <div id="pager"></div>
+    </div>
+</main>
+</body>
+</html>

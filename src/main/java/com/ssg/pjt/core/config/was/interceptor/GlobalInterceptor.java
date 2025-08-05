@@ -5,6 +5,7 @@ import com.ssg.pjt.core.utils.CookieUtils;
 import com.ssg.pjt.core.utils.StringUtils;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.web.servlet.HandlerInterceptor;
 import org.springframework.web.servlet.ModelAndView;
@@ -31,28 +32,7 @@ public class GlobalInterceptor implements HandlerInterceptor{
      */
     @Override
     public boolean preHandle(HttpServletRequest request, HttpServletResponse response, Object handler) throws Exception {
-        String sUri = request.getRequestURI();
-
-        /**
-         * URL / 호출 되었을 경우
-         * 진행 안함
-         */
-//        if( "/".equals(sUri) ){
-//
-//            String sCookieValue = "";
-//            Cookie[] cookies = request.getCookies();
-//            for (Cookie cookie : cookies) {
-//                if( cookie.getName().equals("Refresh-Token") )
-//                {
-//                    sCookieValue = cookie.getValue();
-//                }
-//            }
-//
-//            log.info("postHandle Refresh-Token : {}", sCookieValue);
-//
-//            // return false;
-//        }
-
+        log.info("GlobalInterceptor preHandle");
         return true;
     }
 
@@ -69,15 +49,7 @@ public class GlobalInterceptor implements HandlerInterceptor{
      */
     @Override
     public void postHandle(HttpServletRequest request, HttpServletResponse response, Object handler, ModelAndView modelAndView) throws Exception {
-        if (modelAndView != null) {
-            modelAndView.addObject("menuUuid", StringUtils.nullToBlank(request.getParameter("menuUuid")));
-
-            // AdminMstDTO 객체를 쿠키에서 가져옴
-            AdminMstDTO adminInfo = CookieUtils.getLoginUserInfo(request);
-            modelAndView.addObject("adminInfo", adminInfo);
-        } else {
-            log.info("ModelAndView is null. Skipping adminInfo population.");
-        }
+        log.info("GlobalInterceptor postHandle");
     }
 
     /**

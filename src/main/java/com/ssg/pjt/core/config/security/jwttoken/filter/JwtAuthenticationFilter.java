@@ -1,10 +1,13 @@
 package com.ssg.pjt.core.config.security.jwttoken.filter;
 
+import com.ssg.pjt.core.config.security.constant.SecurityConst;
 import com.ssg.pjt.core.config.security.jwttoken.provider.JwtTokenProvider;
+import com.ssg.pjt.core.utils.CookieUtils;
 import com.ssg.pjt.core.utils.StringUtils;
 import com.ssg.pjt.core.utils.logs.LogUtils;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
+import jakarta.servlet.http.Cookie;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import lombok.RequiredArgsConstructor;
@@ -16,6 +19,8 @@ import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
 
 import java.io.IOException;
+import java.util.Arrays;
+import java.util.Optional;
 
 @Slf4j
 @Order(0)
@@ -46,39 +51,21 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         String sOperation = LogUtils.getOperation(JwtAuthenticationFilter.class,"JwtAuthenticationFilter");
 
         // Get JWT token from HTTP request
-        String jwtAuthToken = cJwtTokenProvider.reserveToken( (HttpServletRequest) request );
-
-        log.info( "### jwtAuthToken : {}", jwtAuthToken );
+        String sAccessToken = JwtTokenProvider.reserveToken( (HttpServletRequest) request );
+//
+        log.info( sOperation + "sAccessToken : {}", sAccessToken );
 
         try {
-
             // Validate Token 유효성 검사
-            if( StringUtils.isNotNull( jwtAuthToken ) && cJwtTokenProvider.validateToken( jwtAuthToken ) ) {
+            if( StringUtils.isNotNull( sAccessToken ) && cJwtTokenProvider.validateToken( sAccessToken ) ) {
                 // 토큰이 유효할 경우 토큰에서 Authentication 객체를 가지고 와서 SecurityContext 에 저장
-                Authentication cAuthentication = cJwtTokenProvider.getAuthentication( jwtAuthToken );
+                Authentication cAuthentication = cJwtTokenProvider.getAuthentication( sAccessToken );
                 SecurityContextHolder.getContext().setAuthentication(cAuthentication);
             }
         } catch ( Exception e ) {
-            log.error("Exception JWT Token Filter", e);
+            log.error(sOperation + "Exception JWT Token Filter : {}" + e.getLocalizedMessage() );
             request.setAttribute("exception", e);
         }
-
-//        } catch (SecurityException | MalformedJwtException e) {
-//            log.error("Invalid JWT Token", e);
-//            request.setAttribute("exception", ResultCode.E9001);
-//        } catch (ExpiredJwtException e) {
-//            log.error("Expired JWT Token", e);
-//            request.setAttribute("exception", ResultCode.E9002);
-//        } catch (UnsupportedJwtException e) {
-//            log.error("Unsupported JWT Token", e);
-//            request.setAttribute("exception", ResultCode.E9003);
-//        } catch (IllegalArgumentException e) {
-//            log.error("JWT claims string is empty.", e);
-//            request.setAttribute("exception", ResultCode.E9004);
-//        } catch (AuthenticationException e) {
-//            log.error("JWT claims Authentication is empty", e);
-//            request.setAttribute("exception", ResultCode.E9005);
-//        }
 
         filterChain.doFilter(request, response);
 

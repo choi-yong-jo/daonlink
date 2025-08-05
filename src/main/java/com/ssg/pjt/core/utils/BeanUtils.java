@@ -4,8 +4,8 @@ import com.ssg.pjt.core.config.ApplicationContextProvider;
 import org.springframework.context.ApplicationContext;
 
 /**
- * MessageSourcesService.java
- * [공통] 다국어 언어 메시지 설정 관련
+ * BeanUtils.java
+ * Bean 정보 가져오는 Utils
  *
  *
  * @author 김윤섭

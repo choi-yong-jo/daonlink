@@ -30,7 +30,8 @@ import java.io.Serializable;
 @Builder
 @AllArgsConstructor
 @RequiredArgsConstructor
-public class SrchSampleDTO implements Serializable {
+@ToString
+public class SrchSampleDTO {
 
     @NotBlank(message = "E9100,조회시작일자")
     @Pattern( regexp = "\\d{4}-(0[1-9]|1[012])-(0[1-9]|[12][0-9]|3[01])", message = "E9201")

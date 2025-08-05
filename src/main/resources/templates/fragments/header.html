@@ -15,9 +15,6 @@
                 $(this).toggleClass('on');
                 $('.my-menu__list').stop().fadeToggle(300);
             });
-
-            fnloginChecked();       // 로그인 체크 여부
-            fnAuthBtnController();  // 권한별 버튼 컨트롤
         });
 
         //******************************************************************
@@ -83,7 +80,7 @@
         <div class="my-menu">
             <div class="my-menu__head">
                 <span class="my-menu__img"><img src="/static/images/icon_profile.svg" alt=""></span>
-                <button class="my-menu__btn" th:text="${adminInfo.adminNm}"></button>
+                <button class="my-menu__btn" ></button>
             </div>
             <ul class="my-menu__list">
                 <li class="my-menu__item">

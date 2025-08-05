@@ -1,6 +1,7 @@
 package com.ssg.pjt.core.utils;
 
 import com.ssg.pjt.biz.dto.AdminMstDTO;
+import com.ssg.pjt.core.config.security.constant.SecurityConst;
 import jakarta.servlet.http.Cookie;
 import jakarta.servlet.http.HttpServletRequest;
 import lombok.extern.slf4j.Slf4j;
@@ -43,51 +44,4 @@ public class CookieUtils {
         return Arrays.stream(request.getCookies())
                 .anyMatch(c -> cookieName.equals(c.getName()));
     }
-
-    /**
-     * "RefToken" 쿠키를 기반으로 로그인 사용자 정보를 가져오고, 추출된 세부 정보로
-     * {@code AdminMstDTO} 객체를 구성합니다.
-     *
-     * @param request 클라이언트 요청 데이터를 포함하는 {@code HttpServletRequest} 객체
-     * @return 사용자 정보가 채워진 {@code AdminMstDTO} 객체를 반환합니다.
-     *         "RefToken" 쿠키가 없거나 오류가 발생한 경우 빈 {@code AdminMstDTO} 객체를 반환합니다.
-     */
-    public static AdminMstDTO getLoginUserInfo(HttpServletRequest request) {
-        AdminMstDTO adminMstDTO = new AdminMstDTO();
-
-        try {
-            // 쿠키에서 Refresh Token 가져오기
-            String refToken = getCookieValue(request, "RefToken");
-
-            if (refToken != null) {
-                // JWT로부터 사용자 정보 추출
-                Map<String, Object> adminInfo = JwtUtils.getJwtTokenClaim(refToken);
-
-                adminMstDTO.setAdminUuid(StringUtils.nullToBlank(adminInfo.get("adminUuid")));
-                adminMstDTO.setAdminNm(StringUtils.nullToBlank(adminInfo.get("adminNm")));
-                adminMstDTO.setAdminLoginId(StringUtils.nullToBlank(adminInfo.get("adminLoginId")));
-                adminMstDTO.setFullEmailAddr(StringUtils.nullToBlank(adminInfo.get("fullEmailAddr")));
-
-                // 사용자 IP 등록
-                String adminIp = request.getHeader("X-Forwarded-For");
-                if (adminIp == null || adminIp.isEmpty() || "unknown".equalsIgnoreCase(adminIp)) {
-                    adminIp = request.getHeader("Proxy-Client-IP");
-                }
-                if (adminIp == null || adminIp.isEmpty() || "unknown".equalsIgnoreCase(adminIp)) {
-                    adminIp = request.getHeader("WL-Proxy-Client-IP");
-                }
-                if (adminIp == null || adminIp.isEmpty() || "unknown".equalsIgnoreCase(adminIp)) {
-                    adminIp = request.getRemoteAddr();
-                }
-                adminMstDTO.setUserIp(adminIp);
-            } else {
-                log.warn("RefToken is null. Unable to extract adminInfo.");
-            }
-        } catch (Exception e) {
-            log.error("Error during adminInfo extraction: {}", e.getMessage(), e);
-        }
-
-		return adminMstDTO;
-	}
-
 }

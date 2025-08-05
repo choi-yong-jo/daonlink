@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.ssg.pjt.biz.common.menu.mapper.BizMenuMapper" >
+
+    <!--  메뉴 목록 조회  -->
+    <select id="findList" parameterType="com.ssg.pjt.biz.common.menu.dto.SrchBizMenuDTO" resultType="com.ssg.pjt.biz.common.menu.dto.BizMenuDTO" >
+        /** menuMst.xml MenuMapper.findList */
+        SELECT
+                  menu_uuid
+                , menu_cd
+                , menu_nm
+                , menu_desc
+                , menu_icon_img_path
+                , menu_url
+                , menu_dept
+                , upper_menu_uuid
+                , upper_menu_cd
+                , sort_seq
+                , view_yn
+                , del_yn
+                , crtr_uuid
+                , crtn_dttm
+                , modr_uuid
+                , modi_dttm
+        FROM    menu_mst
+        WHERE   1=1
+
+    </select>
+    <!--  권한 메뉴 목록 조회  -->
+    <select id="findListByAuthMenuList" parameterType="com.ssg.pjt.biz.common.menu.dto.SrchBizMenuDTO" resultType="com.ssg.pjt.biz.common.menu.dto.BizMenuDTO" >
+        /** menuMst.xml MenuMapper.findListByAuthMenuList */
+        SELECT
+                amm.menu_uuid
+                , mm.menu_cd
+                , mm.menu_nm
+                , mm.menu_icon_img_path
+                , mm.menu_url
+                , mm.menu_dept
+                , mm.upper_menu_uuid
+                , mm.upper_menu_cd
+                , mm.sort_seq
+                , amm.view_yn
+                , amm.srch_yn
+                , amm.save_yn
+                , amm.req_yn
+                , amm.appr_yn
+                , amm.print_yn
+        FROM admin_auth_grp_dtl auth
+        LEFT OUTER JOIN auth_menu_mpp amm ON amm.admin_auth_uuid = auth.admin_auth_uuid
+        LEFT OUTER JOIN menu_mst mm ON mm.menu_uuid = amm.menu_uuid
+        WHERE mm.view_yn = 'Y'
+        AND mm.del_yn = 'N'
+        AND auth.admin_auth_grp_uuid = #{adminAuthGrpUuid}
+        AND auth.admin_auth_uuid = #{adminAuthUuid}
+        <if test=' menuDept != null and menuDept != "" '>
+        AND mm.menu_dept = #{menuDept}
+        </if>
+        <if test=' menuUuid != null and menuUuid != "" '>
+        AND mm.upper_menu_uuid = #{menuUuid}
+        </if>
+
+        ORDER BY mm.sort_seq DESC
+
+    </select>
+
+</mapper>

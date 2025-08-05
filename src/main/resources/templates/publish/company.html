@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ko"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layouts/layout_one}"
+      layout:fragment="Content"
+      th:with="bodyClass='layout-one-body'"
+>
+
+<body>
+<main class="main-content">
+    <!-- 팝업 버튼 -->
+    <button data-popup-open="popupSample1" class="btn btn--primary">추가</button>
+    
+    <!-- 팝업 레이어 -->
+    <div class="popup-layer" id="popupSample1">
+        <div class="popup-overlay"></div>
+        <div class="popup-box">
+            <div class="popup-header">
+                <h2 class="popup-title">업체 상세</h2>
+            </div>
+            <div class="popup-body">
+                <div class="custom-table">
+                    <table>
+                        <tbody>
+                        <tr>
+                            <th>
+                                <label for=""><span class="label-required">*</span>가맹점 구분</label>
+                            </th>
+                            <td colspan="3">
+                                <select name="" id="">
+                                    <option value="">PG사</option>
+                                    <option value="">목록</option>
+                                    <option value="">목록</option>
+                                </select>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th>
+                                <label for=""><span class="label-required">*</span>업체명</label>
+                            </th>
+                            <td>
+                                <input type="text" name="" id="">
+                            </td>
+                            <th>
+                                <label for=""><span class="label-required">*</span>업체코드</label>
+                            </th>
+                            <td>
+                                <input type="text" name="" id="">
+                            </td>
+                        </tr>
+                        <tr>
+                            <th>
+                                <label for=""><span class="label-required">*</span>사업자번호</label>
+                            </th>
+                            <td>
+                                <input type="text" name="" id="">
+                            </td>
+                            <th>
+                                <label for=""><span class="label-required">*</span>대표자명</label>
+                            </th>
+                            <td>
+                                <input type="text" name="" id="">
+                            </td>
+                        </tr>
+                        <tr>
+                            <th>
+                                <label for=""><span class="label-required">*</span>대표 전화번호</label>
+                            </th>
+                            <td>
+                                <input type="text" name="" id="">
+                            </td>
+                            <th>
+                                <label for=""><span class="label-required">*</span>계약일자</label>
+                            </th>
+                            <td>
+                                <div class="custom-date">
+                                    <input type="date" id="date_start" name="">
+                                    <span class="custom-date__dash">-</span>
+                                    <input type="date" name="">
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th>
+                                <label>계좌번호</label>
+                            </th>
+                            <td colspan="3">
+                                <div class="input-group">
+                                    <select name="" id="">
+                                        <option value="">은행선택</option>
+                                        <option value="">목록</option>
+                                        <option value="">목록</option>
+                                    </select>
+                                    <div id=""><!-- 07.15 퍼블 에러 메시지 동적 처리 요청 -->
+                                        <input type="text" name="" id="" placeholder="계좌번호 입력">
+                                        <p class="error-text">확인 후 다시 입력해 주세요.</p>
+                                    </div>
+                                    <input type="text" name="" id="" placeholder="예금주명">
+                                    <button class="btn btn--line">인증</button>
+                                </div>
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="popup-footer">
+                <div class="btn-group">
+                    <button type="button" class="btn btn--cancel popup-close">취소</button>
+                    <button type="button" class="btn btn--save">저장</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<!-- 팝업 스크립트 -->
+<script type="text/javaScript">
+    // 팝업 제어 함수
+    const openPopup = id => document.getElementById(id)?.classList.add('is-open');
+    const closePopup = el => el.closest('.popup-layer')?.classList.remove('is-open');
+    
+    // 열기
+    document.querySelectorAll('[data-popup-open]').forEach(btn => {
+      btn.addEventListener('click', e => {
+        openPopup(e.currentTarget.dataset.popupOpen);
+      });
+    });
+    
+    // 닫기 (버튼, 오버레이)
+    document.querySelectorAll('.popup-close, .popup-overlay').forEach(el => {
+      el.addEventListener('click', () => closePopup(el));
+    });
+</script>
+</body>
+
+</html>

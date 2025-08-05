@@ -32,7 +32,7 @@ public class ResponseWrapper extends HttpServletResponseWrapper {
 
     // 가로챈 Response Body Get
     public String getDataStreamToString() {
-        return new String( cByteArrayOutputStream.toByteArray(), StandardCharsets.UTF_8);
+        return cByteArrayOutputStream.toString(StandardCharsets.UTF_8);
     }
 
     public void init()

@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="ko"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layouts/layout_default}"
+      layout:fragment="Content"
+>
+<header>
+    <script type="text/javascript">
+        $(document).ready(function () {
+            setGrid();
+            setDetailGrid();
+
+            // 검색어 입력란에서 Enter 키 처리
+            $('#batchJobNm').keypress(function (e) {
+                if (e.which === 13) { // Enter 키
+                    srchGridData();
+                }
+
+            });
+
+            srchGridData();
+        });
+
+        // jqGrid 초기화
+        function setGrid() {
+            $("#grid").jqGrid({
+                datatype: "local",
+                scroll: true,
+                height: 400, // 또는 원하는 높이
+                width: 1000, // 가로 크기 지정 또는 생략 가능
+                shrinkToFit: false, // 컬럼 너비 지정대로 유지
+                multiselect: true, // 체크박스 활성화
+                colNames: [
+                            '배치 마스터 UUID',
+                            '배치 Job ID',
+                            '배치 Job 명',
+                            '배치 Job 설명',
+                            '배치 주기',
+                            '마지막 실행 일시',
+                            '삭제 여부'
+                ],
+                colModel: [
+                    { name: 'batchMstUuid', index: 'batchMstUuid', width: 200, align: 'center', hidden: true },
+                    { name: 'batchJobId', index: 'batchJobId', width: 150, align: 'center' },
+                    { name: 'batchJobNm', index: 'batchJobNm', width: 200, align: 'center' },
+                    { name: 'batchJobDesc', index: 'batchJobDesc', width: 250, align: 'left' },
+                    { name: 'batchCycle', index: 'batchCycle', width: 100, align: 'center' },
+                    {
+                        name: 'batchExectDttm',
+                        index: 'batchExectDttm',
+                        width: 150,
+                        align: 'center',
+                        formatter: function (cellValue) {
+                            // YYYYMMDDHH24MISS → YYYY-MM-DD HH:MM:SS 형식으로 변환
+                            if (!cellValue) return "";
+                            return cellValue.substring(0, 4) + '-' + cellValue.substring(4, 6) + '-' + cellValue.substring(6, 8) + ' ' +
+                                   cellValue.substring(8, 10) + ':' + cellValue.substring(10, 12) + ':' + cellValue.substring(12, 14);
+                        }
+                    },
+                    { name: 'delYn', index: 'delYn', width: 80, align: 'center' }
+                ],
+                onSelectRow: function(rowId) {
+                    let rowData = $("#grid").getRowData(rowId);
+                    console.log('rowData002:', rowData);
+
+                    // 하단 그리드 데이터 조회 호출
+                    fnSearchGrid002(rowData);
+                },
+            });
+        }
+
+        // jqGrid 초기화: 하단 그리드
+        function setDetailGrid() {
+            $("#grid002").jqGrid({
+                datatype: "local",
+                scroll: true,
+                height: 300,
+                width: 1000,
+                shrinkToFit: false,
+                multiselect: true, // 체크박스 활성화
+                colNames: [
+                        '배치 실행 이력 고유 ID',
+                        '배치 마스터 UUID',
+                        '배치 Job 아이디',
+                        '배치 실행 구분 코드',
+                        '배치 실행 요청 파라미터',
+                        '배치 실행 시작 일시',
+                        '배치 실행 종료 일시',
+                        '배치 대상 건수',
+                        '배치 성공 건수',
+                        '배치 실패 건수',
+                        '결과 코드',
+                        '결과 메시지'
+                ],
+                colModel: [
+                        { name: 'batchExectLogUuid', index: 'batchExectLogUuid', width: 100, align: 'center', hidden: true },
+                        { name: 'batchMstUuid', index: 'batchMstUuid', width: 150, align: 'center', hidden: true },
+                        { name: 'batchJobId', index: 'batchJobId', width: 150, align: 'center' },
+                        { name: 'batchExectTypCd', index: 'batchExectTypCd', width: 150, align: 'center' },
+                        { name: 'batchExecArgmnt', index: 'batchExecArgmnt', width: 150, align: 'center' },
+                        {
+                            name: 'batchSttDttm', index: 'batchSttDttm', width: 150, align: 'center',
+                            formatter: function (cellValue) {
+                                // 시작 일시 포맷: YYYYMMDDHHMMSS -> YYYY-MM-DD HH:MM:SS
+                                if (!cellValue) return "";
+                                return cellValue.substring(0, 4) + '-' +
+                                       cellValue.substring(4, 6) + '-' +
+                                       cellValue.substring(6, 8) + ' ' +
+                                       cellValue.substring(8, 10) + ':' +
+                                       cellValue.substring(10, 12) + ':' +
+                                       cellValue.substring(12, 14);
+                            }
+                        },
+                        {
+                            name: 'batchStpDttm', index: 'batchStpDttm', width: 150, align: 'center',
+                            formatter: function (cellValue) {
+                                // 종료 일시 포맷: YYYYMMDDHHMMSS -> YYYY-MM-DD HH:MM:SS
+                                if (!cellValue) return "";
+                                return cellValue.substring(0, 4) + '-' +
+                                       cellValue.substring(4, 6) + '-' +
+                                       cellValue.substring(6, 8) + ' ' +
+                                       cellValue.substring(8, 10) + ':' +
+                                       cellValue.substring(10, 12) + ':' +
+                                       cellValue.substring(12, 14);
+                            }
+                        },
+                        { name: 'batchTgtCnt', index: 'batchTgtCnt', width: 100, align: 'right' },
+                        { name: 'batchSCnt', index: 'batchSCnt', width: 100, align: 'right' },
+                        { name: 'batchFCnt', index: 'batchFCnt', width: 100, align: 'right' },
+                        { name: 'rsltCd', index: 'rsltCd', width: 100, align: 'center' },
+                        { name: 'rsltMsg', index: 'rsltMsg', width: 200, align: 'left' }
+                ]
+            });
+        }
+
+
+        // 검색 기능
+        function srchGridData() {
+            $("#grid").setGridParam({
+                postData    : $.extend({}, jqg.fnReloadGridWithForm("grid", "searchForm"), {
+                    offset: 0
+                }),
+                url         : "/api/bo/batchManage/getBatchMstList",
+                datatype    : "json",
+                page        : 1
+            }).trigger("reloadGrid");
+
+            let rowData = {
+                batchJobId : "null"
+                }
+            console.log('rowData1', rowData);
+            fnSearchGrid002(rowData);
+        }
+
+        // 검색 기능
+        function fnSearchGrid002(rowData) {
+            console.log('rowData:', rowData);
+            $("#grid002").setGridParam({
+                postData    : $.extend({}, rowData, {
+                    offset: 0
+                }),
+                url         : "/api/bo/batchManage/getBatchExectLogList",
+                datatype    : "json",
+                page        : 1
+            }).trigger("reloadGrid");
+
+        }
+
+        // 검색 초기화
+        function resetSrchOption() {
+            $('#batchJobNm').val("");
+            $('#sttDt').val("");
+            $('#endDt').val("");
+            srchGridData();
+        }
+
+        // 팝업 열기
+        function openBatchAddPopup() {
+            $('#overlay').fadeIn();
+            $('#batchAddPopup').fadeIn();
+        }
+
+        // 팝업 닫기
+        function closeBatchAddPopup() {
+            $('#overlay').fadeOut();
+            $('#batchAddPopup').fadeOut();
+            $('#batchAddForm')[0].reset(); // 폼 초기화
+        }
+
+        function saveBatchData() {
+            // 유효성 검사
+            if (!$('#popBatchJobId').val() || !$('#popBatchJobNm').val()) {
+                alert('필수 입력값을 확인해주세요.');
+                return;
+            }
+
+            // 입력 데이터 수집
+            const batchData = {
+                batchJobId: $('#popBatchJobId').val(),
+                batchJobNm: $('#popBatchJobNm').val(),
+                batchJobDesc: $('#popBatchJobDesc').val(),
+                batchCycle: $('#popBatchCycle').val()
+            };
+
+            // AJAX 저장 요청
+            $.ajax({
+                url: '/api/bo/batchManage/addBatchMst',
+                method: 'POST',
+                contentType: 'application/json',
+                data: JSON.stringify(batchData),
+                success: function(response) {
+                    alert('배치가 성공적으로 추가되었습니다.');
+                    closeBatchAddPopup();
+                    srchGridData(); // 그리드 새로고침
+                },
+                error: function(error) {
+                    alert('저장 중 오류가 발생했습니다.');
+                    console.error(error);
+                }
+            });
+        }
+
+        // 삭제 버튼 클릭 시 호출
+        function deleteDataGrid() {
+            // 선택된 행의 IDs를 가져오기
+            const selectedRows = $("#grid").jqGrid("getGridParam", "selarrrow");
+
+            if (selectedRows.length === 0) {
+                alert("삭제할 데이터를 선택해주세요.");
+                return;
+            }
+
+            // 선택된 행들의 데이터를 서버로 전달
+            const selectedData = selectedRows.map((rowId) => {
+                return $("#grid").getRowData(rowId).batchMstUuid; // 각 행의 'batchMstUuid' 값
+            });
+
+            // 삭제 요청
+            if (confirm("선택한 항목을 삭제하시겠습니까?")) {
+                $.ajax({
+                    url: '/api/bo/batchManage/deleteBatchMst', // 서버 API
+                    type: 'POST',
+                    contentType: 'application/json',
+                    data: JSON.stringify(selectedData), // 선택된 IDs를 JSON으로 전달
+                    success: function(response) {
+                        alert("삭제가 완료되었습니다.");
+                        srchGridData(); // 그리드 새로고침
+                    },
+                    error: function(error) {
+                        alert("삭제 중 오류가 발생했습니다.");
+                        console.error(error);
+                    }
+                });
+            }
+        }
+
+        function executeSelectedBatch() {
+            // 선택된 행 가져오기 (jqGrid의 selrow 또는 selarrrow 사용)
+            const selectedRowId = $("#grid002").jqGrid("getGridParam", "selrow");
+
+            if (!selectedRowId) {
+                alert("재실행할 배치 이력을 선택해주세요.");
+                return;
+            }
+
+            // 선택된 데이터 가져오기
+            const rowData = $("#grid002").getRowData(selectedRowId);
+
+            // 서버로 전송할 데이터
+            const requestData = {
+                batchExectLogUuid: rowData.batchExectLogUuid,
+                batchMstUuid: rowData.batchMstUuid,
+                batchJobId: rowData.batchJobId,
+                batchExecArgmnt: rowData.batchExecArgmnt // 실행 파라미터
+            };
+
+            if (confirm("선택한 배치를 재실행하시겠습니까?")) {
+                // AJAX 요청
+                $.ajax({
+                    url: '/api/bo/batchManage/reExecuteBatch', // 서버 엔드포인트
+                    type: 'POST',
+                    contentType: 'application/json',
+                    data: JSON.stringify(requestData),
+                    success: function (response) {
+                        alert("배치가 성공적으로 재실행되었습니다.");
+                    },
+                    error: function (error) {
+                        alert("배치 재실행 중 오류가 발생했습니다.");
+                        console.error(error);
+                    }
+                });
+            }
+        }
+
+
+    </script>
+
+</header>
+<body>
+<div class="main-content">
+    <div class="search-area">
+        <div class="search-area__content">
+            <form id="searchForm" class="search-form border-bottom pb-3 mb-3" onsubmit="return false;">
+                <div class="label-box "> <!-- 06.24 퍼블 .label-box--lg 추가, .search-area__input 제거 -->
+                    <label for="batchJobNm">배치명:</label>
+                </div>
+                <div class="label-box "> <!-- 06.24 퍼블 .label-box--lg 추가, .search-area__input 제거 -->
+                    <input type="text" id="batchJobNm" name="batchJobNm" placeholder="배치명 입력">
+                </div>
+                <div class="label-box "> <!-- 06.24 퍼블 .label-box--lg 추가, .search-area__input 제거 -->
+                    <label for="sttDt">조회일자:</label>
+                </div>
+                <div class="label-box "> <!-- 06.24 퍼블 .label-box--lg 추가, .search-area__input 제거 -->
+                    <input type="date" id="sttDt" name="sttDt">
+                </div>
+                <div class="label-box "> <!-- 06.24 퍼블 .label-box--lg 추가, .search-area__input 제거 -->
+                    ~
+                </div>
+                <div class="label-box "> <!-- 06.24 퍼블 .label-box--lg 추가, .search-area__input 제거 -->
+                    <input type="date" id="endDt" name="endDt">
+                </div>
+            </form>
+        </div>
+        <div class="btn-group mLAuto">
+            <button class="btn btn--line" onclick="resetSrchOption();">초기화</button>
+            <button class="btn btn--line" onclick="srchGridData();">검색</button>
+        </div>
+    </div><!-- search-area end -->
+    <!-- 검색 영역 -->
+
+
+    <!-- 시스템 접근 이력 그리드 -->
+    <div class="content-header">
+        <div class="sub-title">배치 목록</div>
+        <div class="btn-group mLAuto">
+            <button class="btn btnDelete" onclick="deleteDataGrid()">삭제</button>
+            <button class="btn btn--primary btnAdd" onclick="openBatchAddPopup()">추가</button>
+        </div>
+    </div>
+    <div class="grid-container">
+        <div id="printCnt" class="mB20"></div>
+        <table id="grid"></table>
+        <div id="pager"></div>
+    </div>
+
+    <!-- 하단 그리드 -->
+    <div class="content-header">
+        <h3 class="sub-title">배치 실행 이력</h3>
+        <div class="btn-group mLAuto">
+            <button class="btn btn--primary btnAdd" onclick="executeSelectedBatch()">재실행</button>
+        </div>
+    </div>
+    <div class="grid-container">
+        <div id="printCnt002" class="mB20"></div>
+        <table id="grid002"></table>
+        <div id="pager002"></div>
+    </div>
+</div>
+
+<!-- 배경 블러 -->
+<div id="overlay" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); z-index:9998;"></div>
+
+<!-- 팝업 -->
+<div id="batchAddPopup" style="display:none; position:fixed; top:50%; left:50%; transform:translate(-50%,-50%); background:white; box-shadow:0 0 10px rgba(0,0,0,0.3); z-index:9999; width:400px; padding:20px; border-radius:8px;">
+    <h3>배치 추가</h3>
+    <form id="batchAddForm">
+        <div class="form-group required">
+            <label for="popBatchJobId">배치 Job ID</label>
+            <input type="text" id="popBatchJobId" name="popBatchJobId" required placeholder="배치 Job ID">
+        </div>
+        <div class="form-group required">
+            <label for="popBatchJobNm">배치 Job 명</label>
+            <input type="text" id="popBatchJobNm" name="popBatchJobNm" required placeholder="배치 Job 명">
+        </div>
+        <div class="form-group">
+            <label for="popBatchJobDesc">배치 설명</label>
+            <textarea id="popBatchJobDesc" name="popBatchJobDesc" placeholder="배치 설명" rows="3"></textarea>
+        </div>
+        <div class="form-group">
+            <label for="popBatchCycle">배치 주기</label>
+            <select id="popBatchCycle" name="popBatchCycle">
+                <option value="D">매일</option>
+                <option value="W">매주</option>
+                <option value="M">매달</option>
+            </select>
+        </div>
+        <div class="modal-footer">
+            <button type="button" onclick="closeBatchAddPopup()">취소</button>
+            <button type="button" onclick="saveBatchData()">저장</button>
+        </div>
+    </form>
+</div>
+
+</body>
+
+</html>

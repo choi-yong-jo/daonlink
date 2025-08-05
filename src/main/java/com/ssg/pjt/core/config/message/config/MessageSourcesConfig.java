@@ -1,6 +1,7 @@
 package com.ssg.pjt.core.config.message.config;
 
 
+import com.ssg.pjt.core.config.message.support.CustomReloadableResourceBundleMessageSource;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.context.MessageSource;
 import org.springframework.context.annotation.Bean;
@@ -35,7 +36,7 @@ public class MessageSourcesConfig {
     @Bean
     public MessageSource messageSource() {
 
-        ReloadableResourceBundleMessageSource messageSource = new ReloadableResourceBundleMessageSource();
+        CustomReloadableResourceBundleMessageSource messageSource = new CustomReloadableResourceBundleMessageSource();
         /**
          * classpath 자원의 경우는 reload기능이 적용디지 않는다
          * reload대상 메시지는 classpath가 아닌 파일 자원을 이용해야 한다.
@@ -51,7 +52,7 @@ public class MessageSourcesConfig {
          * -1 : reload 하지않음
          * 설정된 시간마다 message properties 파일을 reload 한다
          */
-        messageSource.setCacheSeconds(30);
+        messageSource.setCacheSeconds(600);
         /**
          * locale에 해당하는 file이 없을 경우 system locale을 사용
          */
