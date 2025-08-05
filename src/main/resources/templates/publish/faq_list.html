@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{/layouts/layout_default}"
+      layout:fragment="Content"
+>
+<!-- Page::FAQ 관리 -->
+
+<body>
+
+<script type="text/javascript">
+    $(function () {
+        // FAQ 관리 그리드 생성
+        $("#grid").jqGrid({
+            colModel: [
+                {
+                    name: "",
+                    label: "",
+                    width: 60,
+                    align: "center",
+                    classes: "fS0",
+                    formatter: function (cellValue, options, rowObject) {
+                        const id = `noticeCk-${options.rowId}`;
+                        return `
+                            <span class="custom-ck">
+                                <input type="checkbox" id="${id}" ${cellValue ? "checked" : ""}/>
+                                <label for="${id}"></label>
+                            </span>
+                        `;
+                    }
+                },
+                { name: 'startDate', label: '시작일자', width: 100 },
+                { name: 'endDate', label: '종료일자', width: 100 },
+                { name: 'title', label: '제목', width: 300 },
+                { name: 'writer', label: '작성자', width: 100 },
+                { name: 'createdDate', label: '작성 일시', width: 150 }
+            ],
+            data: [
+                { noticeCk: true,  startDate: "2025-07-11", endDate: "2025-07-14", title: "제목 테스트", writer: "사용자", createdDate: "2025-07-11 13:00:00" },
+                { noticeCk: false, startDate: "2025-07-14", endDate: "2025-07-17", title: "제목 테스트", writer: "관리자", createdDate: "2025-07-14 13:00:00" }
+            ],
+            datatype: "local",
+        });
+        
+        // 검색 상세 토글
+        $('.search-detail-btn').on('click', function () {
+            const $btn = $(this);
+            const $box = $btn.siblings('.search-detail-box');
+            
+            $box.toggleClass('on');
+        });
+    });
+</script>
+
+<main class="main-content">
+    <!-- 상단 검색 -->
+    <div class="search-area">
+        <div class="search-area__content">
+            <div class="label-box label-box--lg">
+                <label for="subject">제목</label>
+                <input id="subject" type="text">
+            </div>
+            
+            <button class="btn search-detail-btn">+상세</button>
+            
+            <div class="search-detail-box">
+                <div class="label-box">
+                    <label for="date_start">기간</label>
+                    <div class="custom-date">
+                        <input type="date" id="date_start" name="">
+                        <span class="custom-date__dash">-</span>
+                        <input type="date" name="">
+                    </div>
+                </div>
+                
+                <div class="label-box">
+                    <label for="notice_writer">작성자</label>
+                    <input type="text" id="notice_writer" name="" placeholder="작성자 입력">
+                </div>
+            </div>
+        </div>
+        
+        <div class="btn-group mLAuto">
+            <button class="btn btn--line">검색</button>
+        </div>
+    </div>
+    
+    <!-- FAQ 관리 테이블 -->
+    <div class="btn-group mLAuto mT20 mB20">
+        <button class="btn">삭제</button>
+        <button class="btn btn--primary">등록</button>
+    </div>
+    
+    <div class="grid-container grid-maxH">
+        <table id="grid"></table>
+    </div>
+</main>
+
+</body>
+</html>

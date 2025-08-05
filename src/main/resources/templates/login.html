@@ -24,6 +24,9 @@
                 do_utils.csLogDev("login callbackFn", result);
                 if( result.resultCode === "0000" )
                 {
+                    // localStorage 등록
+                    do_utils.setStorage(result.resultData);
+
                     window.location.href = "/view/dashboard/dashboard";
                 }
                 else
@@ -34,6 +37,7 @@
 
             do_ajax.ajax(url , params , callbackFn, false);
         }
+
 
         //******************************************************************
         //* 공지사항 제목 클릭 이벤트

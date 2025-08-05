@@ -3,8 +3,9 @@ package com.ssg.pjt.biz.common.jwt.impl;
 import com.ssg.pjt.biz.common.admin.dto.BizAdminDTO;
 import com.ssg.pjt.biz.common.jwt.BizJwtToken;
 import com.ssg.pjt.biz.common.jwt.dto.BizJwtTokenDTO;
-import com.ssg.pjt.core.config.api.constant.ADMIN_ROLE;
+import com.ssg.pjt.core.constant.ADMIN_ROLE;
 import com.ssg.pjt.core.config.security.constant.SecurityConst;
+import com.ssg.pjt.core.constant.DATE_FORMAT;
 import com.ssg.pjt.core.utils.CookieUtils;
 import com.ssg.pjt.core.utils.DateUtils;
 import com.ssg.pjt.core.utils.JwtUtils;
@@ -13,7 +14,6 @@ import com.ssg.pjt.core.utils.logs.LogUtils;
 import jakarta.servlet.http.HttpServletRequest;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.apache.poi.ss.usermodel.DateUtil;
 import org.springframework.stereotype.Service;
 
 import java.util.HashMap;
@@ -155,8 +155,9 @@ public class BizJwtTokenImpl implements BizJwtToken {
             String adminNm = StringUtils.toStr( adminInfo.get("adminNm") );
             long exp = Long.parseLong(StringUtils.toStr( adminInfo.get("exp") ));
             long iat = Long.parseLong(StringUtils.toStr( adminInfo.get("iat") ));
-            String sExpireDate = DateUtils.getDateToString(exp, "yyyy-MM-dd HH:mm:ss");
-            String sIssuedDate = DateUtils.getDateToString(iat, "yyyy-MM-dd HH:mm:ss");
+
+            String sExpireDate = DateUtils.getDateToString(exp, DATE_FORMAT.ISO_8601_FORMAT);
+            String sIssuedDate = DateUtils.getDateToString(iat, DATE_FORMAT.ISO_8601_FORMAT);
 
             cBizJwtTokenDTO = BizJwtTokenDTO.builder()
                     .adminUuid( adminUuid )

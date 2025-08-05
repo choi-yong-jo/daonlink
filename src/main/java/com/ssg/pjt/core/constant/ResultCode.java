@@ -1,4 +1,4 @@
-package com.ssg.pjt.core.config.api.constant;
+package com.ssg.pjt.core.constant;
 
 /**
  * ResultCode.java

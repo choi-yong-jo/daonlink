@@ -4,7 +4,7 @@ import com.ssg.pjt.biz.common.admin.dto.BizAdminDTO;
 import com.ssg.pjt.biz.common.jwt.BizJwtToken;
 import com.ssg.pjt.biz.common.login.BizLogin;
 import com.ssg.pjt.biz.common.login.BizLoginLog;
-import com.ssg.pjt.core.config.api.constant.ResultCode;
+import com.ssg.pjt.core.constant.ResultCode;
 import com.ssg.pjt.core.config.security.constant.SecurityConst;
 import com.ssg.pjt.core.utils.constant.ExpireTime;
 import com.ssg.pjt.core.utils.logs.LogUtils;
@@ -69,6 +69,9 @@ public class LoginServiceImpl implements LoginService {
         cBizLoginLog.saveLoginLog( cReqLoginDTO.getLoginId(),ResultCode.OK, ResultCode.OK_MSG, cReqLoginDTO );
 
         return ResLoginDTO.builder()
+                .adminLoginId( rsBizAdminDTO.getAdminLoginId() )
+                .adminUuid( rsBizAdminDTO.getAdminUuid() )
+                .adminNm(  rsBizAdminDTO.getAdminNm() )
                 .accessToken( sAccessToken )
                 .build();
     }

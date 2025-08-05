@@ -42,15 +42,28 @@ let do_ajax = {
                     do_utils.csLogDev("### ajax error ### status : ", status);
                     do_utils.csLogDev("### ajax error ### error : ", error);
                     let httpStatus = request.responseJSON.httpStatus;
+                    let resultCode = request.responseJSON.resultCode;
                     let resultMsg = request.responseJSON.resultMsg;
 
                     if( httpStatus === 400 ) // BadRequestException
                     {
-                        do_swal.alert( resultMsg );
+                        // token 인증시 사용자 정보 없을 경우
+                        if( resultCode === "E9101" ){
+                            do_swal.alert( resultMsg, () =>{
+                                do_utils.removeStorage();
+                                // 로그인 화면으로 이동
+                                location.href = "/";
+                            } );
+                        }
+                        else {
+                            do_swal.alert( resultMsg );
+                        }
+
                     }
                     else if( httpStatus === 401 ) // AuthenticationException
                     {
                         do_swal.alert( resultMsg, ()=>{
+                            do_utils.removeStorage();
                             // 로그인 화면으로 이동
                             location.href = "/";
                         });

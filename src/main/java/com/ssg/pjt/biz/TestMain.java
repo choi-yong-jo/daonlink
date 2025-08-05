@@ -1,6 +1,8 @@
 package com.ssg.pjt.biz;
 
 import java.io.IOException;
+import java.text.SimpleDateFormat;
+import java.util.Date;
 
 
 import lombok.extern.slf4j.Slf4j;
@@ -16,8 +18,20 @@ public class TestMain {
     public static void main(String[] args) throws IOException {
 
 
+//        exp=1754358978859, iat=1754357772
+        ;
 
+        log.info("{}", System.currentTimeMillis());
+        log.info("{}", new Date( ( new Date() ).getTime() + 60 ) );
+        log.info("{}",  new Date() );
 
+        Date date = new Date( (long) 1754357772 * 1000 );
+
+        SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
+
+        log.info("## date:{}",  sdf.format(new Date( ( new Date() ).getTime() + 60 ) ) );
+        log.info("## date:{}",  date );
+        log.info("## date:{}",  sdf.format(date ) );
 
 
 

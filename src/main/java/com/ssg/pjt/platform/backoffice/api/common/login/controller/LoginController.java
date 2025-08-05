@@ -1,9 +1,9 @@
 package com.ssg.pjt.platform.backoffice.api.common.login.controller;
 
-import com.ssg.pjt.biz.common.jwt.BizJwtToken;
-import com.ssg.pjt.core.config.api.constant.ResultCode;
-import com.ssg.pjt.core.utils.CookieUtils;
+import com.ssg.pjt.core.config.api.dto.ApiHeaderDTO;
+import com.ssg.pjt.core.config.security.constant.SecurityConst;
 import com.ssg.pjt.core.utils.RequestUtils;
+import com.ssg.pjt.core.utils.StringUtils;
 import com.ssg.pjt.platform.backoffice.api.common.login.dto.ReqLoginDTO;
 import com.ssg.pjt.platform.backoffice.api.common.login.dto.ResLoginDTO;
 import com.ssg.pjt.platform.backoffice.api.common.login.service.LoginService;
@@ -14,12 +14,11 @@ import jakarta.servlet.http.HttpSession;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseCookie;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-
-import java.util.HashMap;
-import java.util.Map;
+import org.springframework.web.servlet.function.EntityResponse;
 
 @Slf4j
 @RequiredArgsConstructor
@@ -62,39 +61,20 @@ public class LoginController {
      * @return 로그아웃 작업의 성공 또는 실패를 나타내는 결과 코드와 메시지가 포함된 ResponseEntity 객체를 반환
      * @throws Exception 로그아웃 프로세스 중 오류가 발생한 경우
      */
-    @RequestMapping("/api/bo/logOut")
-    @ResponseBody
-    public String logOut(HttpServletRequest request, HttpServletResponse response) throws Exception {
-        // 로그인 사용자 정보 확인
-//        AdminMstDTO loginUser = null;
-//
-//        // 결과 데이터를 저장할 Map 생성
-//        Map<String, Object> responseMap = new HashMap<>();
-//
-//        if (loginUser == null) {
-//            // 만약 로그인된 사용자가 없는 경우
-//            log.warn("로그아웃 실패: 로그인된 사용자 정보 없음");
-//            responseMap.put("resultCode",      ResultCode.E9001);
-//            responseMap.put("resultMessage",   ResultCode.E9001_MSG);
-//            return ResponseEntity.ok(responseMap);
-//        }
-//
-//        // 로그아웃 처리 (예: 세션 무효화, 쿠키 삭제 등)
-//        ResponseCookie deleteCookie = ResponseCookie.from("RefToken", "")
-//                .maxAge(0) // 만료 시간 0으로 설정
-//                .secure(true)
-//                .httpOnly(true)
-//                .sameSite("None")
-//                .path("/")
-//                .domain("localhost")
-//                .build();
-//        response.setHeader("Set-Cookie", deleteCookie.toString());
-//
-//        // 성공 시 응답에 결과 추가
-//        responseMap.put("resultCode",      ResultCode.OK);
-//        responseMap.put("resultMessage",   "로그아웃 성공");
+    @Operation(summary = "로그아웃", description = "로그아웃")
+    @PostMapping("/logOut")
+    public String logOut(HttpServletRequest request, HttpServletResponse response, @RequestBody ApiHeaderDTO pApiHeaderDTO) throws Exception {
 
-//        return ResponseEntity.ok(responseMap);
+        // 로그아웃 처리 (예: 세션 무효화, 쿠키 삭제 등)
+        ResponseCookie deleteCookie = ResponseCookie.from(SecurityConst.REFRESH_TOKEN_HEADER, "")
+                .maxAge(0) // 만료 시간 0으로 설정
+                .secure(true)
+                .httpOnly(true)
+                .sameSite("None")
+                .path("/")
+                .domain("localhost")
+                .build();
+        response.setHeader("Set-Cookie", deleteCookie.toString());
         return "";
     }
 

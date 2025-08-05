@@ -5,7 +5,7 @@ import com.ssg.pjt.biz.common.commonCode.dto.BizCommonCodeDtlDTO;
 import com.ssg.pjt.biz.common.commonCode.dto.BizCommonCodeMstDTO;
 import com.ssg.pjt.biz.common.commonCode.mapper.BizCommonCodeDtlMapper;
 import com.ssg.pjt.biz.common.commonCode.mapper.BizCommonCodeMstMapper;
-import com.ssg.pjt.core.config.api.constant.ResultCode;
+import com.ssg.pjt.core.constant.ResultCode;
 import com.ssg.pjt.core.config.exception.ValidationCheckException;
 import com.ssg.pjt.core.utils.StringUtils;
 import com.ssg.pjt.platform.backoffice.api.system.commonCode.dto.SrchCommonCodeDTO;
