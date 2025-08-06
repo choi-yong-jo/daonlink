@@ -1,6 +1,7 @@
-package com.ssg.pjt.core.config.api.handler;
+package com.ssg.pjt.core.config.exception.handler;
 
 import com.ssg.pjt.biz.common.login.BizLoginLog;
+import com.ssg.pjt.core.config.api.handler.ApiResponse;
 import com.ssg.pjt.core.config.exception.BadRequestException;
 import com.ssg.pjt.core.config.exception.LoginException;
 import com.ssg.pjt.core.config.exception.ValidationCheckException;

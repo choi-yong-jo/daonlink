@@ -26,27 +26,28 @@ import lombok.*;
  */
 @Setter
 @Getter
+@ToString
 @Builder
 @AllArgsConstructor
 @RequiredArgsConstructor
-@ToString
 @JsonIgnoreProperties(ignoreUnknown = true)
 public class ApiResult {
-
-
 
     /** Http 상태 코드 */
     @Schema(description = "Http 상태 코드", example = "200")
     @JsonProperty( value = "httpStatus")
     private int httpStatus;
+
     /** 결과코드 */
     @Schema(description = "결과코드", example = "S0000")
     @JsonProperty( value = "resultCode")
     private String resultCode;
+
     /** 결과메시지 */
     @Schema(description = "결과메시지", example = "정상처리되었습니다.")
     @JsonProperty( value = "resultMsg")
     private String resultMsg;
+
     /** 응답 데이터 */
     @Schema(description = "응답 데이터", example = "{}")
     @JsonProperty( value = "resultData")

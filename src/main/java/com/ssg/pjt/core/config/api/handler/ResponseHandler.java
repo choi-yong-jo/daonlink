@@ -70,12 +70,11 @@ public class ResponseHandler implements ResponseBodyAdvice<Object> {
 
             /** application/json */
             if( selectedContentType.equals( MediaType.APPLICATION_JSON ) ) {
-                log.info(sOperation + " " + MediaType.APPLICATION_JSON + " body [" + body + "]");
                 return ApiResult.builder()
                         .httpStatus( status )
-                        .resultCode( ResultCode.OK)
+                        .resultCode( ResultCode.OK )
                         .resultMsg( ResultCode.OK_MSG )
-                        .data(body)
+                        .data( body )
                         .build();
             }
         }

@@ -8,12 +8,14 @@ import com.ssg.pjt.platform.backoffice.api.common.login.dto.ReqLoginDTO;
 import com.ssg.pjt.platform.backoffice.api.common.login.dto.ResLoginDTO;
 import com.ssg.pjt.platform.backoffice.api.common.login.service.LoginService;
 import io.swagger.v3.oas.annotations.Operation;
+import jakarta.json.JsonObject;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.json.simple.JSONObject;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseCookie;
 import org.springframework.http.ResponseEntity;
@@ -63,7 +65,7 @@ public class LoginController {
      */
     @Operation(summary = "로그아웃", description = "로그아웃")
     @PostMapping("/logOut")
-    public String logOut(HttpServletRequest request, HttpServletResponse response, @RequestBody ApiHeaderDTO pApiHeaderDTO) throws Exception {
+    public ResLoginDTO logOut(HttpServletRequest request, HttpServletResponse response, @RequestBody ApiHeaderDTO pApiHeaderDTO) throws Exception {
 
         // 로그아웃 처리 (예: 세션 무효화, 쿠키 삭제 등)
         ResponseCookie deleteCookie = ResponseCookie.from(SecurityConst.REFRESH_TOKEN_HEADER, "")
@@ -75,7 +77,8 @@ public class LoginController {
                 .domain("localhost")
                 .build();
         response.setHeader("Set-Cookie", deleteCookie.toString());
-        return "";
+
+        return ResLoginDTO.builder().build();
     }
 
 }
