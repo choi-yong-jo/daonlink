@@ -1,6 +1,5 @@
 package com.ssg.pjt.core.config.was.interceptor;
 
-import com.ssg.pjt.biz.dto.AdminMstDTO;
 import com.ssg.pjt.core.utils.CookieUtils;
 import com.ssg.pjt.core.utils.StringUtils;
 import jakarta.servlet.http.HttpServletRequest;
