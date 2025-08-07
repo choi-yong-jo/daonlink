@@ -1,6 +1,5 @@
 package com.ssg.pjt.core.utils;
 
-import com.ssg.pjt.biz.dto.AdminMstDTO;
 import com.ssg.pjt.core.config.security.constant.SecurityConst;
 import jakarta.servlet.http.Cookie;
 import jakarta.servlet.http.HttpServletRequest;
