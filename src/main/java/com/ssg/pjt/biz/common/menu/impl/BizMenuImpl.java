@@ -4,7 +4,7 @@ import com.ssg.pjt.biz.common.menu.BizMenu;
 import com.ssg.pjt.biz.common.menu.dto.BizMenuDTO;
 import com.ssg.pjt.biz.common.menu.dto.SrchBizMenuDTO;
 import com.ssg.pjt.biz.common.menu.mapper.BizMenuMapper;
-import com.ssg.pjt.core.config.api.constant.ResultCode;
+import com.ssg.pjt.core.constant.ResultCode;
 import com.ssg.pjt.core.config.exception.ValidationCheckException;
 import com.ssg.pjt.core.utils.StringUtils;
 import lombok.RequiredArgsConstructor;

@@ -2,21 +2,14 @@ package com.ssg.pjt.core.config.security.jwttoken.service;
 
 import com.ssg.pjt.biz.common.admin.BizAdmin;
 import com.ssg.pjt.biz.common.admin.dto.BizAdminDTO;
-import com.ssg.pjt.biz.common.admin.mapper.BizAdminMapper;
-import com.ssg.pjt.biz.jdbc.oracle.mapper.LoginMapper;
-import com.ssg.pjt.core.config.api.constant.ADMIN_ROLE;
-import com.ssg.pjt.core.utils.StringUtils;
+import com.ssg.pjt.core.constant.ADMIN_ROLE;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.userdetails.User;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
-
-import java.util.HashMap;
-import java.util.Map;
 
 @Slf4j
 @Service

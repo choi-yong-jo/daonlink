@@ -117,23 +117,36 @@
     // 마스터 코드 - 목록 조회(검색)
     //******************************************************************
     function searchGrid1() {
-        const srchCommCdGrpIdVal = $('#srchCommCdGrpId').val();
-        const srchCommCdGrpId = do_utils.isEmpty(srchCommCdGrpIdVal) ? srchCommCdGrpIdVal.trim() : '';
-        const srchCommCdGrpNmVal = $('#srchCommCdGrpNm').val();
-        const srchCommCdGrpNm = srchCommCdGrpNmVal ? srchCommCdGrpNmVal.trim() : '';
 
-        $("#grid1").setGridParam({
-            url: "/api/bo/sysManage/cmmnCodeManage/getCommonCodeMasterList",
-            postData: {
-                srchCommCdGrpId: srchCommCdGrpId,
-                srchCommCdGrpNm: srchCommCdGrpNm,
-            },
-            datatype: "json",
-            page: 1
-        }).trigger("reloadGrid");
+        let jqGridFn = (result)=>{
+            const srchCommCdGrpIdVal = $('#srchCommCdGrpId').val();
+            const srchCommCdGrpId = do_utils.isEmpty(srchCommCdGrpIdVal) ? srchCommCdGrpIdVal.trim() : '';
+            const srchCommCdGrpNmVal = $('#srchCommCdGrpNm').val();
+            const srchCommCdGrpNm = srchCommCdGrpNmVal ? srchCommCdGrpNmVal.trim() : '';
 
-        $("#selectedCommCdGrpUuid").val("");
-        clearGrid2();
+            $("#grid1").setGridParam({
+                url: "/api/CommonCode/getCommonCodeMasterList",
+                postData: {
+                    srchCommCdGrpId: srchCommCdGrpId,
+                    srchCommCdGrpNm: srchCommCdGrpNm,
+                },
+                ajaxGridOptions: {
+                    contentType: "application/json"
+                    , headers: {
+                        "Content-Type": "application/json"
+                        , 'Authorization': do_ACCESS_TOKEN.getBearerToken()
+                    }
+                }
+                ,
+                datatype: "json",
+                page: 1
+            }).trigger("reloadGrid");
+        }
+
+        do_ajax.tokenJqGridAjax( jqGridFn );
+
+        // $("#selectedCommCdGrpUuid").val("");
+        // clearGrid2();
     }
 
     //******************************************************************

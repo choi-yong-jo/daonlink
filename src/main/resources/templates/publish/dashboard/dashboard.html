@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="ko"
+    xmlns:th="http://www.thymeleaf.org"
+    xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+    layout:decorate="~{/publish/layouts/layout_default}"
+    layout:fragment="Content"
+>
+<body>
+    <!-- Page::메인 대시보드 -->
+    <script type="text/javascript">
+        //******************************************************************
+        //* window.onload
+        //******************************************************************
+        $(document).ready(function () {
+            loadGrid();
+            areaChartExample();
+            barChartExample();
+            createEditor();
+            fnTree();
+        });
+
+        //******************************************************************
+        //* Area Chart Example
+        //******************************************************************
+        function areaChartExample() {
+            let ctx = document.getElementById('areaChart').getContext('2d');
+            let areaChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: ["1월", "2월", "3월", "4월", "5월", "6월"],
+                    datasets: [{
+                        label: "매출액 (만원)",
+                        data: [120, 150, 180, 220, 200, 250],
+                        fill: true,
+                        backgroundColor: "rgba(75,192,192,0.2)",
+                        borderColor: "rgba(75,192,192,1)",
+                        tension: 0.4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: { position: 'top' },
+                        title: {
+                            display: true,
+                            text: '2025 상반기 월별 매출'
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                callback: function(value) {
+                                    return value + " 만원";
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        //******************************************************************
+        //* Bar Chart Example
+        //******************************************************************
+        function barChartExample() {
+            let ctx = document.getElementById('barChart').getContext('2d');
+            let areaChart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ["1월", "2월", "3월", "4월", "5월", "6월"],
+                    datasets: [{
+                        label: "매출액 (만원)",
+                        data: [120, 150, 180, 220, 200, 250],
+                        fill: true,
+                        backgroundColor: "rgba(75,192,192,0.2)",
+                        borderColor: "rgba(75,192,192,1)",
+                        tension: 0.4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: { position: 'top' },
+                        title: {
+                            display: true,
+                            text: '2025 상반기 월별 매출'
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                callback: function(value) {
+                                    return value + " 만원";
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        //******************************************************************
+        //* 그리드 생성
+        //******************************************************************
+        function loadGrid() {
+            $("#grid").jqGrid({
+                datatype    : "local",
+                colNames    : ['메뉴코드', '업무구분', '메뉴명', '페이지명', '페이지 코드', '메뉴URL', '메뉴깊이'],
+                colModel    : [
+                    {name: 'menuCd',    index: 'menuCd',     width: 75,     sortable: false },
+                    {name: 'workScope', index: 'workScope',  width: 90,     sortable: false },
+                    {name: 'menuNm',    index: 'menuNm',     width: 100,    sortable: false },
+                    {name: 'pageNm',    index: 'pageNm',     width: 80,     sortable: false },
+                    {name: 'pageCd',    index: 'pageCd',     width: 80,     sortable: false },
+                    {name: 'menuUrl',   index: 'menuUrl',    width: 80,     sortable: false },
+                    {name: 'menuDept',  index: 'menuDept',   width: 150,    sortable: false }
+                ]
+            });
+        }
+
+        //******************************************************************
+        //* 검색
+        //******************************************************************
+        function fnSearch(gridId) {
+            let $grid = $("#" + gridId);
+
+            $grid.setGridParam({
+                url         : "/api/bo/test/getDataTableExampleList",
+                datatype  : "json"
+            }).trigger("reloadGrid");
+        }
+
+        //******************************************************************
+        //* 엑셀 다운로드
+        //******************************************************************
+        function getExcelDowenLoad() {
+            do_utils.excelDownloadPost("/api/bo/test/getDataTableExampleListExcel", {
+                srchKeyword : "테스트"
+            });
+        }
+
+        //******************************************************************
+        //* 에디터 생성
+        //******************************************************************
+        function createEditor() {
+            if (typeof toastui !== "undefined") {
+                do_utils?.createEditor?.("editor");
+            }
+        }
+
+        //******************************************************************
+        //* 에디터 내용 전송 버튼 클릭 이벤트
+        //******************************************************************
+        function fnSave() {
+            let htmlContent = editors["editor"]?.getHTML();
+            console.log('본문 HTML:', htmlContent);
+        }
+
+        //******************************************************************
+        //* jstree 샘플
+        //******************************************************************
+        function fnTree() {
+            $('#tree1').jstree({
+                'core' : {
+                    'data' : [
+                        {
+                            "state" : { "opened" : true },
+                            "text":"Root node",
+                            "children":[
+                                {
+                                    "id":2,
+                                    "text":"Child node 1",
+                                    "icon" : "jstree-file"
+                                },
+                                {
+                                    "id":3,
+                                    "text":"Child node 2",
+                                    "state" : { "opened" : true },
+                                    "children":[
+                                        {"id":4, "text":"Grandchild node 1", "icon" : "jstree-file"},
+                                        {"id":5, "text":"Grandchild node 2", "icon" : "jstree-file"}
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                }
+            })
+        }
+
+        //******************************************************************
+        //* 공통유틸에서 세션가져오기
+        //******************************************************************
+        function getSessionData() {
+            //let adminInfo = do_utils.getLoginUserInfo();
+            //$("#getLoginUserInfo").text(adminInfo.adminNm + ", " + adminInfo.adminLoginId);
+        }
+    </script>
+
+    <!--<button type="button" id="btn_tokenTest">테스트</button>-->
+
+    <main class="main-content">
+        <div class="container-fluid px-4">
+            <h1 class="mt-4">Dashboard</h1>
+            <ol class="breadcrumb mb-4">
+                <li class="breadcrumb-item active">Dashboard</li>
+            </ol>
+            <div class="row">
+                <div class="col-xl-3 col-md-6">
+                    <div class="card bg-primary text-white mb-4">
+                        <div class="card-body">Primary Card</div>
+                        <div class="card-footer d-flex align-items-center justify-content-between">
+                            <a class="small text-white stretched-link" href="#">View Details</a>
+                            <div class="small text-white"><i class="fas fa-angle-right"></i></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-3 col-md-6">
+                    <div class="card bg-warning text-white mb-4">
+                        <div class="card-body">Warning Card</div>
+                        <div class="card-footer d-flex align-items-center justify-content-between">
+                            <a class="small text-white stretched-link" href="#">View Details</a>
+                            <div class="small text-white"><i class="fas fa-angle-right"></i></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-3 col-md-6">
+                    <div class="card bg-success text-white mb-4">
+                        <div class="card-body">Success Card</div>
+                        <div class="card-footer d-flex align-items-center justify-content-between">
+                            <a class="small text-white stretched-link" href="#">View Details</a>
+                            <div class="small text-white"><i class="fas fa-angle-right"></i></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-3 col-md-6">
+                    <div class="card bg-danger text-white mb-4">
+                        <div class="card-body">Danger Card</div>
+                        <div class="card-footer d-flex align-items-center justify-content-between">
+                            <a class="small text-white stretched-link" href="#">View Details</a>
+                            <div class="small text-white"><i class="fas fa-angle-right"></i></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-xl-6">
+                    <div class="card mb-4">
+                        <div class="card-header">
+                            <i class="fas fa-chart-area me-1"></i>
+                            Area Chart Example
+                        </div>
+                        <div class="card-body"><canvas id="areaChart" width="100%" height="40"></canvas></div>
+                    </div>
+                </div>
+                <div class="col-xl-6">
+                    <div class="card mb-4">
+                        <div class="card-header">
+                            <i class="fas fa-chart-bar me-1"></i>
+                            Bar Chart Example
+                        </div>
+                        <div class="card-body"><canvas id="barChart" width="100%" height="40"></canvas></div>
+                    </div>
+                </div>
+            </div>
+            <div class="card mb-4">
+                <div class="card-header">
+                    <i class="fas fa-table me-1"></i>
+                    DataTable Example
+                </div>
+                <div class="card-body">
+                    <div id="grid-container" style="height:auto; overflow: visible;" class="jqgrid-wrapper">
+                        <table id="grid"></table>
+                        <div id="pager"></div>
+                        <a href="javascript:getExcelDowenLoad();">엑셀다운로드</a>
+                    </div>
+                </div>
+            </div>
+            <div class="card mb-4">
+                <div class="card-header">
+                    <i class="fas fa-table me-1"></i>
+                    Editor Example
+                </div>
+                <div class="card-body">
+                    <div id="editor-container" style="height:300px;">
+                        <!-- (선택사항) 에디터 -->
+                        <div id="editor"></div>
+                        <button onclick="fnSave();">에디터 내용 전송</button>
+                    </div>
+                </div>
+            </div>
+            <div class="card mb-4">
+                <div class="card-header">
+                    <i class="fas fa-table me-1"></i>
+                    공통코드 호출하여 콤보박스 생성 샘플
+                </div>
+                <div class="card-body">
+                    <select id="test001"></select>
+                </div>
+            </div>
+            <div class="card mb-4">
+                <div class="card-header">
+                    <i class="fas fa-table me-1"></i>
+                    jsTree Example
+                </div>
+                <div class="card-body">
+                    <div id="tree1"></div>
+                </div>
+            </div>
+            <div class="card mb-4">
+                <div class="card-header">
+                    <i class="fas fa-table me-1"></i>
+                    session data Example (세션가져오는 부분을 공통처리 했음.)
+                </div>
+                <div class="card-body">
+                    [[${adminInfo}]]
+                </div>
+            </div>
+            <div class="card mb-4">
+                <div class="card-header">
+                    <i class="fas fa-table me-1"></i>
+                    javascript로 로그인 사용자 정보 가져오기
+                </div>
+                <div class="card-body">
+                    <span id="getLoginUserInfo"></span>
+                </div>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

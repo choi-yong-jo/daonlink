@@ -7,6 +7,7 @@ import java.util.Date;
 import java.util.List;
 
 import com.ssg.pjt.core.config.exception.BizServiceException;
+import com.ssg.pjt.core.constant.DATE_FORMAT;
 import com.ssg.pjt.core.utils.logs.LogUtils;
 
 /**
@@ -18,7 +19,7 @@ public final class DateUtils {
 
     public static String getMonth( String pFormat, String pDays ) throws Exception
     {
-        return getCalcDateMonth( getToDay("yyyyMMdd"), pDays, pFormat);
+        return getCalcDateMonth( getToDay(DATE_FORMAT.YMD), pDays, pFormat);
     }
 
     /**
@@ -37,7 +38,7 @@ public final class DateUtils {
      */
     public static String getYesterDay( String pFormat ) throws Exception
     {
-        return getCalcDate( getToDay("yyyyMMdd"), "-1", pFormat);
+        return getCalcDate( getToDay( DATE_FORMAT.YMD ), "-1", pFormat);
     }
     /**
      *
@@ -46,7 +47,7 @@ public final class DateUtils {
      */
     public static String getNextDay( String pFormat ) throws Exception
     {
-        return getCalcDate( getToDay("yyyyMMdd"), "1", pFormat);
+        return getCalcDate( getToDay( DATE_FORMAT.YMD ), "1", pFormat);
     }
     /**
      *
@@ -55,7 +56,7 @@ public final class DateUtils {
      */
     public static String getBeforeWeekDate( String pFormat ) throws Exception
     {
-         return getCalcDate( getToDay("yyyyMMdd"), "-7", pFormat);
+         return getCalcDate( getToDay(DATE_FORMAT.YMD), "-7", pFormat);
     }
     /**
      *
@@ -64,7 +65,7 @@ public final class DateUtils {
      */
     public static String getAfterWeekDate( String pFormat ) throws Exception
     {
-        return getCalcDate( getToDay("yyyyMMdd"), "7", pFormat);
+        return getCalcDate( getToDay(DATE_FORMAT.YMD), "7", pFormat);
     }
     /**
      *
@@ -184,11 +185,11 @@ public final class DateUtils {
 
         List<String> rsList = new ArrayList<String>();
         String sDays = StringUtils.toStr( ( ( iDate - 1 ) * - 1 ) );
-        String sBeforeDate = DateUtils.getDate( sDate , sDays, "yyyyMMdd" );
+        String sBeforeDate = DateUtils.getDate( sDate , sDays, DATE_FORMAT.YMD );
 
         for( int i=0; i<iDate; i++ )
         {
-            rsList.add( DateUtils.getDate( sBeforeDate , StringUtils.toStr( i ), "yyyyMMdd" ) );
+            rsList.add( DateUtils.getDate( sBeforeDate , StringUtils.toStr( i ), DATE_FORMAT.YMD ) );
         }
     return rsList;
    }
@@ -257,7 +258,7 @@ public final class DateUtils {
     */
    public static String getTimeStamp()  throws Exception
    {
-       return getTimeStamp( "yyyyMMddHHmmssSSSSS" );
+       return getTimeStamp( DATE_FORMAT.TIMESTAMP );
    }
    /**
     * timestamp 생성
@@ -273,6 +274,6 @@ public final class DateUtils {
 
    public static String getDateToString( long pLong, String pFormat ) {
        SimpleDateFormat mdyFormat = new SimpleDateFormat( pFormat );
-       return mdyFormat.format( new Date( pLong ) );
+       return mdyFormat.format( new Date( pLong * 1000 ) );
    }
 }

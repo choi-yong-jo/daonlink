@@ -1,21 +1,18 @@
 package com.ssg.pjt.core.config.api.handler;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.ssg.pjt.core.config.api.constant.ResultCode;
+import com.ssg.pjt.core.constant.ResultCode;
 import com.ssg.pjt.core.config.api.dto.ApiResult;
+import com.ssg.pjt.core.utils.StringUtils;
 import com.ssg.pjt.core.utils.logs.LogUtils;
 import jakarta.servlet.http.HttpServletResponse;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.core.MethodParameter;
-import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
-import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageConverter;
 import org.springframework.http.server.ServerHttpRequest;
 import org.springframework.http.server.ServerHttpResponse;
 import org.springframework.http.server.ServletServerHttpResponse;
-import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.context.request.RequestContextHolder;
 import org.springframework.web.context.request.ServletRequestAttributes;
@@ -73,13 +70,12 @@ public class ResponseHandler implements ResponseBodyAdvice<Object> {
 
             /** application/json */
             if( selectedContentType.equals( MediaType.APPLICATION_JSON ) ) {
-                log.info(sOperation + " " + MediaType.APPLICATION_JSON + " body [" + body + "]");
                 return ApiResult.builder()
-                                .httpStatus( status )
-                                .resultCode( ResultCode.OK)
-                                .resultMsg( ResultCode.OK_MSG )
-                                .data( body )
-                                .build();
+                        .httpStatus( status )
+                        .resultCode( ResultCode.OK )
+                        .resultMsg( ResultCode.OK_MSG )
+                        .data( body )
+                        .build();
             }
         }
 

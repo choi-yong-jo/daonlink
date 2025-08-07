@@ -1,7 +1,6 @@
 package com.ssg.pjt.biz.common.commonCode.mapper;
 
 import com.ssg.pjt.biz.common.commonCode.dto.BizCommonCodeDtlDTO;
-import com.ssg.pjt.biz.dto.CommonCodeDTO;
 import com.ssg.pjt.platform.backoffice.api.system.commonCode.dto.SrchCommonCodeDTO;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Param;

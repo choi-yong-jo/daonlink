@@ -1,6 +1,6 @@
 package com.ssg.pjt.core.utils;
 
-import com.ssg.pjt.core.config.api.constant.BROWSER_TYPE;
+import com.ssg.pjt.core.constant.BROWSER_TYPE;
 import jakarta.servlet.http.HttpServletRequest;
 
 import java.net.InetAddress;

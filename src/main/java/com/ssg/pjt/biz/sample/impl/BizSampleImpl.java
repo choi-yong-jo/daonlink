@@ -2,7 +2,7 @@ package com.ssg.pjt.biz.sample.impl;
 
 import com.ssg.pjt.biz.sample.BizSample;
 import com.ssg.pjt.biz.sample.mapper.BizSampleMapper;
-import com.ssg.pjt.core.config.api.constant.ResultCode;
+import com.ssg.pjt.core.constant.ResultCode;
 import com.ssg.pjt.core.config.exception.ValidationCheckException;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;

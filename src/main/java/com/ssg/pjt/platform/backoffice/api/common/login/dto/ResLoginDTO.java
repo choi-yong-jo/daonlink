@@ -35,4 +35,17 @@ public class ResLoginDTO {
     @Schema(description = "Access Token", example = "eyJ0eXAiOiJKV1QiLC...")
     private String accessToken; /* accessToken */
 
+    @JsonProperty(value = "adminUuid")
+    @Schema(description = "관리자 UUID", example = "4522a6f1-88fa-432a-959f-63d54950b099")
+    private String adminUuid;               /* 관리자 UUID */
+
+    @JsonProperty(value = "adminLoginId")
+    @Schema(description = "관리자 로그인 ID", example = "admin")
+    private String adminLoginId;            /* 관리자 로그인 ID */
+
+    @JsonProperty(value = "adminNm")
+    @Schema(description = "관리자 이름", example = "홍길동")
+    private String adminNm;                 /* 관리자 이름 */
+
+
 }

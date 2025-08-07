@@ -18,6 +18,14 @@ public interface BizCommonCodeMstMapper {
     BizCommonCodeMstDTO findOneByCommCdGrpId( String sCommCdGrpId ) throws Exception;
 
     /**
+     * 공통코드그룹코드 목록 조회
+     * @param pSrchCommonCodeDTO : 공통코드조회 DTO
+     * @return
+     * @throws Exception
+     */
+    List<BizCommonCodeMstDTO> findCommonCodeGrpList(SrchCommonCodeDTO pSrchCommonCodeDTO ) throws Exception;
+
+    /**
      * 공통 코드 그룹 등록 처리
      * @param cBizCommonCodeMstDTO
      * @throws Exception
@@ -45,11 +53,5 @@ public interface BizCommonCodeMstMapper {
      * @throws Exception
      */
     int selectCommonCodeGrpCdCnt( String pCommCdGrpCd ) throws Exception;
-    /**
-     * 공통코드그룹코드 목록 조회
-     * @param pSrchCommonCodeDTO : 공통코드조회 DTO
-     * @return
-     * @throws Exception
-     */
-    List<BizCommonCodeMstDTO> selectCommonCodeGrpList(SrchCommonCodeDTO pSrchCommonCodeDTO ) throws Exception;
+
 }

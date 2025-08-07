@@ -39,4 +39,8 @@ public class ResCommonCodeDTO {
     @JsonProperty( value = "commCdDtlList")
     private List<BizCommonCodeDtlDTO> commCdDtlList;
 
+    @Schema(description = "공통코드마스터목록", example = "")
+    @JsonProperty( value = "commCdMstList")
+    private List<BizCommonCodeMstDTO> commCdMstList;
+
 }

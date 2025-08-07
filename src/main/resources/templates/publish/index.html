@@ -2,7 +2,7 @@
 <html lang="ko"
       xmlns:th="http://www.thymeleaf.org"
       xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
-      layout:decorate="~{/layouts/layout_one}"
+      layout:decorate="~{/publish/layouts/layout_one}"
       layout:fragment="Content"
       th:with="bodyClass='layout-one-body'"
 >
@@ -96,6 +96,17 @@
             </tr>
             <tr>
                 <th>
+                    <label>기준정보관리</label>
+                </th>
+                <td>
+                    <a th:href="@{/publish/company_info}">가맹점관리(2)</a>
+                </td>
+                <td>
+                    <span>/templates/publish/company_info.html</span>
+                </td>
+            </tr>
+            <tr>
+                <th>
                     <label>게시판관리</label>
                 </th>
                 <td>
@@ -103,6 +114,28 @@
                 </td>
                 <td>
                     <span>/templates/publish/notice.html</span>
+                </td>
+            </tr>
+            <tr>
+                <th>
+                    <label>게시판관리</label>
+                </th>
+                <td>
+                    <a th:href="@{/publish/faq_list}">FAQ 관리</a>
+                </td>
+                <td>
+                    <span>/templates/publish/faq_list.html</span>
+                </td>
+            </tr>
+            <tr>
+                <th>
+                    <label>게시판관리</label>
+                </th>
+                <td>
+                    <a th:href="@{/publish/faq_detail}">FAQ 상세</a>
+                </td>
+                <td>
+                    <span>/templates/publish/faq_detail.html</span>
                 </td>
             </tr>
             <tr>
@@ -116,6 +149,18 @@
                     <span>/templates/publish/sms_send.html</span>
                 </td>
             </tr>
+            <tr>
+                <th>
+                    <label>AML-KYC</label>
+                </th>
+                <td>
+                    <a th:href="@{/publish/kyc_input}">고객확인정보(KYC)_입력하기</a>
+                </td>
+                <td>
+                    <span>/templates/publish/kyc_input.html</span>
+                </td>
+            </tr>
             </tbody>
+
         </table>
     </div>

@@ -5,7 +5,7 @@ import java.util.Collection;
 import java.util.Date;
 import java.util.stream.Collectors;
 
-import com.ssg.pjt.core.config.api.constant.ResultCode;
+import com.ssg.pjt.core.constant.ResultCode;
 import com.ssg.pjt.core.config.exception.AuthenticationException;
 import com.ssg.pjt.core.utils.JwtUtils;
 import org.springframework.beans.factory.annotation.Value;
@@ -17,7 +17,6 @@ import org.springframework.security.core.userdetails.User;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Component;
 
-import com.ssg.pjt.core.config.security.constant.SecurityConst;
 import com.ssg.pjt.core.utils.StringUtils;
 
 import io.jsonwebtoken.Claims;

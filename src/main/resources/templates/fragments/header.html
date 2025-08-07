@@ -11,39 +11,59 @@
         //* window.onload
         //******************************************************************
         $(document).ready(function() {
+
+            // 로그인 여부 체크
+            fn_loginChecked();
+
             $('.my-menu__btn').click(function () {
                 $(this).toggleClass('on');
                 $('.my-menu__list').stop().fadeToggle(300);
             });
+
+
         });
 
         //******************************************************************
-        //* 로그인 체크 여부
+        //* 로그인 여부 체크
         //******************************************************************
-        function fnloginChecked() {
-            let adminInfo   = do_utils.getLoginUserInfo();
+        let fn_loginChecked = function() {
 
-            if(do_utils.isEmpty(adminInfo.adminUuid)) {
+            let userInfo = do_utils.getStorage();
+            if( do_utils.isEmpty( userInfo ) ){
                 do_swal.alert("로그인 정보가 없습니다.", function() {
+                    do_utils.removeStorage();
                     location.href = "/";
                 });
             }
+            // header profile 사용자명 노출
+            $(".my-menu__btn").text( userInfo.adminNm );
+
+            // 2025-08-05 삭제 - sessionstrage 로 변경
+            // let adminInfo   = do_utils.getLoginUserInfo();
+            //
+            // if(do_utils.isEmpty(adminInfo.adminUuid)) {
+            //     do_swal.alert("로그인 정보가 없습니다.", function() {
+            //         location.href = "/";
+            //     });
+            // }
         }
 
         //******************************************************************
         //* 로그아웃
         //******************************************************************
-        function fnLogout() {
-            let url = "/api/bo/logOut";
+        function fn_logout() {
+            let url = "/api/login/logOut";
             let callbackFn = function(result) {
                 if(result.httpStatus === 200) {
                     do_swal.alert("로그아웃 되었습니다.", function() {
+                        // 로그인 사용자 정보 sessionStorage 삭제
+                        do_utils.removeStorage();
                         location.href = "/";
                     });
                 }
             };
 
-            do_ajax.ajax(url, null, callbackFn, false);
+            do_ajax.tokenAjax(url, null, callbackFn, false);
         }
 
         //******************************************************************
@@ -80,15 +100,15 @@
         <div class="my-menu">
             <div class="my-menu__head">
                 <span class="my-menu__img"><img src="/static/images/icon_profile.svg" alt=""></span>
-                <button class="my-menu__btn" ></button>
+                <button class="my-menu__btn" type="button" ></button>
             </div>
             <ul class="my-menu__list">
                 <li class="my-menu__item">
-                    <a href="#" class="on" onclick="fnLogout();">로그아웃</a>
+                    <a href="#none;" class="on" onclick="fn_logout();">로그아웃</a>
                 </li>
-                <li class="my-menu__item">
-                    <a href="#">로그인 이력</a>
-                </li>
+<!--                <li class="my-menu__item">-->
+<!--                    <a href="#none;">로그인 이력</a>-->
+<!--                </li>-->
             </ul>
         </div>
     </header>

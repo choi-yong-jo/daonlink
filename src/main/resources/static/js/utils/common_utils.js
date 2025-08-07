@@ -461,4 +461,30 @@ let do_utils = {
 
         return true;
     }
+
+    /**
+     * 로그인 사용자 정보 sessionStorage 등록
+     * @param data
+     */
+    , setStorage( data ) {
+        let storage = {
+            "adminLoginId" : data.adminLoginId
+            , "adminUuid" : data.adminUuid
+            , "adminNm" : data.adminNm
+        }
+        sessionStorage.setItem("USER_INFO", JSON.stringify( storage ));
+    }
+    /**
+     * 로그인 사용자 정보 sessionStorage 삭제
+     */
+    , removeStorage(){
+        sessionStorage.removeItem("USER_INFO");
+    }
+    /**
+     * 로그인 사용자 정보 sessionStorage 에서 가져오기
+     */
+    , getStorage() {
+        let userInfo = sessionStorage.getItem("USER_INFO");
+        return JSON.parse( userInfo );
+    }
 }

@@ -48,8 +48,6 @@ public class JwtTokenController {
     public ResLoginDTO getAccessToken(HttpServletRequest request, HttpServletResponse response, HttpSession session
             , @RequestBody ApiHeaderDTO cApiHeaderDTO) throws Exception {
 
-        log.info("getAccessToken {}", cApiHeaderDTO);
-
         // 관리자고유ID
         String sAdminUUID = cApiHeaderDTO.getAdminUuid();
         String sAccessToken = cJwtTokenService.createAccessToken( sAdminUUID );

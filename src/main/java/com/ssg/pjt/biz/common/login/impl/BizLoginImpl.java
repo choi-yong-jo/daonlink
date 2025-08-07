@@ -4,7 +4,7 @@ import com.ssg.pjt.biz.common.admin.BizAdmin;
 import com.ssg.pjt.biz.common.admin.dto.BizAdminDTO;
 import com.ssg.pjt.biz.common.login.BizLogin;
 import com.ssg.pjt.biz.common.login.BizLoginLog;
-import com.ssg.pjt.core.config.api.constant.ResultCode;
+import com.ssg.pjt.core.constant.ResultCode;
 import com.ssg.pjt.core.config.exception.LoginException;
 import com.ssg.pjt.platform.backoffice.api.common.login.dto.ReqLoginDTO;
 import lombok.RequiredArgsConstructor;

@@ -40,13 +40,13 @@ public interface BizCommonCode {
 //     */
 //    boolean executeSaveCommonCodeGrpProc( BizCommonCodeMstDTO cBizCommonCodeMstDTO ) throws Exception;
 //
-//    /**
-//     * 공통 코드 그룹 목록 조회
-//     * @param pSrchCommonCodeDTO
-//     * @return
-//     * @throws Exception
-//     */
-//    List<BizCommonCodeMstDTO> getCommonCodeGrpList(SrchCommonCodeDTO pSrchCommonCodeDTO ) throws Exception;
+    /**
+     * 공통 코드 그룹 목록 조회
+     * @param pSrchCommonCodeDTO
+     * @return
+     * @throws Exception
+     */
+    List<BizCommonCodeMstDTO> getCommonCodeGrpList(SrchCommonCodeDTO pSrchCommonCodeDTO ) throws Exception;
 
     /**
      * 공통 코드 목록 조회

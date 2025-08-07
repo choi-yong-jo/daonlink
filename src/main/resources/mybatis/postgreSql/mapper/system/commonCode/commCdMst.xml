@@ -36,4 +36,40 @@
         </if>
     </select>
 
+    <!-- 공통 코드 마스터 목록 조회 -->
+    <select id="findCommonCodeGrpList" parameterType="com.ssg.pjt.platform.backoffice.api.system.commonCode.dto.SrchCommonCodeDTO" resultType="com.ssg.pjt.biz.common.commonCode.dto.BizCommonCodeMstDTO">
+        /** commCdDtl.xml BizCommonCodeDtlMapper.findCommonCodeGrpList */
+
+        SELECT
+                comm_cd_grp_uuid  /* 공통코드그룹고유id */
+                , comm_cd_grp_id  /* 공통코드그룹id */
+                , comm_cd_grp_nm  /* 공통코드그룹명 */
+                , comm_cd_grp_desc  /* 공통코드그룹설명 */
+                , ref01         /* 예비코드01 */
+                , ref02         /* 예비코드02 */
+                , ref03         /* 예비코드03 */
+                , ref04         /* 예비코드04 */
+                , ref05         /* 예비코드05 */
+                , ref06         /* 예비코드06 */
+                , ref07         /* 예비코드07 */
+                , ref08         /* 예비코드08 */
+                , ref09         /* 예비코드09 */
+                , ref10         /* 예비코드10 */
+                , sort_seq      /* 정렬순서 */
+                , del_yn        /* 삭제여부 */
+                , crtr_uuid     /* 생성자고유id */
+                , crtn_dttm     /* 생성일시 */
+                , modr_uuid     /* 변경자고유id */
+                , modi_dttm     /* 변경일시 */
+        FROM sample.comm_cd_mst
+        WHERE del_yn = 'N'
+        <if test='commCdGrpId != null and commCdGrpId != ""'>
+            AND UPPER(comm_cd_grp_id) LIKE UPPER('%' || #{commCdGrpId} || '%')
+        </if>
+        <if test='commCdGrpNm != null and commCdGrpNm != ""'>
+            AND UPPER(comm_cd_grp_nm) LIKE UPPER('%' || #{commCdGrpNm} || '%')
+        </if>
+        ORDER BY comm_cd_grp_id, sort_seq DESC
+    </select>
+
 </mapper>

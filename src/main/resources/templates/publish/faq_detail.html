@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ko"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{/publish/layouts/layout_default}"
+      layout:fragment="Content"
+>
+<!-- Page::FAQ 상세 -->
+
+<body>
+
+<main class="main-content">
+    <!-- 팝업 버튼 -->
+    <button data-popup-open="popupSample1" class="btn btn--primary">팝업</button>
+    
+    <!-- 팝업 레이어(Large size) -->
+    <div class="popup-layer" id="popupSample1">
+        <div class="popup-overlay"></div>
+        <div class="popup-box">
+            <div class="popup-header">
+                <h2 class="popup-title">FAQ 상세</h2>
+                <button class="popup-close flex-none">
+                    <img src="/static/images/icon_close.svg" alt="닫기">
+                </button>
+            </div>
+            <div class="popup-body">
+                <!-- 테이블 -->
+                <div class="custom-table">
+                    <table>
+                        <colgroup>
+                            <col width="" />
+                            <col width="50%" />
+                            <col width="" />
+                            <col width="50%" />
+                        </colgroup>
+                        <tbody>
+                        <tr class="cell-line">
+                            <th>
+                                <label for=""><span class="label-required">*</span>노출 구분</label>
+                            </th>
+                            <td>
+                                <select name="" id="">
+                                    <option value="">선택</option>
+                                    <option value="">목록</option>
+                                    <option value="">목록</option>
+                                </select>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th>
+                                <label for=""><span class="label-required">*</span>노출 기간</label>
+                            </th>
+                            <td>
+                                <div class="custom-date">
+                                    <input type="date" name="">
+                                    <span class="custom-date__dash">-</span>
+                                    <input type="date" name="">
+                                </div>
+                            </td>
+                            <th>
+                                <label for="">노출 여부</label>
+                            </th>
+                            <td>
+                                <span class="custom-ck">
+                                    <input type="checkbox" name="" id="ck_01">
+                                    <label for="ck_01"></label>
+                                </span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th>
+                                <label for=""><span class="label-required">*</span>제목</label>
+                            </th>
+                            <td colspan="3">
+                                <input type="text" name="" id="" placeholder="제목에 문의사항을 적어주세요.">
+                            </td>
+                        </tr>
+                        <tr>
+                            <th>
+                                <label for=""><span class="label-required">*</span>내용</label>
+                            </th>
+                            <td colspan="3">
+                                <textarea id="" placeholder="내용에 답변을 적어주세요."></textarea>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th>
+                                <label for="">파일첨부</label>
+                            </th>
+                            <td colspan="3">
+                                <div>파일첨부 영역</div>
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <div class="popup-footer">
+                <div class="btn-group">
+                    <button type="button" class="btn btn--cancel popup-close">취소</button>
+                    <button type="button" class="btn btn--confirm">저장</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</main>
+
+<!-- 팝업 스크립트 -->
+<script type="text/javaScript">
+    // 팝업 제어 함수
+    const openPopup = id => document.getElementById(id)?.classList.add('is-open');
+    const closePopup = el => el.closest('.popup-layer')?.classList.remove('is-open');
+    
+    // 열기
+    document.querySelectorAll('[data-popup-open]').forEach(btn => {
+      btn.addEventListener('click', e => {
+        openPopup(e.currentTarget.dataset.popupOpen);
+      });
+    });
+    
+    // 닫기 (버튼, 오버레이)
+    document.querySelectorAll('.popup-close, .popup-overlay').forEach(el => {
+      el.addEventListener('click', () => closePopup(el));
+    });
+</script>
+</body>
+
+</html>

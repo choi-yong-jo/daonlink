@@ -3,7 +3,7 @@ package com.ssg.pjt.platform.backoffice.api.system.commonCode.service.impl;
 import com.ssg.pjt.biz.common.commonCode.BizCommonCode;
 import com.ssg.pjt.biz.common.commonCode.dto.BizCommonCodeDtlDTO;
 import com.ssg.pjt.biz.common.commonCode.dto.BizCommonCodeMstDTO;
-import com.ssg.pjt.core.config.api.constant.ResultCode;
+import com.ssg.pjt.core.constant.ResultCode;
 import com.ssg.pjt.core.config.exception.ValidationCheckException;
 import com.ssg.pjt.platform.backoffice.api.system.commonCode.dto.ResCommonCodeDTO;
 import com.ssg.pjt.platform.backoffice.api.system.commonCode.dto.SrchCommonCodeDTO;
@@ -13,7 +13,6 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
-import java.util.Map;
 
 @Slf4j
 @Service(value = "BackofficeCommonCodeService")
@@ -46,4 +45,14 @@ public class CommonCodeServiceImpl implements CommonCodeService {
                 .build();
     }
 
+    /**
+     * 공통 코드 마스터 - 목록 조회
+     * @param cSrchCommonCodeDTO
+     * @return
+     * @throws Exception
+     */
+    @Override
+    public List<BizCommonCodeMstDTO> getCommonCodeMasterList(SrchCommonCodeDTO cSrchCommonCodeDTO) throws Exception {
+        return cBizCommonCode.getCommonCodeGrpList( cSrchCommonCodeDTO );
+    }
 }

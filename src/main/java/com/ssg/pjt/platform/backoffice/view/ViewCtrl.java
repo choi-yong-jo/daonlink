@@ -40,6 +40,17 @@ public class ViewCtrl {
 
     /**
      * 화면 URL cjfl
+     * @param pages : PathVariable
+     * @return
+     * @throws Exception
+     */
+    @RequestMapping( value = "/view/{pages}" )
+    public String viewPage(@PathVariable("pages") String pages) throws Exception {
+        return "pages/"+pages;
+    }
+
+    /**
+     * 화면 URL cjfl
      * @param folder : PathVariable
      * @param pages : PathVariable
      * @return
