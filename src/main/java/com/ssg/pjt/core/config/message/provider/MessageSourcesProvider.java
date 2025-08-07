@@ -37,7 +37,7 @@ import java.util.Map;
  */
 
 @Slf4j
-//@Component( value = "messageSourceDB" )
+@Component( value = "messageSourceDB" )
 @RequiredArgsConstructor
 public class MessageSourcesProvider extends AbstractMessageSource {
 

@@ -35,8 +35,7 @@ public class LocaleMessageUtils {
         /**
          * DB MessageSource Bean 정보 가져옴
          */
-//        MessageSource cMessageSource = ( MessageSource ) BeanUtils.getBean("messageSourceDB");
-        MessageSource cMessageSource = null;
+        MessageSource cMessageSource = ( MessageSource ) BeanUtils.getBean("messageSourceDB");
         return cMessageSource.getMessage(code, args, locale);
     }
 
