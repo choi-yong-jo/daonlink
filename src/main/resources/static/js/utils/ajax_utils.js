@@ -95,6 +95,13 @@ let do_ajax = {
             do_utils.getToken(tokenCallbackFn);
 
         }
+        , tokenJqGridAjax( callbackFn ){
+            let tokenCallbackFn = function(){
+                typeof callbackFn === "function" && callbackFn();
+            }
+        do_utils.getToken(tokenCallbackFn);
+
+    }
 
 }
 

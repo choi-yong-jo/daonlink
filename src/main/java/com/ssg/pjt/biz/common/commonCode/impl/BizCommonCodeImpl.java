@@ -34,17 +34,17 @@ public class BizCommonCodeImpl implements BizCommonCode {
     public BizCommonCodeMstDTO findOneByCommCdGrpId(String sCommCdGrpId) throws Exception {
         return cBizCommonCodeMstMapper.findOneByCommCdGrpId( sCommCdGrpId );
     }
-//
-//    /**
-//     * 공통 코드 그룹 목록 조회
-//     * @param sSrchCommonCodeDTO
-//     * @return
-//     * @throws Exception
-//     */
-//    @Override
-//    public List<BizCommonCodeMstDTO> getCommonCodeGrpList(SrchCommonCodeDTO sSrchCommonCodeDTO ) throws Exception {
-//        return cBizCommonCodeMstMapper.selectCommonCodeGrpList(sSrchCommonCodeDTO);
-//    }
+
+    /**
+     * 공통 코드 그룹 목록 조회
+     * @param sSrchCommonCodeDTO
+     * @return
+     * @throws Exception
+     */
+    @Override
+    public List<BizCommonCodeMstDTO> getCommonCodeGrpList(SrchCommonCodeDTO sSrchCommonCodeDTO ) throws Exception {
+        return cBizCommonCodeMstMapper.findCommonCodeGrpList(sSrchCommonCodeDTO);
+    }
 //
 //    /**
 //     * 공통 코드 그룹 등록

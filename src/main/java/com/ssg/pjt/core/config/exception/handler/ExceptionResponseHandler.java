@@ -7,6 +7,7 @@ import com.ssg.pjt.core.config.exception.LoginException;
 import com.ssg.pjt.core.config.exception.ValidationCheckException;
 import com.ssg.pjt.core.config.message.utils.LocaleMessageUtils;
 import com.ssg.pjt.platform.backoffice.api.common.login.dto.ReqLoginDTO;
+import jakarta.ws.rs.NotFoundException;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.core.annotation.Order;
@@ -59,7 +60,7 @@ public class ExceptionResponseHandler extends ResponseEntityExceptionHandler {
         String sErrMsg = LocaleMessageUtils.getLocaleMessage(e.getCode(), null, request.getLocale());
         return ApiResponse.response(HttpStatus.BAD_REQUEST, e.getCode(), sErrMsg, null );
     }
- /**
+    /**
      * LoginException api 응답 handler
      * 필수값 체크시 없는 경우 요청 한다.
      * @param e
@@ -81,9 +82,6 @@ public class ExceptionResponseHandler extends ResponseEntityExceptionHandler {
                 log.error( "### LoginException : {}" , ex.getMessage() );
             }
         }
-
-
-
 
         return ApiResponse.response(HttpStatus.BAD_REQUEST, e.getCode(), sErrMsg, null );
     }
@@ -109,4 +107,6 @@ public class ExceptionResponseHandler extends ResponseEntityExceptionHandler {
         String sErrMsg = LocaleMessageUtils.getLocaleMessage(arrErr[0], arrErrMsg, request.getLocale());
         return ApiResponse.response(HttpStatus.BAD_REQUEST, arrErr[0], sErrMsg, null );
     }
+
+
 }

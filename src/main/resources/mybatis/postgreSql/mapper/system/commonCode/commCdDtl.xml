@@ -31,10 +31,10 @@
         FROM 	sample.comm_cd_dtl
         WHERE 	1=1
         <if test=' srchCommCdGrpUuid != null and srchCommCdGrpUuid != "" '>
-            AND comm_cd_grp_uuid = #{comm_cd_grp_uuid}
+            AND comm_cd_grp_uuid = #{srchCommCdGrpUuid}
         </if>
         <if test=' srchCommCdNm != null and srchCommCdNm != "" '>
-            AND COMM_CD_NM LIKE '%' || #{srchCommCdNm} || '%'
+            AND comm_cd_nm LIKE '%' || #{srchCommCdNm} || '%'
         </if>
     </select>
 

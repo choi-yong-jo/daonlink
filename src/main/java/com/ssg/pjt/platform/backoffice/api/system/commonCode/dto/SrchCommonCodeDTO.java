@@ -32,9 +32,13 @@ import lombok.*;
 @JsonIgnoreProperties(ignoreUnknown = true)
 public class SrchCommonCodeDTO {
 
-    @JsonProperty(value = "srchCommCdGrpCd")
+    @JsonProperty(value = "srchCommCdGrpId")
     @Schema(description = "공통코드그룹ID", example = "TEST_TYP_CD")
     private String srchCommCdGrpId;	/* 공통코드그룹ID */
+
+    @JsonProperty(value = "srchCommCdGrpNm")
+    @Schema(description = "공통코드그룹ID명", example = "테스트")
+    private String srchCommCdGrpNm;	/* 공통코드그룹ID명 */
 
     @JsonProperty(value = "srchCommCdNm")
     @Schema(description = "공통코드명", example = "테스트")

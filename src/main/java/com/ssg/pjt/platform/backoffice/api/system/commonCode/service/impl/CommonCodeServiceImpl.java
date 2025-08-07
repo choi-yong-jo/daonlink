@@ -45,4 +45,14 @@ public class CommonCodeServiceImpl implements CommonCodeService {
                 .build();
     }
 
+    /**
+     * 공통 코드 마스터 - 목록 조회
+     * @param cSrchCommonCodeDTO
+     * @return
+     * @throws Exception
+     */
+    @Override
+    public List<BizCommonCodeMstDTO> getCommonCodeMasterList(SrchCommonCodeDTO cSrchCommonCodeDTO) throws Exception {
+        return cBizCommonCode.getCommonCodeGrpList( cSrchCommonCodeDTO );
+    }
 }

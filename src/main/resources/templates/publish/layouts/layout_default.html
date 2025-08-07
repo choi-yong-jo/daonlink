@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html
+    lang="ko"
+    xmlns:th="http://www.thymeleaf.org"
+    xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+>
+<head th:replace="fragments/configure :: ConfigureFragment">
+    <title></title>
+    <!-- <head th:replace="fragments/configureBody :: ConfigureFragment"> -->
+</head>
+
+<body>
+    <!-- Layout::Container -->
+    <div id="layout-container">
+        <!-- Layout::Sidebar -->
+        <div id="layout-sidebar">
+            <th:block th:replace="publish/fragments/left_menu :: LeftFragment" ></th:block>
+        </div>
+        
+        <!-- Layout::Content -->
+        <div id="layout-content">
+            <header th:replace="publish/fragments/header :: HeaderFragment" ></header>
+            
+            <th:block layout:fragment="Content" ></th:block>
+            
+            <footer th:replace="publish/fragments/footer :: FooterFragment" ></footer>
+        </div>
+    </div>
+</body>
+
+</html>
