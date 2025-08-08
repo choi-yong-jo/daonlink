@@ -1195,7 +1195,7 @@ textarea {
   position: relative;
   width: calc(100% - 44px);
   text-align: left;
-  padding-right: 30px;
+  padding-right: 20px;
   font-size: 12px;
   margin-left: auto;
 }

@@ -38,7 +38,7 @@ input, select, textarea {
 }
 
 input {
-  border: 1px solid transparent;
+  border: 1px solid #D7D7D7;
   outline: none;
   transition: border 0.3s;
 }
