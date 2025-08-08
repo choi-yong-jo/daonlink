@@ -5,9 +5,11 @@
         xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
 >
 <head th:replace="publish/fragments/configure :: ConfigureFragment"></head>
-<body>
-    <main class="main-content">
-        <th:block layout:fragment="Content" ></th:block>
-    </main>
+<body th:class="${bodyClass}">
+    <div class="page-container">
+        <main class="main-content">
+            <th:block layout:fragment="Content"></th:block>
+        </main>
+    </div>
 </body>
 </html>

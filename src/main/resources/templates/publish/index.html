@@ -7,160 +7,155 @@
       th:with="bodyClass='layout-one-body'"
 >
 <body>
-<!--
-    06.27 퍼블
-    입력 테이블 (html 작업)
--->
-
-
-    <!-- 테이블 -->
-    <div class="custom-table">
-        <table>
-            <tbody>
-            <tr>
-                <th>
-                    <label>공통</label>
-                </th>
-                <td>
-                    <a th:href="@{/publish/component_button}"> component_button Template</a>
-                </td>
-                <td>
-                    <span>/templates/publish/component_button.html</span>
-                </td>
-            </tr>
-            <tr>
-                <th>
-                    <label>공통</label>
-                </th>
-                <td>
-                    <a th:href="@{/publish/component_input}"> component_input Template</a>
-                </td>
-                <td>
-                    <span>/templates/publish/component_input.html</span>
-                </td>
-            </tr>
-            <tr>
-                <th>
-                    <label>공통</label>
-                </th>
-                <td>
-                    <a th:href="@{/publish/Input_table}"> input table Template</a>
-                </td>
-                <td>
-                    <span>/templates/publish/Input_table.html</span>
-                </td>
-            </tr>
-            <tr>
-                <th>
-                    <label>시스템관리</label>
-                </th>
-                <td>
-                    <a th:href="@{/publish/commonCode}">공통코드관리</a>
-                </td>
-                <td>
-                    <span>templates/publish/commonCode.html</span>
-                </td>
-            </tr>
-            <tr>
-                <th>
-                    <label>시스템관리</label>
-                </th>
-                <td>
-                    <a th:href="@{/publish/menu}">메뉴관리</a>
-                </td>
-                <td>
-                    <span>templates/publish/menu.html</span>
-                </td>
-            </tr>
-            <tr>
-                <th>
-                    <label>시스템관리</label>
-                </th>
-                <td>
-                    <a th:href="@{/publish/adminAuth}">관리자권한관리</a>
-                </td>
-                <td>
-                    <span>templates/publish/adminAuth.html</span>
-                </td>
-            </tr>
-            <tr>
-                <th>
-                    <label>기준정보관리</label>
-                </th>
-                <td>
-                    <a th:href="@{/publish/company}">가맹점관리</a>
-                </td>
-                <td>
-                    <span>/templates/publish/company.html</span>
-                </td>
-            </tr>
-            <tr>
-                <th>
-                    <label>기준정보관리</label>
-                </th>
-                <td>
-                    <a th:href="@{/publish/company_info}">가맹점관리(2)</a>
-                </td>
-                <td>
-                    <span>/templates/publish/company_info.html</span>
-                </td>
-            </tr>
-            <tr>
-                <th>
-                    <label>게시판관리</label>
-                </th>
-                <td>
-                    <a th:href="@{/publish/notice}">공지사항</a>
-                </td>
-                <td>
-                    <span>/templates/publish/notice.html</span>
-                </td>
-            </tr>
-            <tr>
-                <th>
-                    <label>게시판관리</label>
-                </th>
-                <td>
-                    <a th:href="@{/publish/faq_list}">FAQ 관리</a>
-                </td>
-                <td>
-                    <span>/templates/publish/faq_list.html</span>
-                </td>
-            </tr>
-            <tr>
-                <th>
-                    <label>게시판관리</label>
-                </th>
-                <td>
-                    <a th:href="@{/publish/faq_detail}">FAQ 상세</a>
-                </td>
-                <td>
-                    <span>/templates/publish/faq_detail.html</span>
-                </td>
-            </tr>
-            <tr>
-                <th>
-                    <label>발송관리</label>
-                </th>
-                <td>
-                    <a th:href="@{/publish/sms_send}">발송</a>
-                </td>
-                <td>
-                    <span>/templates/publish/sms_send.html</span>
-                </td>
-            </tr>
-            <tr>
-                <th>
-                    <label>AML-KYC</label>
-                </th>
-                <td>
-                    <a th:href="@{/publish/kyc_input}">고객확인정보(KYC)_입력하기</a>
-                </td>
-                <td>
-                    <span>/templates/publish/kyc_input.html</span>
-                </td>
-            </tr>
-            </tbody>
-
-        </table>
-    </div>
+<!-- 테이블 -->
+<div class="custom-table">
+    <table>
+        <tbody>
+        <tr>
+            <th>
+                <label>공통</label>
+            </th>
+            <td>
+                <a th:href="@{/publish/component_button}">component_button Template</a>
+            </td>
+            <td>
+                <span>/templates/publish/component_button.html</span>
+            </td>
+        </tr>
+        <tr>
+            <th>
+                <label>공통</label>
+            </th>
+            <td>
+                <a th:href="@{/publish/component_input}">component_input Template</a>
+            </td>
+            <td>
+                <span>/templates/publish/component_input.html</span>
+            </td>
+        </tr>
+        <tr>
+            <th>
+                <label>공통</label>
+            </th>
+            <td>
+                <a th:href="@{/publish/Input_table}">input table Template</a>
+            </td>
+            <td>
+                <span>/templates/publish/Input_table.html</span>
+            </td>
+        </tr>
+        <tr>
+            <th>
+                <label>시스템관리</label>
+            </th>
+            <td>
+                <a th:href="@{/publish/commonCode}">공통코드관리</a>
+            </td>
+            <td>
+                <span>templates/publish/commonCode.html</span>
+            </td>
+        </tr>
+        <tr>
+            <th>
+                <label>시스템관리</label>
+            </th>
+            <td>
+                <a th:href="@{/publish/menu}">메뉴관리</a>
+            </td>
+            <td>
+                <span>templates/publish/menu.html</span>
+            </td>
+        </tr>
+        <tr>
+            <th>
+                <label>시스템관리</label>
+            </th>
+            <td>
+                <a th:href="@{/publish/adminAuth}">관리자권한관리</a>
+            </td>
+            <td>
+                <span>templates/publish/adminAuth.html</span>
+            </td>
+        </tr>
+        <tr>
+            <th>
+                <label>기준정보관리</label>
+            </th>
+            <td>
+                <a th:href="@{/publish/company}">가맹점관리</a>
+            </td>
+            <td>
+                <span>/templates/publish/company.html</span>
+            </td>
+        </tr>
+        <tr>
+            <th>
+                <label>기준정보관리</label>
+            </th>
+            <td>
+                <a th:href="@{/publish/company_info}">가맹점관리(2)</a>
+            </td>
+            <td>
+                <span>/templates/publish/company_info.html</span>
+            </td>
+        </tr>
+        <tr>
+            <th>
+                <label>게시판관리</label>
+            </th>
+            <td>
+                <a th:href="@{/publish/notice}">공지사항</a>
+            </td>
+            <td>
+                <span>/templates/publish/notice.html</span>
+            </td>
+        </tr>
+        <tr>
+            <th>
+                <label>게시판관리</label>
+            </th>
+            <td>
+                <a th:href="@{/publish/faq_list}">FAQ 관리</a>
+            </td>
+            <td>
+                <span>/templates/publish/faq_list.html</span>
+            </td>
+        </tr>
+        <tr>
+            <th>
+                <label>게시판관리</label>
+            </th>
+            <td>
+                <a th:href="@{/publish/faq_detail}">FAQ 상세</a>
+            </td>
+            <td>
+                <span>/templates/publish/faq_detail.html</span>
+            </td>
+        </tr>
+        <tr>
+            <th>
+                <label>발송관리</label>
+            </th>
+            <td>
+                <a th:href="@{/publish/sms_send}">발송</a>
+            </td>
+            <td>
+                <span>/templates/publish/sms_send.html</span>
+            </td>
+        </tr>
+        <tr>
+            <th>
+                <label>AML-KYC</label>
+            </th>
+            <td>
+                <a th:href="@{/publish/kyc_input}">고객확인정보(KYC)_입력하기</a>
+            </td>
+            <td>
+                <span>/templates/publish/kyc_input.html</span>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>
