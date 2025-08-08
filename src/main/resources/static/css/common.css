@@ -272,6 +272,7 @@ input, select, textarea, .custom-select__btn {
   background-color: var(--color-white);
   border-radius: var(--border-radius-ex-sm);
   box-shadow: var(--box-shadow);
+  transition: border 0.2s;
 }
 
 input:focus, select:focus, textarea:focus {
