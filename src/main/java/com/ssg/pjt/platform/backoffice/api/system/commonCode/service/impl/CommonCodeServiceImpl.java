@@ -6,21 +6,15 @@ import com.ssg.pjt.biz.common.commonCode.dto.BizCommonCodeMstDTO;
 import com.ssg.pjt.core.constant.ResultCode;
 import com.ssg.pjt.core.config.exception.ValidationCheckException;
 import com.ssg.pjt.core.utils.StringUtils;
-import com.ssg.pjt.platform.backoffice.api.system.commonCode.dto.ReqCommonCodeDtlDTO;
-import com.ssg.pjt.platform.backoffice.api.system.commonCode.dto.ReqCommonCodeMstDTO;
-import com.ssg.pjt.platform.backoffice.api.system.commonCode.dto.ResCommonCodeDTO;
-import com.ssg.pjt.platform.backoffice.api.system.commonCode.dto.SrchCommonCodeDTO;
+import com.ssg.pjt.platform.backoffice.api.system.commonCode.dto.*;
 import com.ssg.pjt.platform.backoffice.api.system.commonCode.service.CommonCodeService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
-import java.util.Map;
-import java.util.Objects;
 
 import static com.ssg.pjt.core.constant.ResultCode.*;
-import static com.ssg.pjt.core.utils.StringUtils.isNull;
 
 @Slf4j
 @Service(value = "BackofficeCommonCodeService")
@@ -275,6 +269,25 @@ public class CommonCodeServiceImpl implements CommonCodeService {
 
         BizCommonCodeDtlDTO cBizCommonCodeDtlDTO = BizCommonCodeDtlDTO.builder()
                 .commCdGrpUuid(pReqCommonCodeDtlDTO.getCommCdGrpUuid())
+                .build();
+
+        return ResCommonCodeDTO.builder()
+                .commCdDtl(cBizCommonCodeDtlDTO)
+                .build();
+    }
+
+    @Override
+    public ResCommonCodeDTO removeCommonCodeMaster(String pRegistId, ReqRemoveCommCdDTO pReqRemoveCommCdDTO) throws Exception {
+
+        return ResCommonCodeDTO.builder()
+                .build();
+    }
+
+    @Override
+    public ResCommonCodeDTO removeCommonCodeDetail(String pRegistId, ReqRemoveCommCdDTO pReqRemoveCommCdDTO) throws Exception {
+
+        BizCommonCodeDtlDTO cBizCommonCodeDtlDTO = BizCommonCodeDtlDTO.builder()
+                .commCdGrpUuid(pReqRemoveCommCdDTO.getSrchCommCdGrpUuid())
                 .build();
 
         return ResCommonCodeDTO.builder()

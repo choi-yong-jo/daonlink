@@ -99,11 +99,32 @@ public class CommonCodeController {
      */
     @Operation(summary = "[공통 코드 - 저장(추가/수정)]", description = "")
     @PostMapping("/saveCommonCode")
-    public ResCommonCodeDTO ResCommonCodeDTO(HttpServletRequest request
+    public ResCommonCodeDTO saveCommonCode(HttpServletRequest request
             ,@Valid @RequestBody ReqCommonCodeDtlDTO pReqCommonCodeDtlDTO, @RequestBody ApiHeaderDTO cApiHeaderDTO ) throws Exception {
 
         return commonCodeService.saveCommonCodeDetail( cApiHeaderDTO.getAdminUuid(), pReqCommonCodeDtlDTO );
     }
+
+    /**
+     * 공통 코드 - 저장(추가/수정)
+     */
+    @Operation(summary = "[공통 코드 - 저장(추가/수정)]", description = "")
+    @PostMapping("/removeCommonCodeMasterList")
+    public ResCommonCodeDTO removeCommonCodeMasterList(HttpServletRequest request
+            ,@Valid @RequestBody ReqRemoveCommCdDTO pReqRemoveCommCdDTO, @RequestBody ApiHeaderDTO cApiHeaderDTO ) throws Exception {
+        return commonCodeService.removeCommonCodeMaster(cApiHeaderDTO.getAdminUuid(), pReqRemoveCommCdDTO);
+    }
+
+    /**
+     * 공통 코드 - 저장(추가/수정)
+     */
+    @Operation(summary = "[공통 코드 - 저장(추가/수정)]", description = "")
+    @PostMapping("/removeCommonCodeList")
+    public ResCommonCodeDTO removeCommonCodeList(HttpServletRequest request
+            ,@Valid @RequestBody ReqRemoveCommCdDTO pReqRemoveCommCdDTO, @RequestBody ApiHeaderDTO cApiHeaderDTO ) throws Exception {
+        return commonCodeService.removeCommonCodeDetail(cApiHeaderDTO.getAdminUuid(), pReqRemoveCommCdDTO);
+    }
+
 
 
 

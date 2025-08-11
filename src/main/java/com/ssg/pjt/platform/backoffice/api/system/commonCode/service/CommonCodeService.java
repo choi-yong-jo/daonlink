@@ -2,10 +2,7 @@ package com.ssg.pjt.platform.backoffice.api.system.commonCode.service;
 
 import com.ssg.pjt.biz.common.commonCode.dto.BizCommonCodeDtlDTO;
 import com.ssg.pjt.biz.common.commonCode.dto.BizCommonCodeMstDTO;
-import com.ssg.pjt.platform.backoffice.api.system.commonCode.dto.ReqCommonCodeDtlDTO;
-import com.ssg.pjt.platform.backoffice.api.system.commonCode.dto.ReqCommonCodeMstDTO;
-import com.ssg.pjt.platform.backoffice.api.system.commonCode.dto.ResCommonCodeDTO;
-import com.ssg.pjt.platform.backoffice.api.system.commonCode.dto.SrchCommonCodeDTO;
+import com.ssg.pjt.platform.backoffice.api.system.commonCode.dto.*;
 
 import java.util.List;
 import java.util.Map;
@@ -70,4 +67,20 @@ public interface CommonCodeService {
      */
     ResCommonCodeDTO saveCommonCodeDetail(String pRegistId, ReqCommonCodeDtlDTO pReqCommonCodeDtlDTO) throws Exception;
 
+    /**
+     * 공통코드 그룹 삭제 처리
+     * @param pRegistId
+     * @param pReqRemoveCommCdDTO
+     * @return
+     * @throws Exception
+     */
+    ResCommonCodeDTO removeCommonCodeMaster(String pRegistId, ReqRemoveCommCdDTO pReqRemoveCommCdDTO) throws Exception;
+    /**
+     * 공통코드 상세 삭제 처리
+     * @param pRegistId
+     * @param pReqRemoveCommCdDTO
+     * @return
+     * @throws Exception
+     */
+    ResCommonCodeDTO removeCommonCodeDetail(String pRegistId, ReqRemoveCommCdDTO pReqRemoveCommCdDTO) throws Exception;
 }

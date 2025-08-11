@@ -19,7 +19,7 @@ import java.util.stream.Stream;
  *
  */
 @Slf4j
-public final class ConvertUtils {
+public class ConvertUtils {
     /**
      * InputStream String 변환
      * @param cInputStream
@@ -205,10 +205,11 @@ public final class ConvertUtils {
     {
     	JSONObject rsJSONObject = new JSONObject();
     	try {
+
     		JSONObject json = (JSONObject) new JSONParser().parse( pJsonStr );
     		rsJSONObject = makeEscapeJSONObject( json );
 		} catch (Exception e) {
-			log.error(e.getLocalizedMessage());
+			log.error("escapeHtmlToJson" + e.getLocalizedMessage());
 		}
     			
         return rsJSONObject.toJSONString();
@@ -239,8 +240,16 @@ public final class ConvertUtils {
 
             Iterator<Object> iterator = jsonArray.iterator();
             while(iterator.hasNext()){
-                JSONObject rsJSONObejct = makeEscapeJSONObject( (JSONObject) iterator.next() );
-                rsJsonArray.add( rsJSONObejct );
+                Object oVal = iterator.next();
+                if( oVal instanceof String )
+                {
+                    rsJsonArray.add( escapeHtmlToString( StringUtils.toStr( oVal ) ) );
+                }
+                else if( oVal instanceof JSONObject )
+                {
+                    JSONObject rsJSONObejct = makeEscapeJSONObject( (JSONObject) iterator.next() );
+                    rsJsonArray.add( rsJSONObejct );
+                }
             }
 		} catch (Exception e) {
 			log.error(e.getLocalizedMessage());
@@ -265,6 +274,7 @@ public final class ConvertUtils {
             while( sIter.hasNext() ){
                 String sKey = StringUtils.toStr( sIter.next() );
                 Object objJsonValue = jsonObject.get( sKey );
+
                 if( objJsonValue  instanceof String  ) {
                     rsObject.put( sKey, escapeHtmlToString( StringUtils.toStr( objJsonValue ) ) );
                 }
@@ -280,7 +290,7 @@ public final class ConvertUtils {
                 }
             }
 		} catch (Exception e) {
-			log.error(e.getLocalizedMessage());
+            log.error("makeEscapeJSONObject" + e.getLocalizedMessage());
 		}
         
         
