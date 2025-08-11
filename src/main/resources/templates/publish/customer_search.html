@@ -8,58 +8,42 @@
 >
 
 <body>
-<!-- Page::수신자조회 -->
+<!-- Page::고객 검색 팝업 -->
 
 <script type="text/javascript">
     $(function () {
         // 그리드 생성
         $("#grid1").jqGrid({
             colModel: [
-                {
-                    name: "",
-                    label: "",
-                    width: 60,
-                    align: "center",
-                    classes: "fS0",
-                    fixed: true,
-                    formatter: function (cellValue, options, rowObject) {
-                        const id = `gridCk-${options.rowId}`;
-                        return `
-                            <span class="custom-ck">
-                                <input type="checkbox" id="${id}" ${cellValue ? "checked" : ""}/>
-                                <label for="${id}"></label>
-                            </span>
-                        `;
-                    }
-                },
-                { name: "name", label: "수신자명", width: 150 },
-                { name: "tel", label: "전화번호", width: 250 }
+                { name: "type", label: "수신자 구분", width: 200 },
+                { name: "name", label: "수신자명", width: 100 },
+                { name: "tel", label: "휴대전화번호", width: 200 }
             ],
             data: [
-                { gridCk: false, name: "홍길동", tel: "010-0000-0000" },
-                { gridCk: true,  name: "홍길동", tel: "010-0000-0000" },
-                { gridCk: false, name: "홍길동", tel: "010-0000-0000" }
+                { type: "가맹점(업체)", name: "홍길동", tel: "010-0000-0000" },
+                { type: "판매자",  name: "홍길동", tel: "010-0000-0000" }
             ],
             datatype: "local",
             rownumbers: false, // 번호 사용 안 함
         });
     });
 </script>
+
 <main class="main-content">
     <!-- 팝업 버튼 -->
-    <button data-popup-open="popupSample1" class="btn btn--primary">추가</button>
+    <button data-popup-open="popupSample1" class="btn btn--primary">검색</button>
     
     <!-- 팝업 레이어 -->
     <div class="popup-layer" id="popupSample1">
         <div class="popup-overlay"></div>
-        <div class="popup-box">
+        <div class="popup-box popup-box--lg">
             <div class="popup-header">
-                <h2 class="popup-title">수신사 선택</h2>
+                <h2 class="popup-title">고객 검색</h2>
             </div>
             <div class="popup-body">
                 <div class="search-area mB20">
                     <div class="search-area__content">
-                        <div class="label-box label-box--row">
+                        <div class="label-box">
                             <label for="">수신자 구분</label>
                             <select name="" id="">
                                 <option value="">전체</option>
@@ -67,14 +51,17 @@
                                 <option value="">목록</option>
                             </select>
                         </div>
-                        <div class="label-box label-box--row">
+                        <div class="label-box">
                             <label for="">수신자명</label>
                             <input type="text" name="" id="">
                         </div>
+                        <div class="label-box">
+                            <label for="">휴대전화번호</label>
+                            <input type="text" name="" id="">
+                        </div>
                     </div>
-                    <div class="btn-group mLAuto">
+                    <div class="mLAuto">
                         <button class="btn btn--line">검색</button>
-                        <button class="btn">초기화</button>
                     </div>
                 </div>
                 
