@@ -15,7 +15,86 @@ public interface BizCommonCode {
      * @throws Exception
      */
     BizCommonCodeMstDTO findOneByCommCdGrpId( String sCommCdGrpId ) throws Exception;
-//
+
+    /**
+     * 공통코드 마스터 정보 조회
+     * @param  pCommCdGrpUuid : 공통코드그룹코드고유ID
+     * @return BizCommonCodeMstDTO
+     * @throws Exception
+     */
+    BizCommonCodeMstDTO findOneByCommCdGrpUUID( String pCommCdGrpUuid ) throws Exception;
+
+    /**
+     * 공통코드그룹ID중복 count 조회
+     * @param pCommCdGrpId
+     * @return
+     * @throws Exception
+     */
+    int countByCommCdGrpId( String pCommCdGrpId ) throws Exception;
+
+    /**
+     * 공통코드그룹ID중복 count 조회
+     * @param pCommCdGrpUuid
+     * @param pCommCdGrpId
+     * @return
+     * @throws Exception
+     */
+    int countByCommCdGrpId(String pCommCdGrpUuid, String pCommCdGrpId ) throws Exception;
+
+
+    /**
+     * 공통코드중복 count 조회
+     * @param pCommCdGrpUuid
+     * @param pCommCd
+     * @return
+     * @throws Exception
+     */
+    int countByCommCd( String pCommCdGrpUuid, String pCommCd ) throws Exception;
+    /**
+     * 공통코드중복 count 조회
+     * @param pCommCdGrpUuid
+     * @param pCommCdDtlUuid
+     * @param pCommCd
+     * @return
+     * @throws Exception
+     */
+    int countByCommCd( String pCommCdGrpUuid, String pCommCdDtlUuid, String pCommCd ) throws Exception;
+    /**
+     * 공통코드마스터 등록 처리
+     * @param registId
+     * @param bizCommonCodeMstDTO
+     * @return
+     * @throws Exception
+     */
+    boolean executeCommonCodeMstInsert( String registId, BizCommonCodeMstDTO bizCommonCodeMstDTO) throws Exception;
+
+    /**
+     * 공통코드마스터 수정 처리
+     * @param registId
+     * @param pBizCommonCodeMstDTO
+     * @return
+     * @throws Exception
+     */
+    boolean executeCommonCodeMstUpdate( String registId, BizCommonCodeMstDTO pBizCommonCodeMstDTO) throws Exception;
+
+    /**
+     * 공통코드상세 등록 처리
+     * @param registId
+     * @param pBizCommonCodeDtlDTO
+     * @return
+     * @throws Exception
+     */
+    boolean executeCommonCodeDtlInsert( String registId, BizCommonCodeDtlDTO pBizCommonCodeDtlDTO) throws Exception;
+
+    /**
+     * 공통코드상세 수정 처리
+     * @param registId
+     * @param pBizCommonCodeDtlDTO
+     * @return
+     * @throws Exception
+     */
+    boolean executeCommonCodeDtlUpdate( String registId, BizCommonCodeDtlDTO pBizCommonCodeDtlDTO) throws Exception;
+
 //    /**
 //     * 공통코드그룹 저장데이터 유효성검사
 //     * @param pMap
@@ -64,14 +143,13 @@ public interface BizCommonCode {
      */
     List<BizCommonCodeDtlDTO> getCommonCodeList( String sSrchCommCdGrpId ) throws Exception;
 //
-//    /**
-//     * 공통 코드 정보 조회
-//     * @param pCommCdGrpCd
-//     * @param pCommCd
-//     * @return CommonCodeDTO
-//     * @throws Exception
-//     */
-//    BizCommonCodeDtlDTO getCommonCodeInfo( String pCommCdGrpCd, String pCommCd ) throws Exception;
+    /**
+     * 공통 코드 상세 정보 조회
+     * @param pCommCdGrpUuid : 공통코드그룹코드고유ID
+     * @param pCommCdDtlUuid :	공통코드상세고유ID
+     * @throws Exception
+     */
+    BizCommonCodeDtlDTO getCommonCodeDetail( String pCommCdGrpUuid, String pCommCdDtlUuid ) throws Exception;
 //
 //    /**
 //     * 공통코드 저장데이터 유효성검사

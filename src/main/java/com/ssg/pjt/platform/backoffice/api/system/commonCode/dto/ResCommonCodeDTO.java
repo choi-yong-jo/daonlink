@@ -7,6 +7,7 @@ import com.ssg.pjt.biz.common.commonCode.dto.BizCommonCodeMstDTO;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.*;
 
+import java.io.Serializable;
 import java.util.List;
 
 /**
@@ -33,14 +34,21 @@ import java.util.List;
 @AllArgsConstructor
 @RequiredArgsConstructor
 @JsonIgnoreProperties(ignoreUnknown = true)
-public class ResCommonCodeDTO {
-    
+public class ResCommonCodeDTO implements Serializable {
+
+    @Schema(description = "공통코드그룹목록", example = "")
+    @JsonProperty( value = "commCdMstList")
+    private List<BizCommonCodeMstDTO>  commCdMstList;
+
+    @Schema(description = "공통코드그룹", example = "")
+    @JsonProperty( value = "commCdMst")
+    private BizCommonCodeMstDTO commCdMst;
+
     @Schema(description = "공통코드상세목록", example = "")
     @JsonProperty( value = "commCdDtlList")
     private List<BizCommonCodeDtlDTO> commCdDtlList;
 
-    @Schema(description = "공통코드마스터목록", example = "")
-    @JsonProperty( value = "commCdMstList")
-    private List<BizCommonCodeMstDTO> commCdMstList;
-
+    @Schema(description = "공통코드상세", example = "")
+    @JsonProperty( value = "commCdDtl")
+    private BizCommonCodeDtlDTO commCdDtl;
 }

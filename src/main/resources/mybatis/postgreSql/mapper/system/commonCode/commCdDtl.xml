@@ -38,4 +38,129 @@
         </if>
     </select>
 
+    <!--  공통코드 상세 조회  -->
+    <select id="findOne" parameterType="com.ssg.pjt.platform.backoffice.api.system.commonCode.dto.SrchCommonCodeDTO" resultType="com.ssg.pjt.biz.common.commonCode.dto.BizCommonCodeDtlDTO" >
+        /** commCdDtl.xml BizCommonCodeDtlMapper.findOne */
+        SELECT
+            comm_cd_dtl_uuid
+            , comm_cd_grp_uuid
+            , comm_cd
+            , comm_cd_nm
+            , comm_cd_desc
+            , ref01
+            , ref02
+            , ref03
+            , ref04
+            , ref05
+            , ref06
+            , ref07
+            , ref08
+            , ref09
+            , ref10
+            , sort_seq
+            , del_yn
+            , crtr_uuid
+            , crtn_dttm
+            , modr_uuid
+            , modi_dttm
+        FROM 	sample.comm_cd_dtl
+        WHERE 	1=1
+        <if test=' srchCommCdGrpUuid != null and srchCommCdGrpUuid != "" '>
+            AND comm_cd_grp_uuid = #{srchCommCdGrpUuid}
+        </if>
+        <if test=' srchCommCdDtlUuid != null and srchCommCdDtlUuid != "" '>
+            AND comm_cd_dtl_uuid = #{srchCommCdDtlUuid}
+        </if>
+    </select>
+
+    <!-- 공통 코드 상세 등록 처리    -->
+    <insert id="insertCommCdDtl" parameterType="com.ssg.pjt.biz.common.commonCode.dto.BizCommonCodeDtlDTO">
+        /** commCdDtl.xml BizCommonCodeDtlMapper.insertCommCdDtl */
+        INSERT INTO sample.comm_cd_dtl (
+            comm_cd_dtl_uuid    /* 공통코드상세고유ID */
+            , comm_cd_grp_uuid  /* 공통코드그룹고유ID */
+            , comm_cd  /* 공통코드 */
+            , comm_cd_nm  /* 공통코드명 */
+            , comm_cd_desc  /* 공통코드설명 */
+            , ref01  /* 예비코드01 */
+            , ref02  /* 예비코드02 */
+            , ref03  /* 예비코드02 */
+            , ref04  /* 예비코드02 */
+            , ref05  /* 예비코드02 */
+            , ref06  /* 예비코드02 */
+            , ref07  /* 예비코드02 */
+            , ref08  /* 예비코드02 */
+            , ref09  /* 예비코드02 */
+            , ref10  /* 예비코드02 */
+            , sort_seq  /* 정렬순서 */
+            , del_yn  /* 삭제여부 */
+            , crtr_uuid  /* 생성자고유ID */
+            , crtn_dttm  /* 생성일시 */
+            , modr_uuid  /* 변경자고유ID */
+            , modi_dttm  /* 변경일시 */
+        ) VALUES (
+        gen_random_uuid()   /* 공통코드상세고유ID */
+        , #{commCdGrpUuid}    /* 공통코드그룹고유ID */
+        , #{commCd}    /* 공통코드 */
+        , #{commCdNm}  /* 공통코드명 */
+        , #{commCdDesc}  /* 공통코드설명 */
+        , #{ref01}          /* 예비코드01 */
+        , #{ref02}          /* 예비코드02 */
+        , #{ref03}          /* 예비코드03 */
+        , #{ref04}          /* 예비코드04 */
+        , #{ref05}          /* 예비코드05 */
+        , #{ref06}          /* 예비코드06 */
+        , #{ref07}          /* 예비코드07 */
+        , #{ref08}          /* 예비코드08 */
+        , #{ref09}          /* 예비코드09 */
+        , #{ref10}          /* 예비코드10 */
+        , #{sortSeq}          /* 정렬순서 */
+        , 'N'               /* 삭제여부 */
+        , #{registId}       /* 생성자고유ID */
+        , NOW()             /* 생성일시 */
+        , #{registId}       /* 변경자고유ID */
+        , NOW()             /* 변경일시 */
+        )
+
+    </insert>
+
+    <!-- 공통 코드 마스터 수정 처리    -->
+    <update id="updateCommCdDtl" parameterType="com.ssg.pjt.biz.common.commonCode.dto.BizCommonCodeDtlDTO">
+        /** commCdDtl.xml BizCommonCodeDtlMapper.updateCommCdDtl */
+        UPDATE sample.comm_cd_dtl SET
+                  comm_cd = #{commCd} /* 공통코드 */
+                , comm_cd_nm = #{commCdNm}   /* 공통코드명 */
+                , comm_cd_desc = #{commCdDesc}   /* 공통코드설명 */
+                , ref01 = #{ref01}   /* 예비코드01 */
+                , ref02 = #{ref02}   /* 예비코드02 */
+                , ref03 = #{ref03}   /* 예비코드02 */
+                , ref04 = #{ref04}   /* 예비코드02 */
+                , ref05 = #{ref05}   /* 예비코드02 */
+                , ref06 = #{ref06}   /* 예비코드02 */
+                , ref07 = #{ref07}   /* 예비코드02 */
+                , ref08 = #{ref08}   /* 예비코드02 */
+                , ref09 = #{ref09}   /* 예비코드02 */
+                , ref10 = #{ref10}   /* 예비코드02 */
+                , sort_seq = #{sortSeq}   /* 정렬순서 */
+                , modr_uuid = #{registId}   /* 변경자고유ID */
+                , modi_dttm = NOW()   /* 변경일시 */
+        WHERE comm_cd_dtl_uuid = #{commCdDtlUuid}   /* 공통코드그룹고유ID */
+        AND comm_cd_grp_uuid = #{commCdGrpUuid}   /* 공통코드그룹고유ID */
+
+    </update>
+
+    <!--  공통코드 중복 조회  -->
+    <select id="countByCommCd" parameterType="com.ssg.pjt.platform.backoffice.api.system.commonCode.dto.SrchCommonCodeDTO" resultType="int" >
+        /** commCdDtl.xml BizCommonCodeDtlMapper.countByCommCd */
+        SELECT
+                COUNT(comm_cd_dtl_uuid) AS CNT
+        FROM 	sample.comm_cd_dtl
+        WHERE 	comm_cd_grp_uuid    = #{srchCommCdGrpUuid}
+        AND     UPPER(comm_cd)      = UPPER(#{srchCommCd})
+        <if test=' srchCommCdDtlUuid != null and srchCommCdDtlUuid != "" '>
+            AND     comm_cd_dtl_uuid    != #{srchCommCdDtlUuid}
+        </if>
+    </select>
+
+
 </mapper>

@@ -40,24 +40,18 @@ public class ErrorCtrl implements ErrorController {
     public String handleError(HttpServletRequest request) {
         String sOperation = LogUtils.getOperation( ErrorCtrl.class, "handleError" );
         log.info( sOperation + "##### : {}", request.getRequestURI() );
-        Object status = request.getAttribute(RequestDispatcher.ERROR_STATUS_CODE);
+        Integer errorCode = (Integer) request.getAttribute(RequestDispatcher.ERROR_STATUS_CODE);
 
-        if(status != null){
-
-            int statusCode = Integer.valueOf(status.toString());
-            // 404 error
-            if(statusCode == HttpStatus.NOT_FOUND.value()){
+        /* Error Code 별로 페이지 제공 */
+        switch (errorCode){
+            case 401:
+            case 403:
+            case 404:
+            case 405:
                 return "error/4xx";
-            }
-
-            // 405 error
-            if(statusCode == HttpStatus.METHOD_NOT_ALLOWED.value()){
-                return "error/4xx";
-            }
-
+            default:
+                return "error/error";
         }
-        // 그 외
-        return "error/error";
     }
 
 }

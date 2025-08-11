@@ -1,10 +1,10 @@
 package com.ssg.pjt.platform.backoffice.api.system.commonCode.controller;
 
+import com.ssg.pjt.biz.common.commonCode.dto.BizCommonCodeDtlDTO;
 import com.ssg.pjt.biz.common.commonCode.dto.BizCommonCodeMstDTO;
 import com.ssg.pjt.core.config.api.dto.ApiHeaderDTO;
 import com.ssg.pjt.core.utils.logs.LogUtils;
-import com.ssg.pjt.platform.backoffice.api.system.commonCode.dto.ResCommonCodeDTO;
-import com.ssg.pjt.platform.backoffice.api.system.commonCode.dto.SrchCommonCodeDTO;
+import com.ssg.pjt.platform.backoffice.api.system.commonCode.dto.*;
 import com.ssg.pjt.platform.backoffice.api.system.commonCode.service.CommonCodeService;
 import io.swagger.v3.oas.annotations.Operation;
 import jakarta.servlet.http.HttpServletRequest;
@@ -49,14 +49,65 @@ public class CommonCodeController {
      */
     @PostMapping(value = "/getCommonCodeMasterList")
     @Operation(summary = "공통코드 마스터 목록 조회", description = "공통코드 마스터 목록 조회")
-    public ResCommonCodeDTO getCommonCodeMasterList( @Valid @RequestBody SrchCommonCodeDTO srchCommonCodeDTO, @RequestBody ApiHeaderDTO cApiHeaderDTO ) throws Exception {
+    public ResCommonCodeDTO getCommonCodeMasterList(@Valid @RequestBody SrchCommonCodeDTO srchCommonCodeDTO, @RequestBody ApiHeaderDTO cApiHeaderDTO ) throws Exception {
         String sOperation = LogUtils.getOperation( CommonCodeController.class, "getCommonCodeMasterList");
         log.info(sOperation + "srchCommonCodeDTO {} ", srchCommonCodeDTO);
+        return commonCodeService.getCommonCodeMasterList(srchCommonCodeDTO);
 
-        List<BizCommonCodeMstDTO> list = commonCodeService.getCommonCodeMasterList(srchCommonCodeDTO);
-        return ResCommonCodeDTO.builder()
-                .commCdMstList(list)
-                .build();
     }
+
+    /**
+     * 공통 코드 마스터 - 단건 조회
+     */
+    @Operation(summary = "[공통 코드 마스터 - 단건 조회]", description = "")
+    @PostMapping(value = "/getCommonCodeMaster")
+    public ResCommonCodeDTO getCommonCodeMaster(@Valid @RequestBody SrchCommonMst pSrchCommonMst, @RequestBody ApiHeaderDTO cApiHeaderDTO ) throws Exception {
+        return commonCodeService.getCommonCodeMaster(pSrchCommonMst.getSrchCommCdGrpUuid());
+    }
+
+    /**
+     * 공통 코드 마스터 - 단건 조회
+     */
+    @Operation(summary = "[공통 코드 마스터 - 단건 조회]", description = "")
+    @PostMapping(value = "/getCommonCode")
+    public ResCommonCodeDTO getCommonCode(@Valid @RequestBody SrchCommonDtlDTO pSrchCommonDtlDTO, @RequestBody ApiHeaderDTO cApiHeaderDTO ) throws Exception {
+        return commonCodeService.getCommonCodeDetail(pSrchCommonDtlDTO.getSrchCommCdGrpUuid(), pSrchCommonDtlDTO.getSrchCommCdDtlUuid());
+    }
+
+    /**
+     * 공통 코드 마스터 - 저장(추가/수정)
+     */
+    @Operation(summary = "[공통 코드 마스터 - 저장(추가/수정)]", description = "")
+    @PostMapping("/saveCommonCodeMaster")
+    public ResCommonCodeDTO saveCommonCodeMaster(HttpServletRequest request
+    , @Valid @RequestBody ReqCommonCodeMstDTO pReqCommonCodeMstDTO, @RequestBody ApiHeaderDTO cApiHeaderDTO) throws Exception {
+       return commonCodeService.saveCommonCodeMaster( cApiHeaderDTO.getAdminUuid(), pReqCommonCodeMstDTO );
+    }
+
+    @PostMapping(value = "/getCommonCodeDetailList")
+    @Operation(summary = "공통코드상세목록", description = "공통코드상세목록조회")
+    public ResCommonCodeDTO getCommonCodeDetailList(HttpServletRequest request, HttpServletResponse response, HttpSession session
+            ,@Valid @RequestBody SrchCommonCodeDTO cSrchCommonCodeDTO, @RequestBody ApiHeaderDTO cApiHeaderDTO ) throws Exception {
+
+        return commonCodeService.getCommonCodeDetailList(cSrchCommonCodeDTO);
+    }
+
+
+
+    /**
+     * 공통 코드 - 저장(추가/수정)
+     */
+    @Operation(summary = "[공통 코드 - 저장(추가/수정)]", description = "")
+    @PostMapping("/saveCommonCode")
+    public ResCommonCodeDTO ResCommonCodeDTO(HttpServletRequest request
+            ,@Valid @RequestBody ReqCommonCodeDtlDTO pReqCommonCodeDtlDTO, @RequestBody ApiHeaderDTO cApiHeaderDTO ) throws Exception {
+
+        return commonCodeService.saveCommonCodeDetail( cApiHeaderDTO.getAdminUuid(), pReqCommonCodeDtlDTO );
+    }
+
+
+
+
+
 
 }

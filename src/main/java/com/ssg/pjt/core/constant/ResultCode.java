@@ -28,6 +28,9 @@ public class ResultCode {
     public static final String E9100= "E9100";
     public static final String E9100_MSG = "필수값이 없습니다.";
 
+    public static final String E9104= "E9104";
+    public static final String E9104_MSG = "중복된 값이 존재합니다.";
+
     /** Login  관련 Error Code */
     public static final String E9101= "E9101";
     public static final String E9101_MSG = "등록되지 않은 사용자 입니다.";
