@@ -39,7 +39,7 @@ public class ReqRemoveCommCdDTO {
 //    @NotBlank(message = "E9100,공통코드그룹삭제")
 //    @Min(1)
     @Schema(description = "공통코드그룹 삭제 목록", example = "")
-    @JsonProperty( value = "commCdMstList")
+    @JsonProperty( value = "commonCodeMstList")
     List<String> commonCodeMstList;
 
 //    @NotBlank(message = "E9100,공통코드그룹고유ID")
@@ -51,6 +51,6 @@ public class ReqRemoveCommCdDTO {
 //    @Min(1)
     @Schema(description = "공통코드상세 삭제 목록", example = "")
     @JsonProperty( value = "commCdDtlList")
-    private List<String> srchCommCdDtlList; /* 공통코드상세 삭제 목록 */
+    private List<String> commCdDtlList; /* 공통코드상세 삭제 목록 */
 
 }

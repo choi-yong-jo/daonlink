@@ -35,32 +35,37 @@ public interface BizCommonCodeMstMapper {
 
     /**
      * 공통 코드 그룹 등록 처리
-     * @param cBizCommonCodeMstDTO
+     * @param pBizCommonCodeMstDTO
      * @throws Exception
      */
 
-    void insertCommCdMst( BizCommonCodeMstDTO cBizCommonCodeMstDTO ) throws Exception;
+    void insertCommCdMst( BizCommonCodeMstDTO pBizCommonCodeMstDTO ) throws Exception;
     /**
      * 공통 코드 그룹 수정 처리
-     * @param cBizCommonCodeMstDTO
+     * @param pBizCommonCodeMstDTO
      * @throws Exception
      */
 
-    void updateCommCdMst( BizCommonCodeMstDTO cBizCommonCodeMstDTO ) throws Exception;
+    void updateCommCdMst( BizCommonCodeMstDTO pBizCommonCodeMstDTO ) throws Exception;
     /**
      * 공통 코드 그룹 수정 처리
-     * @param cBizCommonCodeMstDTO
+     * @param pBizCommonCodeMstDTO
      * @throws Exception
      */
-    void updateCommonCodeGrp( BizCommonCodeMstDTO cBizCommonCodeMstDTO ) throws Exception;
+    void updateCommonCodeGrp( BizCommonCodeMstDTO pBizCommonCodeMstDTO ) throws Exception;
 
     /**
      * 공통 코드 그룹 삭제 처리
-     * @param cBizCommonCodeMstDTO
+     * @param pBizCommonCodeMstDTO
      * @throws Exception
      */
-    void deleteCommonCodeGrp( BizCommonCodeMstDTO cBizCommonCodeMstDTO ) throws Exception;
-
+    void removeOne( BizCommonCodeMstDTO pBizCommonCodeMstDTO ) throws Exception;
+    /**
+     * 공통 코드 그룹 삭제 처리
+     * @param pBizCommonCodeMstDTO
+     * @throws Exception
+     */
+    void deleteOne( BizCommonCodeMstDTO pBizCommonCodeMstDTO ) throws Exception;
     /**
      * 공통코드그룹코드 Count 조회
      * @param pCommCdGrpCd : 공통코드그룹코드

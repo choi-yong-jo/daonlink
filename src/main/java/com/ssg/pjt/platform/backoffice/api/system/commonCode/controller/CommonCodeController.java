@@ -36,7 +36,7 @@ public class CommonCodeController {
      * @throws Exception 공통 코드 조회 과정에서 오류가 발생한 경우
      */
     @PostMapping(value = "/getCommonCodeList")
-    @Operation(summary = "공통코드", description = "공통코드")
+    @Operation(summary = "공통코드목록 조회", description = "공통코드목록 조회")
     public ResCommonCodeDTO getCommonCodeList(HttpServletRequest request, HttpServletResponse response, HttpSession session
                                                     ,@Valid @RequestBody SrchCommonCodeDTO cSrchCommonCodeDTO, @RequestBody ApiHeaderDTO cApiHeaderDTO ) throws Exception {
 
@@ -84,8 +84,8 @@ public class CommonCodeController {
        return commonCodeService.saveCommonCodeMaster( cApiHeaderDTO.getAdminUuid(), pReqCommonCodeMstDTO );
     }
 
-    @PostMapping(value = "/getCommonCodeDetailList")
     @Operation(summary = "공통코드상세목록", description = "공통코드상세목록조회")
+    @PostMapping(value = "/getCommonCodeDetailList")
     public ResCommonCodeDTO getCommonCodeDetailList(HttpServletRequest request, HttpServletResponse response, HttpSession session
             ,@Valid @RequestBody SrchCommonCodeDTO cSrchCommonCodeDTO, @RequestBody ApiHeaderDTO cApiHeaderDTO ) throws Exception {
 
@@ -106,9 +106,9 @@ public class CommonCodeController {
     }
 
     /**
-     * 공통 코드 - 저장(추가/수정)
+     * 공통 코드 - 공통코드 마스터 삭제
      */
-    @Operation(summary = "[공통 코드 - 저장(추가/수정)]", description = "")
+    @Operation(summary = "[공통 코드 - 공통코드 마스터 삭제]", description = "")
     @PostMapping("/removeCommonCodeMasterList")
     public ResCommonCodeDTO removeCommonCodeMasterList(HttpServletRequest request
             ,@Valid @RequestBody ReqRemoveCommCdDTO pReqRemoveCommCdDTO, @RequestBody ApiHeaderDTO cApiHeaderDTO ) throws Exception {
@@ -116,9 +116,9 @@ public class CommonCodeController {
     }
 
     /**
-     * 공통 코드 - 저장(추가/수정)
+     * 공통 코드 - 공통코드 상세 삭제
      */
-    @Operation(summary = "[공통 코드 - 저장(추가/수정)]", description = "")
+    @Operation(summary = "[공통 코드 - 공통코드 상세 삭제]", description = "")
     @PostMapping("/removeCommonCodeList")
     public ResCommonCodeDTO removeCommonCodeList(HttpServletRequest request
             ,@Valid @RequestBody ReqRemoveCommCdDTO pReqRemoveCommCdDTO, @RequestBody ApiHeaderDTO cApiHeaderDTO ) throws Exception {

@@ -356,8 +356,10 @@
 
                 let callbackFn = function (result) {
                     if (result.resultCode === "0000") {
-                        do_swal.alert( result.resultMsg , function () {
-                            searchGrid2(); // 일반 코드 그리드 reload
+                        let commCdGrpUuid = result.resultData.commCdDtl.commCdGrpUuid;
+
+                            do_swal.alert( result.resultMsg , function () {
+                            searchGrid2(commCdGrpUuid); // 일반 코드 그리드 reload
                         });
                     }
                 };

@@ -6,12 +6,14 @@ import com.ssg.pjt.biz.common.commonCode.dto.BizCommonCodeMstDTO;
 import com.ssg.pjt.core.constant.ResultCode;
 import com.ssg.pjt.core.config.exception.ValidationCheckException;
 import com.ssg.pjt.core.utils.StringUtils;
+import com.ssg.pjt.core.utils.logs.LogUtils;
 import com.ssg.pjt.platform.backoffice.api.system.commonCode.dto.*;
 import com.ssg.pjt.platform.backoffice.api.system.commonCode.service.CommonCodeService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import static com.ssg.pjt.core.constant.ResultCode.*;
@@ -278,6 +280,11 @@ public class CommonCodeServiceImpl implements CommonCodeService {
 
     @Override
     public ResCommonCodeDTO removeCommonCodeMaster(String pRegistId, ReqRemoveCommCdDTO pReqRemoveCommCdDTO) throws Exception {
+        String sOperation = LogUtils.getOperation( this.getClass(), "removeCommonCodeMaster" );
+        LogUtils.info( sOperation, "pReqRemoveCommCdDTO", pReqRemoveCommCdDTO );
+
+        cBizCommonCode.executeCommonCodeMstRemove(pRegistId, pReqRemoveCommCdDTO.getCommonCodeMstList());
+
 
         return ResCommonCodeDTO.builder()
                 .build();
@@ -286,8 +293,11 @@ public class CommonCodeServiceImpl implements CommonCodeService {
     @Override
     public ResCommonCodeDTO removeCommonCodeDetail(String pRegistId, ReqRemoveCommCdDTO pReqRemoveCommCdDTO) throws Exception {
 
+        String sCommCdGrpUuid = pReqRemoveCommCdDTO.getSrchCommCdGrpUuid();
+        cBizCommonCode.executeCommonCodeDtlRemove(pRegistId, sCommCdGrpUuid, pReqRemoveCommCdDTO.getCommCdDtlList());
+
         BizCommonCodeDtlDTO cBizCommonCodeDtlDTO = BizCommonCodeDtlDTO.builder()
-                .commCdGrpUuid(pReqRemoveCommCdDTO.getSrchCommCdGrpUuid())
+                .commCdGrpUuid( sCommCdGrpUuid )
                 .build();
 
         return ResCommonCodeDTO.builder()

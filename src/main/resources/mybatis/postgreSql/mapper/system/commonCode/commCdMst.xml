@@ -157,4 +157,23 @@
 
     </update>
 
+    <!-- 공통 코드 그룹 삭제 처리    -->
+    <update id="removeOne" parameterType="com.ssg.pjt.biz.common.commonCode.dto.BizCommonCodeMstDTO">
+        /** commCdMst.xml BizCommonCodeMstMapper.removeOne */
+        UPDATE sample.comm_cd_mst SET
+          del_yn = 'Y'
+        , modr_uuid = #{registId}   /* 변경자고유ID */
+        , modi_dttm = NOW()   /* 변경일시 */
+        WHERE comm_cd_grp_uuid = #{commCdGrpUuid}   /* 공통코드그룹고유ID */
+
+    </update>
+
+    <!-- 공통 코드 그룹 삭제 처리    -->
+    <delete id="deleteOne" parameterType="com.ssg.pjt.biz.common.commonCode.dto.BizCommonCodeMstDTO">
+        /** commCdMst.xml BizCommonCodeMstMapper.deleteOne */
+        DELETE FROM sample.comm_cd_mst
+        WHERE comm_cd_grp_uuid = #{commCdGrpUuid}   /* 공통코드그룹고유ID */
+
+    </delete>
+
 </mapper>
