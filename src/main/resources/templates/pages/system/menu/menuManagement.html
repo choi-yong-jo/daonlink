@@ -25,20 +25,20 @@
         //* 메뉴 트리 구조 생성
         //******************************************************************
         function fnSearchMenuTree() {
-            let url         = "/api/bo/menuManage/getAlltree";
+            let url         = "/api/menuMng/getMenuTreeList";
             let params      = {
                 menuNm  : $('#menu-search').val()
             };
             let callbackFn  = function(result) {
-                const resultData = result.data.resultData ?? [];
+                let menuTreeList = result.resultData.menuTreeList;
 
-                if (!Array.isArray(resultData)) {
+                if (!Array.isArray(menuTreeList)) {
                     alert('메뉴 데이터를 가져오지 못했습니다.');
                     return;
                 }
 
                 // 계층 구조로 재구성하는 함수 호출
-                const hierarchyData = fnBuildHierarchy(resultData);
+                let hierarchyData = fnBuildHierarchy(menuTreeList);
 
                 // 계층 구조 생성
                 let $menuTree = $('#menuTree');
@@ -91,7 +91,7 @@
                 });
             }
 
-            do_ajax.ajax(url, params, callbackFn, false);
+            do_ajax.tokenAjax(url, params, callbackFn);
         }
 
         //******************************************************************
@@ -103,6 +103,11 @@
 
             // 먼저 모든 항목을 맵에 등록 (menuUuid를 키로 사용)
             data.forEach(item => {
+                if (!item.menuUuid) {
+                    console.warn("Invalid data: Missing menuUuid", item);
+                    return; // menuUuid가 없는 데이터를 스킵
+                }
+
                 map[item.menuUuid] = {
                     menuIconImgPath : item.menuIconImgPath, // 메뉴 아이콘 이미지 경로
                     menuUuid        : item.menuUuid,        // 메뉴 고유 식별자(UUID)
@@ -125,7 +130,12 @@
 
             // 부모-자식 관계 정립
             data.forEach(item => {
-                // upperMenuUuid(부모 ID)가 존재하고, 부모가 map에 존재하는 경우
+                // 데이터 무결성 검사: item.menuUuid와 item.upperMenuUuid가 유효한지 확인
+                if (!item.menuUuid) {
+                    console.warn("Invalid data: Missing menuUuid", item);
+                    return; // menuUuid가 없는 데이터를 스킵
+                }
+
                 if (item.upperMenuUuid && map[item.upperMenuUuid]) {
                     // 부모의 children 배열에 현재 항목 추가
                     map[item.upperMenuUuid].children.push(map[item.menuUuid]);
@@ -135,13 +145,13 @@
                 }
             });
 
-            // 최상위 노드 "신세계INC" 추가
+            // 최상위 노드 추가
             return {
-                id: "",                // ID는 빈 문자열로 설정
-                text: "신세계INC",     // 노드 이름
+                id: "System",                // ID는 빈 문자열로 설정
+                text: "System",     // 노드 이름
                 menuDepth: 0,          // 최상위이므로 Depth는 0
                 icon: "jstree-folder", // 최상위 노드 아이콘
-                children: roots        // 기존 최상위 노드들을 자식으로 추가
+                children: roots       // 기존 최상위 노드들을 자식으로 추가
             };
         }
 
@@ -151,7 +161,7 @@
         function fnAddMenu() {
             // 저장하지 않은 새 상위 메뉴가 있으면 경고
             if (isNewParentNodeCreated) {
-                alert('저장하지 않은 상위 메뉴가 있습니다. 저장 후 하위 메뉴를 추가하세요.');
+                do_swal.alert('저장하지 않은 상위 메뉴가 있습니다. 저장 후 하위 메뉴를 추가하세요.');
                 return;
             }
 
@@ -175,7 +185,7 @@
             // 커스텀 속성 (menuDept가 존재한다면 사용)
             const menuDept = parentNode.original.menuDept || depth;
 
-            if(menuDept === 2) {
+            if(menuDept >= 2) {
                 do_swal.alert("하위메뉴 생성이 불가능 합니다.");
                 return;
             }
@@ -199,8 +209,8 @@
 
                 // 부모의 menuDepth 기준으로 새 노드의 menuDepth 설정
                 newNode.original.menuDept = parentNode.original.menuDept
-                        ? parseInt(parentNode.original.menuDept) + 1  // 부모 depth + 1
-                        : 1; // 부모 depth가 없을 경우 기본값으로 1 설정
+                    ? parseInt(parentNode.original.menuDept) + 1  // 부모 depth + 1
+                    : 1; // 부모 depth가 없을 경우 기본값으로 1 설정
 
                 // 새로 생성된 노드를 자동선택
                 $tree.jstree('deselect_all');
@@ -222,8 +232,8 @@
 
             // 상위 노드 존재 여부 확인
             const displayParentNode = parentNode === '#'
-                    ? node  // 최상위 노드일 경우 자기 자신 사용
-                    : tree.get_node(parentNode);  // 상위 노드가 있을 경우 상위 노드 사용
+                ? node  // 최상위 노드일 경우 자기 자신 사용
+                : tree.get_node(parentNode);  // 상위 노드가 있을 경우 상위 노드 사용
 
             $('#menuId').val(node.id);
 
@@ -270,17 +280,75 @@
         //* 저장 클릭 이벤트
         //******************************************************************
         function fnSaveMenu() {
-            let url         = "/api/bo/menuManage/saveMenu";
+            // 최상위 노드 여부 확인 체크
+            if( isFistNode() )
+            {
+                do_swal.alert( "최상위 메뉴는 저장/수정이 불가 합니다." );
+                return false;
+            }
+
+
+            let url         = "/api/menuMng/saveMenu";
             let params      = do_ajax.fnCreateFormData("menuForm");
             let callbackFn  = function(result) {
-                if(result.httpStatus === 200) {
-                    fnSearchMenuTree();
-                    isNewParentNodeCreated  = false;
-                    do_swal.alert("저장 되었습니다.");
+
+                if(result.resultCode === "0000") {
+                    do_swal.alert(result.resultMsg, ()=>{
+                        fnSearchMenuTree();
+                        isNewParentNodeCreated  = false;
+                    });
+                }
+                else {
+                    do_swal.alert(result.resultMsg);
                 }
             }
 
-            do_ajax.ajax(url, params, callbackFn, false);
+            do_ajax.tokenAjax(url, params, callbackFn, false);
+        }
+        //******************************************************************
+        //* 최상위 노드 여부
+        //******************************************************************
+        function isFistNode()
+        {
+            let $menuTree   = $('#menuTree');
+            let tree = $menuTree.jstree(true);
+            let parent = tree.get_parent( tree.get_selected() );
+
+            // 선택된 노드가 최상위 인지 확인
+            if( parent === "#" )
+            {
+                return true;
+            }
+            return false;
+        }
+
+        //******************************************************************
+        //* 삭제 클릭 이벤트
+        //******************************************************************
+        function fnDeleteMenu(){
+            // 최상위 노드 여부 확인 체크
+            if( isFistNode() )
+            {
+                do_swal.alert( "최상위 메뉴는 삭제가 불가 합니다." );
+                return false;
+            }
+
+            let url         = "/api/menuMng/removeMenu";
+            let params      = do_ajax.fnCreateFormData("menuForm");
+            let callbackFn  = function(result) {
+
+                if(result.resultCode === "0000") {
+                    do_swal.alert(result.resultMsg, ()=>{
+                        fnSearchMenuTree();
+                        isNewParentNodeCreated  = false;
+                    });
+                }
+                else {
+                    do_swal.alert(result.resultMsg);
+                }
+            }
+
+            do_ajax.tokenAjax(url, params, callbackFn, false);
         }
 
         //******************************************************************
@@ -296,23 +364,32 @@
         //******************************************************************
         function fnCollapseAll() {
             let $menuTree = $('#menuTree');
-            $menuTree.jstree('close_all'); // 모든 노드 닫기
+
+            // 레벨 1 노드만 닫기
+            $menuTree.jstree(true).get_json('#', {flat: true}).forEach(function (node) {
+                // 레벨 1 노드인지 확인 (depth 값이 0이면 root, 1이면 1뎁스)
+                if (node.parent === "j1_1") {
+                    $menuTree.jstree('close_node', node.id); // 해당 노드 닫기
+                }
+            });
         }
     </script>
 </head>
 
 <body>
 <main class="main-content">
-    <div class="search-area mB20">
-        <div class="search-area__content">
-            <div class="label-box">
-                <label for="menu-search">메뉴명</label>
-                <input type="text" id="menu-search" name="menu-search" placeholder="검색어 입력">
+    <form id="searchForm" onsubmit="return false;">
+        <div class="search-area mB20">
+            <div class="search-area__content">
+                <div class="label-box">
+                    <label for="menu-search">메뉴명</label>
+                    <input type="text" id="menu-search" name="menu-search" placeholder="검색어 입력">
+                </div>
+                <button class="btn btn--line" onclick="fnSearchMenuTree();">검색</button>
+                <button class="btn btn--primary" onclick="fnAddMenu();">하위 메뉴 추가</button>
             </div>
-            <button class="btn btn--line" onclick="fnSearchMenuTree();">검색</button>
-            <button class="btn btn--primary" onclick="fnAddMenu();">하위 메뉴 추가</button>
         </div>
-    </div>
+    </form>
 
     <!-- 토글 버튼과 영역에 동일한 data-toggle 값을 부여해주세요. -->
     <div class="content-row">
@@ -336,6 +413,7 @@
                 <input type="hidden" id="menuIconImgPath" name="menuIconImgPath">
 
                 <div class="btn-group mB20">
+                    <button class="btn btnDelete" onclick="fnDeleteMenu();">삭제</button>
                     <button class="btn btn--secondary" onclick="fnSaveMenu();">저장</button>
                 </div>
 
@@ -354,7 +432,15 @@
                                 <label for="menuNm"><span class="label-required">*</span>메뉴명</label>
                             </th>
                             <td colspan="3">
-                                <input type="text" name="menuNm" id="menuNm">
+                                <input type="text" name="menuNm" id="menuNm" required>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th>
+                                <label for="menuCode"><span class="label-required">*</span>메뉴코드</label>
+                            </th>
+                            <td colspan="3">
+                                <input type="text" name="menuCode" id="menuCode">
                             </td>
                         </tr>
                         <tr>
@@ -362,7 +448,7 @@
                                 <label for="menuDesc">메뉴 설명</label>
                             </th>
                             <td colspan="3">
-                                <textarea id="menuDesc" required="menuDesc"></textarea>
+                                <textarea id="menuDesc" name="menuDesc"></textarea>
                             </td>
                         </tr>
                         <tr>
@@ -387,17 +473,8 @@
                             </th>
                             <td>
                                 <span class="custom-ck">
-                                    <input type="checkbox" name="" id="viewYn">
+                                    <input type="checkbox" name="viewYn" id="viewYn" value="Y">
                                     <label for="viewYn">노출 여부</label>
-                                </span>
-                            </td>
-                            <th>
-                                <label for="delYn">삭제 여부</label>
-                            </th>
-                            <td>
-                                <span class="custom-ck">
-                                    <input type="checkbox" name="delYn" id="delYn">
-                                    <label for="delYn">삭제 여부</label>
                                 </span>
                             </td>
                         </tr>

@@ -1,6 +1,7 @@
 package com.ssg.pjt.biz.common.menu.mapper;
 
 import com.ssg.pjt.biz.common.menu.dto.BizMenuDTO;
+import com.ssg.pjt.biz.common.menu.dto.BizMenuMstDTO;
 import com.ssg.pjt.biz.common.menu.dto.SrchBizMenuDTO;
 import org.apache.ibatis.annotations.Mapper;
 
@@ -28,18 +29,54 @@ public interface BizMenuMapper {
 
     /**
      * 메뉴 목록 조회
-     * @param cSrchBizMenuDTO
+     * @param pSrchBizMenuDTO
      * @return
      * @throws Exception
      */
-    public List<BizMenuDTO> findList(SrchBizMenuDTO cSrchBizMenuDTO) throws Exception;
+    BizMenuMstDTO findOne(SrchBizMenuDTO pSrchBizMenuDTO) throws Exception;
+
+    /**
+     * 메뉴 목록 조회
+     * @param pSrchBizMenuDTO
+     * @return
+     * @throws Exception
+     */
+    List<BizMenuDTO> findList(SrchBizMenuDTO pSrchBizMenuDTO) throws Exception;
+
+    /**
+     * 메뉴 삭제
+     * @param pBizMenuMstDTO
+     * @throws Exception
+     */
+    void removeOne(BizMenuMstDTO pBizMenuMstDTO) throws Exception;
+
+    /**
+     * 메뉴 삭제
+     * @param pBizMenuMstDTO
+     * @throws Exception
+     */
+    void deleteOne(BizMenuMstDTO pBizMenuMstDTO) throws Exception;
 
     /**
      * 권한 메뉴 목록 조회
-     * @param cSrchBizMenuDTO
+     * @param pSrchBizMenuDTO
      * @return
      * @throws Exception
      */
-    public List<BizMenuDTO> findListByAuthMenuList(SrchBizMenuDTO cSrchBizMenuDTO) throws Exception;
+    List<BizMenuDTO> findListByAuthMenuList(SrchBizMenuDTO pSrchBizMenuDTO) throws Exception;
+
+    /**
+     * 메뉴 등록 처리
+     * @param pBizMenuMstDTO
+     * @throws Exception
+     */
+    void insertMenuMst(BizMenuMstDTO pBizMenuMstDTO) throws Exception;
+
+    /**
+     * 메뉴 수정 처리
+     * @param pBizMenuMstDTO
+     * @throws Exception
+     */
+    void updateMenuMst(BizMenuMstDTO pBizMenuMstDTO) throws Exception;
 
 }

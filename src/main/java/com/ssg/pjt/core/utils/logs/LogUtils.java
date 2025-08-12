@@ -84,8 +84,9 @@ public class LogUtils {
         if( StringUtils.isNotNull( pTitle ) ){
             sTitle =  pTitle;
         }
-
-        log.info( pOperation + sTitle +" => {}" , pObj);
+        log.info( "####################################################################");
+        log.info( pOperation + sTitle +" ==> {}" , pObj);
+        log.info( "####################################################################");
     }
 }
 

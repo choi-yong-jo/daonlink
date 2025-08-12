@@ -184,7 +184,7 @@
     </update>
 
     <!-- 공통 코드 상세 삭제 처리    -->
-    <update id="deleteOne" parameterType="com.ssg.pjt.biz.common.commonCode.dto.BizCommonCodeDtlDTO">
+    <delete id="deleteOne" parameterType="com.ssg.pjt.biz.common.commonCode.dto.BizCommonCodeDtlDTO">
         /** commCdDtl.xml BizCommonCodeDtlMapper.deleteOneByCommCdGrpUuid */
         DELETE FROM sample.comm_cd_dtl
         WHERE 1=1
@@ -194,7 +194,7 @@
         <if test=' commCdGrpUuid != null and commCdGrpUuid !="" '>
             AND comm_cd_grp_uuid = #{commCdGrpUuid}   /* 공통코드그룹고유ID */
         </if>
-    </update>
+    </delete>
 
 
 </mapper>

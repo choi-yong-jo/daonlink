@@ -61,4 +61,5 @@ public class BizMenuDTO extends CommonDTO {
     private String print_yn;                /* 출력가능여부 */
     @Schema(description = "서브메뉴목록", example = "")
     private List<BizMenuDTO> subMenuList;    /*서브메뉴목록*/
+
 }
