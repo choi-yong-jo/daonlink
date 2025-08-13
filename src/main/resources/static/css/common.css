@@ -820,7 +820,6 @@ textarea {
 
 /* 계좌번호 입력 */
 .account-field-list {
-  width: 100%;
   max-height: 150px;
   overflow-y: auto;
 }
@@ -834,52 +833,34 @@ textarea {
 }
 
 /* 계좌번호 목록 */
-.account-list {
-  width: 100%;
+.data-list {
   max-height: 100px;
   overflow-y: auto;
 }
 
-.account-list__item {
-  display: flex;
-  align-items: center;
-  padding: 4px 0;
-}
-
-.account-list__data {
-  display: flex;
-  flex-wrap: wrap;
-  column-gap: 10px;
-  line-height: 1.4;
-  padding-right: 10px;
-}
-
-.account-list__item button {
-  margin-left: auto;
-  flex: 0 0 auto;
-}
-
-/* 파일 목록 */
-.file-list__item {
-  position: relative;
-  padding: 4px 100px 4px 4px;
-}
-
-.file-info {
+.data-list__item {
   display: flex;
   align-items: center;
   gap: 10px;
+  padding: 4px 0;
 }
 
-.file-info button {
+.data-list__info {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+}
+
+.data-list__btn {
+  display: flex;
+  column-gap: 4px;
   flex: 0 0 auto;
+  margin-left: auto;
 }
 
-.file-del {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  right: 0;
+.data-list button {
+  flex: 0 0 auto;
 }
 
 /* ====================================
@@ -954,7 +935,7 @@ textarea {
 
 .popup-body {
   padding: 24px 40px;
-  max-height: calc(100vh - 350px);
+  max-height: calc(100vh - 300px);
   overflow-y: auto;
 }
 
