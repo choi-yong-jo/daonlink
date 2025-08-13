@@ -867,6 +867,29 @@ textarea {
   margin-top: -4px;
 }
 
+/* 파일 목록 */
+.file-list__item {
+  position: relative;
+  padding: 4px 100px 4px 4px;
+}
+
+.file-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.file-info button {
+  flex: 0 0 auto;
+}
+
+.file-del {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  right: 0;
+}
+
 /* ====================================
    팝업 컴포넌트 CSS
 ==================================== */
@@ -1595,7 +1618,16 @@ body .ui-jqgrid .ui-jqgrid-view select,
 body .ui-jqgrid .ui-jqgrid-view textarea,
 body .ui-jqgrid .ui-jqgrid-view button {
   font-size: 13px;
-  max-weight: 100%;
+  max-width: 100%;
+}
+
+body .grid-edit .ui-jqgrid tr.jqgrow td {
+  white-space: normal;
+  padding: 12px 4px;
+}
+
+body .grid-edit .ui-jqgrid .input-group {
+  justify-content: center;
 }
 
 /* 셀렉트 (Select2 커스텀) */
