@@ -832,7 +832,7 @@ textarea {
   margin-top: 13px;
 }
 
-/* 계좌번호 목록 */
+/* 데이터 목록 (계좌, 파일 등) */
 .data-list {
   max-height: 100px;
   overflow-y: auto;
