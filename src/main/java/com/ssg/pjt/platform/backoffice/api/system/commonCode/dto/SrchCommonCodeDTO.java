@@ -44,6 +44,16 @@ public class SrchCommonCodeDTO {
     @Schema(description = "공통코드명", example = "테스트")
     private String srchCommCdNm; /* 공통코드명 */
 
+    @JsonProperty(value = "srchCommCdGrpUuid")
+    @Schema(description = "공통코드그룹고유ID", example = "4522a6f1-88f1-4t2a-959f-63de4950b099")
     private String srchCommCdGrpUuid; /* 공통코드그룹고유id */
+
+    @JsonProperty(value = "srchCommCdDtlUuid")
+    @Schema(description = "공통코드상세고유ID", example = "4522a6f1-88f1-4t2a-959f-63de4950b099")
+    private String srchCommCdDtlUuid; /* 공통코드상세고유id */
+
+    @JsonProperty(value = "srchCommCd")
+    @Schema(description = "공통코드", example = "01")
+    private String srchCommCd;  /*공통코드*/
 
 }

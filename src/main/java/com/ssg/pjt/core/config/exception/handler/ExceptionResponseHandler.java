@@ -6,6 +6,7 @@ import com.ssg.pjt.core.config.exception.BadRequestException;
 import com.ssg.pjt.core.config.exception.LoginException;
 import com.ssg.pjt.core.config.exception.ValidationCheckException;
 import com.ssg.pjt.core.config.message.utils.LocaleMessageUtils;
+import com.ssg.pjt.core.utils.logs.LogUtils;
 import com.ssg.pjt.platform.backoffice.api.common.login.dto.ReqLoginDTO;
 import jakarta.ws.rs.NotFoundException;
 import lombok.RequiredArgsConstructor;
@@ -15,10 +16,13 @@ import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
+import org.springframework.http.converter.HttpMessageNotReadableException;
+import org.springframework.web.HttpRequestMethodNotSupportedException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.context.request.WebRequest;
+import org.springframework.web.servlet.NoHandlerFoundException;
 import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExceptionHandler;
 
 import java.util.Arrays;
@@ -108,5 +112,49 @@ public class ExceptionResponseHandler extends ResponseEntityExceptionHandler {
         return ApiResponse.response(HttpStatus.BAD_REQUEST, arrErr[0], sErrMsg, null );
     }
 
+    /**
+     * 404 에러 발생시 사용
+     * @param ex the exception to handle
+     * @param headers the headers to use for the response
+     * @param status the status code to use for the response
+     * @param request the current request
+     * @return
+     */
+    @Override
+    protected ResponseEntity<Object> handleNoHandlerFoundException(NoHandlerFoundException ex, HttpHeaders headers, HttpStatusCode status, WebRequest request) {
+        String sOperation = LogUtils.getOperation(this.getClass(), "handleNoHandlerFoundException"  );
+        LogUtils.info( sOperation, "request", request );
+        return ApiResponse.response(HttpStatus.NOT_FOUND, "404", ex.getLocalizedMessage(), null );
+    }
 
+    /**
+     * 405 에러 발생시 사용
+     * @param ex the exception to handle
+     * @param headers the headers to use for the response
+     * @param status the status code to use for the response
+     * @param request the current request
+     * @return
+     */
+    @Override
+    protected ResponseEntity<Object> handleHttpRequestMethodNotSupported(HttpRequestMethodNotSupportedException ex, HttpHeaders headers, HttpStatusCode status, WebRequest request) {
+        String sOperation = LogUtils.getOperation(this.getClass(), "handleHttpRequestMethodNotSupported"  );
+        LogUtils.info( sOperation, "request", request );
+        return ApiResponse.response(HttpStatus.METHOD_NOT_ALLOWED, "405", ex.getLocalizedMessage(), null );
+    }
+
+    /**
+     *
+     * @param ex the exception to handle
+     * @param headers the headers to use for the response
+     * @param status the status code to use for the response
+     * @param request the current request
+     * @return
+     */
+    @Override
+    protected ResponseEntity<Object> handleHttpMessageNotReadable(HttpMessageNotReadableException ex, HttpHeaders headers, HttpStatusCode status, WebRequest request) {
+        String sOperation = LogUtils.getOperation(this.getClass(), "handleHttpMessageNotReadable"  );
+        LogUtils.info( sOperation, "request", request );
+        LogUtils.info( sOperation, "HttpMessageNotReadableException", ex );
+        return ApiResponse.response(HttpStatus.BAD_REQUEST, "400", ex.getLocalizedMessage(), null );
+    }
 }

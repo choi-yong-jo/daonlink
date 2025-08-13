@@ -1,6 +1,9 @@
 package com.ssg.pjt.biz.common.menu.dto;
 
+import com.ssg.pjt.core.extend.dto.CommonDTO;
 import lombok.*;
+
+import java.io.Serializable;
 
 /**
  * SrchBizMenuDTO.java
@@ -25,10 +28,12 @@ import lombok.*;
 @AllArgsConstructor
 @RequiredArgsConstructor
 @ToString
-public class SrchBizMenuDTO {
+public class SrchBizMenuDTO implements Serializable {
 
-    private String adminAuthGrpUuid;    /* 권한그룹관리고유id */
-    private String adminAuthUuid;       /* 관리자권한고유id */
-    private String menuUuid;        /* 메뉴고유id */
-    private int menuDept;            /* 메뉴깊이 */
+    private String srchAdminAuthGrpUuid;    /* 권한그룹관리고유id */
+    private String srchAdminAuthUuid;       /* 관리자권한고유id */
+
+    private String srchMenuUuid;        /* 메뉴고유id */
+    private String srchUpperMenuUuid;    /* 상위메뉴고유id */
+    private int srchMenuDept;            /* 메뉴깊이 */
 }

@@ -49,6 +49,8 @@ public class RequestWrapper extends HttpServletRequestWrapper {
         // Content type 정보 추출
         String sContextType = StringUtils.toStr( super.getContentType() );
 
+        LogUtils.info( sOperation,"sContextType", sContextType);
+
         try {
             BizJwtToken cBizJwtToken = new BizJwtTokenImpl();
             BizJwtTokenDTO cBizJwtTokenDTO = cBizJwtToken.getRefreshTokenHeader( (HttpServletRequest) super.getRequest() );
@@ -64,9 +66,11 @@ public class RequestWrapper extends HttpServletRequestWrapper {
             {
                 String sInputStream = ConvertUtils.convertToString( super.getInputStream() );
                 JSONObject json = new JSONObject();
+                LogUtils.info( sOperation,"sInputStream not null", StringUtils.isNotNull( sInputStream ));
                 if( StringUtils.isNotNull( sInputStream ))
                 {
                     json = (JSONObject) new JSONParser().parse( sInputStream );
+                    LogUtils.info( sOperation,"InputStream to Json", json.toJSONString());
                 }
 
                 if( cBizJwtTokenDTO != null )

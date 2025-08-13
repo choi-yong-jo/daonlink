@@ -3,10 +3,41 @@
 
 <mapper namespace="com.ssg.pjt.biz.common.menu.mapper.BizMenuMapper" >
 
+    <!--  메뉴 정보 조회  -->
+    <select id="findOne" parameterType="com.ssg.pjt.biz.common.menu.dto.SrchBizMenuDTO" resultType="com.ssg.pjt.biz.common.menu.dto.BizMenuMstDTO" >
+        /** menuMst.xml BizMenuMapper.findOne */
+        select
+            menu_uuid
+            , menu_cd
+            , menu_nm
+            , menu_desc
+            , menu_icon_img_path
+            , menu_url
+            , menu_dept
+            , upper_menu_uuid
+            , upper_menu_cd
+            , sort_seq
+            , view_yn
+            , del_yn
+            , crtr_uuid
+            , crtn_dttm
+            , modr_uuid
+            , modi_dttm
+        from    sample.menu_mst mst
+        where 1=1
+        <if test=' srchMenuUuid != null and srchMenuUuid != "" '>
+            and mst.menu_uuid = #{srchMenuUuid}
+        </if>
+        <if test=' srchUpperMenuUuid != null and srchUpperMenuUuid != "" '>
+            and mst.upper_menu_uuid = #{srchUpperMenuUuid}
+        </if>
+
+    </select>
+
     <!--  메뉴 목록 조회  -->
     <select id="findList" parameterType="com.ssg.pjt.biz.common.menu.dto.SrchBizMenuDTO" resultType="com.ssg.pjt.biz.common.menu.dto.BizMenuDTO" >
-        /** menuMst.xml MenuMapper.findList */
-        SELECT
+        /** menuMst.xml BizMenuMapper.findList */
+        select
                   menu_uuid
                 , menu_cd
                 , menu_nm
@@ -23,14 +54,13 @@
                 , crtn_dttm
                 , modr_uuid
                 , modi_dttm
-        FROM    menu_mst
-        WHERE   1=1
+        from    menu_mst
 
     </select>
     <!--  권한 메뉴 목록 조회  -->
     <select id="findListByAuthMenuList" parameterType="com.ssg.pjt.biz.common.menu.dto.SrchBizMenuDTO" resultType="com.ssg.pjt.biz.common.menu.dto.BizMenuDTO" >
-        /** menuMst.xml MenuMapper.findListByAuthMenuList */
-        SELECT
+        /** menuMst.xml BizMenuMapper.findListByAuthMenuList */
+        select
                 amm.menu_uuid
                 , mm.menu_cd
                 , mm.menu_nm
@@ -46,22 +76,109 @@
                 , amm.req_yn
                 , amm.appr_yn
                 , amm.print_yn
-        FROM admin_auth_grp_dtl auth
-        LEFT OUTER JOIN auth_menu_mpp amm ON amm.admin_auth_uuid = auth.admin_auth_uuid
-        LEFT OUTER JOIN menu_mst mm ON mm.menu_uuid = amm.menu_uuid
-        WHERE mm.view_yn = 'Y'
-        AND mm.del_yn = 'N'
-        AND auth.admin_auth_grp_uuid = #{adminAuthGrpUuid}
-        AND auth.admin_auth_uuid = #{adminAuthUuid}
-        <if test=' menuDept != null and menuDept != "" '>
-        AND mm.menu_dept = #{menuDept}
+        from admin_auth_grp_dtl auth
+        left outer join auth_menu_mpp amm on amm.admin_auth_uuid = auth.admin_auth_uuid
+        left outer join menu_mst mm on mm.menu_uuid = amm.menu_uuid
+        where mm.view_yn = 'Y'
+        and mm.del_yn = 'N'
+        and auth.admin_auth_grp_uuid = #{srchAdminAuthGrpUuid}
+        and auth.admin_auth_uuid = #{srchAdminAuthUuid}
+        <if test=' srchMenuDept != null and srchMenuDept != "" '>
+        and mm.menu_dept = #{srchMenuDept}
         </if>
-        <if test=' menuUuid != null and menuUuid != "" '>
-        AND mm.upper_menu_uuid = #{menuUuid}
+        <if test=' srchMenuUuid != null and srchMenuUuid != "" '>
+        and mm.upper_menu_uuid = #{srchMenuUuid}
         </if>
 
-        ORDER BY mm.sort_seq DESC
+        order by mm.sort_seq desc
 
     </select>
+
+    <!-- 메뉴 정보 등록   -->
+    <insert id="insertMenuMst" parameterType="com.ssg.pjt.biz.common.menu.dto.BizMenuMstDTO"  >
+        /** menuMst.xml BizMenuMapper.insertMenuMst */
+        insert into sample.menu_mst (
+            menu_uuid
+            , menu_cd
+            , menu_nm
+            , menu_desc
+            , menu_icon_img_path
+            , menu_url
+            , menu_dept
+            , upper_menu_uuid
+            , upper_menu_cd
+            , sort_seq
+            , view_yn
+            , del_yn
+            , crtr_uuid
+            , crtn_dttm
+            , modr_uuid
+            , modi_dttm
+        ) values (
+            gen_random_uuid()                /* 메뉴 UUID */
+            , #{menuCd}                       /* 메뉴코드 */
+            , #{menuNm}                       /* 메뉴명 */
+            , #{menuDesc}                   /* 메뉴 설명 */
+            , #{menuIconImgPath}            /* 메뉴 아이콘 이미지 경로 */
+            , #{menuUrl}                    /* 메뉴 URL */
+            , #{menuDept}                   /* 메뉴 깊이 */
+            , #{upperMenuUuid}              /* 상위 메뉴 UUID */
+            , #{upperMenuCd}                /* 상위 메뉴 코드 */
+            , #{sortSeq}                    /* 정렬 순서 */
+            , coalesce(#{viewYn},'N')        /* 화면 표시 여부 (기본값: 'N') */
+            , coalesce(#{delYn}, 'N')         /* 삭제 여부 (기본값: 'N') */
+            , #{registId}                   /* 생성자 UUID */
+            , now()                         /* 생성 일시 */
+            , #{registId}                   /* 수정자 UUID */
+            , now()                         /* 수정 일시 */
+
+        )
+    </insert>
+
+    <!-- 메뉴 수정 -->
+    <update id="updateMenuMst" parameterType="com.ssg.pjt.biz.common.menu.dto.BizMenuMstDTO"  >
+        /** menuMst.xml BizMenuMapper.updateMenuMst */
+        update sample.menu_mst set
+            menu_nm = #{menuNm}                       /* 메뉴명 */
+            , menu_desc = #{menuDesc}                   /* 메뉴 설명 */
+            , menu_icon_img_path = #{menuIconImgPath}   /* 메뉴 아이콘 이미지 경로 */
+            , menu_url = #{menuUrl}                     /* 메뉴 URL */
+            , sort_seq = #{sortSeq}                     /* 정렬 순서 */
+            , del_yn = coalesce(#{delYn}, 'N')            /* 삭제 여부 (기본값: 'N') */
+            , modr_uuid = #{registId}                   /* 수정자 UUID */
+            , modi_dttm = now()                         /* 수정 일시 */
+            , view_yn = coalesce(#{viewYn}, 'N')          /* 화면 표시 여부 (기본값: 'N') */
+        where menu_uuid = #{menuUuid}
+    </update>
+
+    <!-- 메뉴 삭제 -->
+    <update id="removeOne" parameterType="com.ssg.pjt.biz.common.menu.dto.BizMenuMstDTO"  >
+        /** menuMst.xml BizMenuMapper.removeOne */
+        update sample.menu_mst set
+              del_yn = 'Y'           /* 삭제 여부 (기본값: 'N') */
+            , modr_uuid = #{registId}                   /* 수정자 UUID */
+            , modi_dttm = now()                         /* 수정 일시 */
+        where 1=1
+        <if test=' menuUuid != null and menuUuid != "" '>
+            and menu_uuid = #{menuUuid}
+        </if>
+        <if test=' upperMenuUuid != null and upperMenuUuid != "" '>
+            and upper_menu_uuid = #{upperMenuUuid}
+        </if>
+    </update>
+
+    <delete id="deleteOne" parameterType="com.ssg.pjt.biz.common.menu.dto.BizMenuMstDTO"  >
+        /** menuMst.xml BizMenuMapper.deleteOne */
+        delete from sample.menu_mst
+        where 1=1
+        <if test=' menuUuid != null and menuUuid != "" '>
+        and menu_uuid = #{menuUuid}
+        </if>
+        <if test=' upperMenuUuid != null and upperMenuUuid != "" '>
+            and upper_menu_uuid = #{upperMenuUuid}
+        </if>
+    </delete>
+
+
 
 </mapper>

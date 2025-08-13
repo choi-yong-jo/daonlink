@@ -12,7 +12,7 @@ import lombok.extern.slf4j.Slf4j;
  *
  */
 @Slf4j
-public final class LogUtils {
+public class LogUtils {
 
     /**
      * Operation Title 생성
@@ -20,7 +20,7 @@ public final class LogUtils {
      * @return
      * @throws Exception
      */
-    public static final String getOperation( Class<?> cls, String pOperation )
+    public static String getOperation( Class<?> cls, String pOperation )
     {
         String sOperation = cls.getSimpleName() + "."+ pOperation;
         return getOperation( sOperation );
@@ -31,18 +31,18 @@ public final class LogUtils {
      * @return
      * @throws Exception
      */
-    public static final String getOperation( String pOperation )
+    public static String getOperation( String pOperation )
     {
-        String sOperation = "### [" + pOperation + "] ### ";
-        return sOperation;
+        return "### [" + pOperation + "] ### ";
     }
+
 
     /**
      * JSON String log
      * @param jsonStr
      * @return
      */
-    public static final String getJsonLog( String jsonStr )
+    public static String getJsonLog( String jsonStr )
     {
         String sOperation = getOperation( LogUtils.class, "getJsonLog");
 
@@ -70,6 +70,23 @@ public final class LogUtils {
         }
 
         return sLogJson;
+    }
+
+    /**
+     * log.info log 공통
+     * @param pOperation
+     * @param pTitle
+     * @param pObj
+     */
+    public static void info( String pOperation, String pTitle , Object pObj )
+    {
+        String sTitle = "";
+        if( StringUtils.isNotNull( pTitle ) ){
+            sTitle =  pTitle;
+        }
+        log.info( "####################################################################");
+        log.info( pOperation + sTitle +" ==> {}" , pObj);
+        log.info( "####################################################################");
     }
 }
 

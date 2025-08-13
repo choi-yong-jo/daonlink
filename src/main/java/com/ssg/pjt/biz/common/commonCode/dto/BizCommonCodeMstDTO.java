@@ -1,6 +1,9 @@
 package com.ssg.pjt.biz.common.commonCode.dto;
 
+import com.ssg.pjt.core.extend.dto.CommonDTO;
 import lombok.*;
+
+import java.io.Serializable;
 
 @Setter
 @Getter
@@ -8,7 +11,7 @@ import lombok.*;
 @AllArgsConstructor
 @RequiredArgsConstructor
 @ToString
-public class BizCommonCodeMstDTO {
+public class BizCommonCodeMstDTO extends CommonDTO implements Serializable {
 
     private String commCdGrpUuid;   // 공통코드그룹고유ID
     private String commCdGrpId;     // 공통코드그룹ID

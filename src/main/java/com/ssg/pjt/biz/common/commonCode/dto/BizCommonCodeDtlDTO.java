@@ -1,7 +1,10 @@
 package com.ssg.pjt.biz.common.commonCode.dto;
 
+import com.ssg.pjt.core.extend.dto.CommonDTO;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.*;
+
+import java.io.Serializable;
 
 @Setter
 @Getter
@@ -9,7 +12,7 @@ import lombok.*;
 @AllArgsConstructor
 @RequiredArgsConstructor
 @ToString
-public class BizCommonCodeDtlDTO {
+public class BizCommonCodeDtlDTO extends CommonDTO implements Serializable {
     @Schema(description = "공통코드상세고유ID", example = "")
     private String commCdDtlUuid; // 공통코드상세고유ID
     @Schema(description = "공통코드그룹고유ID", example = "")
@@ -41,7 +44,7 @@ public class BizCommonCodeDtlDTO {
     @Schema(description = "예비코드10", example = "")
     private String ref10; // 예비코드10
     @Schema(description = "정렬순서", example = "")
-    private String sortSeq; // 정렬순서
+    private int sortSeq; // 정렬순서
     @Schema(description = "삭제여부", example = "")
     private String delYn; // 삭제여부
     private String crtrUuid; // 생성자고유ID
