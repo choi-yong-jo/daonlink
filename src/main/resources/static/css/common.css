@@ -767,7 +767,7 @@ textarea {
 .custom-table table td select,
 .custom-table table td textarea,
 .custom-table table td .custom-select {
-  width: 140px; /* 기본 크기 */
+  width: 150px; /* 기본 크기 */
   min-width: 0; /* 잘림 방지 */
 }
 
@@ -789,6 +789,10 @@ textarea {
 .custom-table table .error-text {
   font-size: 13px;
   margin-top: 4px;
+}
+
+.custom-table table .mo-nowrap {
+  flex-wrap: nowrap !important; /* 모바일에서도 줄바꿈 없이 유지 */
 }
 
 /* 테이블 가로 스크롤 X (단, 테이블 안에 고정 너비 요소가 있으면 스크롤 생성됨) */
@@ -832,25 +836,14 @@ textarea {
 /* 계좌번호 목록 */
 .account-list {
   width: 100%;
-  padding-left: 20px;
   max-height: 100px;
   overflow-y: auto;
-  counter-reset: num;
 }
 
 .account-list__item {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   padding: 4px 0;
-  position: relative;
-  counter-increment: num;
-}
-
-.account-list__item::before {
-  content: counter(num) ".";
-  position: absolute;
-  top: 5px;
-  left: -18px;
 }
 
 .account-list__data {
@@ -864,7 +857,6 @@ textarea {
 .account-list__item button {
   margin-left: auto;
   flex: 0 0 auto;
-  margin-top: -4px;
 }
 
 /* 파일 목록 */
@@ -1668,7 +1660,7 @@ body .grid-edit .ui-jqgrid .input-group {
 }
 
 .custom-table table td .select2-container {
-  width: 140px !important; /* 기본 크기 */
+  width: 150px !important; /* 기본 크기 */
 }
 
 .custom-table table td > .select2-container {
@@ -1778,12 +1770,8 @@ body .grid-edit .ui-jqgrid .input-group {
     border: none;
   }
 
-  .custom-table--responsive table td .flex-nowrap {
-    flex-wrap: wrap !important; /* 기본 줄바꿈으로 변경 */
-  }
-
-  .custom-table--responsive table td .mo-nowrap {
-    flex-wrap: nowrap !important; /* 줄바꿈 하지 않을 경우 */
+  .custom-table--responsive table .flex-nowrap {
+    flex-wrap: wrap !important; /* 줄바꿈 되게 */
   }
 
   .custom-table--responsive table td input,
@@ -1792,7 +1780,7 @@ body .grid-edit .ui-jqgrid .input-group {
   .custom-table--responsive table td .custom-select,
   .custom-table--responsive table td .input-group,
   .custom-table--responsive table td .label-box {
-    width: 100%;
+    width: 100% !important;
   }
 
   .custom-table--responsive table td .select2-container {
