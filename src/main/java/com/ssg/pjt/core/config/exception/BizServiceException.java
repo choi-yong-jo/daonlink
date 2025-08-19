@@ -1,6 +1,5 @@
 package com.ssg.pjt.core.config.exception;
 
-@SuppressWarnings("serial")
 public class BizServiceException extends Exception {
 
     public BizServiceException() {

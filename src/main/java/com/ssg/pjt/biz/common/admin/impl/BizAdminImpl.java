@@ -2,12 +2,19 @@ package com.ssg.pjt.biz.common.admin.impl;
 
 import com.ssg.pjt.biz.common.admin.BizAdmin;
 import com.ssg.pjt.biz.common.admin.dto.BizAdminDTO;
-import com.ssg.pjt.biz.common.admin.dto.SrchAdminDTO;
+import com.ssg.pjt.biz.common.admin.dto.SrchBizAdminDTO;
 import com.ssg.pjt.biz.common.admin.mapper.BizAdminMapper;
-import com.ssg.pjt.biz.common.login.BizLogin;
+import com.ssg.pjt.core.config.exception.BizServiceException;
+import com.ssg.pjt.core.config.exception.ValidationCheckException;
+import com.ssg.pjt.core.constant.ResultCode;
+import com.ssg.pjt.core.utils.StringUtils;
+import com.ssg.pjt.core.utils.logs.LogUtils;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+
+import java.util.List;
 
 @Slf4j
 @Service
@@ -16,6 +23,8 @@ public class BizAdminImpl implements BizAdmin {
 
     private final BizAdminMapper bizAdminMapper;
 
+    private final PasswordEncoder passwordEncoder;
+
     /**
      * 관리자 정보 조회
      * @param adminMstUUID : 관리자고유ID
@@ -23,11 +32,11 @@ public class BizAdminImpl implements BizAdmin {
      * @throws Exception
      */
     @Override
-    public BizAdminDTO findOneByAdminMstUUID(String adminMstUUID) throws Exception {
-        SrchAdminDTO srchAdminDTO = SrchAdminDTO.builder()
+    public BizAdminDTO findOneByAdminMstUUID(String adminMstUUID) throws BizServiceException {
+        SrchBizAdminDTO srchBizAdminDTO = SrchBizAdminDTO.builder()
                 .srchAdminUuid(adminMstUUID)
                 .build();
-        return bizAdminMapper.findOne(srchAdminDTO);
+        return bizAdminMapper.findOne(srchBizAdminDTO);
     }
 
     /**
@@ -38,20 +47,136 @@ public class BizAdminImpl implements BizAdmin {
      * @throws Exception
      */
     @Override
-    public BizAdminDTO findOne(String adminLoginId, String adminPwd) throws Exception {
-        SrchAdminDTO srchAdminDTO = SrchAdminDTO.builder()
+    public BizAdminDTO findOne(String adminLoginId, String adminPwd) throws BizServiceException {
+        SrchBizAdminDTO srchBizAdminDTO = SrchBizAdminDTO.builder()
                 .srchAdminLoginId(adminLoginId)
                 .srchAdminPw(adminPwd)
                 .build();
-        return bizAdminMapper.findOne( srchAdminDTO );
+        return bizAdminMapper.findOne(srchBizAdminDTO);
     }
 
 
     @Override
-    public BizAdminDTO findOneByLoginId(String adminLoginId) throws Exception {
-        SrchAdminDTO srchAdminDTO = SrchAdminDTO.builder()
+    public BizAdminDTO findOneByLoginId(String adminLoginId) throws BizServiceException {
+        SrchBizAdminDTO srchBizAdminDTO = SrchBizAdminDTO.builder()
                 .srchAdminLoginId(adminLoginId)
                 .build();
-        return bizAdminMapper.findOne( srchAdminDTO );
+        return bizAdminMapper.findOne(srchBizAdminDTO);
+    }
+
+    /**
+     * 관리자 목록 조회
+     * @param pSrchBizAdminDTO
+     * @return
+     * @throws Exception
+     */
+    @Override
+    public List<BizAdminDTO> findList(SrchBizAdminDTO pSrchBizAdminDTO) throws BizServiceException {
+        return bizAdminMapper.findList(pSrchBizAdminDTO);
+    }
+
+    /**
+     * 관리자 등록/수정 처리
+     * @param pRegistId
+     * @param pBizAdminDTO
+     * @return
+     * @throws Exception
+     */
+    @Override
+    public void executeSaveAdmin(String pRegistId, BizAdminDTO pBizAdminDTO) throws BizServiceException {
+        String sOperation = LogUtils.getOperation(this.getClass(), "executeSaveAdmin");
+
+        // 등록/수정자 정보 셋팅
+        pBizAdminDTO.setRegistId(pRegistId);
+        // 관리자 고유ID
+        String sAdminUuid = pBizAdminDTO.getAdminUuid();
+
+        LogUtils.info(sOperation, "isNull : ", StringUtils.isNull(sAdminUuid));
+
+        // 등록/수정 처리 확인
+        if(StringUtils.isNull(sAdminUuid)){
+
+            BizAdminDTO rsBizAdminDTO = this.findOneByLoginId( pBizAdminDTO.getAdminLoginId() );
+            if( rsBizAdminDTO != null ){
+                throw new ValidationCheckException(ResultCode.E9104, "중복된 로그인ID입니다.");
+            }
+
+            String sAdminPw = pBizAdminDTO.getAdminPw();
+            if( StringUtils.isNull( sAdminPw ))
+                throw new ValidationCheckException(ResultCode.E9100, "비밀번호값이 없습니다.");
+
+
+            // 비밀번호 암호화 처리 Spring Security
+            String sEncNewAdminPw = passwordEncoder.encode(pBizAdminDTO.getAdminPw());
+            pBizAdminDTO.setAdminPw(sEncNewAdminPw);
+            bizAdminMapper.insert(pBizAdminDTO);
+        }
+        else
+        {
+            // 신규 비밀번호
+            String sNewAdminPw = pBizAdminDTO.getAdminPw();
+
+            // 비밀번호 변경시 진행
+            if( StringUtils.isNotNull(sNewAdminPw) ){
+                // 관리자 정보 조회
+                BizAdminDTO rsBizAdminDTO = this.findOneByAdminMstUUID(sAdminUuid);
+
+                // DB에 저장되어있는 암호화된 값과 신규 들어온 비밀번호가 같은지 확인
+                boolean bFlag = passwordEncoder.matches( pBizAdminDTO.getAdminPw(), rsBizAdminDTO.getAdminPw() );
+                if(!bFlag){
+                    pBizAdminDTO.setPwChangeYn("Y");
+                    // 비밀번호 암호화 처리 Spring Security
+                    String sEncNewAdminPw = passwordEncoder.encode(pBizAdminDTO.getAdminPw());
+                    pBizAdminDTO.setAdminPw(sEncNewAdminPw);
+                }
+            }
+
+            bizAdminMapper.update(pBizAdminDTO);
+        }
+    }
+
+    /**
+     * 관리자 삭제 처리
+     * @param pRegistId
+     * @param pAdminUuidList
+     * @return
+     * @throws Exception
+     */
+    @Override
+    public void executeRemoveAdmin(String pRegistId, List<String> pAdminUuidList) throws BizServiceException {
+
+        for(String pAdminUuid : pAdminUuidList){
+            BizAdminDTO cBizAdminDTO = BizAdminDTO.builder()
+                    .adminUuid(pAdminUuid)
+                    .build();
+            this.delete(pRegistId, cBizAdminDTO);
+        }
+
+    }
+
+    /**
+     * 관리자 삭제 처리
+     * @param pRegistId
+     * @param pBizAdminDTO
+     * @return
+     * @throws Exception
+     */
+    @Override
+    public void delete(String pRegistId, BizAdminDTO pBizAdminDTO) throws BizServiceException {
+        pBizAdminDTO.setRegistId(pRegistId);
+        bizAdminMapper.delete(pBizAdminDTO);
+    }
+
+    /**
+     * 관리자 삭제 처리
+     * @param pRegistId
+     * @param pBizAdminDTO
+     * @return
+     * @throws Exception
+     */
+    @Override
+    public void remove(String pRegistId, BizAdminDTO pBizAdminDTO) throws BizServiceException {
+        pBizAdminDTO.setRegistId(pRegistId);
+        bizAdminMapper.remove(pBizAdminDTO);
     }
 }

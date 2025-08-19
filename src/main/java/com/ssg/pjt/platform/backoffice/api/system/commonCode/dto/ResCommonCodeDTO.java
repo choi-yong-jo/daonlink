@@ -46,7 +46,7 @@ public class ResCommonCodeDTO implements Serializable {
 
     @Schema(description = "공통코드상세목록", example = "")
     @JsonProperty( value = "commCdDtlList")
-    private List<BizCommonCodeDtlDTO> commCdDtlList;
+    private List<CommonCodeDtlDTO> commCdDtlList;
 
     @Schema(description = "공통코드상세", example = "")
     @JsonProperty( value = "commCdDtl")

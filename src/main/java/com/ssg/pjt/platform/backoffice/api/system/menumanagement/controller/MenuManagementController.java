@@ -73,7 +73,7 @@ public class MenuManagementController {
     public ResponseDto saveMenu(HttpServletRequest request
             , @Valid @RequestBody ReqSaveMenuDTO cReqSaveMenuDTO, @RequestBody ApiHeaderDTO cApiHeaderDTO  ) throws Exception  {
 
-        cMenuManagementService.saveMenu( cApiHeaderDTO.getAdminUuid(), cReqSaveMenuDTO );
+        cMenuManagementService.saveMenu( cApiHeaderDTO.getHdrAdminUuid(), cReqSaveMenuDTO );
 
         return ResponseDto.builder().build();
     }
@@ -88,7 +88,7 @@ public class MenuManagementController {
     public ResponseDto removeMenu(HttpServletRequest request
             , @Valid @RequestBody ReqRemoveMenuDTO cReqRemoveMenuDTO, @RequestBody ApiHeaderDTO cApiHeaderDTO  ) throws Exception  {
 
-        cMenuManagementService.removeMenu( cApiHeaderDTO.getAdminUuid(), cReqRemoveMenuDTO );
+        cMenuManagementService.removeMenu( cApiHeaderDTO.getHdrAdminUuid(), cReqRemoveMenuDTO );
 
         return ResponseDto.builder().build();
     }

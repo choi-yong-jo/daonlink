@@ -1,5 +1,6 @@
 package com.ssg.pjt.biz.common.commonCode.dto;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.ssg.pjt.core.extend.dto.CommonDTO;
 import lombok.*;
 
@@ -11,6 +12,7 @@ import java.io.Serializable;
 @AllArgsConstructor
 @RequiredArgsConstructor
 @ToString
+@JsonIgnoreProperties(ignoreUnknown = true)
 public class BizCommonCodeMstDTO extends CommonDTO implements Serializable {
 
     private String commCdGrpUuid;   // 공통코드그룹고유ID

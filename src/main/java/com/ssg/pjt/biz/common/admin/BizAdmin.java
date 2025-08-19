@@ -1,32 +1,79 @@
 package com.ssg.pjt.biz.common.admin;
 
 import com.ssg.pjt.biz.common.admin.dto.BizAdminDTO;
-import com.ssg.pjt.biz.common.admin.dto.SrchAdminDTO;
+import com.ssg.pjt.biz.common.admin.dto.SrchBizAdminDTO;
+import com.ssg.pjt.core.config.exception.BizServiceException;
+
+import java.util.List;
 
 public interface BizAdmin {
     /**
      * 관리자 정보 조회
-     * @param adminMstUUID : 관리자고유ID
+     * @param pAdminMstUUID : 관리자고유ID
      * @return
      * @throws Exception
      */
-    public BizAdminDTO findOneByAdminMstUUID(String adminMstUUID) throws Exception;
+    BizAdminDTO findOneByAdminMstUUID(String pAdminMstUUID) throws Exception;
 
 
     /**
      * 관리자 정보 조회
-     * @param adminLoginId : 관리자ID
-     * @param adminPwd : 관리자PW
+     * @param pAdminLoginId : 관리자ID
+     * @param pAdminPwd : 관리자PW
      * @return
      * @throws Exception
      */
-    public BizAdminDTO findOne(String adminLoginId, String adminPwd) throws Exception;
+    BizAdminDTO findOne(String pAdminLoginId, String pAdminPwd) throws Exception;
 
     /**
      * 관리자 ID로 간리자 정보 조회
-     * @param adminLoginId : 관리자고유ID
+     * @param pAdminLoginId : 관리자고유ID
      * @return BizAdminDTO
      * @throws Exception
      */
-    public BizAdminDTO findOneByLoginId(String adminLoginId) throws Exception;
+    BizAdminDTO findOneByLoginId(String pAdminLoginId) throws Exception;
+
+    /**
+     * 관리자 목록 조회
+     * @param pSrchBizAdminDTO
+     * @return
+     * @throws Exception
+     */
+    List<BizAdminDTO> findList(SrchBizAdminDTO pSrchBizAdminDTO) throws Exception;
+
+    /**
+     * 관리자 등록/수정 처리
+     * @param pRegistId
+     * @param pBizAdminDTO
+     * @return
+     * @throws Exception
+     */
+    void executeSaveAdmin(String pRegistId, BizAdminDTO pBizAdminDTO) throws BizServiceException;
+
+
+    /**
+     * 관리자 삭제 처리
+     * @param pRegistId
+     * @param pAdminUuidList
+     * @return
+     * @throws Exception
+     */
+    void executeRemoveAdmin(String pRegistId, List<String> pAdminUuidList) throws BizServiceException;
+
+    /**
+     * 관리자 삭제 처리
+     * @param pRegistId
+     * @param pBizAdminDTO
+     * @return
+     * @throws Exception
+     */
+    void remove(String pRegistId, BizAdminDTO pBizAdminDTO) throws BizServiceException;
+    /**
+     * 관리자 삭제 처리
+     * @param pRegistId
+     * @param pBizAdminDTO
+     * @return
+     * @throws Exception
+     */
+    void delete(String pRegistId, BizAdminDTO pBizAdminDTO) throws BizServiceException;
 }

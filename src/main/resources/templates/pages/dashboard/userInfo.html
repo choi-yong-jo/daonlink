@@ -62,7 +62,7 @@
             $form.find("#fullEmailAddr").val(emailId + "@" + emailAddrCd);  // 이메일 전체 주소
 
             let url         = "/api/bo/sysManage/mngrManage/updateMngrManage";
-            let params      = do_ajax.fnCreateFormData("userInfoForm");
+            let params      = do_utils.fnCreateFormData("userInfoForm");
             let callbackFn  = function(result) {
                 if(result.httpStatus === 200) {
                     do_swal.alert("저장 되었습니다.");
@@ -93,7 +93,7 @@
             }
 
             let url         = "/api/bo/sysManage/mngrManage/updateAdminPw";
-            let params      = do_ajax.fnCreateFormData("adminPwChangeForm");
+            let params      = do_utils.fnCreateFormData("adminPwChangeForm");
             let callbackFn  = function(result) {
                 if(result.httpStatus === 200) {
                     do_swal.alert("변경 되었습니다.", function() {

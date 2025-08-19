@@ -75,15 +75,15 @@ public class RequestWrapper extends HttpServletRequestWrapper {
 
                 if( cBizJwtTokenDTO != null )
                 {
-                    json.put("adminUuid", cBizJwtTokenDTO.getAdminUuid());
-                    json.put("adminLoginId", cBizJwtTokenDTO.getAdminLoginId());
-                    json.put("adminNm", cBizJwtTokenDTO.getAdminNm());
+                    json.put("hdrAdminUuid", cBizJwtTokenDTO.getAdminUuid());
+                    json.put("hdrAdminLoginId", cBizJwtTokenDTO.getAdminLoginId());
+                    json.put("hdrAdminNm", cBizJwtTokenDTO.getAdminNm());
                 }
 
-                json.put("userAgent", sUserAgent);
-                json.put("clientIp", sClientIp);
-                json.put("authorization", sAuthorization);
-                json.put("accessToken", sToken);
+                json.put("hdrUserAgent", sUserAgent);
+                json.put("hdrClientIp", sClientIp);
+                json.put("hdrAuthorization", sAuthorization);
+                json.put("hdrAccessToken", sToken);
 
                 String sXSS = ConvertUtils.escapeHtmlToJson( json.toJSONString() );
 
@@ -145,15 +145,15 @@ public class RequestWrapper extends HttpServletRequestWrapper {
 
                     if( cBizJwtTokenDTO != null )
                     {
-                        json.put("adminUuid", cBizJwtTokenDTO.getAdminUuid());
-                        json.put("adminLoginId", cBizJwtTokenDTO.getAdminLoginId());
-                        json.put("adminNm", cBizJwtTokenDTO.getAdminNm());
+                        json.put("hdrAdminUuid", cBizJwtTokenDTO.getAdminUuid());
+                        json.put("hdrAdminLoginId", cBizJwtTokenDTO.getAdminLoginId());
+                        json.put("hdrAdminNm", cBizJwtTokenDTO.getAdminNm());
                     }
 
-                    json.put("userAgent", sUserAgent);
-                    json.put("clientIp", sClientIp);
-                    json.put("authorization", sAuthorization);
-                    json.put("accessToken", sToken);
+                    json.put("hdrUserAgent", sUserAgent);
+                    json.put("hdrClientIp", sClientIp);
+                    json.put("hdrAuthorization", sAuthorization);
+                    json.put("hdrAccessToken", sToken);
 
                     sBody = json.toJSONString();
                     String sLogJson = LogUtils.getJsonLog( sBody );

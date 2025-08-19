@@ -1,0 +1,194 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.ssg.pjt.biz.common.admin.mapper.BizAdminMapper" >
+    <!-- 관리자 정보 등록   -->
+    <insert id="insert" parameterType="com.ssg.pjt.biz.common.admin.dto.BizAdminDTO" >
+        /** admin.xml BizLocaleMessageMapper.insert */
+        <selectKey order="BEFORE" resultType="string" keyProperty="adminUuid"  >
+            select gen_random_uuid()
+        </selectKey>
+        insert into admin_mst (
+            admin_uuid                  /* 관리자고유id */
+            , admin_login_id            /* 관리자로그인id */
+            , admin_pw                  /* 관리자비밀번호 */
+            , admin_nm                  /* 관리자명 */
+            , mobile_num                /* 휴대폰번호 */
+            , email_reg_typ_cd          /* 이메일등록구분코드(직접입력, 코드선택) */
+            , email_id                  /* 이메일id */
+            , email_addr_cd             /* 이메일주소코드 */
+            , full_email_addr           /* 전체이메일주소 */
+            , fa_auth_yn                /* 2차인증여부 */
+            , fa_auth_typ_cd            /* 2차인증구분코드 */
+            , last_pw_modi_dttm         /* 마지막비밀번호변경일시 */
+            , pw_expr_dttm              /* 비밀번호유효일시(3개월) */
+            , admin_stat_cd             /* 관리자상태코드 */
+            , admin_auth_grp_uuid       /* 권한그룹관리고유id */
+            , admin_auth_uuid           /* 관리자권한고유id */
+            , password_fail_cnt         /* 비밀번호 실패 횟수 */
+            , del_yn                    /* 삭제여부 */
+            , crtr_uuid                 /* 생성자고유id */
+            , crtn_dttm                 /* 생성일시 */
+            , modr_uuid                 /* 변경자고유id */
+            , modi_dttm                 /* 변경일시 */
+        ) values (
+            #{adminUuid}                /* 관리자고유id */
+            , #{adminLoginId}            /* 관리자로그인id */
+            , #{adminPw}                  /* 관리자비밀번호 */
+            , #{adminNm}                  /* 관리자명 */
+            , #{mobileNum}                /* 휴대폰번호 */
+            , #{emailRegTypCd}          /* 이메일등록구분코드(직접입력, 코드선택) */
+            , #{emailId}                  /* 이메일id */
+            , #{emailAddrCd}             /* 이메일주소코드 */
+            , #{fullEmailAddr}           /* 전체이메일주소 */
+            , #{faAuthYn}                /* 2차인증여부 */
+            , #{faAuthTypCd}            /* 2차인증구분코드 */
+            , now()                     /* 마지막비밀번호변경일시 */
+            , now() + interval '3 month'              /* 비밀번호유효일시(3개월) */
+            , #{adminStatCd}             /* 관리자상태코드 */
+            , #{adminAuthGrpUuid}       /* 권한그룹관리고유id */
+            , #{adminAuthUuid}           /* 관리자권한고유id */
+            , 0         /* 비밀번호 실패 횟수 */
+            , 'N'                    /* 삭제여부 */
+            , #{registId}                 /* 생성자고유id */
+            , now()                 /* 생성일시 */
+            , #{registId}                 /* 변경자고유id */
+            , now()                 /* 변경일시 */
+        )
+
+    </insert>
+
+    <!-- 관리자 정보 수정   -->
+    <update id="update" parameterType="com.ssg.pjt.biz.common.admin.dto.BizAdminDTO" >
+        /** admin.xml BizLocaleMessageMapper.update */
+        update admin_mst set
+              admin_nm = #{adminNm}                  /* 관리자명 */
+            , mobile_num = #{mobileNum}                /* 휴대폰번호 */
+            , email_reg_typ_cd = #{emailRegTypCd}          /* 이메일등록구분코드(직접입력, 코드선택) */
+            , email_id = #{emailId}                  /* 이메일id */
+            , email_addr_cd  = #{emailAddrCd}            /* 이메일주소코드 */
+            , full_email_addr = #{fullEmailAddr}           /* 전체이메일주소 */
+            , fa_auth_yn   = #{faAuthYn}              /* 2차인증여부 */
+            , fa_auth_typ_cd  = #{faAuthTypCd}           /* 2차인증구분코드 */
+            <if test=' pwChangeYn == "Y" '>
+                , admin_pw  = #{adminPw}                /* 관리자비밀번호 */
+                , last_pw_modi_dttm  = now()        /* 마지막비밀번호변경일시 */
+                , pw_expr_dttm  = now() + interval '3 month'             /* 비밀번호유효일시(3개월) */
+            </if>
+            , admin_auth_grp_uuid = #{adminAuthGrpUuid}       /* 권한그룹관리고유id */
+            , admin_auth_uuid   = #{adminAuthUuid}         /* 관리자권한고유id */
+            , modr_uuid = #{registId}                /* 변경자고유id */
+            , modi_dttm = now()               /* 변경일시 */
+        where admin_uuid = #{adminUuid}
+
+    </update>
+
+    <!-- 관리자 정보 조회   -->
+    <select id="findOne" parameterType="com.ssg.pjt.biz.common.admin.dto.SrchBizAdminDTO" resultType="com.ssg.pjt.biz.common.admin.dto.BizAdminDTO">
+        /** admin.xml BizAdminMapper.findOne */
+
+        select
+            am.admin_uuid
+            , am.admin_login_id
+            , am.admin_pw
+            , am.admin_nm
+            , am.mobile_num
+            , am.email_reg_typ_cd
+            , am.email_id
+            , am.email_addr_cd
+            , am.full_email_addr
+            , am.fa_auth_yn
+            , am.fa_auth_typ_cd
+            , am.last_login_dttm
+            , am.last_pw_modi_dttm
+            , am.pw_expr_dttm
+            , am.admin_stat_cd
+            , am.admin_auth_grp_uuid
+            , am.admin_auth_uuid
+            , am.password_fail_cnt
+            , aagm.admin_auth_grp_nm   /* 권한그룹관리고유ID */
+            , aagd.admin_auth_nm       /* 관리자권한그룹명 */
+            , am.del_yn
+            , am.crtr_uuid
+            , am.crtn_dttm
+            , am.modr_uuid
+            , am.modi_dttm
+        from sample.admin_mst am
+        left join sample.admin_auth_grp_mst aagm on am.admin_auth_grp_uuid = aagm.admin_auth_grp_uuid
+        left join sample.admin_auth_grp_dtl aagd on am.admin_auth_grp_uuid = aagd.admin_auth_grp_uuid and am.admin_auth_uuid = aagd.admin_auth_uuid
+        where am.del_yn = 'N'
+        <if test=' srchAdminUuid != null and srchAdminUuid !="" ' >
+            and     am.admin_uuid = #{srchAdminUuid}
+        </if>
+        <if test=' srchAdminLoginId != null and srchAdminLoginId !="" ' >
+            and     am.admin_login_id = #{srchAdminLoginId}
+        </if>
+        <if test=' srchAdminPw != null and srchAdminPw !="" ' >
+            and     am.admin_pw = #{srchAdminPw}
+        </if>
+
+    </select>
+
+    <!-- 관리자 목록 조회   -->
+    <select id="findList" parameterType="com.ssg.pjt.biz.common.admin.dto.SrchBizAdminDTO" resultType="com.ssg.pjt.biz.common.admin.dto.BizAdminDTO">
+        /** admin.xml BizAdminMapper.findList */
+
+        select
+            am.admin_uuid
+            , am.admin_login_id
+            , am.admin_pw
+            , am.admin_nm
+            , am.mobile_num
+            , am.email_reg_typ_cd
+            , am.email_id
+            , am.email_addr_cd
+            , am.full_email_addr
+            , am.fa_auth_yn
+            , am.fa_auth_typ_cd
+            , am.last_login_dttm
+            , am.last_pw_modi_dttm
+            , am.pw_expr_dttm
+            , am.admin_stat_cd
+            , am.admin_auth_grp_uuid
+            , am.admin_auth_uuid
+            , am.password_fail_cnt
+            , aagm.admin_auth_grp_nm   /* 권한그룹관리고유ID */
+            , aagd.admin_auth_nm       /* 관리자권한그룹명 */
+            , am.del_yn
+            , am.crtr_uuid
+            , am.crtn_dttm
+            , am.modr_uuid
+            , am.modi_dttm
+        from sample.admin_mst am
+        left join sample.admin_auth_grp_mst aagm on am.admin_auth_grp_uuid = aagm.admin_auth_grp_uuid
+        left join sample.admin_auth_grp_dtl aagd on am.admin_auth_grp_uuid = aagd.admin_auth_grp_uuid and am.admin_auth_uuid = aagd.admin_auth_uuid
+        where am.del_yn = 'N'
+        <if test=' srchAdminNm != null and srchAdminNm !="" ' >
+            and     am.admin_nm = #{srchAdminNm}
+        </if>
+        <if test=' srchAdminAuthGrpUuid != null and srchAdminAuthGrpUuid !="" ' >
+            and     am.admin_auth_grp_uuid = #{srchAdminAuthGrpUuid}
+        </if>
+
+    </select>
+
+    <!-- 관리자 정보 삭제 -->
+    <update id="remove" parameterType="com.ssg.pjt.biz.common.admin.dto.BizAdminDTO"  >
+        /** admin.xml BizAdminMapper.remove */
+        update sample.admin_mst am set
+        am.del_yn = 'Y'
+        , am.modr_uuid = #{registId}
+        , am.modi_dttm = now()
+        where admin_uuid = #{adminUuid}
+    </update>
+
+    <!-- 관리자 정보 삭제 -->
+    <delete id="delete" parameterType="com.ssg.pjt.biz.common.admin.dto.BizAdminDTO"   >
+        /** admin.xml BizAdminMapper.delete */
+        delete from sample.admin_mst am
+        where admin_uuid = #{adminUuid}
+    </delete>
+
+
+
+</mapper>

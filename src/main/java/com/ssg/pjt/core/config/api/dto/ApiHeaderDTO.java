@@ -1,5 +1,6 @@
 package com.ssg.pjt.core.config.api.dto;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import lombok.*;
 
 @Setter
@@ -8,12 +9,13 @@ import lombok.*;
 @AllArgsConstructor
 @RequiredArgsConstructor
 @ToString
+@JsonIgnoreProperties(ignoreUnknown = true)
 public class ApiHeaderDTO {
-    private String userAgent;
-    private String clientIp;
-    private String adminUuid;
-    private String adminLoginId;
-    private String adminNm;
-    private String authorization;
-    private String accessToken;
+    private String hdrUserAgent;
+    private String hdrClientIp;
+    private String hdrAdminUuid;
+    private String hdrAdminLoginId;
+    private String hdrAdminNm;
+    private String hdrAuthorization;
+    private String hdrAccessToken;
 }

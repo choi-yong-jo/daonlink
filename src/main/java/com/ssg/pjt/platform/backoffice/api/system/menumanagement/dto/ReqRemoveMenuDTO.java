@@ -1,5 +1,6 @@
 package com.ssg.pjt.platform.backoffice.api.system.menumanagement.dto;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.ssg.pjt.core.extend.dto.CommonDTO;
 import io.swagger.v3.oas.annotations.media.Schema;
@@ -16,6 +17,7 @@ import java.time.LocalDateTime;
 @AllArgsConstructor
 @RequiredArgsConstructor
 @ToString
+@JsonIgnoreProperties(ignoreUnknown = true)
 @Schema(description = "메뉴 정보 DTO")
 public class ReqRemoveMenuDTO extends CommonDTO implements Serializable {
     @JsonProperty(value = "menuUuid")

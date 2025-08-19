@@ -461,6 +461,30 @@ let do_utils = {
 
         return true;
     }
+    /**
+     * 지정된 폼 ID에서 폼 데이터를 나타내는 JSON 객체를 생성합니다.
+     * 이 메서드는 입력을 나타내는 폼의 직렬화된 배열을 반복합니다.
+     * 키는 입력 이름이고 값은 연관된 입력 값인 객체를 생성합니다.
+     * 여러 입력이 동일한 이름을 공유하는 경우 해당 값은 배열에 저장됩니다.
+     *
+     * @param {string} formId - 직렬화할 폼의 ID입니다.
+     * @returns {Object} 각 키-값 쌍은 입력 필드의 이름과 값인 폼 데이터를 포함하는 JSON 객체입니다.
+     */
+    ,fnCreateFormData : function(formId) {
+        let formData = {};
+        $.each($("#" + formId).serializeArray(), function (i, field) {
+            if(formData[field.name]) {
+                if(!Array.isArray(formData[field.name])) {
+                    formData[field.name] = [formData[field.name]];
+                }
+                formData[field.name].push(field.value);
+            } else {
+                formData[field.name] = field.value;
+            }
+        });
+
+        return formData;
+    }
 
     /**
      * 로그인 사용자 정보 sessionStorage 등록

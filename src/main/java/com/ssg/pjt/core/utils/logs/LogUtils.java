@@ -88,5 +88,22 @@ public class LogUtils {
         log.info( pOperation + sTitle +" ==> {}" , pObj);
         log.info( "####################################################################");
     }
+
+    /**
+     * log.info log 공통
+     * @param pOperation
+     * @param pTitle
+     * @param pObj
+     */
+    public static void error( String pOperation, String pTitle , Object pObj )
+    {
+        String sTitle = "";
+        if( StringUtils.isNotNull( pTitle ) ){
+            sTitle =  pTitle;
+        }
+        log.error( "$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$");
+        log.error( pOperation + sTitle +" ==> {}" , pObj);
+        log.error( "$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$");
+    }
 }
 

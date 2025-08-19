@@ -6,6 +6,7 @@ import com.ssg.pjt.biz.common.login.BizLogin;
 import com.ssg.pjt.biz.common.login.BizLoginLog;
 import com.ssg.pjt.core.constant.ResultCode;
 import com.ssg.pjt.core.config.exception.LoginException;
+import com.ssg.pjt.core.utils.logs.LogUtils;
 import com.ssg.pjt.platform.backoffice.api.common.login.dto.ReqLoginDTO;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -15,6 +16,7 @@ import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+import org.thymeleaf.util.LoggingUtils;
 
 @Slf4j
 @Service
@@ -37,7 +39,7 @@ public class BizLoginImpl implements BizLogin {
      */
     @Override
     public BizAdminDTO loginUserAuthenticationCheck(ReqLoginDTO reqLoginDTO) throws Exception {
-
+        String sOperation = LogUtils.getOperation(this.getClass(),"loginUserAuthenticationCheck");
         // 관리자 정보 조회
         BizAdminDTO rsBizAdminDTO = cBizAdmin.findOneByLoginId( reqLoginDTO.getLoginId() );
 
@@ -58,7 +60,7 @@ public class BizLoginImpl implements BizLogin {
             Authentication cAuthentication = authenticationManager.authenticate(new UsernamePasswordAuthenticationToken( rsBizAdminDTO.getAdminLoginId(), reqLoginDTO.getLoginPw() ) );
             SecurityContextHolder.getContext().setAuthentication(cAuthentication);
         } catch (Exception e) {
-            log.error("로그인 실패: {}", e.getMessage());  // 전체 스택트레이스 출력
+            LogUtils.error(sOperation,"로그인 실패:", e.getLocalizedMessage());
             throw new LoginException( ResultCode.E9103, "", reqLoginDTO );
         }
 

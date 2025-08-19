@@ -81,7 +81,7 @@ public class CommonCodeController {
     @PostMapping("/saveCommonCodeMaster")
     public ResCommonCodeDTO saveCommonCodeMaster(HttpServletRequest request
     , @Valid @RequestBody ReqCommonCodeMstDTO pReqCommonCodeMstDTO, @RequestBody ApiHeaderDTO cApiHeaderDTO) throws Exception {
-       return commonCodeService.saveCommonCodeMaster( cApiHeaderDTO.getAdminUuid(), pReqCommonCodeMstDTO );
+       return commonCodeService.saveCommonCodeMaster( cApiHeaderDTO.getHdrAdminUuid(), pReqCommonCodeMstDTO );
     }
 
     @Operation(summary = "공통코드상세목록", description = "공통코드상세목록조회")
@@ -102,7 +102,7 @@ public class CommonCodeController {
     public ResCommonCodeDTO saveCommonCode(HttpServletRequest request
             ,@Valid @RequestBody ReqCommonCodeDtlDTO pReqCommonCodeDtlDTO, @RequestBody ApiHeaderDTO cApiHeaderDTO ) throws Exception {
 
-        return commonCodeService.saveCommonCodeDetail( cApiHeaderDTO.getAdminUuid(), pReqCommonCodeDtlDTO );
+        return commonCodeService.saveCommonCodeDetail( cApiHeaderDTO.getHdrAdminUuid(), pReqCommonCodeDtlDTO );
     }
 
     /**
@@ -112,7 +112,7 @@ public class CommonCodeController {
     @PostMapping("/removeCommonCodeMasterList")
     public ResCommonCodeDTO removeCommonCodeMasterList(HttpServletRequest request
             ,@Valid @RequestBody ReqRemoveCommCdDTO pReqRemoveCommCdDTO, @RequestBody ApiHeaderDTO cApiHeaderDTO ) throws Exception {
-        return commonCodeService.removeCommonCodeMaster(cApiHeaderDTO.getAdminUuid(), pReqRemoveCommCdDTO);
+        return commonCodeService.removeCommonCodeMaster(cApiHeaderDTO.getHdrAdminUuid(), pReqRemoveCommCdDTO);
     }
 
     /**
@@ -122,7 +122,7 @@ public class CommonCodeController {
     @PostMapping("/removeCommonCodeList")
     public ResCommonCodeDTO removeCommonCodeList(HttpServletRequest request
             ,@Valid @RequestBody ReqRemoveCommCdDTO pReqRemoveCommCdDTO, @RequestBody ApiHeaderDTO cApiHeaderDTO ) throws Exception {
-        return commonCodeService.removeCommonCodeDetail(cApiHeaderDTO.getAdminUuid(), pReqRemoveCommCdDTO);
+        return commonCodeService.removeCommonCodeDetail(cApiHeaderDTO.getHdrAdminUuid(), pReqRemoveCommCdDTO);
     }
 
 
