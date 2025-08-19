@@ -49,7 +49,7 @@ public class JwtTokenController {
             , @RequestBody ApiHeaderDTO cApiHeaderDTO) throws Exception {
 
         // 관리자고유ID
-        String sAdminUUID = cApiHeaderDTO.getAdminUuid();
+        String sAdminUUID = cApiHeaderDTO.getHdrAdminUuid();
         String sAccessToken = cJwtTokenService.createAccessToken( sAdminUUID );
 
         return ResLoginDTO.builder()

@@ -1,7 +1,9 @@
 package com.ssg.pjt.core.utils;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.ssg.pjt.core.config.exception.BizServiceException;
 import com.ssg.pjt.core.utils.logs.LogUtils;
+import com.ssg.pjt.platform.backoffice.api.system.admin.dto.AdminListDTO;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.text.StringEscapeUtils;
 import org.json.simple.JSONArray;
@@ -389,6 +391,58 @@ public class ConvertUtils {
         
         return rsJsonArray;
     }
+
+    /**
+     * DTO -> JSON String 변경
+     * @param pTarget
+     * @return
+     */
+    public static String dataObjectToJsonString(  Object pTarget ) {
+
+        try {
+            ObjectMapper cObjectMapper = new ObjectMapper();
+            return cObjectMapper.writeValueAsString( pTarget );
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
+
+    }
+
+    /**
+     * JSON String -> DTO 변경
+     * @param pJsonStr
+     * @param cls
+     * @return
+     */
+    public static Object jsonConvertToDataObject( String pJsonStr, Class<?> cls ) {
+
+        try {
+            ObjectMapper cObjectMapper = new ObjectMapper();
+            return cObjectMapper.readValue(pJsonStr, cls);
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    /**
+     * DTO -> DTO 변환
+     * @param pTgtDto
+     * @param pCvtDto
+     * @return
+     */
+    public static Object dataObjectToDataObject( Object pTgtDto, Class<?> pCvtDto ) {
+
+        try {
+
+            String sJsonStr = ConvertUtils.dataObjectToJsonString( pTgtDto );
+            return ConvertUtils.jsonConvertToDataObject( sJsonStr, pCvtDto );
+
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+
 
 
 }

@@ -2,75 +2,128 @@
 //* 그리드 기본 설정
 //******************************************************************
 $.jgrid.defaults = $.extend($.jgrid.defaults, {
-    datatype        : "json"
-    , mtype         : "POST"
-    , rowNum        : 10
-    , rowList       : [10, 20, 50]
-    , viewrecords   : true
-    , height        : "auto"
-    , autowidth     : true          // 부모 요소에 맞게 width 자동 조정
-    , shrinkToFit   : true          // 칼럼 너비를 비율에 맞게 줄임
-    , styleUI       : "jQueryUI"
-    , locale        : "kr"
-    , rownumbers    : true          // 순번 출력 여부
-    , sortable      : true          // colModel 마우스 드래그 컬럼 정렬 가능 여부
-    , cellsubmit	: "clientArray" // 수정된 내용을 로컬 데이터 배열에만 저장
-    , postData      : {
-        offset  : 0
-        , limit : 10
+    datatype: "json"
+    , mtype: "POST"
+    , rowNum: 10
+    , rowList: [10, 20, 50]
+    , viewrecords: true
+    , height: "auto"
+    , autowidth: true          // 부모 요소에 맞게 width 자동 조정
+    , shrinkToFit: true          // 칼럼 너비를 비율에 맞게 줄임
+    , styleUI: "jQueryUI"
+    , locale: "kr"
+    , rownumbers: true          // 순번 출력 여부
+    , sortable: true          // colModel 마우스 드래그 컬럼 정렬 가능 여부
+    , cellsubmit: "clientArray" // 수정된 내용을 로컬 데이터 배열에만 저장
+    , multiselect: false        // 그리드 맨 앞에 checkbox 생성 여부
+    , loadui : "disable"
+    , ajaxGridOptions: {
+        async: true
     }
-    , jsonReader    : {
-        root            : "data.rows"
-        , page          : "page"
-        , total         : "total"
-        , records       : "data.records"
-        , repeatitems   : false
-        , id            : "id"
+    , postData: {
+        offset: 0
+        , limit: 10
+    }
+    , jsonReader: {
+        root: "data.rows"
+        , page: "page"
+        , total: "total"
+        , records: "data.records"
+        , repeatitems: false
+        , id: "id"
     },
     prmNames: {
-        page        : "page"
-        , rows      : "rows"
-        , sort      : "sidx"
-        , order     : "sord"
-        , search    : null
-        , nd        : null
-        , id        : "id"
+        page: "page"
+        , rows: "rows"
+        , sort: "sidx"
+        , order: "sord"
+        , search: null
+        , nd: null
+        , id: "id"
     },
-    paginationEnabled   : true, // 각 그리드별 페이징 활성화/비활성화 (기본: true)
+    paginationEnabled: true, // 각 그리드별 페이징 활성화/비활성화 (기본: true)
     loadComplete: function (data) {
-        //console.log("===============================");
-        //console.log(data);
-        //console.log("===============================");
+        let gridId      = $(this).attr("id");
+        let printCntId  = gridId.replace("grid", "printCnt");
+        let pagerId     = gridId.replace("grid", "pager");
 
-        let gridId = $(this).attr("id");
-        let pagerId = gridId.replace("grid", "pager");
+        // 검색 결과가 없는 경우 한 줄 메시지 추가
+        if (data.data && data.data.rows.length === 0) {
+            let emptyRow = '<tr id="emptyMsg" class="ui-widget-content jqgrow ui-row-ltr">' +
+                '<td colspan="100%" style="text-align: center;">검색결과가 없습니다.</td>' +
+                '</tr>';
+            $("#" + gridId + " tbody").append(emptyRow);
+        }
 
         // 각 그리드별로 paginationEnabled 값을 체크
         if ($(this).getGridParam("paginationEnabled") && $("#" + pagerId).length > 0) {
-            jqg.drawCustomPagination(gridId, pagerId);
+            jqg.drawCustomPagination(gridId, pagerId, printCntId);
         }
 
         jqg.bindResizeEvent(gridId);  // 변경된 리사이즈 바인딩 호출
+        Spinner.hide(); // 스피너 숨김
     },
     loadError: function (xhr, status, error) {
         console.error("데이터 로드 에러:", error); // 데이터 로드 확인
+        Spinner.hide(); // 스피너 숨김
     },
     afterSaveCell: function (rowid, cellname, value, iRow, iCol) {
         let gridId = $(this).attr("id");
         jqg.setCellWithStatus(gridId, rowid);
+    },
+    beforeSelectRow: function (rowId, e) {
+        // multiselect가 활성화된 상태일 경우만 체크박스 클릭 시 셀 편집 방지
+        if ($(this).getGridParam("multiselect")) {
+            const target = $(e.target);
+            return !target.is('input[type="checkbox"]');
+        }
+        return true; // multiselect가 비활성화인 경우 기본 동작 수행
+    },
+    onSelectRow: function (rowId, status, e) {
+        const $grid = $(this);
+
+        if ($grid.getGridParam("multiselect")) {
+            // jqGrid 자체적으로 상태를 유지하므로 추가 작업 불필요
+            const selectedIds = $grid.jqGrid('getGridParam', 'selarrrow');
+        }
+    },
+    beforeRequest: function (postData, postDataStr) {
+        Spinner.show(); // 스피너 실행
     }
 });
 
 //******************************************************************
+//* 그리드 이스케이프처리
+//******************************************************************
+$.fn.fmatter.customSafeText = function(cellvalue) {
+    if(do_utils.isEmpty(cellvalue)) {
+        cellvalue   = "";
+    }
+
+    return do_utils.fnEscapeHtml(cellvalue);
+};
+
+//******************************************************************
 //* 공통 선언 변수
 //******************************************************************
-const jqg       = {};
+const jqg = {};
 jqg.modifiedRows = [];
+
+//******************************************************************
+//* 그리드 공통 이스케이프 처리
+//******************************************************************
+jqg.fnApplyDefaultFormatter = function(colModel) {
+    return colModel.map(function(col) {
+        const isExcluded    = col.formatter || col.hidden || col.name.endsWith("Chk");
+
+        return isExcluded ? col : {...col, formatter: "customSafeText"};
+    });
+};
 
 //******************************************************************
 //* 창 크기 변경 시 등록될 리사이즈 함수
 //******************************************************************
-jqg.bindResizeEvent = function(gridId) {
+jqg.bindResizeEvent = function (gridId) {
     let $grid = $("#" + gridId);
 
     // 중복 바인딩 방지
@@ -90,94 +143,141 @@ jqg.bindResizeEvent = function(gridId) {
 //******************************************************************
 //* 페이징 처리
 //******************************************************************
-jqg.drawCustomPagination = function(gridId, pagerId) {
-    let $grid           = $("#" + gridId);
-    let $pager          = $("#" + pagerId);
-    let rowNum = parseInt($grid.getGridParam("rowNum"), 10) || 10;  // 기본 10
-    let totalRecords    = $grid.getGridParam("records");   //총 레코드 수
-    let totalPages      = Math.ceil(totalRecords / rowNum);
-    let currentPage     = $grid.getGridParam("page");       // 현재 페이지 번호
+jqg.drawCustomPagination = function (gridId, pagerId, containerId) {
+    const $grid = $("#" + gridId);                          // 그리드 객체
+    const $pager = $("#" + pagerId);                        // 페이저 객체
 
+    const rowNum = parseInt($grid.getGridParam("rowNum"), 10) || 10;  // 출력 건수
+    let totalRecords = $grid.getGridParam("records");               // 총 레코드 수
+    let totalPages = Math.ceil(totalRecords / rowNum);              // 총 페이지 수
+    const currentPage = $grid.getGridParam("page");                   // 현재 페이지 번호
 
-    let $container = $("<div></div>");
+    let start = Math.floor((currentPage - 1) / 10) * 10 + 1;        // 페이지 그룹 시작
+    let end = Math.min(start + 9, totalPages);                      // 페이지 그룹 끝
 
-    let start = Math.floor((currentPage - 1) / 10) * 10 + 1;  // 페이지 그룹 시작 번호
-    let end   = Math.min(start + 9, totalPages);             // 페이지 그룹 끝 번호
+    // 출력 건수 선택 Select Box 생성
+    const $rowNumSelect = $(`<select id="rowCountSelect"></select>`)
+    .on("change", function () {
+        const newRowNum = parseInt($(this).val(), 10);
+        jqg.goPage(gridId, 1, newRowNum);                         // 선택 건수 변경 시 첫 페이지로 이동
+    });
 
-    // << <
-    if (currentPage > 1) {
-        $("<button>&lt;&lt;</button>")
-            .on("click", function () { jqg.goPage(gridId, 1, rowNum); })
-            .appendTo($container);
+    // 출력 건수 옵션 추가
+    [10, 20, 30, 40, 50].forEach(function (num) {
+        $("<option></option>")
+        .val(num)
+        .text(num + "건씩 보기")
+        .prop("selected", rowNum === num)                         // 현재 출력 건수 설정
+        .appendTo($rowNumSelect);
+    });
 
-        $("<button>&lt;</button>")
-            .on("click", function () { jqg.goPage(gridId, currentPage - 1, rowNum); })
-            .appendTo($container);
+    // 사용자 지정 div에 Select Box 추가
+    let $selectContainer;
+    if (containerId) {
+        // 사용자가 지정한 div가 존재할 경우 찾기
+        $selectContainer = $("#" + containerId);
+        if ($selectContainer.length === 0) {
+            console.error("지정된 containerId에 해당하는 div가 존재하지 않습니다.");
+            return; // containerId가 유효하지 않은 경우 종료
+        }
+    } else {
+        // 지정된 div가 없을 경우, 자동 생성
+        const $gridWrapper = $grid.closest(".jqgrid-wrapper");
+        if (!$gridWrapper.prev(".grid-rowNum-select-container").length) {
+            $gridWrapper.before('<div class="grid-rowNum-select-container" style="text-align: left; margin-bottom: 10px;"></div>');
+        }
+        $selectContainer = $gridWrapper.prev(".grid-rowNum-select-container");
+    }
+
+    // Select Box 추가
+    $selectContainer.empty().append($(`<label for="rowCountSelect" class="fw-normal">출력 건수</label>`));
+    $selectContainer.append($rowNumSelect);
+
+    // 페이저 컨테이너 생성
+    const $container = $(`
+        <div class="component-box mB20">
+            <div class="mB10"></div>
+            <div class="pagination">
+                <ol class="pagination__list"></ol>
+            </div>
+        </div>
+    `);
+    const $list = $container.find(".pagination__list");
+
+    // 맨처음 버튼
+    $("<li><a href='#' class='page-btn'><img src='/static/images/icon_paging_first.svg' alt='맨처음'/></a></li>")
+    .on("click", function (e) {
+        e.preventDefault();
+        jqg.goPage(gridId, 1, rowNum);
+    }).appendTo($list);
+
+    // 이전 버튼
+    $("<li><a href='#' class='page-btn'><img src='/static/images/icon_paging_prev.svg' alt='이전'/></a></li>")
+    .on("click", function (e) {
+        e.preventDefault();
+        jqg.goPage(gridId, Math.max(1, currentPage - 1), rowNum);
+    }).appendTo($list);
+
+    // 검색결과가 없어도 페이지번호 1생성을 위해 end에 값을 넣어준다.
+    if(end === 0) {
+        end = 1;
     }
 
     // 페이지 번호들
     for (let i = start; i <= end; i++) {
-        $("<button></button>")
-            .text(i)
-            .css("font-weight", i === currentPage ? "bold" : "normal")
-            .on("click", (function (page) {
-                return function () {
-                    jqg.goPage(gridId, page, rowNum);
-                };
-            })(i))
-            .appendTo($container);
+        const $pageNum = $("<li><a href='#' class='page-num'></a></li>")
+        .find("a")
+        .text(i)
+        .on("click", (function (page) {
+            return function (e) {
+                e.preventDefault();
+                jqg.goPage(gridId, page, rowNum);
+            };
+        })(i))
+        .end();
+
+        if (i === currentPage) { // 현재 페이지 표시
+            $pageNum.find("a").addClass("on");
+        }
+
+        $pageNum.appendTo($list);
     }
 
-    // > >>
-    if (currentPage < totalPages) {
-        $("<button>&gt;</button>")
-            .on("click", function () { jqg.goPage(gridId, currentPage + 1, rowNum); })
-            .appendTo($container);
+    // 다음 버튼
+    $("<li><a href='#' class='page-btn'><img src='/static/images/icon_paging_next.svg' alt='다음'/></a></li>")
+    .on("click", function (e) {
+        e.preventDefault();
+        jqg.goPage(gridId, Math.min(totalPages, currentPage + 1), rowNum);
+    }).appendTo($list);
 
-        $("<button>&gt;&gt;</button>")
-            .on("click", function () { jqg.goPage(gridId, totalPages, rowNum); })
-            .appendTo($container);
-    }
+    // 맨끝 버튼
+    $("<li><a href='#' class='page-btn'><img src='/static/images/icon_paging_last.svg' alt='맨끝'/></a></li>")
+    .on("click", function (e) {
+        e.preventDefault();
+        jqg.goPage(gridId, totalPages, rowNum);
+    }).appendTo($list);
 
-    // 페이지당 행수 선택 드롭다운
-    let $rowNumSelect = $("<select></select>").on("change", function () {
-        let newRowNum = parseInt($(this).val(), 10) || 10;
-        jqg.goPage(gridId, 1, newRowNum);
-    });
-
-    [10, 20, 30, 40, 50].forEach(function (num) {
-        $("<option></option>")
-            .val(num)
-            .text(num + "건")
-            .prop("selected", rowNum === num)
-            .appendTo($rowNumSelect);
-    });
-
-    // 총 페이지, 총 레코드
-    $("<span></span>").html("&nbsp; | &nbsp; 총 페이지: " + totalPages).appendTo($container);
-    $("<span></span>").html("&nbsp; | &nbsp; 총 레코드: " + totalRecords).appendTo($container);
-
-    // 행수 선택 박스 추가
-    $rowNumSelect.appendTo($container);
+    // 총 페이지 및 총 레코드 수 추가
+    $("<li><span>&nbsp;| 총 페이지: " + do_utils.fnAddCommas(totalPages) + " | 총 레코드: " + do_utils.fnAddCommas(totalRecords) + "</span></li>").appendTo($list);
 
     // 페이저 영역 갱신
     $pager.empty().append($container);
-}
+};
 
 //******************************************************************
 //* 페이징 이동
 //******************************************************************
-jqg.goPage = function(gridId, pageNo, rowNum) {
+jqg.goPage = function (gridId, pageNo, rowNum) {
     let $grid = $("#" + gridId);
     let offset = (pageNo - 1) * rowNum;               // 시작 인덱스
 
     // 서버에 offset, limit 전달을 위해 postData에 설정
     $grid.setGridParam({
-        page        : pageNo,
-        rowNum      : rowNum,
-        postData    : {
-            offset  : offset,
-            limit   : rowNum
+        page: pageNo,
+        rowNum: rowNum,
+        postData: {
+            offset: offset,
+            limit: rowNum
         }
     }).trigger("reloadGrid");
 }
@@ -185,18 +285,31 @@ jqg.goPage = function(gridId, pageNo, rowNum) {
 //******************************************************************
 //* 그리드 행추가
 //******************************************************************
-jqg.fnGridAddRow = function(gridId, data) {
+jqg.fnGridAddRow = function (gridId, data) {
     data._rowStatus = "C";
 
     let $grid = $("#" + gridId);
-    let newRowId = $grid.getGridParam("reccount");
-    $grid.addRowData(newRowId + 1, data, "last");
+
+    // 행 추가 시 "검색결과가 없습니다." tr 제거
+    let $emptyMsgTr = $grid.find("#emptyMsg");
+    if ($emptyMsgTr.length > 0) {
+        $emptyMsgTr.remove();
+    }
+
+    // 새로운 행 ID 생성
+    let newRowId = $.jgrid.randId();
+
+    // 빈 데이터 행 추가
+    $grid.addRowData(newRowId, data, "last");
+
+    // 해당 행을 바로 수정 가능하게 만들기
+    $grid.jqGrid("editRow", newRowId, true);
 }
 
 //******************************************************************
 //* 특정 그리드의 편집 중인 셀을 저장하고 종료하는 함수
 //******************************************************************
-jqg.fnSaveEditingCell = function(gridId) {
+jqg.fnSaveEditingCell = function (gridId) {
     let $grid = $("#" + gridId);
     let iRow = $grid.jqGrid("getGridParam", "iRow");
     let iCol = $grid.jqGrid("getGridParam", "iCol");
@@ -209,29 +322,31 @@ jqg.fnSaveEditingCell = function(gridId) {
 //******************************************************************
 //* 그리드에 체크박스 렌더링
 //******************************************************************
-jqg.checkboxFormatter = function(hiddenColName) {
+jqg.checkboxFormatter = function (hiddenColName) {
     return {
-        editable        : false,                 // 편집 가능
-        formatter       : function(cellvalue, options, rowObject) {
+        editable    : false,                 // 편집 가능
+        classes     : "fS0",
+        formatter   : function (cellvalue, options, rowObject) {
             cellvalue = rowObject[hiddenColName];
             let checked = (cellvalue === "Y" || cellvalue === "1" || cellvalue === true) ? "checked" : "";
-            return `<input type="checkbox" 
-                       class="grid-formatter-checkbox" 
-                       data-gridid="${options.gid}" 
-                       data-rowid="${options.rowId}" 
-                       data-hiddencolname="${hiddenColName}" 
-                       onclick="jqg.fnGridCheckboxClick(this)" 
-                       ${checked}
-                    >`;
+            const id = `${options.rowId}-${options.colModel.index}-${hiddenColName}`;
+
+            let checkboxHtml = '';
+            checkboxHtml += `<span class="custom-ck">`;
+            checkboxHtml += `    <input type="checkbox" id="${id}" data-gridid="${options.gid}" data-rowid="${options.rowId}" data-hiddencolname="${hiddenColName}" onclick="jqg.fnGridCheckboxClick(this)" ${checked}>`;
+            checkboxHtml += `    <label for="${id}"></label>`;
+            checkboxHtml += `</span>`;
+
+            return checkboxHtml;
         }
     };
 }
 
-jqg.fnGridCheckboxClick = function(obj) {
-    let gridId  = $(obj).data("gridid");
-    let rowId   = $(obj).data("rowid");
+jqg.fnGridCheckboxClick = function (obj) {
+    let gridId = $(obj).data("gridid");
+    let rowId = $(obj).data("rowid");
     let colName = $(obj).data("hiddencolname");
-    let value   = $(obj).is(":checked") ? "Y" : "N";
+    let value = $(obj).is(":checked") ? "Y" : "N";
 
     $("#" + gridId).setCell(rowId, colName, value);
     jqg.setCellWithStatus(gridId, rowId);
@@ -240,12 +355,12 @@ jqg.fnGridCheckboxClick = function(obj) {
 //******************************************************************
 //* 그리드행의 상태값 변경
 //******************************************************************
-jqg.setCellWithStatus = function(gridId, rowId) {
+jqg.setCellWithStatus = function (gridId, rowId) {
     let $grid = $("#" + gridId);
     let rowData = $grid.getRowData(rowId);
 
     // 상태값이 C가 아닌 경우에만 U로 세팅
-    if(rowData._rowStatus !== "C") {
+    if (rowData._rowStatus !== "C") {
         $grid.jqGrid("setCell", rowId, "_rowStatus", "U");
     }
 }
@@ -253,31 +368,107 @@ jqg.setCellWithStatus = function(gridId, rowId) {
 //******************************************************************
 //* 그리드의 추가,수정된 데이터를 추출하여 입력된 url로 저장 처리 한다.
 //******************************************************************
-jqg.fnSaveGridChangedCells = function(gridId, url, callBackFn) {
-    const $grid = $("#" + gridId);
+jqg.fnSaveGridChangedCells = function (gridId, url, callBackFn) {
+    let $grid = $("#" + gridId);
 
-    jqg.fnSaveEditingCell(gridId);	// 특정 버튼 클릭 발생 시 그리드 편집 자동 종료
+    jqg.fnSaveEditingCell(gridId);
 
-    let gridModifiedRows = [];	// 수정된 행들을 Object배열로 받아온다.
+    // 전체 저장모드로 전환
+    let rowIds  = $grid.getDataIDs();
+    for(let i = 0; i < rowIds.length; i++) {
+        $grid.saveRow(rowIds[i]);
+    }
+
+    // 수정된 행들을 Object배열로 받아온다.
+    let gridModifiedRows = [];
     let allRows = $grid.jqGrid("getRowData");
-    allRows.forEach(function(row) {
-        if(row._rowStatus === "C" || row._rowStatus === "U") {
+    allRows.forEach(function (row) {
+        if (row._rowStatus === "C" || row._rowStatus === "U") {
             gridModifiedRows.push(row);
         }
     });
 
-    if(gridModifiedRows.length === 0) {
+    if (gridModifiedRows.length === 0) {
         do_swal.alert("추가 및 수정 데이터가 없습니다.");
     } else {
-        let params		= {
-            gridList	: gridModifiedRows
+        // delYnChk에 HTML 코드가 값으로 넘어가는 문제 수정
+        gridModifiedRows.forEach(function (row) {
+            row.delYnChk = '';
+        });
+
+        let params = {
+            gridList: gridModifiedRows
         };
 
         // 등록 ajax 호출
-        do_ajax.ajax(url, params, function(result) {
-            if(result.httpStatus === 200) {
+        do_ajax.ajax(url, params, function (result) {
+            if (result.httpStatus === 200) {
                 do_swal.alert("저장 되었습니다.", typeof callBackFn === "function" && callBackFn());
             }
         });
     }
 };
+
+//******************************************************************
+//* postData + formData 병합 함수
+//******************************************************************
+jqg.fnReloadGridWithForm = function (gridId, formId) {
+    const $grid = $("#" + gridId);
+    const $form = $("#" + formId);
+
+    // 1. 현재 postData 가져오기
+    let currentPostData = $.extend({}, $grid.jqGrid('getGridParam', 'postData'));
+
+    // 2. form 값 serialize -> 객체화
+    const formArray = $form.serializeArray();
+    const formData = {};
+    formArray.forEach(({name, value}) => {
+        formData[name] = value;
+    });
+
+    // 3. 기존 postData + formData 병합
+    return $.extend({}, currentPostData, formData);
+};
+
+//******************************************************************
+//* 그리드에 수정시 달력이 보이는 로직
+//******************************************************************
+jqg.fnGridEditableDate = function() {
+    return {
+        edittype    : "text", // 텍스트 필드로 지정
+        editoptions : {
+            dataInit: function (element) {
+                // 동적으로 <input> 태그에 type="date" 속성 추가
+                $(element).attr("type", "date");
+                $(element).attr("placeholder", "날짜를 선택하세요");
+            }
+        }
+    };
+}
+
+//******************************************************************
+// 그리드의 체크된 rowId 반환
+//******************************************************************
+jqg.fnGetSelectedRowIds = (gridId) => {
+    return $("#" + gridId).jqGrid('getGridParam', 'selarrrow');
+}
+
+//******************************************************************
+// 그리드 공통 - 스킵이 필요한 그리드 이벤트 처리
+//******************************************************************
+jqg.isSkipEvent = (rowId, e, element) => {
+    // "검색결과가 없습니다." 클릭 무시
+    if (rowId === 'emptyMsg') {
+        return true;
+    }
+
+    // multiselect 체크박스 클릭 시 onCellSelect 이벤트를 무시
+    const target = $(e.target);
+    if ($(element).getGridParam("multiselect")) {
+        if (target.is('input[type="checkbox"]')) {
+            $(element).jqGrid('setSelection', rowId, true);
+            return true;
+        }
+    }
+    return false;
+}

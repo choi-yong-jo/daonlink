@@ -52,7 +52,7 @@ public class MenuController {
     public ResAuthMenuDTO mainMenuList(HttpServletRequest request, HttpServletResponse response, HttpSession session
             , @RequestBody ApiHeaderDTO pApiHeaderDTO) throws Exception {
         // LNB 메뉴 목록 조회
-        List<BizMenuDTO> rsBizMenuList = menuService.getMenuList( pApiHeaderDTO.getAdminUuid() );
+        List<BizMenuDTO> rsBizMenuList = menuService.getMenuList( pApiHeaderDTO.getHdrAdminUuid() );
 
         return ResAuthMenuDTO.builder()
                 .menuList( rsBizMenuList )

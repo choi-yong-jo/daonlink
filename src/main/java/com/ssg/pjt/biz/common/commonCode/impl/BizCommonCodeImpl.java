@@ -15,6 +15,9 @@ import org.springframework.stereotype.Service;
 
 import java.util.List;
 
+import static com.ssg.pjt.core.constant.ResultCode.E9100;
+import static com.ssg.pjt.core.constant.ResultCode.E9100_MSG;
+
 
 @Slf4j
 @Service
@@ -201,11 +204,19 @@ public class BizCommonCodeImpl implements BizCommonCode {
     @Override
     public List<BizCommonCodeDtlDTO> getCommonCodeList( String pSrchCommCdGrpId ) throws Exception {
 
-        if( StringUtils.isNull( pSrchCommCdGrpId ) )
-            throw new ValidationCheckException(ResultCode.E9100, "공통코드그룹코드 값이 없습니다.");
+        if( StringUtils.isNull( pSrchCommCdGrpId ) ){
+            throw new ValidationCheckException(ResultCode.E9100, "공통코드그룹ID 값이 없습니다.");
+        }
+
+        BizCommonCodeMstDTO rsBizCommonCodeMstDTO = this.findOneByCommCdGrpId( pSrchCommCdGrpId );
+
+        if( rsBizCommonCodeMstDTO == null )
+        {
+            throw new ValidationCheckException(E9100, "공통코드그룹코드 정보가 없습니다.");
+        }
 
         SrchCommonCodeDTO cSrchCommonCodeDTO = SrchCommonCodeDTO.builder()
-                .srchCommCdGrpId( pSrchCommCdGrpId )
+                .srchCommCdGrpUuid( rsBizCommonCodeMstDTO.getCommCdGrpUuid() )
                 .build();
 
         return this.getCommonCodeList(cSrchCommonCodeDTO);

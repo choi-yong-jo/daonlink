@@ -1,5 +1,6 @@
 package com.ssg.pjt.platform.backoffice.api.system.menumanagement.dto;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.ssg.pjt.biz.common.menu.dto.BizMenuDTO;
 import io.swagger.v3.oas.annotations.media.Schema;
@@ -14,6 +15,7 @@ import java.util.List;
 @AllArgsConstructor
 @RequiredArgsConstructor
 @ToString
+@JsonIgnoreProperties(ignoreUnknown = true)
 public class ResMenuAllTreeDTO implements Serializable {
 
     @Schema(description = "메뉴목록", example = "")

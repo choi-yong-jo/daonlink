@@ -5,6 +5,7 @@ import com.ssg.pjt.biz.common.commonCode.dto.BizCommonCodeDtlDTO;
 import com.ssg.pjt.biz.common.commonCode.dto.BizCommonCodeMstDTO;
 import com.ssg.pjt.core.constant.ResultCode;
 import com.ssg.pjt.core.config.exception.ValidationCheckException;
+import com.ssg.pjt.core.utils.ConvertUtils;
 import com.ssg.pjt.core.utils.StringUtils;
 import com.ssg.pjt.core.utils.logs.LogUtils;
 import com.ssg.pjt.platform.backoffice.api.system.commonCode.dto.*;
@@ -34,19 +35,21 @@ public class CommonCodeServiceImpl implements CommonCodeService {
     @Override
     public ResCommonCodeDTO getCommonCodeList(SrchCommonCodeDTO cSrchCommonCodeDTO) throws Exception {
 
-        BizCommonCodeMstDTO rsBizCommonCodeMstDTO = cBizCommonCode.findOneByCommCdGrpId( cSrchCommonCodeDTO.getSrchCommCdGrpId() );
+        List<BizCommonCodeDtlDTO> rsList = cBizCommonCode.getCommonCodeList( cSrchCommonCodeDTO.getSrchCommCdGrpId() );
 
-        if( rsBizCommonCodeMstDTO == null )
+        return getResCommonCodeDTO(rsList);
+    }
+
+    private ResCommonCodeDTO getResCommonCodeDTO(List<BizCommonCodeDtlDTO> rsList) {
+        List<CommonCodeDtlDTO> alCommCdDtlList = new ArrayList<>();
+        for( BizCommonCodeDtlDTO rsDTO : rsList)
         {
-            throw new ValidationCheckException(E9100, E9100_MSG);
+            CommonCodeDtlDTO cCommonCodeDtlDTO = (CommonCodeDtlDTO) ConvertUtils.dataObjectToDataObject(rsDTO, CommonCodeDtlDTO.class);
+            alCommCdDtlList.add( cCommonCodeDtlDTO );
         }
 
-        cSrchCommonCodeDTO.setSrchCommCdGrpUuid( cSrchCommonCodeDTO.getSrchCommCdGrpId() );
-
-        List<BizCommonCodeDtlDTO> rsList = cBizCommonCode.getCommonCodeList( cSrchCommonCodeDTO );
-
         return ResCommonCodeDTO.builder()
-                .commCdDtlList( rsList )
+                .commCdDtlList( alCommCdDtlList )
                 .build();
     }
 
@@ -117,22 +120,7 @@ public class CommonCodeServiceImpl implements CommonCodeService {
                 throw new ValidationCheckException(E9100, "공통코드그룹ID");
             }
 
-            // BizCommonCode 공통 DTO 셋팅
-            BizCommonCodeMstDTO cBizCommonCodeMstDTO = BizCommonCodeMstDTO.builder()
-                    .commCdGrpId( pReqCommonCodeMstDTO.getCommCdGrpId() )
-                    .commCdGrpNm( pReqCommonCodeMstDTO.getCommCdGrpNm() )
-                    .commCdGrpDesc( pReqCommonCodeMstDTO.getCommCdGrpDesc() )
-                    .ref01(pReqCommonCodeMstDTO.getRef01())
-                    .ref02(pReqCommonCodeMstDTO.getRef02())
-                    .ref03(pReqCommonCodeMstDTO.getRef03())
-                    .ref04(pReqCommonCodeMstDTO.getRef04())
-                    .ref05(pReqCommonCodeMstDTO.getRef05())
-                    .ref06(pReqCommonCodeMstDTO.getRef06())
-                    .ref07(pReqCommonCodeMstDTO.getRef07())
-                    .ref08(pReqCommonCodeMstDTO.getRef08())
-                    .ref09(pReqCommonCodeMstDTO.getRef09())
-                    .ref10(pReqCommonCodeMstDTO.getRef10())
-                    .build();
+            BizCommonCodeMstDTO cBizCommonCodeMstDTO = (BizCommonCodeMstDTO) ConvertUtils.dataObjectToDataObject(pReqCommonCodeMstDTO,BizCommonCodeMstDTO.class);
             cBizCommonCode.executeCommonCodeMstInsert(pRegistId, cBizCommonCodeMstDTO);
 
         }
@@ -148,23 +136,7 @@ public class CommonCodeServiceImpl implements CommonCodeService {
                 throw new ValidationCheckException(E9104, "공통코드그룹ID" );
             }
 
-            // BizCommonCode 공통 DTO 셋팅
-            BizCommonCodeMstDTO cBizCommonCodeMstDTO = BizCommonCodeMstDTO.builder()
-                    .commCdGrpUuid( pReqCommonCodeMstDTO.getCommCdGrpUuid() )
-                    .commCdGrpId( pReqCommonCodeMstDTO.getCommCdGrpId() )
-                    .commCdGrpNm( pReqCommonCodeMstDTO.getCommCdGrpNm() )
-                    .commCdGrpDesc( pReqCommonCodeMstDTO.getCommCdGrpDesc() )
-                    .ref01(pReqCommonCodeMstDTO.getRef01())
-                    .ref02(pReqCommonCodeMstDTO.getRef02())
-                    .ref03(pReqCommonCodeMstDTO.getRef03())
-                    .ref04(pReqCommonCodeMstDTO.getRef04())
-                    .ref05(pReqCommonCodeMstDTO.getRef05())
-                    .ref06(pReqCommonCodeMstDTO.getRef06())
-                    .ref07(pReqCommonCodeMstDTO.getRef07())
-                    .ref08(pReqCommonCodeMstDTO.getRef08())
-                    .ref09(pReqCommonCodeMstDTO.getRef09())
-                    .ref10(pReqCommonCodeMstDTO.getRef10())
-                    .build();
+            BizCommonCodeMstDTO cBizCommonCodeMstDTO = (BizCommonCodeMstDTO) ConvertUtils.dataObjectToDataObject(pReqCommonCodeMstDTO,BizCommonCodeMstDTO.class);
             cBizCommonCode.executeCommonCodeMstUpdate(pRegistId, cBizCommonCodeMstDTO);
         }
 
@@ -191,9 +163,7 @@ public class CommonCodeServiceImpl implements CommonCodeService {
 
         List<BizCommonCodeDtlDTO> rsList = cBizCommonCode.getCommonCodeList( cSrchCommonCodeDTO );
 
-        return ResCommonCodeDTO.builder()
-                .commCdDtlList( rsList )
-                .build();
+        return getResCommonCodeDTO(rsList);
     }
 
     @Override

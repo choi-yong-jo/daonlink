@@ -6,6 +6,7 @@ import com.ssg.pjt.core.config.exception.BadRequestException;
 import com.ssg.pjt.core.config.exception.LoginException;
 import com.ssg.pjt.core.config.exception.ValidationCheckException;
 import com.ssg.pjt.core.config.message.utils.LocaleMessageUtils;
+import com.ssg.pjt.core.utils.StringUtils;
 import com.ssg.pjt.core.utils.logs.LogUtils;
 import com.ssg.pjt.platform.backoffice.api.common.login.dto.ReqLoginDTO;
 import jakarta.ws.rs.NotFoundException;
@@ -48,6 +49,12 @@ public class ExceptionResponseHandler extends ResponseEntityExceptionHandler {
     {
         log.error( "### BadRequestException" + e.getMsg() == null ? e.getMessage() : e.getMsg() );
         String sErrMsg = LocaleMessageUtils.getLocaleMessage(e.getCode(), null, request.getLocale());
+
+        if(StringUtils.isNull(sErrMsg))
+        {
+            sErrMsg = e.getMsg() == null ? e.getMessage() : e.getMsg();
+        }
+
         return ApiResponse.response(HttpStatus.BAD_REQUEST, e.getCode(), sErrMsg, null );
     }
 
@@ -62,6 +69,10 @@ public class ExceptionResponseHandler extends ResponseEntityExceptionHandler {
     {
         log.error( "### ValidationCheckException" + e.getMsg() == null ? e.getMessage() : e.getMsg() );
         String sErrMsg = LocaleMessageUtils.getLocaleMessage(e.getCode(), null, request.getLocale());
+        if(StringUtils.isNull(sErrMsg))
+        {
+            sErrMsg = e.getMsg() == null ? e.getMessage() : e.getMsg();
+        }
         return ApiResponse.response(HttpStatus.BAD_REQUEST, e.getCode(), sErrMsg, null );
     }
     /**
@@ -75,6 +86,10 @@ public class ExceptionResponseHandler extends ResponseEntityExceptionHandler {
     {
         log.error( "### LoginException" + e.getMsg() == null ? e.getMessage() : e.getMsg() );
         String sErrMsg = LocaleMessageUtils.getLocaleMessage(e.getCode(), null, request.getLocale());
+        if(StringUtils.isNull(sErrMsg))
+        {
+            sErrMsg = e.getMsg() == null ? e.getMessage() : e.getMsg();
+        }
 
         if( e.getData() != null )
         {
@@ -109,6 +124,7 @@ public class ExceptionResponseHandler extends ResponseEntityExceptionHandler {
         String[] arrErr = errorMessage.split(",");
         String[] arrErrMsg = Arrays.copyOfRange(arrErr, 1, arrErr.length);
         String sErrMsg = LocaleMessageUtils.getLocaleMessage(arrErr[0], arrErrMsg, request.getLocale());
+
         return ApiResponse.response(HttpStatus.BAD_REQUEST, arrErr[0], sErrMsg, null );
     }
 
@@ -157,4 +173,5 @@ public class ExceptionResponseHandler extends ResponseEntityExceptionHandler {
         LogUtils.info( sOperation, "HttpMessageNotReadableException", ex );
         return ApiResponse.response(HttpStatus.BAD_REQUEST, "400", ex.getLocalizedMessage(), null );
     }
+
 }

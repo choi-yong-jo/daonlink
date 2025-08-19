@@ -321,7 +321,7 @@
         let url = isUpdate ? '/api/bo/sndng/tmplatManage/updateTmplatManage' : '/api/bo/sndng/tmplatManage/insertTmplatManage';
         var responseResult ;
         // $("#tmplatPopupForm").find("#cntnt").val(editors["cntntEditors"]?.getHTML());
-        let formData    = do_ajax.fnCreateFormData("tmplatPopupForm");
+        let formData    = do_utils.fnCreateFormData("tmplatPopupForm");
 
           do_ajax.ajax(url, formData, function(result) {
             console.log("result:", result);
