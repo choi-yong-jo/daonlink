@@ -34,8 +34,7 @@ import lombok.*;
 @Schema(description = "관리자 권한 상세 조회", example = "관리자 권한 상세 조회")
 public class SrchAdminAuthGrpDtlDTO {
 
-    @NotBlank(message = "E9001, 관리자권한그룹고유ID")
     @Schema(description = "관리자권한그룹고유ID", example = "")
-    @JsonProperty( value = "adminAuthGrpUuid")
+    @JsonProperty( value = "srchAdminAuthGrpUuid")
     private String srchAdminAuthGrpUuid;    /* 관리자권한그룹고유ID */
 }

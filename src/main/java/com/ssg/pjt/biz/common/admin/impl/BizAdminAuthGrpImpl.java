@@ -3,6 +3,7 @@ package com.ssg.pjt.biz.common.admin.impl;
 import com.ssg.pjt.biz.common.admin.BizAdminAuthGrp;
 import com.ssg.pjt.biz.common.admin.dto.BizAdminAuthGrpDTO;
 import com.ssg.pjt.biz.common.admin.dto.BizAdminAuthGrpDtlDTO;
+import com.ssg.pjt.biz.common.admin.dto.BizAdminAuthMenuMappingDTO;
 import com.ssg.pjt.biz.common.admin.dto.SrchBizAdminDTO;
 import com.ssg.pjt.biz.common.admin.mapper.BizAdminAuthGrpMapper;
 import com.ssg.pjt.core.config.exception.ValidationCheckException;
@@ -51,15 +52,159 @@ public class BizAdminAuthGrpImpl implements BizAdminAuthGrp {
      */
     @Override
     public List<BizAdminAuthGrpDtlDTO> findAdminAuthGroupDetailList(String pAdminAuthGrpUuid) throws Exception {
-
-        if ( StringUtils.isNull(pAdminAuthGrpUuid) ) {
-            throw new ValidationCheckException(ResultCode.E9100, "관리자 권한 그룹 고유ID값이 없습니다.");
-        }
-
         SrchBizAdminDTO srchBizAdminDTO = SrchBizAdminDTO.builder()
                 .srchAdminAuthGrpUuid( pAdminAuthGrpUuid )
                 .build();
 
         return this.findAdminAuthGroupDetailList( srchBizAdminDTO );
+    }
+
+    /**
+     * 관리자 권한 메뉴 목록 조회
+     * @date 2025-08-20
+     * @param pSrchBizAdminDTO
+     * @return
+     * @throws Exception
+     */
+    @Override
+    public List<BizAdminAuthMenuMappingDTO> findAdminAuthMenuMappingList(SrchBizAdminDTO pSrchBizAdminDTO) throws Exception {
+        return cBizAdminAuthGrpMapper.findAdminAuthMenuMappingList(pSrchBizAdminDTO);
+    }
+
+    /**
+     * 관리자 권한 그룹 져장 처리
+     * @param pRegistId
+     * @param pBizAdminAuthGrpDTO
+     * @return
+     * @throws Exception
+     */
+    @Override
+    public BizAdminAuthGrpDTO executeSaveAdminAuthGrp(String pRegistId, BizAdminAuthGrpDTO pBizAdminAuthGrpDTO) throws Exception {
+
+        String sAdminAuthGrpUuid = pBizAdminAuthGrpDTO.getAdminAuthGrpUuid();
+
+        // 등록/수정자 id 설정
+        pBizAdminAuthGrpDTO.setRegistId( pRegistId );
+
+        if( StringUtils.isNull(sAdminAuthGrpUuid) ) {
+            cBizAdminAuthGrpMapper.insertAdminAuthGrpMst(pBizAdminAuthGrpDTO);
+        } else {
+            cBizAdminAuthGrpMapper.updateAdminAuthGrpMst(pBizAdminAuthGrpDTO);
+        }
+
+        return pBizAdminAuthGrpDTO;
+    }
+
+
+
+    /**
+     * 관리자 권한 그룹 삭제 처리
+     * @param pRegistId
+     * @param pBizAdminAuthGrpDTO
+     * @return
+     * @throws Exception
+     */
+    @Override
+    public void executeDeleteAdminAuthGrp(String pRegistId, BizAdminAuthGrpDTO pBizAdminAuthGrpDTO) throws Exception {
+
+
+
+
+        pBizAdminAuthGrpDTO.setRegistId( pRegistId );
+        cBizAdminAuthGrpMapper.deleteAdminAuthGrpMst(pBizAdminAuthGrpDTO);
+    }
+
+
+
+    /**
+     * 관리자 권한 그룹 상세 저장 처리
+     * @param pRegistId
+     * @param pBizAdminAuthGrpDtlDTO
+     * @return
+     * @throws Exception
+     */
+    @Override
+    public BizAdminAuthGrpDtlDTO executeSaveAdminAuthGrpDtl(String pRegistId, BizAdminAuthGrpDtlDTO pBizAdminAuthGrpDtlDTO) throws Exception {
+        String sAdminAuthUuid = pBizAdminAuthGrpDtlDTO.getAdminAuthUuid();
+
+        // 등록/수정자 id 설정
+        pBizAdminAuthGrpDtlDTO.setRegistId( pRegistId );
+
+        if( StringUtils.isNull(sAdminAuthUuid) ) {
+            cBizAdminAuthGrpMapper.insertAdminAuthGrpDtl(pBizAdminAuthGrpDtlDTO);
+        } else {
+            cBizAdminAuthGrpMapper.updateAdminAuthGrpDtl(pBizAdminAuthGrpDtlDTO);
+        }
+
+        return pBizAdminAuthGrpDtlDTO;
+    }
+
+
+    /**
+     * 관리자 권한 그룹 상세 삭제 처리
+     * @param pRegistId
+     * @param pBizAdminAuthGrpDtlDTO
+     * @return
+     * @throws Exception
+     */
+    @Override
+    public void executeDeleteAdminAuthGrpDtl(String pRegistId, BizAdminAuthGrpDtlDTO pBizAdminAuthGrpDtlDTO) throws Exception {
+        pBizAdminAuthGrpDtlDTO.setRegistId( pRegistId );
+        cBizAdminAuthGrpMapper.deleteAdminAuthGrpDtl(pBizAdminAuthGrpDtlDTO);
+    }
+
+    /**
+     * 관리자 권한 그룹 상세 삭제 처리
+     * @param pRegistId
+     * @param pAdminAuthGrpUuid
+     * @return
+     * @throws Exception
+     */
+    @Override
+    public void removeAdminAuthGrpDtlByAdminAuthGrpUuid(String pRegistId, String pAdminAuthGrpUuid) throws Exception {
+        BizAdminAuthGrpDtlDTO cBizAdminAuthGrpDtlDTO = BizAdminAuthGrpDtlDTO.builder()
+                .adminAuthGrpUuid(pAdminAuthGrpUuid)
+                .build();
+        this.executeDeleteAdminAuthGrpDtl(pRegistId, cBizAdminAuthGrpDtlDTO);
+    }
+
+    /**
+     * 관리자 권한 그룹 메뉴 매핑 저장 처리
+     * @param pRegistId
+     * @param pBizAdminAuthMenuMappingDTO
+     * @return
+     * @throws Exception
+     */
+    @Override
+    public BizAdminAuthMenuMappingDTO executeSaveAdminAuthMenuMapping(String pRegistId, BizAdminAuthMenuMappingDTO pBizAdminAuthMenuMappingDTO) throws Exception {
+
+        String sAdminAuthMenuMppUuid = pBizAdminAuthMenuMappingDTO.getAdminAuthMenuMppUuid();
+
+        pBizAdminAuthMenuMappingDTO.setRegistId( pRegistId );
+        if( StringUtils.isNull(sAdminAuthMenuMppUuid) ) {
+            cBizAdminAuthGrpMapper.insertAuthMenuMpp(pBizAdminAuthMenuMappingDTO);
+        }
+        else
+        {
+            cBizAdminAuthGrpMapper.updateAuthMenuMpp(pBizAdminAuthMenuMappingDTO);
+        }
+
+        return pBizAdminAuthMenuMappingDTO;
+    }
+
+
+    /**
+     * 관리자 권한 그룹 메뉴 매핑 삭제 처리
+     * @param pRegistId
+     * @param pBizAdminAuthMenuMappingDTO
+     * @return
+     * @throws Exception
+     */
+    @Override
+    public BizAdminAuthMenuMappingDTO executeRemoveAdminAuthMenuMapping(String pRegistId, BizAdminAuthMenuMappingDTO pBizAdminAuthMenuMappingDTO) throws Exception {
+
+        cBizAdminAuthGrpMapper.deleteAuthMenuMpp(pBizAdminAuthMenuMappingDTO);
+
+        return pBizAdminAuthMenuMappingDTO;
     }
 }

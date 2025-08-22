@@ -37,4 +37,8 @@ public class AdminAuthGrpDtlDTO {
     @JsonProperty(value = "delYn")
     private String delYn;     /* 삭제여부 */
 
+    @Schema(description = "인원수", example = "1")
+    @JsonProperty(value = "authUserCnt")
+    private int authUserCnt;
+
 }

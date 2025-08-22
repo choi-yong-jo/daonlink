@@ -169,6 +169,9 @@
         <if test=' srchAdminAuthGrpUuid != null and srchAdminAuthGrpUuid !="" ' >
             and     am.admin_auth_grp_uuid = #{srchAdminAuthGrpUuid}
         </if>
+        <if test=' srchAdminAuthUuid != null and srchAdminAuthUuid !="" ' >
+            and     am.admin_auth_uuid = #{srchAdminAuthUuid}
+        </if>
 
     </select>
 

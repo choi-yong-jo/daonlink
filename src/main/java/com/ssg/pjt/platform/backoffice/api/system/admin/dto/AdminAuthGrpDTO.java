@@ -31,6 +31,10 @@ public class AdminAuthGrpDTO {
     @JsonProperty(value = "adminAuthGrpDesc")
     private String adminAuthGrpDesc;     /* 관리자권한그룹설명 */
 
+    @Schema(description = "관리자권한설정인원수", example = "1")
+    @JsonProperty(value = "grpUserCnt")
+    private int adminAuthUseCnt;     /* 관리자권한설정인원수 */
+
 
     @Schema(description = "삭제여부", example = "N")
     @JsonProperty(value = "delYn")

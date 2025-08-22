@@ -73,7 +73,11 @@ public class AdminServiceImpl implements AdminService {
         List<AdminAuthGrpDTO> alAdminList = new ArrayList<>();
 
         for( BizAdminAuthGrpDTO rsDTO : rsAdminAuthGrpList){
-            AdminAuthGrpDTO cAdminAuthGrpDTO = (AdminAuthGrpDTO) ConvertUtils.dataObjectToDataObject(rsDTO, AdminAuthGrpDTO.class);
+            AdminAuthGrpDTO cAdminAuthGrpDTO = AdminAuthGrpDTO.builder()
+                    .adminAuthGrpUuid(rsDTO.getAdminAuthGrpUuid())
+                    .adminAuthGrpNm(rsDTO.getAdminAuthGrpNm())
+                    .adminAuthGrpDesc(rsDTO.getAdminAuthGrpDesc())
+                    .build();
             alAdminList.add( cAdminAuthGrpDTO );
         }
 
@@ -96,12 +100,17 @@ public class AdminServiceImpl implements AdminService {
         List<AdminAuthGrpDtlDTO> alAdminAuthGrpDtlList = new ArrayList<>();
 
         for( BizAdminAuthGrpDtlDTO rsDTO : rsAdminAuthGrpDtlList){
-            AdminAuthGrpDtlDTO cAdminAuthGrpDtlDTO = (AdminAuthGrpDtlDTO) ConvertUtils.dataObjectToDataObject(rsDTO, AdminAuthGrpDtlDTO.class);
+            AdminAuthGrpDtlDTO cAdminAuthGrpDtlDTO = AdminAuthGrpDtlDTO.builder()
+                    .adminAuthUuid(rsDTO.getAdminAuthUuid())
+                    .adminAuthGrpUuid(rsDTO.getAdminAuthGrpUuid())
+                    .adminAuthNm(rsDTO.getAdminAuthNm())
+                    .adminAuthDesc(rsDTO.getAdminAuthDesc())
+                    .build();
             alAdminAuthGrpDtlList.add( cAdminAuthGrpDtlDTO );
         }
 
         return ResAdminAuthGrpDtlListDTO.builder()
-                .adminAuthGrpList(alAdminAuthGrpDtlList)
+                .adminAuthGrpDtlList(alAdminAuthGrpDtlList)
                 .build();
     }
 

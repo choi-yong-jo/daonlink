@@ -15,11 +15,11 @@ import java.util.List;
 @AllArgsConstructor
 @RequiredArgsConstructor
 @JsonIgnoreProperties(ignoreUnknown = true)
-@Schema(description = "관리자 권한 목록", example = "관리자 권한 목록")
+@Schema(description = "관리자 권한 상세 목록", example = "관리자 권한 상세 목록")
 public class ResAdminAuthGrpDtlListDTO {
 
-    @Schema(description = "관리자 권한 목록", example = "")
-    @JsonProperty( value = "adminAuthGrpList")
-    private List<AdminAuthGrpDtlDTO> adminAuthGrpList;
+    @Schema(description = "관리자 권한 상세 목록", example = "")
+    @JsonProperty( value = "adminAuthGrpDtlList")
+    private List<AdminAuthGrpDtlDTO> adminAuthGrpDtlList;
 
 }

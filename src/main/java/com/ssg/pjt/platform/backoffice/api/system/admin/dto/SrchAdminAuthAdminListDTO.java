@@ -1,0 +1,48 @@
+package com.ssg.pjt.platform.backoffice.api.system.admin.dto;
+
+
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.fasterxml.jackson.annotation.JsonProperty;
+import io.swagger.v3.oas.annotations.media.Schema;
+import lombok.*;
+
+/**
+ * SrchAdminAuthAdminListDTO.java
+ * 관리자 권한 관리 > 관리자 목록 요청 DTO
+ *
+ * @author 김윤섭
+ * @since 2025-08-20
+ * @version 1.0
+ * @see
+ *
+ * <pre>
+ * << 개정이력(Modification Information) >>
+ *
+ *   수정일      수정자           수정내용
+ *  -------    -------------    ----------------------
+ *   2025-08-20	김윤섭				최초 작성
+ * </pre>
+ */
+@Setter
+@Getter
+@ToString
+@Builder
+@AllArgsConstructor
+@RequiredArgsConstructor
+@JsonIgnoreProperties(ignoreUnknown = true)
+@Schema(description = "관리자 권한 관리자 목록 조회", example = "관리자 권한 관리자 목록 조회")
+public class SrchAdminAuthAdminListDTO {
+
+    @Schema(description = "관리자권한그룹고유ID", example = "")
+    @JsonProperty( value = "srchAdminAuthGrpUuid")
+    private String srchAdminAuthGrpUuid;    /* 관리자권한그룹고유ID */
+
+    @Schema(description = "관리자권한상세고유ID", example = "")
+    @JsonProperty( value = "srchAdminAuthUuid")
+    private String srchAdminAuthUuid;    /* 관리자권한상세고유ID */
+
+    @Schema(description = "관리자명", example = "")
+    @JsonProperty( value = "srchAdminNm")
+    private String srchAdminNm;    /* 관리자명 */
+
+}

@@ -236,6 +236,7 @@ public class ConvertUtils {
      * 2025-07-17 kys 최초 작성
      */
     private static JSONArray escapeHtmlToJsonArray( String pJsonStr ){
+        String sOperation = LogUtils.getOperation(ConvertUtils.class,"escapeHtmlToJsonArray");
         JSONArray rsJsonArray = new JSONArray();
         try {
         	JSONArray jsonArray = (JSONArray) new JSONParser().parse( pJsonStr );
@@ -243,13 +244,14 @@ public class ConvertUtils {
             Iterator<Object> iterator = jsonArray.iterator();
             while(iterator.hasNext()){
                 Object oVal = iterator.next();
+
                 if( oVal instanceof String )
                 {
                     rsJsonArray.add( escapeHtmlToString( StringUtils.toStr( oVal ) ) );
                 }
                 else if( oVal instanceof JSONObject )
                 {
-                    JSONObject rsJSONObejct = makeEscapeJSONObject( (JSONObject) iterator.next() );
+                    JSONObject rsJSONObejct = makeEscapeJSONObject( (JSONObject) oVal );
                     rsJsonArray.add( rsJSONObejct );
                 }
             }
@@ -269,6 +271,7 @@ public class ConvertUtils {
      */
     private static JSONObject makeEscapeJSONObject( JSONObject jsonObject )
     {
+        String sOperation = LogUtils.getOperation(ConvertUtils.class,"makeEscapeJSONObject");
         JSONObject rsObject = new JSONObject();
         
         try {
@@ -292,10 +295,9 @@ public class ConvertUtils {
                 }
             }
 		} catch (Exception e) {
-            log.error("makeEscapeJSONObject" + e.getLocalizedMessage());
+            LogUtils.error(sOperation,"", e.getLocalizedMessage());
 		}
-        
-        
+
         return rsObject;
     }
     
