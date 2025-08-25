@@ -84,15 +84,10 @@ public class SecurityConfig {
                     authorize.requestMatchers( new AntPathRequestMatcher( "/logout" )).permitAll();
                     authorize.requestMatchers( new AntPathRequestMatcher( "/error" )).permitAll(); // error 호출
 
-                    authorize.requestMatchers( new AntPathRequestMatcher( "/api/login/loginProc" )).permitAll(); // 로그인 처리
-                    authorize.requestMatchers( new AntPathRequestMatcher( "/api/jwt/getAccessToken" )).permitAll(); // 로그인 처리
+                    authorize.requestMatchers( new AntPathRequestMatcher( "/api/common/login/loginProc" )).permitAll(); // 공통 처리
+                    authorize.requestMatchers( new AntPathRequestMatcher( "/api/common/jwt/getAccessToken" )).permitAll(); // 공통 처리
 
                     authorize.requestMatchers( new AntPathRequestMatcher("/api/v1.0/sample/**")).permitAll();   // Sample Api
-                    authorize.requestMatchers( new AntPathRequestMatcher( "/api/if/**" )).permitAll(); // 외부 인터페이스 API 용
-                    authorize.requestMatchers( new AntPathRequestMatcher( "/api/bo/**" )).permitAll(); // 내부 BO API 용
-
-                    authorize.requestMatchers( new AntPathRequestMatcher("/api/sample/**")).permitAll();
-                    authorize.requestMatchers( new AntPathRequestMatcher("/common/**")).permitAll();    // 공통
 
                     // Swagger 설정
                     authorize.requestMatchers(

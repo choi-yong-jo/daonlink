@@ -18,72 +18,89 @@ import java.io.Serializable;
 @Schema(description = "관리자 목록", example = "관리자 목록")
 public class AdminListDTO implements Serializable {
 
-    @JsonProperty(value = "adminUuid")
+
     @Schema(description = "관리자 고유ID", example = "admin-uuid-123")
+    @JsonProperty(value = "adminUuid")
     private String adminUuid;
 
-    @JsonProperty(value = "adminLoginId")
+
     @Schema(description = "관리자 로그인 ID", example = "admin123")
+    @JsonProperty(value = "adminLoginId")
     private String adminLoginId;
 
-    @JsonProperty(value = "adminNm")
+
     @Schema(description = "관리자 이름", example = "홍길동")
+    @JsonProperty(value = "adminNm")
     private String adminNm;
 
-    @JsonProperty(value = "mobileNo")
+
     @Schema(description = "휴대전화 번호", example = "01012345678")
+    @JsonProperty(value = "mobileNo")
     private String mobileNo;
 
-    @JsonProperty(value = "emailRegTypeCd")
+
     @Schema(description = "이메일 등록 유형 코드(직접입력, 코드선택)", example = "직접입력")
+    @JsonProperty(value = "emailRegTypeCd")
     private String emailRegTypeCd;
 
-    @JsonProperty(value = "emailRegTypeCdNm")
+
     @Schema(description = "이메일 등록 유형 코드명", example = "직접입력")
+    @JsonProperty(value = "emailRegTypeCdNm")
     private String emailRegTypeCdNm;
 
-    @JsonProperty(value = "emailId")
+
     @Schema(description = "이메일 아이디", example = "admin")
+    @JsonProperty(value = "emailId")
     private String emailId;
 
-    @JsonProperty(value = "emailAddrCd")
+
     @Schema(description = "이메일 주소 코드", example = "gmail.com")
+    @JsonProperty(value = "emailAddrCd")
     private String emailAddrCd;
 
-    @JsonProperty(value = "emailAddrCdNm")
+
     @Schema(description = "이메일 주소 코드명", example = "Gmail")
+    @JsonProperty(value = "emailAddrCdNm")
     private String emailAddrCdNm;
 
-    @JsonProperty(value = "fullEmailAddr")
+
     @Schema(description = "전체 이메일 주소", example = "admin@gmail.com")
+    @JsonProperty(value = "fullEmailAddr")
     private String fullEmailAddr;
 
-    @JsonProperty(value = "adminStatCd")
+
     @Schema(description = "관리자 상태 코드", example = "01")
+    @JsonProperty(value = "adminStatCd")
     private String adminStatCd;
 
-    @JsonProperty(value = "adminStatCdNm")
+
     @Schema(description = "관리자 상태 코드명", example = "활성")
+    @JsonProperty(value = "adminStatCdNm")
     private String adminStatCdNm;
 
-    @JsonProperty(value = "adminAuthGrpUuid")
+
     @Schema(description = "관리자 권한 그룹 UUID", example = "auth-grp-uuid-123")
+    @JsonProperty(value = "adminAuthGrpUuid")
     private String adminAuthGrpUuid;
 
-    @JsonProperty(value = "adminAuthGrpNm")
+
     @Schema(description = "관리자 권한 그룹명", example = "시스템 관리자")
+    @JsonProperty(value = "adminAuthGrpNm")
     private String adminAuthGrpNm;
 
-    @JsonProperty(value = "adminAuthUuid")
+
     @Schema(description = "관리자 권한 UUID", example = "admin-auth-uuid-123")
+    @JsonProperty(value = "adminAuthUuid")
     private String adminAuthUuid;
 
-    @JsonProperty(value = "adminAuthNm")
+
     @Schema(description = "관리자 권한명", example = "시스템 관리")
+    @JsonProperty(value = "adminAuthNm")
     private String adminAuthNm;
 
-    @JsonProperty(value = "delYn")
+
     @Schema(description = "삭제 여부", example = "N")
+    @JsonProperty(value = "delYn")
     private String delYn;
 
 }

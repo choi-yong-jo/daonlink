@@ -52,7 +52,7 @@
         //* 로그아웃
         //******************************************************************
         function fn_logout() {
-            let url = "/api/login/logOut";
+            let url = "/api/common/login/logOut";
             let callbackFn = function(result) {
                 if(result.httpStatus === 200) {
                     do_swal.alert("로그아웃 되었습니다.", function() {

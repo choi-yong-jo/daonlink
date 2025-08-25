@@ -3,12 +3,12 @@ package com.ssg.pjt.biz.common.commonCode.impl;
 import com.ssg.pjt.biz.common.commonCode.BizCommonCode;
 import com.ssg.pjt.biz.common.commonCode.dto.BizCommonCodeDtlDTO;
 import com.ssg.pjt.biz.common.commonCode.dto.BizCommonCodeMstDTO;
+import com.ssg.pjt.biz.common.commonCode.dto.BizSrchCommonCodeDTO;
 import com.ssg.pjt.biz.common.commonCode.mapper.BizCommonCodeDtlMapper;
 import com.ssg.pjt.biz.common.commonCode.mapper.BizCommonCodeMstMapper;
 import com.ssg.pjt.core.constant.ResultCode;
 import com.ssg.pjt.core.config.exception.ValidationCheckException;
 import com.ssg.pjt.core.utils.StringUtils;
-import com.ssg.pjt.platform.backoffice.api.system.commonCode.dto.SrchCommonCodeDTO;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
@@ -16,7 +16,6 @@ import org.springframework.stereotype.Service;
 import java.util.List;
 
 import static com.ssg.pjt.core.constant.ResultCode.E9100;
-import static com.ssg.pjt.core.constant.ResultCode.E9100_MSG;
 
 
 @Slf4j
@@ -35,29 +34,35 @@ public class BizCommonCodeImpl implements BizCommonCode {
      */
     @Override
     public BizCommonCodeMstDTO findOneByCommCdGrpId(String sCommCdGrpId) throws Exception {
-        SrchCommonCodeDTO cSrchCommonCodeDTO = SrchCommonCodeDTO.builder()
+        BizSrchCommonCodeDTO cBizSrchCommonCodeDTO = BizSrchCommonCodeDTO.builder()
                 .srchCommCdGrpId( sCommCdGrpId )
                 .build();
-        return cBizCommonCodeMstMapper.findOne( cSrchCommonCodeDTO );
+        return cBizCommonCodeMstMapper.findOne(cBizSrchCommonCodeDTO);
     }
 
+    /**
+     * 공통코드 마스터 정보 조회
+     * @param  pCommCdGrpUuid : 공통코드그룹코드고유ID
+     * @return BizCommonCodeMstDTO
+     * @throws Exception
+     */
     @Override
     public BizCommonCodeMstDTO findOneByCommCdGrpUUID(String pCommCdGrpUuid) throws Exception {
-        SrchCommonCodeDTO cSrchCommonCodeDTO = SrchCommonCodeDTO.builder()
-                .srchCommCdGrpUuid(pCommCdGrpUuid)
+        BizSrchCommonCodeDTO cBizSrchCommonCodeDTO = BizSrchCommonCodeDTO.builder()
+                .srchCommCdGrpUuid( pCommCdGrpUuid )
                 .build();
-        return cBizCommonCodeMstMapper.findOne( cSrchCommonCodeDTO );
+        return cBizCommonCodeMstMapper.findOne(cBizSrchCommonCodeDTO);
     }
 
     /**
      * 공통 코드 그룹 목록 조회
-     * @param sSrchCommonCodeDTO
+     * @param pBizSrchCommonCodeDTO
      * @return
      * @throws Exception
      */
     @Override
-    public List<BizCommonCodeMstDTO> getCommonCodeGrpList(SrchCommonCodeDTO sSrchCommonCodeDTO ) throws Exception {
-        return cBizCommonCodeMstMapper.findCommonCodeGrpList(sSrchCommonCodeDTO);
+    public List<BizCommonCodeMstDTO> getCommonCodeGrpList(BizSrchCommonCodeDTO pBizSrchCommonCodeDTO) throws Exception {
+        return cBizCommonCodeMstMapper.findCommonCodeGrpList(pBizSrchCommonCodeDTO);
     }
 
     /**
@@ -68,10 +73,10 @@ public class BizCommonCodeImpl implements BizCommonCode {
      */
     @Override
     public int countByCommCdGrpId(String pCommCdGrpId) throws Exception {
-        SrchCommonCodeDTO cSrchCommonCodeDTO = SrchCommonCodeDTO.builder()
+        BizSrchCommonCodeDTO cBizSrchCommonCodeDTO = BizSrchCommonCodeDTO.builder()
                 .srchCommCdGrpId( pCommCdGrpId )
                 .build();
-        return cBizCommonCodeMstMapper.countByCommCdGrpId(cSrchCommonCodeDTO);
+        return cBizCommonCodeMstMapper.countByCommCdGrpId(cBizSrchCommonCodeDTO);
     }
     /**
      * 공통코드그룹ID중복 count 조회
@@ -82,11 +87,11 @@ public class BizCommonCodeImpl implements BizCommonCode {
      */
     @Override
     public int countByCommCdGrpId(String pCommCdGrpUuid, String pCommCdGrpId) throws Exception {
-        SrchCommonCodeDTO cSrchCommonCodeDTO = SrchCommonCodeDTO.builder()
-                .srchCommCdGrpUuid(pCommCdGrpUuid)
-                .srchCommCdGrpId( pCommCdGrpId )
-                .build();
-        return cBizCommonCodeMstMapper.countByCommCdGrpId(cSrchCommonCodeDTO);
+        BizSrchCommonCodeDTO cBizSrchCommonCodeDTO = BizSrchCommonCodeDTO.builder()
+            .srchCommCdGrpUuid( pCommCdGrpUuid )
+            .srchCommCdGrpId( pCommCdGrpId )
+            .build();
+        return cBizCommonCodeMstMapper.countByCommCdGrpId(cBizSrchCommonCodeDTO);
     }
 
 
@@ -99,11 +104,11 @@ public class BizCommonCodeImpl implements BizCommonCode {
      */
     @Override
     public int countByCommCd(String pCommCdGrpUuid, String pCommCd) throws Exception {
-        SrchCommonCodeDTO cSrchCommonCodeDTO = SrchCommonCodeDTO.builder()
-                .srchCommCdGrpUuid(pCommCdGrpUuid)
-                .srchCommCd(pCommCd)
-                .build();
-        return cBizCommonCodeDtlMapper.countByCommCd(cSrchCommonCodeDTO);
+        BizSrchCommonCodeDTO cBizSrchCommonCodeDTO = BizSrchCommonCodeDTO.builder()
+            .srchCommCdGrpUuid(pCommCdGrpUuid)
+            .srchCommCd(pCommCd)
+            .build();
+        return cBizCommonCodeDtlMapper.countByCommCd(cBizSrchCommonCodeDTO);
     }
 
     /**
@@ -116,51 +121,60 @@ public class BizCommonCodeImpl implements BizCommonCode {
      */
     @Override
     public int countByCommCd(String pCommCdGrpUuid, String pCommCdDtlUuid, String pCommCd) throws Exception {
-        SrchCommonCodeDTO cSrchCommonCodeDTO = SrchCommonCodeDTO.builder()
-                .srchCommCdGrpUuid(pCommCdGrpUuid)
-                .srchCommCdDtlUuid(pCommCdDtlUuid)
-                .srchCommCd(pCommCd)
-                .build();
-        return cBizCommonCodeDtlMapper.countByCommCd(cSrchCommonCodeDTO);
+        BizSrchCommonCodeDTO cBizSrchCommonCodeDTO = BizSrchCommonCodeDTO.builder()
+            .srchCommCdGrpUuid(pCommCdGrpUuid)
+            .srchCommCdDtlUuid(pCommCdDtlUuid)
+            .srchCommCd(pCommCd)
+            .build();
+        return cBizCommonCodeDtlMapper.countByCommCd(cBizSrchCommonCodeDTO);
     }
 
     /**
-     * 공통코드마스터 등록 처리
-     * @param registId
-     * @param bizCommonCodeMstDTO
-     * @return
+     * 고통코드마스터 등록/수정 처리
+     * @param pRegistId
+     * @param pBizCommonCodeMstDTO
      * @throws Exception
      */
     @Override
-    public boolean executeCommonCodeMstInsert(String registId, BizCommonCodeMstDTO bizCommonCodeMstDTO) throws Exception {
-        try {
-            bizCommonCodeMstDTO.setRegistId(registId);
-            cBizCommonCodeMstMapper.insertCommCdMst( bizCommonCodeMstDTO );
-        }catch (Exception e) {
-            log.error( e.getLocalizedMessage(),e);
-            return false;
+    public void executeSaveCommonCodeMst(String pRegistId, BizCommonCodeMstDTO pBizCommonCodeMstDTO) throws Exception {
+
+
+        String sCommonCodeMstUUID = pBizCommonCodeMstDTO.getCommCdGrpUuid();
+
+        // 생성자/변경자 정보 설정
+        pBizCommonCodeMstDTO.setRegistId( pRegistId );
+
+        // 공통코드그룹고유ID 값이 null 인 경우 등록 처리
+        if(StringUtils.isNull(sCommonCodeMstUUID) )
+        {
+            int rsCnt = this.countByCommCdGrpId( pBizCommonCodeMstDTO.getCommCdGrpId() );
+            // 중복된 코드 있을 경우
+            if( rsCnt > 0 )
+            {
+                throw new ValidationCheckException(E9100, "공통코드그룹ID");
+            }
+
+            cBizCommonCodeMstMapper.insertCommCdMst(pBizCommonCodeMstDTO);
+
         }
-        return true;
+        else
+        {
+            int rsOrgCnt = this.countByCommCdGrpId(
+                    pBizCommonCodeMstDTO.getCommCdGrpUuid()
+                    , pBizCommonCodeMstDTO.getCommCdGrpId()
+            );
+            // 중복된 코드 있을 경우
+            if( rsOrgCnt > 0 )
+            {
+                throw new ValidationCheckException(ResultCode.E9104, "공통코드그룹ID" );
+            }
+
+            cBizCommonCodeMstMapper.updateCommCdMst(pBizCommonCodeMstDTO);
+        }
+
+
     }
 
-    /**
-     * 공통코드마스터 수정 처리
-     * @param registId
-     * @param bizCommonCodeMstDTO
-     * @return
-     * @throws Exception
-     */
-    @Override
-    public boolean executeCommonCodeMstUpdate(String registId, BizCommonCodeMstDTO bizCommonCodeMstDTO) throws Exception {
-        try {
-            bizCommonCodeMstDTO.setRegistId(registId);
-            cBizCommonCodeMstMapper.updateCommCdMst( bizCommonCodeMstDTO );
-        }catch (Exception e) {
-            log.error( e.getLocalizedMessage(),e);
-            return false;
-        }
-        return true;
-    }
 
     @Override
     public boolean executeCommonCodeDtlRemove( String pRegistId, String pCommCdGrpUuid ,List<String> pCommCdDtlUuidList) throws Exception {
@@ -186,13 +200,13 @@ public class BizCommonCodeImpl implements BizCommonCode {
 
     /**
      * 공통 코드 목록 조회
-     * @param cSrchCommonCodeDTO
+     * @param pBizSrchCommonCodeDTO
      * @return
      * @throws Exception
      */
     @Override
-    public List<BizCommonCodeDtlDTO> getCommonCodeList( SrchCommonCodeDTO cSrchCommonCodeDTO ) throws Exception {
-        return cBizCommonCodeDtlMapper.findList(cSrchCommonCodeDTO);
+    public List<BizCommonCodeDtlDTO> getCommonCodeList( BizSrchCommonCodeDTO pBizSrchCommonCodeDTO) throws Exception {
+        return cBizCommonCodeDtlMapper.findList(pBizSrchCommonCodeDTO);
     }
 
     /**
@@ -215,11 +229,11 @@ public class BizCommonCodeImpl implements BizCommonCode {
             throw new ValidationCheckException(E9100, "공통코드그룹코드 정보가 없습니다.");
         }
 
-        SrchCommonCodeDTO cSrchCommonCodeDTO = SrchCommonCodeDTO.builder()
+        BizSrchCommonCodeDTO cBizSrchCommonCodeDTO = BizSrchCommonCodeDTO.builder()
                 .srchCommCdGrpUuid( rsBizCommonCodeMstDTO.getCommCdGrpUuid() )
                 .build();
 
-        return this.getCommonCodeList(cSrchCommonCodeDTO);
+        return this.getCommonCodeList(cBizSrchCommonCodeDTO);
     }
 
     /**
@@ -230,38 +244,61 @@ public class BizCommonCodeImpl implements BizCommonCode {
      */
     @Override
     public BizCommonCodeDtlDTO getCommonCodeDetail( String pCommCdGrpUuid, String pCommCdDtlUuid ) throws Exception {
-
-        SrchCommonCodeDTO cSrchCommonCodeDTO = SrchCommonCodeDTO
-                .builder()
+        BizSrchCommonCodeDTO cBizSrchCommonCodeDTO = BizSrchCommonCodeDTO.builder()
                 .srchCommCdGrpUuid(pCommCdGrpUuid)
                 .srchCommCdDtlUuid(pCommCdDtlUuid)
                 .build();
 
-        return cBizCommonCodeDtlMapper.findOne(cSrchCommonCodeDTO);
+        return cBizCommonCodeDtlMapper.findOne(cBizSrchCommonCodeDTO);
     }
 
+    /**
+     * 공통코드상세 등록/수정 처리
+     * @param pRegistId
+     * @param pBizCommonCodeDtlDTO
+     * @return
+     * @throws Exception
+     */
     @Override
-    public boolean executeCommonCodeDtlInsert(String registId, BizCommonCodeDtlDTO pBizCommonCodeDtlDTO) throws Exception {
-        try {
-            pBizCommonCodeDtlDTO.setRegistId(registId);
-            cBizCommonCodeDtlMapper.insertCommCdDtl( pBizCommonCodeDtlDTO );
-        }catch (Exception e) {
-            log.error( e.getLocalizedMessage(),e);
-            return false;
-        }
-        return true;
-    }
+    public void executeSaveCommonCodeDtl(String pRegistId, BizCommonCodeDtlDTO pBizCommonCodeDtlDTO) throws Exception {
 
-    @Override
-    public boolean executeCommonCodeDtlUpdate(String registId, BizCommonCodeDtlDTO pBizCommonCodeDtlDTO) throws Exception {
-        try {
-            pBizCommonCodeDtlDTO.setRegistId(registId);
-            cBizCommonCodeDtlMapper.updateCommCdDtl( pBizCommonCodeDtlDTO );
-        }catch (Exception e) {
-            log.error( e.getLocalizedMessage(),e);
-            return false;
+
+        String sCommCdDtlUuid = pBizCommonCodeDtlDTO.getCommCdDtlUuid();
+
+        // 등록/수정자 정보 설정
+        pBizCommonCodeDtlDTO.setRegistId( pRegistId );
+
+        // 공통코드상세고유ID 값이 null 인 경우 등록 처리
+        if(StringUtils.isNull(sCommCdDtlUuid) ) {
+            int rsCnt = this.countByCommCd(pBizCommonCodeDtlDTO.getCommCdGrpUuid()
+                    , pBizCommonCodeDtlDTO.getCommCd()
+            );
+            // 중복된 코드 있을 경우
+            if (rsCnt > 0) {
+                throw new ValidationCheckException(ResultCode.E9104, "공통코드");
+            }
+
+            cBizCommonCodeDtlMapper.insertCommCdDtl(pBizCommonCodeDtlDTO);
+
         }
-        return true;
+        else
+        {
+            // 공통코드가 변경되었을 경우
+            if( !pBizCommonCodeDtlDTO.getCommCd().equals( pBizCommonCodeDtlDTO.getOrgCommCd() ) )
+            {
+                int rsCnt = this.countByCommCd( pBizCommonCodeDtlDTO.getCommCdGrpUuid()
+                        , pBizCommonCodeDtlDTO.getCommCdDtlUuid()
+                        , pBizCommonCodeDtlDTO.getCommCd() );
+                // 중복된 코드 있을 경우
+                if( rsCnt > 0 )
+                {
+                    throw new ValidationCheckException(ResultCode.E9104, "공통코드");
+                }
+            }
+
+            cBizCommonCodeDtlMapper.updateCommCdDtl(pBizCommonCodeDtlDTO);
+        }
+
     }
 
     /**

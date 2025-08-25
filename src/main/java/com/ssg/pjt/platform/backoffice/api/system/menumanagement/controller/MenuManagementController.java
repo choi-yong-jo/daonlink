@@ -1,30 +1,21 @@
 package com.ssg.pjt.platform.backoffice.api.system.menumanagement.controller;
 
 import com.ssg.pjt.core.config.api.dto.ApiHeaderDTO;
-import com.ssg.pjt.core.config.api.dto.ApiResult;
 import com.ssg.pjt.core.config.api.dto.ResponseDto;
-import com.ssg.pjt.core.config.api.handler.ApiResponse;
-import com.ssg.pjt.core.utils.response.CommonResponse;
-import com.ssg.pjt.core.utils.response.ResponseUtil;
-import com.ssg.pjt.platform.backoffice.api.system.menumanagement.dto.*;
+import com.ssg.pjt.platform.backoffice.api.system.menumanagement.dto.req.ReqMenuAllTreeDTO;
+import com.ssg.pjt.platform.backoffice.api.system.menumanagement.dto.req.ReqRemoveMenuDTO;
+import com.ssg.pjt.platform.backoffice.api.system.menumanagement.dto.req.ReqSaveMenuDTO;
+import com.ssg.pjt.platform.backoffice.api.system.menumanagement.dto.res.ResMenuAllTreeDTO;
 import com.ssg.pjt.platform.backoffice.api.system.menumanagement.service.MenuManagementService;
 import io.swagger.v3.oas.annotations.Operation;
-import jakarta.json.JsonObject;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
-
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.Objects;
 
 /**
  * MenuController.java
@@ -73,9 +64,9 @@ public class MenuManagementController {
     public ResponseDto saveMenu(HttpServletRequest request
             , @Valid @RequestBody ReqSaveMenuDTO cReqSaveMenuDTO, @RequestBody ApiHeaderDTO cApiHeaderDTO  ) throws Exception  {
 
-        cMenuManagementService.saveMenu( cApiHeaderDTO.getHdrAdminUuid(), cReqSaveMenuDTO );
 
-        return ResponseDto.builder().build();
+
+        return cMenuManagementService.saveMenu( cApiHeaderDTO.getHdrAdminUuid(), cReqSaveMenuDTO );
     }
 
     /**
@@ -88,8 +79,6 @@ public class MenuManagementController {
     public ResponseDto removeMenu(HttpServletRequest request
             , @Valid @RequestBody ReqRemoveMenuDTO cReqRemoveMenuDTO, @RequestBody ApiHeaderDTO cApiHeaderDTO  ) throws Exception  {
 
-        cMenuManagementService.removeMenu( cApiHeaderDTO.getHdrAdminUuid(), cReqRemoveMenuDTO );
-
-        return ResponseDto.builder().build();
+        return cMenuManagementService.removeMenu( cApiHeaderDTO.getHdrAdminUuid(), cReqRemoveMenuDTO );
     }
 }

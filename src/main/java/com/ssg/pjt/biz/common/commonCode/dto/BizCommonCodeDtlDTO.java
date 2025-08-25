@@ -18,6 +18,7 @@ public class BizCommonCodeDtlDTO extends CommonDTO implements Serializable {
     private String commCdDtlUuid; // 공통코드상세고유ID
     private String commCdGrpUuid; // 공통코드그룹고유ID
     private String commCd; // 공통코드
+    private String orgCommCd; // 이전공통코드
     private String commCdNm; // 공통코드명
     private String commCdDesc; // 공통코드설명
     private String ref01; // 예비코드01

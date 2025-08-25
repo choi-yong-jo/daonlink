@@ -704,9 +704,10 @@
     </script>
 
     <main class="main-content">
+
+    <form id="searchForm" class="search-form border-bottom pb-3 mb-3" onsubmit="return false;">
     <div class="search-area">
         <div class="search-area__content">
-            <form id="searchForm" class="search-form border-bottom pb-3 mb-3" onsubmit="return false;">
                 <div class="label-box "> <!-- 06.24 퍼블 .label-box--lg 추가, .search-area__input 제거 -->
                     <label for="srchAdminNm">관리자명</label>
                     <input type="text" id="srchAdminNm" name="srchAdminNm" placeholder="관리자명 입력">
@@ -717,13 +718,14 @@
                         <option value="">전체</option>
                     </select>
                 </div>
-            </form>
         </div>
         <div class="btn-group mLAuto">
             <!--                        <button class="btn btn&#45;&#45;line" onclick="resetSearch();">초기화</button>-->
             <button class="btn btn--line" onclick="fnSrchForm();">검색</button>
         </div>
     </div><!-- search-area end -->
+    </form>
+
     <!--            </div>&lt;!&ndash; component-box end &ndash;&gt;-->
     <div class="content-header">
         <h3 class="sub-title">관리자관리 목록</h3>

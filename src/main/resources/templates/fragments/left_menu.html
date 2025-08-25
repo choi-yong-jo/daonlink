@@ -22,7 +22,7 @@
 
 	// LNB 메뉴 목록 조회
 	let fn_getLnbMenuList = function(){
-		let url = "/api/menu/mainMenuList";
+		let url = "/api/common/menu/mainMenuList";
 		let callBackFn = function(result){
 			let rsMenuList = result.resultData.menuList;
 			rsMenuList.forEach(el => {
@@ -83,7 +83,6 @@
 		<a href="/">
 			<img src="/static/images/logo.svg" alt="로고">
 			<p class="sidebar-logo__text">
-				신세계 정산 시스템
 				<strong>Back office</strong>
 			</p>
 		</a>

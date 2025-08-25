@@ -2,15 +2,12 @@ package com.ssg.pjt.platform.backoffice.api.common.jwt.controller;
 
 
 import com.ssg.pjt.core.config.api.dto.ApiHeaderDTO;
-import com.ssg.pjt.core.utils.RequestUtils;
 import com.ssg.pjt.platform.backoffice.api.common.jwt.service.JwtTokenService;
-import com.ssg.pjt.platform.backoffice.api.common.login.dto.ReqLoginDTO;
-import com.ssg.pjt.platform.backoffice.api.common.login.dto.ResLoginDTO;
+import com.ssg.pjt.platform.backoffice.api.common.login.dto.res.ResLoginDTO;
 import io.swagger.v3.oas.annotations.Operation;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
-import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -37,8 +34,8 @@ import org.springframework.web.bind.annotation.RestController;
  */
 @Slf4j
 @RequiredArgsConstructor
-@RestController(value = "BackOfficeApiJwtTokenController")
-@RequestMapping(value = "/api/jwt")
+@RestController(value = "BackOfficeCommonJwtTokenController")
+@RequestMapping(value = "/api/common/jwt")
 public class JwtTokenController {
 
     private final JwtTokenService cJwtTokenService;

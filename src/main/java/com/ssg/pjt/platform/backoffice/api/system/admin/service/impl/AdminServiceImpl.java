@@ -9,7 +9,14 @@ import com.ssg.pjt.biz.common.admin.dto.SrchBizAdminDTO;
 import com.ssg.pjt.core.utils.ConvertUtils;
 import com.ssg.pjt.core.utils.logs.LogUtils;
 import com.ssg.pjt.platform.backoffice.api.system.admin.dto.*;
+import com.ssg.pjt.platform.backoffice.api.system.admin.dto.req.*;
+import com.ssg.pjt.platform.backoffice.api.system.admin.dto.res.*;
 import com.ssg.pjt.platform.backoffice.api.system.admin.service.AdminService;
+import com.ssg.pjt.platform.backoffice.api.system.adminAuth.dto.AdminAuthGrpDTO;
+import com.ssg.pjt.platform.backoffice.api.system.adminAuth.dto.AdminAuthGrpDtlDTO;
+import com.ssg.pjt.platform.backoffice.api.system.adminAuth.dto.req.ReqAdminAuthGrpDtlListDTO;
+import com.ssg.pjt.platform.backoffice.api.system.adminAuth.dto.res.ResAdminAuthGrpDtlListDTO;
+import com.ssg.pjt.platform.backoffice.api.system.adminAuth.dto.res.ResAdminAuthGrpListDTO;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
@@ -29,18 +36,18 @@ public class AdminServiceImpl implements AdminService {
     /**
      * 시스템 관리 > 관리자 관리 > 조회
      * 관리자 목록 조회
-     * @param pSrchAdminListDTO
+     * @param pReqAdminListDTO
      * @return
      * @throws Exception
      */
     @Override
-    public ResAdminListDTO getAdminList(SrchAdminListDTO pSrchAdminListDTO) throws Exception {
+    public ResAdminListDTO getAdminList(ReqAdminListDTO pReqAdminListDTO) throws Exception {
         String sOperation = LogUtils.getOperation( this.getClass(), "getAdminList" );
-        LogUtils.info( sOperation, "pSrchAdminListDTO", pSrchAdminListDTO );
+        LogUtils.info( sOperation, "pSrchAdminListDTO", pReqAdminListDTO);
 
         SrchBizAdminDTO srchBizAdminDTO = SrchBizAdminDTO.builder()
-                .srchAdminNm(pSrchAdminListDTO.getSrchAdminNm())
-                .srchAdminAuthGrpUuid(pSrchAdminListDTO.getSrchAdminAuthGrpUuid())
+                .srchAdminNm(pReqAdminListDTO.getSrchAdminNm())
+                .srchAdminAuthGrpUuid(pReqAdminListDTO.getSrchAdminAuthGrpUuid())
                 .build();
 
         // 관리자 목록 조회
@@ -93,9 +100,9 @@ public class AdminServiceImpl implements AdminService {
      * @throws Exception
      */
     @Override
-    public ResAdminAuthGrpDtlListDTO getAdminAuthGrpDtlList(SrchAdminAuthGrpDtlDTO pSrchAdminAuthGrpDtlDTO) throws Exception {
+    public ResAdminAuthGrpDtlListDTO getAdminAuthGrpDtlList(ReqAdminAuthGrpDtlListDTO pReqAdminAuthGrpDtlListDTO) throws Exception {
 
-        List<BizAdminAuthGrpDtlDTO> rsAdminAuthGrpDtlList = cBizAdminAuthGrp.findAdminAuthGroupDetailList( pSrchAdminAuthGrpDtlDTO.getSrchAdminAuthGrpUuid() );
+        List<BizAdminAuthGrpDtlDTO> rsAdminAuthGrpDtlList = cBizAdminAuthGrp.findAdminAuthGroupDetailList( pReqAdminAuthGrpDtlListDTO.getSrchAdminAuthGrpUuid() );
 
         List<AdminAuthGrpDtlDTO> alAdminAuthGrpDtlList = new ArrayList<>();
 
@@ -117,14 +124,14 @@ public class AdminServiceImpl implements AdminService {
     /**
      * 시스템 관리 > 관리자 관리 > 관리자 상세 조회
      * @date 2025-08-18
-     * @param pSrchAdminDetailDTO
+     * @param pReqAdminDetailDTO
      * @return
      * @throws Exception
      */
     @Override
-    public ResAdminDetailDTO getAdminDetail(SrchAdminDetailDTO pSrchAdminDetailDTO) throws Exception {
+    public ResAdminDetailDTO getAdminDetail(ReqAdminDetailDTO pReqAdminDetailDTO) throws Exception {
 
-        String sAdminUuid = pSrchAdminDetailDTO.getSrchAdminUuid();
+        String sAdminUuid = pReqAdminDetailDTO.getSrchAdminUuid();
         BizAdminDTO rsBizAdminDTO = cBizAdmin.findOneByAdminMstUUID( sAdminUuid );
 
 //        AdminDetailDTO cAdminDetailDTO = (AdminDetailDTO) ConvertUtils.dataObjectToDataObject( rsBizAdminDTO, AdminDetailDTO.class);
@@ -151,33 +158,33 @@ public class AdminServiceImpl implements AdminService {
     /**
      * 시스템 관리 > 관리자 관리 > 등록/수정
      * @param pRegistId
-     * @param pAdminDTO
+     * @param pReqSaveAdminDTO
      * @return
      * @throws Exception
      */
     @Override
-    public ResAdminSaveDTO saveAdmin(String pRegistId, AdminDTO pAdminDTO) throws Exception {
+    public ResAdminSaveDTO saveAdmin(String pRegistId, ReqSaveAdminDTO pReqSaveAdminDTO) throws Exception {
 
         // email Full 주소
-        String sEmailId = pAdminDTO.getEmailId();
-        String sEmailAddrCd = pAdminDTO.getEmailAddrCd();
+        String sEmailId = pReqSaveAdminDTO.getEmailId();
+        String sEmailAddrCd = pReqSaveAdminDTO.getEmailAddrCd();
         String sFullEmailAddr = sEmailId + "@" + sEmailAddrCd;
 
         BizAdminDTO cBizAdminDTO = BizAdminDTO.builder()
 //                .adminUuid( pAdminDTO.getAdminUuid() )
-                .adminLoginId(pAdminDTO.getAdminLoginId())
-                .adminPw(pAdminDTO.getAdminPw())
-                .adminNm(pAdminDTO.getAdminNm())
-                .mobileNum(pAdminDTO.getMobileNo())
-                .emailRegTypCd( pAdminDTO.getEmailRegTypeCd() )
-                .emailId( pAdminDTO.getEmailId() )
-                .emailAddrCd( pAdminDTO.getEmailAddrCd() )
+                .adminLoginId(pReqSaveAdminDTO.getAdminLoginId())
+                .adminPw(pReqSaveAdminDTO.getAdminPw())
+                .adminNm(pReqSaveAdminDTO.getAdminNm())
+                .mobileNum(pReqSaveAdminDTO.getMobileNo())
+                .emailRegTypCd( pReqSaveAdminDTO.getEmailRegTypeCd() )
+                .emailId( pReqSaveAdminDTO.getEmailId() )
+                .emailAddrCd( pReqSaveAdminDTO.getEmailAddrCd() )
                 .fullEmailAddr( sFullEmailAddr )
-                .faAuthYn( pAdminDTO.getFaAuthYn() )
-                .faAuthTypCd( pAdminDTO.getFaAuthYn())
-                .adminStatCd( pAdminDTO.getAdminStatCd() )
-                .adminAuthGrpUuid( pAdminDTO.getAdminAuthGrpUuid())
-                .adminAuthUuid( pAdminDTO.getAdminAuthUuid() )
+                .faAuthYn( pReqSaveAdminDTO.getFaAuthYn() )
+                .faAuthTypCd( pReqSaveAdminDTO.getFaAuthYn())
+                .adminStatCd( pReqSaveAdminDTO.getAdminStatCd() )
+                .adminAuthGrpUuid( pReqSaveAdminDTO.getAdminAuthGrpUuid())
+                .adminAuthUuid( pReqSaveAdminDTO.getAdminAuthUuid() )
                 .build();
         cBizAdmin.executeSaveAdmin(pRegistId,cBizAdminDTO);
 
@@ -189,14 +196,14 @@ public class AdminServiceImpl implements AdminService {
     /**
      * 시스템 관리 > 관리자 관리 > 삭제
      * @param pRegistId
-     * @param pAdminRemoveDTO
+     * @param pReqRemoveAdminDTO
      * @return
      * @throws Exception
      */
     @Override
-    public ResAdminRemoveDTO removeAdmin(String pRegistId, AdminRemoveDTO pAdminRemoveDTO) throws Exception {
+    public ResAdminRemoveDTO removeAdmin(String pRegistId, ReqRemoveAdminDTO pReqRemoveAdminDTO) throws Exception {
 
-        cBizAdmin.executeRemoveAdmin(pRegistId,pAdminRemoveDTO.getAdminUuidList());
+        cBizAdmin.executeRemoveAdmin(pRegistId, pReqRemoveAdminDTO.getAdminUuidList());
 
         return ResAdminRemoveDTO.builder().build();
     }
@@ -204,13 +211,13 @@ public class AdminServiceImpl implements AdminService {
     /**
      * 시스템 관리 > 관리자 관리 > 등록/수정 > 관리자 로그인ID 중복 체크
      * 관리자 로그인ID 중복 체크
-     * @param pAdminCheckDTO
+     * @param pReqAdminCheckDTO
      * @return
      * @throws Exception
      */
     @Override
-    public ResAdminCheckDTO getAdminLoginIdCheck(AdminCheckDTO pAdminCheckDTO) throws Exception {
-        String sLoginId = pAdminCheckDTO.getAdminLoginId();
+    public ResAdminCheckDTO getAdminLoginIdCheck(ReqAdminCheckDTO pReqAdminCheckDTO) throws Exception {
+        String sLoginId = pReqAdminCheckDTO.getAdminLoginId();
         BizAdminDTO rsBizAdminDTO = cBizAdmin.findOneByLoginId(sLoginId);
 
         boolean bFlag = false;

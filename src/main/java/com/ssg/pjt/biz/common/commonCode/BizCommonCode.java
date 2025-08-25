@@ -2,7 +2,7 @@ package com.ssg.pjt.biz.common.commonCode;
 
 import com.ssg.pjt.biz.common.commonCode.dto.BizCommonCodeDtlDTO;
 import com.ssg.pjt.biz.common.commonCode.dto.BizCommonCodeMstDTO;
-import com.ssg.pjt.platform.backoffice.api.system.commonCode.dto.SrchCommonCodeDTO;
+import com.ssg.pjt.biz.common.commonCode.dto.BizSrchCommonCodeDTO;
 
 import java.util.List;
 
@@ -59,41 +59,24 @@ public interface BizCommonCode {
      * @throws Exception
      */
     int countByCommCd( String pCommCdGrpUuid, String pCommCdDtlUuid, String pCommCd ) throws Exception;
-    /**
-     * 공통코드마스터 등록 처리
-     * @param pRegistId
-     * @param pBizCommonCodeMstDTO
-     * @return
-     * @throws Exception
-     */
-    boolean executeCommonCodeMstInsert( String pRegistId, BizCommonCodeMstDTO pBizCommonCodeMstDTO) throws Exception;
+
 
     /**
-     * 공통코드마스터 수정 처리
+     * 고통코드마스터 등록/수정 처리
      * @param pRegistId
      * @param pBizCommonCodeMstDTO
-     * @return
      * @throws Exception
      */
-    boolean executeCommonCodeMstUpdate( String pRegistId, BizCommonCodeMstDTO pBizCommonCodeMstDTO) throws Exception;
+    void executeSaveCommonCodeMst( String pRegistId, BizCommonCodeMstDTO pBizCommonCodeMstDTO) throws Exception;
 
     /**
-     * 공통코드상세 등록 처리
+     * 공통코드상세 등록/수정 처리
      * @param pRegistId
      * @param pBizCommonCodeDtlDTO
      * @return
      * @throws Exception
      */
-    boolean executeCommonCodeDtlInsert( String pRegistId, BizCommonCodeDtlDTO pBizCommonCodeDtlDTO) throws Exception;
-
-    /**
-     * 공통코드상세 수정 처리
-     * @param pRegistId
-     * @param pBizCommonCodeDtlDTO
-     * @return
-     * @throws Exception
-     */
-    boolean executeCommonCodeDtlUpdate( String pRegistId, BizCommonCodeDtlDTO pBizCommonCodeDtlDTO) throws Exception;
+    void executeSaveCommonCodeDtl( String pRegistId, BizCommonCodeDtlDTO pBizCommonCodeDtlDTO) throws Exception;
 
 
     /**
@@ -117,19 +100,19 @@ public interface BizCommonCode {
 
     /**
      * 공통 코드 그룹 목록 조회
-     * @param pSrchCommonCodeDTO
+     * @param pBizSrchCommonCodeDTO
      * @return
      * @throws Exception
      */
-    List<BizCommonCodeMstDTO> getCommonCodeGrpList(SrchCommonCodeDTO pSrchCommonCodeDTO ) throws Exception;
+    List<BizCommonCodeMstDTO> getCommonCodeGrpList(BizSrchCommonCodeDTO pBizSrchCommonCodeDTO) throws Exception;
 
     /**
      * 공통 코드 목록 조회
-     * @param pSrchCommonCodeDTO
+     * @param pBizSrchCommonCodeDTO
      * @return List<BizCommonCodeDtlDTO>
      * @throws Exception
      */
-    List<BizCommonCodeDtlDTO> getCommonCodeList( SrchCommonCodeDTO pSrchCommonCodeDTO ) throws Exception;
+    List<BizCommonCodeDtlDTO> getCommonCodeList( BizSrchCommonCodeDTO pBizSrchCommonCodeDTO) throws Exception;
 
     /**
      * 공통 코드 목록 조회

@@ -71,7 +71,7 @@ public interface BizMenu {
      * @return
      * @throws Exception
      */
-    boolean executeSaveMenu( String pRegistId, BizMenuMstDTO pBizMenuMstDTO) throws Exception;
+    void executeSaveMenu( String pRegistId, BizMenuMstDTO pBizMenuMstDTO) throws Exception;
 
     /**
      * 메뉴 삭제 처리
@@ -80,7 +80,7 @@ public interface BizMenu {
      * @return
      * @throws Exception
      */
-    boolean executeRemoveMenu( String pRegistId, BizMenuMstDTO pBizMenuMstDTO) throws Exception;
+    void executeRemoveMenu( String pRegistId, BizMenuMstDTO pBizMenuMstDTO) throws Exception;
 
     /**
      * 메뉴 삭제
@@ -89,7 +89,7 @@ public interface BizMenu {
      * @return
      * @throws Exception
      */
-    boolean removeOne(String pRegistId, BizMenuMstDTO pBizMenuMstDTO) throws Exception;
+    void removeOne(String pRegistId, BizMenuMstDTO pBizMenuMstDTO) throws Exception;
 
     /**
      * 메뉴 삭제
@@ -98,7 +98,7 @@ public interface BizMenu {
      * @return
      * @throws Exception
      */
-    boolean removeOneByMenuUuid(String pRegistId, String pMenuUuid) throws Exception;
+    void removeOneByMenuUuid(String pRegistId, String pMenuUuid) throws Exception;
 
     /**
      * 하위 메뉴 삭제
@@ -107,7 +107,7 @@ public interface BizMenu {
      * @return
      * @throws Exception
      */
-    boolean removeOneByUpperMenuUuid(String pRegistId, String pUpperMenuId) throws Exception;
+    void removeOneByUpperMenuUuid(String pRegistId, String pUpperMenuId) throws Exception;
 
     /**
      * 메뉴 삭제
@@ -116,7 +116,7 @@ public interface BizMenu {
      * @return
      * @throws Exception
      */
-    boolean deleteOne(String pRegistId, BizMenuMstDTO pBizMenuMstDTO) throws Exception;
+    void deleteOne(String pRegistId, BizMenuMstDTO pBizMenuMstDTO) throws Exception;
     /**
      * 메뉴 삭제
      * @param pRegistId
@@ -124,7 +124,7 @@ public interface BizMenu {
      * @return
      * @throws Exception
      */
-    boolean deleteOneByMenuUuid(String pRegistId, String pMenuUuid) throws Exception;
+    void deleteOneByMenuUuid(String pRegistId, String pMenuUuid) throws Exception;
 
     /**
      * 메뉴 삭제
@@ -133,7 +133,7 @@ public interface BizMenu {
      * @return
      * @throws Exception
      */
-    boolean deleteOneByUpperMenuUuid(String pRegistId, String pUpperMenuUuid) throws Exception;
+    void deleteOneByUpperMenuUuid(String pRegistId, String pUpperMenuUuid) throws Exception;
 
     /**
      * 관리자 권한 메뉴 조회

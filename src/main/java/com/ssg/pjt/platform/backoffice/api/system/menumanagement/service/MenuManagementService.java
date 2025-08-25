@@ -1,9 +1,10 @@
 package com.ssg.pjt.platform.backoffice.api.system.menumanagement.service;
 
-import com.ssg.pjt.platform.backoffice.api.system.menumanagement.dto.*;
-import jakarta.servlet.http.HttpServletRequest;
-
-import java.util.List;
+import com.ssg.pjt.core.config.api.dto.ResponseDto;
+import com.ssg.pjt.platform.backoffice.api.system.menumanagement.dto.req.ReqMenuAllTreeDTO;
+import com.ssg.pjt.platform.backoffice.api.system.menumanagement.dto.req.ReqRemoveMenuDTO;
+import com.ssg.pjt.platform.backoffice.api.system.menumanagement.dto.req.ReqSaveMenuDTO;
+import com.ssg.pjt.platform.backoffice.api.system.menumanagement.dto.res.ResMenuAllTreeDTO;
 
 public interface MenuManagementService {
 
@@ -24,7 +25,7 @@ public interface MenuManagementService {
      * @return
      * @throws Exception
      */
-    int saveMenu(String pRegistId, ReqSaveMenuDTO pReqSaveMenuDTO) throws Exception;
+    ResponseDto saveMenu(String pRegistId, ReqSaveMenuDTO pReqSaveMenuDTO) throws Exception;
 
     /**
      * 시스템관리 > 메뉴관리
@@ -34,5 +35,5 @@ public interface MenuManagementService {
      * @return
      * @throws Exception
      */
-    int removeMenu(String pRegistId, ReqRemoveMenuDTO pReqRemoveMenuDTO) throws Exception;
+    ResponseDto removeMenu(String pRegistId, ReqRemoveMenuDTO pReqRemoveMenuDTO) throws Exception;
 }
