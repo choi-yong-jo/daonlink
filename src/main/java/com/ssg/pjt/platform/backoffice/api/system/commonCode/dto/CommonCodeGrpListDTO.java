@@ -29,7 +29,6 @@ import lombok.*;
 @AllArgsConstructor
 @RequiredArgsConstructor
 @JsonIgnoreProperties(ignoreUnknown = true)
-@Schema(description = "공통코드그룹")
 public class CommonCodeGrpListDTO {
 
     @Schema(description = "공통코드그룹고유ID", example = "")

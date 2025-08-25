@@ -15,7 +15,6 @@ import java.time.LocalDateTime;
 @RequiredArgsConstructor
 @ToString
 @JsonIgnoreProperties(ignoreUnknown = true)
-@Schema(description = "메뉴 정보 DTO")
 public class ReqSaveMenuDTO {
     @Schema(description = "메뉴고유ID", example = "menu-uuid-123")
     private String menuUuid;

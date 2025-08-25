@@ -33,7 +33,6 @@ import java.io.Serializable;
 @AllArgsConstructor
 @RequiredArgsConstructor
 @JsonIgnoreProperties(ignoreUnknown = true)
-@Schema(description = "공통코드그룹저장", example = "")
 public class ReqSaveCommonCodeGrpDTO implements Serializable {
 
     @Schema(description = "공통코드그룹고유ID", example = "")

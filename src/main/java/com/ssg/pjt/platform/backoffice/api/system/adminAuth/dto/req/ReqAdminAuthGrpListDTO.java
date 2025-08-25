@@ -14,10 +14,9 @@ import java.io.Serializable;
 @AllArgsConstructor
 @RequiredArgsConstructor
 @JsonIgnoreProperties(ignoreUnknown = true)
-@Schema(description = "관리자 권한 조회", example = "관리자 권한 조회")
 public class ReqAdminAuthGrpListDTO implements Serializable {
 
-    @Schema(description = "관리자권한그룹명", example = "")
+    @Schema(description = "관리자권한그룹명", example = "테스트")
     @JsonProperty( value = "srchAdminAuthGrpNm")
     private String srchAdminAuthGrpNm; /*관리자권한그룹명*/
 

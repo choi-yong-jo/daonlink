@@ -16,7 +16,6 @@ import java.util.List;
 @AllArgsConstructor
 @RequiredArgsConstructor
 @JsonIgnoreProperties(ignoreUnknown = true)
-@Schema(description = "관리자 권한 그룹 상세 목록", example = "관리자 권한 그룹 상세 목록")
 public class ReqSaveAdminAuthGrpDTO implements Serializable {
 
     @Schema(description = "권한그룹목록", example = "user-uuid-456")

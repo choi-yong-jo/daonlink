@@ -19,7 +19,7 @@ import java.util.List;
 @JsonIgnoreProperties(ignoreUnknown = true)
 public class ResMenuAllTreeDTO implements Serializable {
 
-    @Schema(description = "메뉴목록", example = "")
+    @Schema(description = "메뉴목록")
     @JsonProperty(value = "menuTreeList")
     private List<MenuDTO> menuTreeList;
 }

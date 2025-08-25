@@ -9,6 +9,8 @@ import com.ssg.pjt.platform.backoffice.api.system.adminAuth.dto.req.*;
 import com.ssg.pjt.platform.backoffice.api.system.adminAuth.dto.res.*;
 import com.ssg.pjt.platform.backoffice.api.system.adminAuth.service.AdminAuthService;
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.Parameters;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
@@ -40,8 +42,11 @@ public class AdminAuthController {
      * @return
      * @throws Exception
      */
-    @PostMapping(value = "/getAdminAuthGrpList")
     @Operation(summary = "관리자 목록 조회", description = "관리자 목록 조회")
+    @Parameters({
+            @Parameter(name = "srchAdminAuthGrpNm", description = "관리자권한그룹명", example = "테스트")
+    })
+    @PostMapping(value = "/getAdminAuthGrpList")
     public ResAdminAuthGrpListDTO getAdminAuthGrpList(HttpServletRequest request, HttpServletResponse response, HttpSession session
             , @Valid @RequestBody ReqAdminAuthGrpListDTO cReqAdminAuthGrpListDTO, @RequestBody ApiHeaderDTO cApiHeaderDTO ) throws Exception {
         return cAdminAuthService.getAdminAuthGrpList(cReqAdminAuthGrpListDTO);

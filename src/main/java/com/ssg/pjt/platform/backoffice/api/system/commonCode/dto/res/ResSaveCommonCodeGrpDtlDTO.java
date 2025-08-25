@@ -33,7 +33,6 @@ import java.util.List;
 @AllArgsConstructor
 @RequiredArgsConstructor
 @JsonIgnoreProperties(ignoreUnknown = true)
-@Schema(description = "공통코드그룹상세저장", example = "")
 public class ResSaveCommonCodeGrpDtlDTO {
 
     @Schema(description = "공통코드그룹고유ID", example = "")
