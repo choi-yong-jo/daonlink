@@ -186,6 +186,16 @@ body {
   max-width: 100% !important;
 }
 
+/* 폰트 사이즈 */
+.fs-20 {
+  font-size: 20px;
+}
+
+.fs-16 {
+  font-size: 16px;
+  line-height: 1.4;
+}
+
 /* ====================================
    여백 CSS
 ==================================== */
@@ -215,6 +225,14 @@ body .mT60 {
 
 body .mR10 {
   margin-right: 10px;
+}
+
+body .mR20 {
+  margin-right: 20px;
+}
+
+body .mL10 {
+  margin-left: 10px;
 }
 
 body .mL20 {
@@ -863,6 +881,43 @@ textarea {
   flex: 0 0 auto;
 }
 
+/* 도움말 툴팁 */
+.help-tooltip {
+  position: relative;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+.help-btn {
+  width: 20px;
+  height: 20px;
+}
+
+.help-box {
+  display: none;
+  position: absolute;
+  top: -8px;
+  left: calc(100% + 4px);
+  width: 100px;
+  font-size: 11px;
+  font-weight: 400;
+  padding: 8px;
+  border-radius: var(--border-radius-sm);
+  background-color: var(--color-white);
+  border: 2px solid var(--color-main-01);
+  z-index: var(--z-index-tooltip);
+}
+
+.help-tooltip:hover .help-box {
+  display: block;
+}
+
+/* 잘림 방지 (하단 2개 위치 변경) */
+.custom-table table tr:nth-last-child(-n + 2) .help-box {
+  top: auto;
+  bottom: -8px;
+}
+
 /* ====================================
    팝업 컴포넌트 CSS
 ==================================== */
@@ -934,13 +989,13 @@ textarea {
 }
 
 .popup-body {
-  padding: 24px 40px;
+  padding: 30px 40px;
   max-height: calc(100vh - 300px);
   overflow-y: auto;
 }
 
 .popup-footer {
-  padding: 40px 40px 30px;
+  padding: 30px 40px;
 }
 
 .popup-title {
@@ -968,23 +1023,67 @@ textarea {
   min-width: auto;
 }
 
-/* 팝업 알럿창 (SweetAlert2) */
-.swal2-container.swal2-center.swal2-backdrop-show {
-  z-index: var(--z-index-alert);
-}
-
-.swal2-container.swal2-center.swal2-backdrop-show.popup-box {
+/* 팝업 알럿창 */
+.alert-layer .popup-box {
   width: 440px;
 }
 
-.swal2-container.swal2-center.swal2-backdrop-show.popup-box .popup-body {
+.alert-layer .popup-box .popup-body {
   padding: 30px 40px;
   font-size: 16px;
   line-height: 1.5;
 }
 
-.swal2-container.swal2-center.swal2-backdrop-show.popup-box .popup-footer {
+.alert-layer .popup-box .popup-footer {
   padding: 20px 40px 30px;
+}
+
+/* 팝업 알럿창 (SweetAlert2) */
+.swal2-container.swal2-center.swal2-backdrop-show {
+  z-index: var(--z-index-alert);
+}
+
+.swal2-container.swal2-center > .swal2-popup {
+  width: 440px;
+  padding: 30px 40px;
+  border-radius: 12px;
+}
+
+.swal2-container .swal2-html-container {
+  font-size: 16px;
+  text-align: left;
+  padding: 0;
+}
+
+.swal2-container .swal2-actions {
+  width: 100%;
+  justify-content: flex-end;
+  column-gap: 12px;
+  margin-top: 50px;
+}
+
+.swal2-container .swal2-actions button {
+  border-radius: var(--border-radius-ex-sm);
+  border: 1px solid var(--color-secondary-02);
+  background-color: var(--color-white);
+  color: var(--color-text);
+  font-size: 13px;
+  height: 38px;
+  padding: 0 38px;
+  box-shadow: var(--box-shadow);
+  margin: 0;
+}
+
+/* 취소 버튼 */
+.swal2-container .swal2-actions button.swal2-deny.swal2-styled {
+  border-color: var(--color-light-gray-bg);
+}
+
+/* 확인 버튼 */
+.swal2-container .swal2-actions button.swal2-confirm.swal2-styled {
+  border-color: var(--color-main-01);
+  background-color: var(--color-main-01);
+  color: var(--color-white);
 }
 
 /* 필드 정렬 (기본 3개씩 정렬) */
@@ -1049,6 +1148,50 @@ textarea {
   top: 50%;
   right: 20px;
   transform: translateY(-50%);
+}
+
+/* 탭 리스트 */
+.tab-list {
+  display: flex;
+}
+
+.tab-list button {
+  position: relative;
+  padding: 0 17px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-disable);
+  transition: 0.3s;
+}
+
+.tab-list button.on {
+  color: var(--color-main-02);
+}
+
+.tab-list button::after {
+  content: "";
+  position: absolute;
+  bottom: -24px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(100% - 10px);
+  height: 1px;
+  background-color: var(--color-main-01);
+  opacity: 0;
+  transition: 0.3s;
+}
+
+.tab-list button.on::after {
+  opacity: 1;
+}
+
+/* 탭 콘텐츠 */
+.tab-content {
+  display: none;
+}
+
+.tab-content.on {
+  display: block;
 }
 
 /* ====================================
@@ -1437,6 +1580,11 @@ textarea {
   border-radius: var(--border-radius-md);
 }
 
+.panel-box--center .panel-box__text {
+  padding: 50px 30px;
+  text-align: center;
+}
+
 /* 페이지 상태 안내 (에러, 점검 등) */
 .system-status-box {
   text-align: center;
@@ -1664,6 +1812,47 @@ body .grid-edit .ui-jqgrid .input-group {
 
 .page-container .main-content {
   padding: 80px 15px;
+}
+
+/* 페이지 타이틀 */
+.page-title {
+  font-size: 34px;
+  margin-bottom: 20px;
+}
+
+/* 언어 선택 */
+.lang-box {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  column-gap: 20px;
+  margin-bottom: 100px;
+}
+
+.lang-btn {
+  display: flex;
+  align-items: center;
+  column-gap: 10px;
+}
+
+.lang-btn img {
+  filter: grayscale(1);
+  opacity: 0.55;
+}
+
+.lang-btn span {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--color-disable);
+}
+
+.lang-btn.on img {
+  filter: grayscale(0);
+  opacity: 1;
+}
+
+.lang-btn.on span {
+  color: var(--color-black);
 }
 
 /* ====================================

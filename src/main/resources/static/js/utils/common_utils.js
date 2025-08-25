@@ -296,7 +296,7 @@ let do_utils = {
      */
     createCommCdCombo: function(selectID, srchCommCdGrpId, defaultOptionText) {
         // 공통코드 조회 API URL
-        let url = "/api/CommonCode/getCommonCodeList";
+        let url = "/api/common/commonCode/getCommonCodeList";
 
         // 요청 파라미터: 공통코드 상위코드
         let params = {
@@ -373,7 +373,7 @@ let do_utils = {
      * Jwt Access Token 정보 가져오기
      */
     getToken : function(executeCallBackFn){
-        let url = "/api/jwt/getAccessToken";
+        let url = "/api/common/jwt/getAccessToken";
         // 콜백 함수
         let callbackFn = function(result) {
             do_ACCESS_TOKEN.set(result.resultData.accessToken);

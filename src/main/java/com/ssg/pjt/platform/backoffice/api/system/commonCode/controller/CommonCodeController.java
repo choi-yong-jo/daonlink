@@ -1,10 +1,9 @@
 package com.ssg.pjt.platform.backoffice.api.system.commonCode.controller;
 
-import com.ssg.pjt.biz.common.commonCode.dto.BizCommonCodeDtlDTO;
-import com.ssg.pjt.biz.common.commonCode.dto.BizCommonCodeMstDTO;
 import com.ssg.pjt.core.config.api.dto.ApiHeaderDTO;
 import com.ssg.pjt.core.utils.logs.LogUtils;
-import com.ssg.pjt.platform.backoffice.api.system.commonCode.dto.*;
+import com.ssg.pjt.platform.backoffice.api.system.commonCode.dto.req.*;
+import com.ssg.pjt.platform.backoffice.api.system.commonCode.dto.res.*;
 import com.ssg.pjt.platform.backoffice.api.system.commonCode.service.CommonCodeService;
 import io.swagger.v3.oas.annotations.Operation;
 import jakarta.servlet.http.HttpServletRequest;
@@ -15,44 +14,23 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.List;
-
 @Slf4j
 @RequiredArgsConstructor
 @RestController(value = "BackOfficeApiCommonCodeController")
-@RequestMapping(value = "/api/CommonCode")
+@RequestMapping(value = "/api/commonCode")
 public class CommonCodeController {
 
     private final CommonCodeService commonCodeService;
 
     /**
-     * 공통 코드 조회
-     * 제공된 파라미터를 기반으로 공통 코드 목록을 가져옵니다.
-     * 이 메서드는 CommonService와 상호작용하여 필요한 데이터를 가져오며,
-     * 해당 공통 코드 목록을 포함하는 DTO 형태로 반환합니다.
-     *
-     * @param  cSrchCommonCodeDTO : 공통 코드 목록을 조회하는 데 필요한 파라미터를 포함하는 DTO
-     * @return 공통 코드 목록이 "rows"라는 키로 포함된 맵
-     * @throws Exception 공통 코드 조회 과정에서 오류가 발생한 경우
-     */
-    @PostMapping(value = "/getCommonCodeList")
-    @Operation(summary = "공통코드목록 조회", description = "공통코드목록 조회")
-    public ResCommonCodeDTO getCommonCodeList(HttpServletRequest request, HttpServletResponse response, HttpSession session
-                                                    ,@Valid @RequestBody SrchCommonCodeDTO cSrchCommonCodeDTO, @RequestBody ApiHeaderDTO cApiHeaderDTO ) throws Exception {
-
-        log.info("cApiHeaderDTO {} ", cApiHeaderDTO);
-        return commonCodeService.getCommonCodeList(cSrchCommonCodeDTO);
-    }
-
-    /**
      * 공통 코드 마스터 - 목록 조회
      */
-    @PostMapping(value = "/getCommonCodeMasterList")
+    @PostMapping(value = "/getCommonCodeGrpList")
     @Operation(summary = "공통코드 마스터 목록 조회", description = "공통코드 마스터 목록 조회")
-    public ResCommonCodeDTO getCommonCodeMasterList(@Valid @RequestBody SrchCommonCodeDTO srchCommonCodeDTO, @RequestBody ApiHeaderDTO cApiHeaderDTO ) throws Exception {
-        String sOperation = LogUtils.getOperation( CommonCodeController.class, "getCommonCodeMasterList");
-        log.info(sOperation + "srchCommonCodeDTO {} ", srchCommonCodeDTO);
-        return commonCodeService.getCommonCodeMasterList(srchCommonCodeDTO);
+    public ResCommonCodeGrpListDTO getCommonCodeGrpList(@Valid @RequestBody ReqCommonCodeGrpListDTO cReqCommonCodeGrpListDTO, @RequestBody ApiHeaderDTO cApiHeaderDTO ) throws Exception {
+        String sOperation = LogUtils.getOperation( CommonCodeController.class, "getCommonCodeGrpList");
+        log.info(sOperation + "cReqCommonCodeGrpListDTO {} ", cReqCommonCodeGrpListDTO);
+        return commonCodeService.getCommonCodeGrpList(cReqCommonCodeGrpListDTO);
 
     }
 
@@ -60,36 +38,48 @@ public class CommonCodeController {
      * 공통 코드 마스터 - 단건 조회
      */
     @Operation(summary = "[공통 코드 마스터 - 단건 조회]", description = "")
-    @PostMapping(value = "/getCommonCodeMaster")
-    public ResCommonCodeDTO getCommonCodeMaster(@Valid @RequestBody SrchCommonMst pSrchCommonMst, @RequestBody ApiHeaderDTO cApiHeaderDTO ) throws Exception {
-        return commonCodeService.getCommonCodeMaster(pSrchCommonMst.getSrchCommCdGrpUuid());
+    @PostMapping(value = "/getCommonCodeGrp")
+    public ResCommonCodeGrpDTO getCommonCodeGrp(@Valid @RequestBody ReqCommonCodeGrpDTO pReqCommonCodeGrpDTO, @RequestBody ApiHeaderDTO cApiHeaderDTO ) throws Exception {
+        return commonCodeService.getCommonCodeGrp(pReqCommonCodeGrpDTO);
     }
 
     /**
      * 공통 코드 마스터 - 단건 조회
      */
     @Operation(summary = "[공통 코드 마스터 - 단건 조회]", description = "")
-    @PostMapping(value = "/getCommonCode")
-    public ResCommonCodeDTO getCommonCode(@Valid @RequestBody SrchCommonDtlDTO pSrchCommonDtlDTO, @RequestBody ApiHeaderDTO cApiHeaderDTO ) throws Exception {
-        return commonCodeService.getCommonCodeDetail(pSrchCommonDtlDTO.getSrchCommCdGrpUuid(), pSrchCommonDtlDTO.getSrchCommCdDtlUuid());
+    @PostMapping(value = "/getCommonCodeGrpDtl")
+    public ResCommonCodeGrpDtlDTO getCommonCodeGrpDtl(@Valid @RequestBody ReqCommonCodeGrpDtlDTO pReqCommonCodeGrpDtlDTO, @RequestBody ApiHeaderDTO cApiHeaderDTO ) throws Exception {
+        return commonCodeService.getCommonCodeGrpDtl(pReqCommonCodeGrpDtlDTO);
     }
 
     /**
      * 공통 코드 마스터 - 저장(추가/수정)
      */
     @Operation(summary = "[공통 코드 마스터 - 저장(추가/수정)]", description = "")
-    @PostMapping("/saveCommonCodeMaster")
-    public ResCommonCodeDTO saveCommonCodeMaster(HttpServletRequest request
-    , @Valid @RequestBody ReqCommonCodeMstDTO pReqCommonCodeMstDTO, @RequestBody ApiHeaderDTO cApiHeaderDTO) throws Exception {
-       return commonCodeService.saveCommonCodeMaster( cApiHeaderDTO.getHdrAdminUuid(), pReqCommonCodeMstDTO );
+    @PostMapping("/saveCommonCodeGrp")
+    public ResSaveCommonCodeGrpDTO saveCommonCodeGrp(HttpServletRequest request
+    , @Valid @RequestBody ReqSaveCommonCodeGrpDTO pReqSaveCommonCodeGrpDTO, @RequestBody ApiHeaderDTO cApiHeaderDTO) throws Exception {
+       return commonCodeService.saveCommonCodeGrp( cApiHeaderDTO.getHdrAdminUuid(), pReqSaveCommonCodeGrpDTO );
     }
 
-    @Operation(summary = "공통코드상세목록", description = "공통코드상세목록조회")
-    @PostMapping(value = "/getCommonCodeDetailList")
-    public ResCommonCodeDTO getCommonCodeDetailList(HttpServletRequest request, HttpServletResponse response, HttpSession session
-            ,@Valid @RequestBody SrchCommonCodeDTO cSrchCommonCodeDTO, @RequestBody ApiHeaderDTO cApiHeaderDTO ) throws Exception {
 
-        return commonCodeService.getCommonCodeDetailList(cSrchCommonCodeDTO);
+    /**
+     * 시스템 관리 > 공통 코드 관리
+     * 공통코드 상세 목록 조회
+     * @param request
+     * @param response
+     * @param session
+     * @param cReqCommonCodeGrpDtlListDTO
+     * @param cApiHeaderDTO
+     * @return
+     * @throws Exception
+     */
+    @Operation(summary = "공통코드상세목록조회", description = "공통코드상세목록조회")
+    @PostMapping(value = "/getCommonCodeGrpDtlList")
+    public ResCommonCodeGrpDtlListDTO getCommonCodeGrpDtlList(HttpServletRequest request, HttpServletResponse response, HttpSession session
+            , @Valid @RequestBody ReqCommonCodeGrpDtlListDTO cReqCommonCodeGrpDtlListDTO, @RequestBody ApiHeaderDTO cApiHeaderDTO ) throws Exception {
+
+        return commonCodeService.getCommonCodeGrpDtlList(cReqCommonCodeGrpDtlListDTO);
     }
 
 
@@ -97,32 +87,32 @@ public class CommonCodeController {
     /**
      * 공통 코드 - 저장(추가/수정)
      */
-    @Operation(summary = "[공통 코드 - 저장(추가/수정)]", description = "")
+    @Operation(summary = "공통코드그룹상세 저장(등록/수정)", description = "")
     @PostMapping("/saveCommonCode")
-    public ResCommonCodeDTO saveCommonCode(HttpServletRequest request
-            ,@Valid @RequestBody ReqCommonCodeDtlDTO pReqCommonCodeDtlDTO, @RequestBody ApiHeaderDTO cApiHeaderDTO ) throws Exception {
+    public ResSaveCommonCodeGrpDtlDTO saveCommonCodeGrpDtl(HttpServletRequest request
+            , @Valid @RequestBody ReqSaveCommonCodeGrpDtlDTO pReqSaveCommonCodeGrpDtlDTO, @RequestBody ApiHeaderDTO cApiHeaderDTO ) throws Exception {
 
-        return commonCodeService.saveCommonCodeDetail( cApiHeaderDTO.getHdrAdminUuid(), pReqCommonCodeDtlDTO );
+        return commonCodeService.saveCommonCodeGrpDtl( cApiHeaderDTO.getHdrAdminUuid(), pReqSaveCommonCodeGrpDtlDTO );
     }
 
     /**
      * 공통 코드 - 공통코드 마스터 삭제
      */
-    @Operation(summary = "[공통 코드 - 공통코드 마스터 삭제]", description = "")
-    @PostMapping("/removeCommonCodeMasterList")
-    public ResCommonCodeDTO removeCommonCodeMasterList(HttpServletRequest request
-            ,@Valid @RequestBody ReqRemoveCommCdDTO pReqRemoveCommCdDTO, @RequestBody ApiHeaderDTO cApiHeaderDTO ) throws Exception {
-        return commonCodeService.removeCommonCodeMaster(cApiHeaderDTO.getHdrAdminUuid(), pReqRemoveCommCdDTO);
+    @Operation(summary = "공통코드그룹삭제", description = "")
+    @PostMapping("/removeCommonCodeGrp")
+    public ReqRemoveCommonCodeGrpDTO removeCommonCodeGrp(HttpServletRequest request
+            , @Valid @RequestBody ReqRemoveCommonCodeGrpDTO pReqRemoveCommonCodeGrpDTO, @RequestBody ApiHeaderDTO cApiHeaderDTO ) throws Exception {
+        return commonCodeService.removeCommonCodeGrp(cApiHeaderDTO.getHdrAdminUuid(), pReqRemoveCommonCodeGrpDTO);
     }
 
     /**
      * 공통 코드 - 공통코드 상세 삭제
      */
-    @Operation(summary = "[공통 코드 - 공통코드 상세 삭제]", description = "")
-    @PostMapping("/removeCommonCodeList")
-    public ResCommonCodeDTO removeCommonCodeList(HttpServletRequest request
-            ,@Valid @RequestBody ReqRemoveCommCdDTO pReqRemoveCommCdDTO, @RequestBody ApiHeaderDTO cApiHeaderDTO ) throws Exception {
-        return commonCodeService.removeCommonCodeDetail(cApiHeaderDTO.getHdrAdminUuid(), pReqRemoveCommCdDTO);
+    @Operation(summary = "공통코드그룹상세삭제", description = "")
+    @PostMapping("/removeCommonCodeGrpDtl")
+    public ResRemoveCommonCodeGrpDtlDTO removeCommonCodeGrpDtl(HttpServletRequest request
+            , @Valid @RequestBody ReqRemoveCommCodeGrpDtlDTO pReqRemoveCommCodeGrpDtlDTO, @RequestBody ApiHeaderDTO cApiHeaderDTO ) throws Exception {
+        return commonCodeService.removeCommonCodeGrpDtl(cApiHeaderDTO.getHdrAdminUuid(), pReqRemoveCommCodeGrpDtlDTO);
     }
 
 

@@ -1,10 +1,8 @@
 package com.ssg.pjt.biz.common.commonCode.mapper;
 
 import com.ssg.pjt.biz.common.commonCode.dto.BizCommonCodeDtlDTO;
-import com.ssg.pjt.biz.common.commonCode.dto.BizCommonCodeMstDTO;
-import com.ssg.pjt.platform.backoffice.api.system.commonCode.dto.SrchCommonCodeDTO;
+import com.ssg.pjt.biz.common.commonCode.dto.BizSrchCommonCodeDTO;
 import org.apache.ibatis.annotations.Mapper;
-import org.apache.ibatis.annotations.Param;
 
 import java.util.List;
 
@@ -14,12 +12,12 @@ public interface BizCommonCodeDtlMapper {
     /**
      * 공통 코드 목록 조회 by 그룹 코드 UUID
      */
-    List<BizCommonCodeDtlDTO> findList( SrchCommonCodeDTO cSrchCommonCodeDTO ) throws Exception;
+    List<BizCommonCodeDtlDTO> findList(  BizSrchCommonCodeDTO pBizSrchCommonCodeDTO ) throws Exception;
 
     /**
      * 공통 코드 목록 조회 by 그룹 코드 UUID
      */
-    BizCommonCodeDtlDTO findOne( SrchCommonCodeDTO cSrchCommonCodeDTO ) throws Exception;
+    BizCommonCodeDtlDTO findOne( BizSrchCommonCodeDTO pBizSrchCommonCodeDTO ) throws Exception;
 
     /**
      * 공통 코드 상세 등록 처리
@@ -38,11 +36,11 @@ public interface BizCommonCodeDtlMapper {
 
     /**
      * 공통코드 중복 검사
-     * @param cSrchCommonCodeDTO
+     * @param pBizSrchCommonCodeDTO
      * @return
      * @throws Exception
      */
-    int countByCommCd( SrchCommonCodeDTO cSrchCommonCodeDTO ) throws Exception;
+    int countByCommCd(BizSrchCommonCodeDTO pBizSrchCommonCodeDTO) throws Exception;
 
     /**
      * 공통코드 상세 삭제 처리

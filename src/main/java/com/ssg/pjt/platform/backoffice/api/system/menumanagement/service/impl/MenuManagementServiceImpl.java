@@ -4,18 +4,19 @@ import com.ssg.pjt.biz.common.menu.BizMenu;
 import com.ssg.pjt.biz.common.menu.dto.BizMenuDTO;
 import com.ssg.pjt.biz.common.menu.dto.BizMenuMstDTO;
 import com.ssg.pjt.biz.common.menu.dto.SrchBizMenuDTO;
-import com.ssg.pjt.core.utils.CookieUtils;
-import com.ssg.pjt.core.utils.StringUtils;
+import com.ssg.pjt.core.config.api.dto.ResponseDto;
 import com.ssg.pjt.core.utils.logs.LogUtils;
-import com.ssg.pjt.platform.backoffice.api.system.menumanagement.dto.ReqMenuAllTreeDTO;
-import com.ssg.pjt.platform.backoffice.api.system.menumanagement.dto.ReqRemoveMenuDTO;
-import com.ssg.pjt.platform.backoffice.api.system.menumanagement.dto.ReqSaveMenuDTO;
-import com.ssg.pjt.platform.backoffice.api.system.menumanagement.dto.ResMenuAllTreeDTO;
+import com.ssg.pjt.platform.backoffice.api.system.menumanagement.dto.MenuDTO;
+import com.ssg.pjt.platform.backoffice.api.system.menumanagement.dto.req.ReqMenuAllTreeDTO;
+import com.ssg.pjt.platform.backoffice.api.system.menumanagement.dto.req.ReqRemoveMenuDTO;
+import com.ssg.pjt.platform.backoffice.api.system.menumanagement.dto.req.ReqSaveMenuDTO;
+import com.ssg.pjt.platform.backoffice.api.system.menumanagement.dto.res.ResMenuAllTreeDTO;
 import com.ssg.pjt.platform.backoffice.api.system.menumanagement.service.MenuManagementService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @Slf4j
@@ -39,8 +40,30 @@ public class MenuManagementServiceImpl implements MenuManagementService {
                 .build();
         List<BizMenuDTO> rsMenuTreeList = cBizMenu.findList( cSrchBizMenuDTO );
 
+        List<MenuDTO> alMenuTreeList = new ArrayList<>();
+        for( BizMenuDTO rsDTO : rsMenuTreeList ){
+            MenuDTO cMenuDTO = MenuDTO.builder()
+                    .menuUuid( rsDTO.getMenuUuid() )
+                    .menuCd( rsDTO.getMenuCd() )
+                    .menuNm( rsDTO.getMenuNm() )
+                    .menuIconImgPath( rsDTO.getMenuIconImgPath() )
+                    .menuDept( rsDTO.getMenuDept() )
+                    .upperMenuUuid(rsDTO.getUpperMenuUuid() )
+                    .upperMenuCd( rsDTO.getMenuUuid() )
+                    .menuUrl( rsDTO.getMenuUrl() )
+                    .view_yn( rsDTO.getView_yn() )
+                    .srch_yn( rsDTO.getSrch_yn() )
+                    .save_yn( rsDTO.getSave_yn() )
+                    .appr_yn( rsDTO.getAppr_yn() )
+                    .print_yn( rsDTO.getPrint_yn() )
+                    .build();
+
+            alMenuTreeList.add(cMenuDTO);
+        }
+
+
         return ResMenuAllTreeDTO.builder()
-                .menuTreeList( rsMenuTreeList )
+                .menuTreeList( alMenuTreeList )
                 .build();
     }
 
@@ -53,7 +76,7 @@ public class MenuManagementServiceImpl implements MenuManagementService {
      * @throws Exception
      */
     @Override
-    public int saveMenu(String pRegistId, ReqSaveMenuDTO pReqSaveMenuDTO) throws Exception {
+    public ResponseDto saveMenu(String pRegistId, ReqSaveMenuDTO pReqSaveMenuDTO) throws Exception {
         String sOperation = LogUtils.getOperation(this.getClass(), "saveMenu");
 
         LogUtils.info( sOperation, "pReqSaveMenuDTO", pReqSaveMenuDTO);
@@ -74,11 +97,19 @@ public class MenuManagementServiceImpl implements MenuManagementService {
 
         cBizMenu.executeSaveMenu(pRegistId, cBizMenuMstDTO);
 
-        return 0;
+        return ResponseDto.builder().build();
     }
 
+    /**
+     * 시스템관리 > 메뉴관리
+     * 메뉴 삭제 처리
+     * @param pRegistId
+     * @param pReqRemoveMenuDTO
+     * @return
+     * @throws Exception
+     */
     @Override
-    public int removeMenu(String pRegistId, ReqRemoveMenuDTO pReqRemoveMenuDTO) throws Exception {
+    public ResponseDto removeMenu(String pRegistId, ReqRemoveMenuDTO pReqRemoveMenuDTO) throws Exception {
         String sOperation = LogUtils.getOperation(this.getClass(), "removeMenu");
 
         LogUtils.info( sOperation, "pReqRemoveMenuDTO", pReqRemoveMenuDTO);
@@ -89,6 +120,6 @@ public class MenuManagementServiceImpl implements MenuManagementService {
 
         cBizMenu.executeRemoveMenu(pRegistId, cBizMenuMstDTO);
 
-        return 0;
+        return ResponseDto.builder().build();
     }
 }

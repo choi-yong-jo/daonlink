@@ -3,7 +3,7 @@ package com.ssg.pjt.biz.common.login.impl;
 import com.ssg.pjt.biz.common.login.BizLoginLog;
 import com.ssg.pjt.biz.common.login.dto.BizLoginLogDTO;
 import com.ssg.pjt.biz.common.login.mapper.BizLoginLogMapper;
-import com.ssg.pjt.platform.backoffice.api.common.login.dto.ReqLoginDTO;
+import com.ssg.pjt.platform.backoffice.api.common.login.dto.req.ReqLoginDTO;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;

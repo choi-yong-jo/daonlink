@@ -37,7 +37,7 @@ import java.util.List;
 @Slf4j
 @RequiredArgsConstructor
 @RestController(value = "BackOfficeApiMenuController")
-@RequestMapping(value = "/api/menu")
+@RequestMapping(value = "/api/common/menu")
 public class MenuController {
 
     private final MenuService menuService;

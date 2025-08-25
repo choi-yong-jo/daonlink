@@ -29,7 +29,7 @@ public class BizCommonCodeMstDTO extends CommonDTO implements Serializable {
     private String ref08;           // 예비코드08
     private String ref09;           // 예비코드09
     private String ref10;           // 예비코드10
-    private String sortSeq;         // 정렬순서
+    private int sortSeq;         // 정렬순서
     private String delYn;           // 삭제여부
     private String crtrUuid;        // 생성자고유ID
     private String crtnDttm;        // 생성일시

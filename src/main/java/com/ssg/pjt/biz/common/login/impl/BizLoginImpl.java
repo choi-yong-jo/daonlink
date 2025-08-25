@@ -7,7 +7,7 @@ import com.ssg.pjt.biz.common.login.BizLoginLog;
 import com.ssg.pjt.core.constant.ResultCode;
 import com.ssg.pjt.core.config.exception.LoginException;
 import com.ssg.pjt.core.utils.logs.LogUtils;
-import com.ssg.pjt.platform.backoffice.api.common.login.dto.ReqLoginDTO;
+import com.ssg.pjt.platform.backoffice.api.common.login.dto.req.ReqLoginDTO;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -16,7 +16,6 @@ import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
-import org.thymeleaf.util.LoggingUtils;
 
 @Slf4j
 @Service

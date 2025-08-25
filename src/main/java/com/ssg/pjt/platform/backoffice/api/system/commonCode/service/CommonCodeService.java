@@ -1,86 +1,80 @@
 package com.ssg.pjt.platform.backoffice.api.system.commonCode.service;
 
-import com.ssg.pjt.biz.common.commonCode.dto.BizCommonCodeDtlDTO;
-import com.ssg.pjt.biz.common.commonCode.dto.BizCommonCodeMstDTO;
-import com.ssg.pjt.platform.backoffice.api.system.commonCode.dto.*;
-
-import java.util.List;
-import java.util.Map;
-import java.util.Objects;
-
-import static com.ssg.pjt.core.utils.StringUtils.isNull;
+import com.ssg.pjt.platform.backoffice.api.common.commonCode.dto.req.ReqCommonCodeListDTO;
+import com.ssg.pjt.platform.backoffice.api.common.commonCode.dto.res.ResCommonCodeListDTO;
+import com.ssg.pjt.platform.backoffice.api.system.commonCode.dto.req.*;
+import com.ssg.pjt.platform.backoffice.api.system.commonCode.dto.res.*;
 
 public interface CommonCodeService {
 
     /**
      * 공통코드 목록 조회
-     * @param cSrchCommonCodeDTO
+     * @param pReqCommonCodeListDTO
      * @return ResCommonCodeDTO
      * @throws Exception
      */
-    ResCommonCodeDTO getCommonCodeList(SrchCommonCodeDTO cSrchCommonCodeDTO) throws Exception;
+    ResCommonCodeListDTO getCommonCodeList(ReqCommonCodeListDTO pReqCommonCodeListDTO) throws Exception;
 
     /**
      * 공통 코드 마스터 - 목록 조회
-     * @param cSrchCommonCodeDTO
+     * @param pReqCommonCodeGrpListDTO
      * @return
      * @throws Exception
      */
-    ResCommonCodeDTO getCommonCodeMasterList(SrchCommonCodeDTO cSrchCommonCodeDTO) throws Exception;
+    ResCommonCodeGrpListDTO getCommonCodeGrpList(ReqCommonCodeGrpListDTO pReqCommonCodeGrpListDTO) throws Exception;
 
     /**
      * 공통 코드 마스터 - 단건 조회
      */
-    ResCommonCodeDTO getCommonCodeMaster(String pSrchCommCdGrpId) throws Exception;
+    ResCommonCodeGrpDTO getCommonCodeGrp(ReqCommonCodeGrpDTO pReqCommonCodeGrpDTO) throws Exception;
 
     /**
      * 공통 코드 상세 - 단건 조회
-     * @param pCommCdGrpUuid : 공통코드그룹코드고유ID
-     * @param pCommCdDtlUuid :	공통코드상세고유ID
      */
-    ResCommonCodeDTO getCommonCodeDetail(String pCommCdGrpUuid, String pCommCdDtlUuid) throws Exception;
+    ResCommonCodeGrpDtlDTO getCommonCodeGrpDtl(ReqCommonCodeGrpDtlDTO pReqCommonCodeGrpDtlDTO) throws Exception;
 
     /**
      * 공통코드 마스터 저장 처리
      * @param pRegistId
-     * @param pReqCommonCodeMstDTO
+     * @param pReqSaveCommonCodeGrpDTO
      * @return
      * @throws Exception
      */
-    ResCommonCodeDTO saveCommonCodeMaster(String pRegistId, ReqCommonCodeMstDTO pReqCommonCodeMstDTO) throws Exception;
+    ResSaveCommonCodeGrpDTO saveCommonCodeGrp(String pRegistId, ReqSaveCommonCodeGrpDTO pReqSaveCommonCodeGrpDTO) throws Exception;
 
     /**
-     * 공통코드 목록 조회
-     * @param cSrchCommonCodeDTO
+     * 시스템 관리 > 공통코드 관리
+     * 공통코드 그룹 상세 목록 조회
+     * @param pReqCommonCodeGrpDtlListDTO
      * @return ResCommonCodeDTO
      * @throws Exception
      */
-    ResCommonCodeDTO getCommonCodeDetailList(SrchCommonCodeDTO cSrchCommonCodeDTO) throws Exception;
+    ResCommonCodeGrpDtlListDTO getCommonCodeGrpDtlList(ReqCommonCodeGrpDtlListDTO pReqCommonCodeGrpDtlListDTO) throws Exception;
 
 
     /**
-     * 공통코드 상세 저장 처리
+     * 공통코드 상세 저장/수정 처리
      * @param pRegistId
-     * @param pReqCommonCodeDtlDTO
+     * @param pReqSaveCommonCodeGrpDtlDTO
      * @return
      * @throws Exception
      */
-    ResCommonCodeDTO saveCommonCodeDetail(String pRegistId, ReqCommonCodeDtlDTO pReqCommonCodeDtlDTO) throws Exception;
+    ResSaveCommonCodeGrpDtlDTO saveCommonCodeGrpDtl(String pRegistId, ReqSaveCommonCodeGrpDtlDTO pReqSaveCommonCodeGrpDtlDTO) throws Exception;
 
     /**
      * 공통코드 그룹 삭제 처리
      * @param pRegistId
-     * @param pReqRemoveCommCdDTO
+     * @param pReqRemoveCommonCodeGrpDTO
      * @return
      * @throws Exception
      */
-    ResCommonCodeDTO removeCommonCodeMaster(String pRegistId, ReqRemoveCommCdDTO pReqRemoveCommCdDTO) throws Exception;
+    ReqRemoveCommonCodeGrpDTO removeCommonCodeGrp(String pRegistId, ReqRemoveCommonCodeGrpDTO pReqRemoveCommonCodeGrpDTO) throws Exception;
     /**
      * 공통코드 상세 삭제 처리
      * @param pRegistId
-     * @param pReqRemoveCommCdDTO
+     * @param pReqRemoveCommCodeGrpDtlDTO
      * @return
      * @throws Exception
      */
-    ResCommonCodeDTO removeCommonCodeDetail(String pRegistId, ReqRemoveCommCdDTO pReqRemoveCommCdDTO) throws Exception;
+    ResRemoveCommonCodeGrpDtlDTO removeCommonCodeGrpDtl(String pRegistId, ReqRemoveCommCodeGrpDtlDTO pReqRemoveCommCodeGrpDtlDTO) throws Exception;
 }

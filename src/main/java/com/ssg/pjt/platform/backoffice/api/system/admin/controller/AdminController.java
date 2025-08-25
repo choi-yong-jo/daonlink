@@ -1,7 +1,8 @@
 package com.ssg.pjt.platform.backoffice.api.system.admin.controller;
 
 import com.ssg.pjt.core.config.api.dto.ApiHeaderDTO;
-import com.ssg.pjt.platform.backoffice.api.system.admin.dto.*;
+import com.ssg.pjt.platform.backoffice.api.system.admin.dto.req.*;
+import com.ssg.pjt.platform.backoffice.api.system.admin.dto.res.*;
 import com.ssg.pjt.platform.backoffice.api.system.admin.service.AdminService;
 import io.swagger.v3.oas.annotations.Operation;
 import jakarta.servlet.http.HttpServletRequest;
@@ -29,7 +30,7 @@ public class AdminController {
      * @param request
      * @param response
      * @param session
-     * @param cSrchAdminListDTO
+     * @param cReqAdminListDTO
      * @param cApiHeaderDTO
      * @return
      * @throws Exception
@@ -37,8 +38,8 @@ public class AdminController {
     @PostMapping(value = "/getMngrManageList")
     @Operation(summary = "관리자 목록 조회", description = "관리자 목록 조회")
     public ResAdminListDTO getMngrManageList(HttpServletRequest request, HttpServletResponse response, HttpSession session
-            , @Valid @RequestBody SrchAdminListDTO cSrchAdminListDTO, @RequestBody ApiHeaderDTO cApiHeaderDTO ) throws Exception {
-        return cAdminService.getAdminList(cSrchAdminListDTO);
+            , @Valid @RequestBody ReqAdminListDTO cReqAdminListDTO, @RequestBody ApiHeaderDTO cApiHeaderDTO ) throws Exception {
+        return cAdminService.getAdminList(cReqAdminListDTO);
     }
 
     /**
@@ -47,7 +48,7 @@ public class AdminController {
      * @param request
      * @param response
      * @param session
-     * @param cSrchAdminDetailDTO
+     * @param cReqAdminDetailDTO
      * @param cApiHeaderDTO
      * @return
      * @throws Exception
@@ -55,44 +56,8 @@ public class AdminController {
     @PostMapping(value = "/getAdminDetail")
     @Operation(summary = "관리자 상세 조회", description = "관리자 상세 조회")
     public ResAdminDetailDTO getAdminDetail(HttpServletRequest request, HttpServletResponse response, HttpSession session
-            , @Valid @RequestBody SrchAdminDetailDTO cSrchAdminDetailDTO, @RequestBody ApiHeaderDTO cApiHeaderDTO ) throws Exception {
-        return cAdminService.getAdminDetail(cSrchAdminDetailDTO);
-    }
-
-    /**
-     * 시스템 관리 > 관리자 관리 > 조회조건
-     * 시스템 관리 > 관리자 관리 > 등록/수정 팝업
-     * 관리자 권한 그룹 목록 조회
-     * @param request
-     * @param response
-     * @param session
-     * @param cApiHeaderDTO
-     * @return
-     * @throws Exception
-     */
-    @Operation(summary = "관리자 권한 그룹 목록 조회", description = "관리자 권한 그룹 목록 조회")
-    @PostMapping(value = "/getAdminAuthGrpList")
-    public ResAdminAuthGrpListDTO getAdminAuthGrpList(HttpServletRequest request, HttpServletResponse response, HttpSession session
-            , @RequestBody ApiHeaderDTO cApiHeaderDTO ) throws Exception {
-        return cAdminService.getAdminAuthGrpList();
-    }
-
-    /**
-     * 시스템 관리 > 관리자 관리 > 조회조건
-     * 시스템 관리 > 관리자 관리 > 등록/수정 팝업
-     * 관리자 권한 그룹 상세 목록 조회
-     * @param request
-     * @param response
-     * @param session
-     * @param cApiHeaderDTO
-     * @return
-     * @throws Exception
-     */
-    @Operation(summary = "관리자 권한 그룹 상세 목록 조회", description = "관리자 권한 그룹 상세 목록 조회")
-    @PostMapping(value = "/getAdminAuthGrpDtlList")
-    public ResAdminAuthGrpDtlListDTO getAdminAuthGrpDtlList(HttpServletRequest request, HttpServletResponse response, HttpSession session
-            ,@Valid @RequestBody SrchAdminAuthGrpDtlDTO pSrchAdminAuthGrpDtlDTO, @RequestBody ApiHeaderDTO cApiHeaderDTO ) throws Exception {
-        return cAdminService.getAdminAuthGrpDtlList(pSrchAdminAuthGrpDtlDTO);
+            , @Valid @RequestBody ReqAdminDetailDTO cReqAdminDetailDTO, @RequestBody ApiHeaderDTO cApiHeaderDTO ) throws Exception {
+        return cAdminService.getAdminDetail(cReqAdminDetailDTO);
     }
 
     /**
@@ -108,8 +73,8 @@ public class AdminController {
     @Operation(summary = "관리자 권한 그룹 상세 목록 조회", description = "관리자 권한 그룹 상세 목록 조회")
     @PostMapping(value = "/saveAdminMng")
     public ResAdminSaveDTO saveAdminMng(HttpServletRequest request, HttpServletResponse response, HttpSession session
-            , @Valid @RequestBody AdminDTO cAdminDTO, @RequestBody ApiHeaderDTO cApiHeaderDTO ) throws Exception {
-        return cAdminService.saveAdmin( cApiHeaderDTO.getHdrAdminUuid(), cAdminDTO);
+            , @Valid @RequestBody ReqSaveAdminDTO cReqSaveAdminDTO, @RequestBody ApiHeaderDTO cApiHeaderDTO ) throws Exception {
+        return cAdminService.saveAdmin( cApiHeaderDTO.getHdrAdminUuid(), cReqSaveAdminDTO);
     }
 
     /**
@@ -125,8 +90,8 @@ public class AdminController {
     @Operation(summary = "관리자 권한 그룹 상세 목록 조회", description = "관리자 권한 그룹 상세 목록 조회")
     @PostMapping(value = "/removeAdmin")
     public ResAdminRemoveDTO removeAdmin(HttpServletRequest request, HttpServletResponse response, HttpSession session
-            , @Valid @RequestBody AdminRemoveDTO cAdminRemoveDTO, @RequestBody ApiHeaderDTO cApiHeaderDTO ) throws Exception {
-        return cAdminService.removeAdmin( cApiHeaderDTO.getHdrAdminUuid(), cAdminRemoveDTO);
+            , @Valid @RequestBody ReqRemoveAdminDTO cReqRemoveAdminDTO, @RequestBody ApiHeaderDTO cApiHeaderDTO ) throws Exception {
+        return cAdminService.removeAdmin( cApiHeaderDTO.getHdrAdminUuid(), cReqRemoveAdminDTO);
     }
 
 
@@ -144,8 +109,8 @@ public class AdminController {
     @Operation(summary = "관리자 권한 그룹 상세 목록 조회", description = "관리자 권한 그룹 상세 목록 조회")
     @PostMapping(value = "/loginIdCheck")
     public ResAdminCheckDTO loginIdCheck(HttpServletRequest request, HttpServletResponse response, HttpSession session
-            , @Valid @RequestBody AdminCheckDTO cAdminCheckDTO, @RequestBody ApiHeaderDTO cApiHeaderDTO ) throws Exception {
-        return cAdminService.getAdminLoginIdCheck(cAdminCheckDTO);
+            , @Valid @RequestBody ReqAdminCheckDTO cReqAdminCheckDTO, @RequestBody ApiHeaderDTO cApiHeaderDTO ) throws Exception {
+        return cAdminService.getAdminLoginIdCheck(cReqAdminCheckDTO);
     }
 
 

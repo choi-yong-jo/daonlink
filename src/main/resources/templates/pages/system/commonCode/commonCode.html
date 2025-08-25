@@ -23,7 +23,7 @@
     function setGrid1() {
         $("#grid1").jqGrid({
             datatype: "local",
-            jsonReader: {root: "resultData.commCdMstList"},
+            jsonReader: {root: "resultData.commCdGrpList"},
             colNames: [
                 '마스터 코드', '마스터 코드명', '삭제여부', '등록자', '등록일자', '상태(히든)', '공통코드그룹고유ID(히든)'
             ],
@@ -62,7 +62,7 @@
         $("#grid2").jqGrid({
             datatype: "local",
             jsonReader: {
-                root: "resultData.commCdDtlList"
+                root: "resultData.commCdGrpDtlList"
             },
             colModel: [
                 {label: '공통 코드', name: 'commCd',        index: 'commCd',        width: 100,     sortable: false, align: 'center', editable: false},
@@ -102,13 +102,11 @@
         clearGrid2();
 
         let jqGridFn = (result)=>{
-            let params = {
-                srchCommCdGrpId : $('#srchCommCdGrpId').val()
-                , srchCommCdGrpNm :  $('#srchCommCdGrpNm').val()
-            };
+
+            let params = do_utils.fnCreateFormData("searchForm");
 
             $("#grid1").setGridParam({
-                url: "/api/CommonCode/getCommonCodeMasterList"
+                url: "/api/commonCode/getCommonCodeGrpList"
                 , postData : JSON.stringify(params)
                 , ajaxGridOptions: {
                     contentType: "application/json"
@@ -132,11 +130,11 @@
 
         let jqGridFn = ( result ) => {
             let params = {
-                srchCommCdGrpUuid : rowId
+                commCdGrpUuid : rowId
             };
 
             $("#grid2").setGridParam({
-                url: "/api/CommonCode/getCommonCodeDetailList"
+                url: "/api/commonCode/getCommonCodeGrpDtlList"
                 , postData : JSON.stringify(params)
                 , ajaxGridOptions: {
                     contentType: "application/json"
@@ -205,7 +203,7 @@
     // 마스터 코드 팝업 - 조회
     //******************************************************************
     function loadMasterCodeData(commCdGrpUuid) {
-        let url = "/api/CommonCode/getCommonCodeMaster";
+        let url = "/api/commonCode/getCommonCodeGrp";
         let params = {
             srchCommCdGrpUuid: commCdGrpUuid
         };
@@ -223,7 +221,7 @@
         // 공통코드 마스터 목록의 선택된 rowid 가져오기
         let commCdGrpUuid = $("#grid1").getGridParam("selrow");
 
-        let url = "/api/CommonCode/getCommonCode";
+        let url = "/api/commonCode/getCommonCodeGrpDtl";
         let params = {
             srchCommCdGrpUuid : commCdGrpUuid
             , srchCommCdDtlUuid: commCdDtlUuid
@@ -242,7 +240,7 @@
         if (!validateFormFields("masterCodeForm")) return;
 
         let params = buildParamsInForm("masterCodeForm");
-        let url = "/api/CommonCode/saveCommonCodeMaster";
+        let url = "/api/commonCode/saveCommonCodeGrp";
         let callbackFn = function (result) {
             if( result.resultCode === "0000" )
             {
@@ -262,15 +260,15 @@
         if (isNotSelectMasterCode()) return; // 마스터 코드 선택 여부
         if (!validateFormFields("commonCodeForm")) return;
 
-        let params = buildParamsInForm("commonCodeForm");
-        let url = "/api/CommonCode/saveCommonCode";
+        let url = "/api/commonCode/saveCommonCode";
+        let params = do_utils.fnCreateFormData("commonCodeForm");
         let callbackFn = function (result) {
             if( result.resultCode === "0000" )
             {
                 do_swal.alert("저장이 완료되었습니다.");
                 closePopup("common");
 
-                let commCdGrpUuid = result.resultData.commCdDtl.commCdGrpUuid;
+                let commCdGrpUuid = result.resultData.commCdGrpUuid;
                 searchGrid2(commCdGrpUuid);
             }
         }
@@ -295,11 +293,11 @@
             return;
         }
 
-        do_swal.confirm("마스터 코드를 삭제 하시겠습니까?", function(isConfirmed) {
+        do_swal.confirm("공통코드 그룹을 삭제 하시겠습니까?", function(isConfirmed) {
             if(isConfirmed) {
-                const url = "/api/CommonCode/removeCommonCodeMasterList";
+                const url = "/api/commonCode/removeCommonCodeGrp";
                 let params = {
-                    commonCodeMstList : deleteTargetIds
+                    removeTargetKeyList : deleteTargetIds
                 };
                 const callbackFn = function (result) {
                     if (result.resultCode === "0000") {
@@ -329,15 +327,15 @@
 
         do_swal.confirm("상세 코드를 삭제 하시겠습니까?", function(isConfirmed) {
             if(isConfirmed) {
-                let url = "/api/CommonCode/removeCommonCodeList";
+                let url = "/api/commonCode/removeCommonCodeGrpDtl";
                 let params = {
                     commCdGrpUuid : commCdGrpUuid
-                    , commCdDtlList : deleteTargetIds
+                    , removeTargetKeyList : deleteTargetIds
                 };
 
                 let callbackFn = function (result) {
                     if (result.resultCode === "0000") {
-                        let commCdGrpUuid = result.resultData.commCdDtl.commCdGrpUuid;
+                        let commCdGrpUuid = result.resultData.commCdGrpUuid;
 
                             do_swal.alert( result.resultMsg , function () {
                             searchGrid2(commCdGrpUuid); // 일반 코드 그리드 reload
@@ -511,8 +509,8 @@
 </script>
 <main class="main-content">
     <!-- 상단 검색 -->
+    <form id="searchForm" class="search-form border-bottom pb-3 mb-3" onsubmit="return false;">
     <div class="search-area">
-        <form id="searchForm" class="search-form border-bottom pb-3 mb-3" onsubmit="return false;">
         <div class="search-area__content">
             <div class="label-box">
                 <label for="srchCommCdGrpId">마스터 코드</label>
@@ -534,8 +532,8 @@
         <div class="btn-group mLAuto">
             <button type="button" class="btn btn--line" onclick="searchGrid1()">검색</button>
         </div>
-        </form>
     </div>
+    </form>
 
     <!-- 마스터 코드 그리드 -->
     <div class="content-header">

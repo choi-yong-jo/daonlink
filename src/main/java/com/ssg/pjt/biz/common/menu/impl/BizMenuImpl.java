@@ -97,120 +97,76 @@ public class BizMenuImpl implements BizMenu {
     }
 
     @Override
-    public boolean removeOne(String pRegistId, BizMenuMstDTO pBizMenuMstDTO) throws Exception {
+    public void removeOne(String pRegistId, BizMenuMstDTO pBizMenuMstDTO) throws Exception {
         String sOperation = LogUtils.getOperation(this.getClass(), "removeOne");
 
         LogUtils.info( sOperation, "pBizMenuMstDTO", pBizMenuMstDTO);
-        try {
-            pBizMenuMstDTO.setRegistId( pRegistId );
-            cBizMenuMapper.removeOne(pBizMenuMstDTO);
-        } catch (Exception e) {
-            log.error(e.getLocalizedMessage());
-            return false;
-        }
-
-        return true;
+        pBizMenuMstDTO.setRegistId( pRegistId );
+        cBizMenuMapper.removeOne(pBizMenuMstDTO);
     }
 
     @Override
-    public boolean removeOneByMenuUuid(String pRegistId, String pMenuUuid) throws Exception {
+    public void removeOneByMenuUuid(String pRegistId, String pMenuUuid) throws Exception {
         String sOperation = LogUtils.getOperation(this.getClass(), "removeOneByMenuUuid");
 
-        try {
 
-            BizMenuMstDTO cBizMenuMstDTO = BizMenuMstDTO.builder()
-                    .menuUuid(pMenuUuid)
-                    .build();
+        BizMenuMstDTO cBizMenuMstDTO = BizMenuMstDTO.builder()
+                .menuUuid(pMenuUuid)
+                .build();
 
-            this.removeOne( pRegistId, cBizMenuMstDTO );
-        } catch (Exception e) {
-            log.error(e.getLocalizedMessage());
-            return false;
-        }
-
-        return true;
+        this.removeOne( pRegistId, cBizMenuMstDTO );
     }
 
     @Override
-    public boolean removeOneByUpperMenuUuid(String pRegistId, String pUpperMenuId) throws Exception {
+    public void removeOneByUpperMenuUuid(String pRegistId, String pUpperMenuId) throws Exception {
         String sOperation = LogUtils.getOperation(this.getClass(), "removeOneByUpperMenuUuid");
 
-        try {
 
-            BizMenuMstDTO cBizMenuMstDTO = BizMenuMstDTO.builder()
-                    .upperMenuUuid(pUpperMenuId)
-                    .build();
+        BizMenuMstDTO cBizMenuMstDTO = BizMenuMstDTO.builder()
+                .upperMenuUuid(pUpperMenuId)
+                .build();
 
-            this.removeOne( pRegistId, cBizMenuMstDTO );
-        } catch (Exception e) {
-            log.error(e.getLocalizedMessage());
-            return false;
-        }
-
-        return true;
+        this.removeOne( pRegistId, cBizMenuMstDTO );
     }
 
     @Override
-    public boolean deleteOne(String pRegistId, BizMenuMstDTO pBizMenuMstDTO) throws Exception {
+    public void deleteOne(String pRegistId, BizMenuMstDTO pBizMenuMstDTO) throws Exception {
         String sOperation = LogUtils.getOperation(this.getClass(), "deleteOne");
         LogUtils.info( sOperation, "pBizMenuMstDTO", pBizMenuMstDTO);
-        try {
-            pBizMenuMstDTO.setRegistId( pRegistId );
-            cBizMenuMapper.deleteOne(pBizMenuMstDTO);
-        } catch (Exception e) {
-            log.error(e.getLocalizedMessage());
-            return false;
-        }
-
-        return true;
+        pBizMenuMstDTO.setRegistId( pRegistId );
+        cBizMenuMapper.deleteOne(pBizMenuMstDTO);
     }
 
     @Override
-    public boolean deleteOneByMenuUuid(String pRegistId, String pMenuUuid) throws Exception {
+    public void deleteOneByMenuUuid(String pRegistId, String pMenuUuid) throws Exception {
         String sOperation = LogUtils.getOperation(this.getClass(), "deleteOneByMenuUuid");
         LogUtils.info( sOperation, "pMenuUuid", pMenuUuid);
 
-        try {
+        BizMenuMstDTO cBizMenuMstDTO = BizMenuMstDTO.builder()
+                .menuUuid(pMenuUuid)
+                .build();
 
-            BizMenuMstDTO cBizMenuMstDTO = BizMenuMstDTO.builder()
-                    .menuUuid(pMenuUuid)
-                    .build();
-
-            this.deleteOne( pRegistId, cBizMenuMstDTO );
-        } catch (Exception e) {
-            log.error(e.getLocalizedMessage());
-            return false;
-        }
-
-        return true;
+        this.deleteOne( pRegistId, cBizMenuMstDTO );
     }
 
     @Override
-    public boolean deleteOneByUpperMenuUuid(String pRegistId, String pUpperMenuUuid) throws Exception {
+    public void deleteOneByUpperMenuUuid(String pRegistId, String pUpperMenuUuid) throws Exception {
         String sOperation = LogUtils.getOperation(this.getClass(), "deleteOneByUpperMenuUuid");
         LogUtils.info( sOperation, "pUpperMenuUuid", pUpperMenuUuid);
 
-        try {
+        BizMenuMstDTO cBizMenuMstDTO = BizMenuMstDTO.builder()
+                .upperMenuUuid(pUpperMenuUuid)
+                .build();
 
-            BizMenuMstDTO cBizMenuMstDTO = BizMenuMstDTO.builder()
-                    .upperMenuUuid(pUpperMenuUuid)
-                    .build();
+        this.deleteOne( pRegistId, cBizMenuMstDTO );
 
-            this.deleteOne( pRegistId, cBizMenuMstDTO );
-        } catch (Exception e) {
-            log.error(e.getLocalizedMessage());
-            return false;
-        }
-
-        return true;
     }
 
     @Override
-    public boolean executeSaveMenu(String pRegistId, BizMenuMstDTO pBizMenuMstDTO) throws Exception {
+    public void executeSaveMenu(String pRegistId, BizMenuMstDTO pBizMenuMstDTO) throws Exception {
         String sOperation = LogUtils.getOperation(this.getClass(), "executeSaveMenu");
         LogUtils.info( sOperation, "pBizMenuMstDTO", pBizMenuMstDTO);
 
-        try {
 
             String sMenuUuid = pBizMenuMstDTO.getMenuUuid();
             if( StringUtils.isNull(sMenuUuid) ){
@@ -223,20 +179,13 @@ public class BizMenuImpl implements BizMenu {
                 cBizMenuMapper.updateMenuMst(pBizMenuMstDTO);
             }
 
-        } catch (Exception e) {
-            log.error(e.getLocalizedMessage());
-            return false;
-        }
-
-        return true;
     }
 
     @Override
-    public boolean executeRemoveMenu(String pRegistId, BizMenuMstDTO pBizMenuMstDTO) throws Exception {
+    public void executeRemoveMenu(String pRegistId, BizMenuMstDTO pBizMenuMstDTO) throws Exception {
         String sOperation = LogUtils.getOperation(this.getClass(), "executeRemoveMenu");
 
         LogUtils.info( sOperation, "pBizMenuMstDTO", pBizMenuMstDTO);
-        try {
             String sMenuUuid = pBizMenuMstDTO.getMenuUuid();
             /**
              * 현재 메뉴 정보 등록 확인
@@ -262,12 +211,6 @@ public class BizMenuImpl implements BizMenu {
              */
             this.deleteOneByMenuUuid( sMenuUuid, sMenuUuid );
 
-        } catch (Exception e) {
-            log.error(e.getLocalizedMessage());
-            return false;
-        }
-
-        return true;
     }
 
     /**

@@ -3,29 +3,23 @@ package com.ssg.pjt.platform.backoffice.api.common.login.controller;
 import com.ssg.pjt.core.config.api.dto.ApiHeaderDTO;
 import com.ssg.pjt.core.config.security.constant.SecurityConst;
 import com.ssg.pjt.core.utils.RequestUtils;
-import com.ssg.pjt.core.utils.StringUtils;
-import com.ssg.pjt.platform.backoffice.api.common.login.dto.ReqLoginDTO;
-import com.ssg.pjt.platform.backoffice.api.common.login.dto.ResLoginDTO;
+import com.ssg.pjt.platform.backoffice.api.common.login.dto.req.ReqLoginDTO;
+import com.ssg.pjt.platform.backoffice.api.common.login.dto.res.ResLoginDTO;
 import com.ssg.pjt.platform.backoffice.api.common.login.service.LoginService;
 import io.swagger.v3.oas.annotations.Operation;
-import jakarta.json.JsonObject;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.json.simple.JSONObject;
-import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseCookie;
-import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-import org.springframework.web.servlet.function.EntityResponse;
 
 @Slf4j
 @RequiredArgsConstructor
-@RestController(value = "BackOfficeApiLoginController")
-@RequestMapping(value = "/api/login")
+@RestController(value = "BackOfficeCommonLoginController")
+@RequestMapping(value = "/api/common/login")
 public class LoginController {
     
     private final LoginService loginService;

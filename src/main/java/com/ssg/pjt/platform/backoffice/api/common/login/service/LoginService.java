@@ -1,7 +1,7 @@
 package com.ssg.pjt.platform.backoffice.api.common.login.service;
 
-import com.ssg.pjt.platform.backoffice.api.common.login.dto.ReqLoginDTO;
-import com.ssg.pjt.platform.backoffice.api.common.login.dto.ResLoginDTO;
+import com.ssg.pjt.platform.backoffice.api.common.login.dto.req.ReqLoginDTO;
+import com.ssg.pjt.platform.backoffice.api.common.login.dto.res.ResLoginDTO;
 import jakarta.servlet.http.HttpServletResponse;
 
 public interface LoginService {
