@@ -30,7 +30,6 @@ import lombok.*;
 @AllArgsConstructor
 @RequiredArgsConstructor
 @JsonIgnoreProperties(ignoreUnknown = true)
-@Schema(description = "관리자 권한 관리자 목록 조회", example = "관리자 권한 관리자 목록 조회")
 public class ReqAdminAuthAdminListDTO {
 
     @Schema(description = "관리자권한그룹고유ID", example = "")

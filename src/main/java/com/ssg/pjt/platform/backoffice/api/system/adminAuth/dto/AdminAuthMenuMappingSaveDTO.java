@@ -12,7 +12,6 @@ import lombok.*;
 @AllArgsConstructor
 @RequiredArgsConstructor
 @JsonIgnoreProperties(ignoreUnknown = true)
-@Schema(description = "관리자 권한 메뉴 매핑 목록", example = "관리자 권한 메뉴 매핑 목록")
 public class AdminAuthMenuMappingSaveDTO {
 
     @Schema(description = "관리자권한메뉴매핑고유ID", example = "admin-uuid-123")

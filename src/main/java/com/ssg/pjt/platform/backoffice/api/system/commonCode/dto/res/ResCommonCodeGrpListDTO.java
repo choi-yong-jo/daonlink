@@ -37,7 +37,6 @@ import java.util.List;
 @AllArgsConstructor
 @RequiredArgsConstructor
 @JsonIgnoreProperties(ignoreUnknown = true)
-@Schema(description = "공통코드그룹목록", example = "")
 public class ResCommonCodeGrpListDTO implements Serializable {
 
     @Schema(description = "공통코드그룹목록", example = "")

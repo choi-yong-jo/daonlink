@@ -15,7 +15,6 @@ import java.util.List;
 @AllArgsConstructor
 @RequiredArgsConstructor
 @JsonIgnoreProperties(ignoreUnknown = true)
-@Schema(description = "관리자 권한 그룹 상세 삭제", example = "관리자 권한 그룹 상세 삭제")
 public class ReqRemoveAdminAuthGrpDtlDTO implements Serializable {
 
     @Schema(description = "관리자권한그룹고유ID", example = "user-uuid-456")

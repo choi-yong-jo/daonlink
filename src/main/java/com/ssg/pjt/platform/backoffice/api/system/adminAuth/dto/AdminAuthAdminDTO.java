@@ -14,7 +14,6 @@ import java.io.Serializable;
 @AllArgsConstructor
 @RequiredArgsConstructor
 @JsonIgnoreProperties(ignoreUnknown = true)
-@Schema(description = "관리자 권한 관리자 목록", example = "관리자 권한 관리자 목록")
 public class AdminAuthAdminDTO  implements Serializable {
 
     @Schema(description = "관리자 고유ID", example = "admin-uuid-123")

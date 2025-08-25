@@ -1,0 +1,10 @@
+"menu_uuid","menu_cd","menu_nm","menu_desc","menu_icon_img_path","menu_url","menu_dept","upper_menu_uuid","upper_menu_cd","sort_seq","view_yn","del_yn","crtr_uuid","crtn_dttm","modr_uuid","modi_dttm"
+fbae92b2-4731-4002-aac5-19488b3ae103,SYS00002,공통코드관리,"","",/view/system/commonCode/commonCode,2,c6dbca91-aeb8-4c39-87f6-93d36c1ba563,"",0,Y,N,insert,2025-08-01 17:57:31.760,insert,2025-08-01 17:57:31.760
+c064139e-e764-4ac6-ac39-c013ab932615,SYS00003,메뉴관리,"","",/view/system/menu/menuManagement,2,c6dbca91-aeb8-4c39-87f6-93d36c1ba563,"",0,Y,N,insert,2025-08-01 17:57:47.086,insert,2025-08-01 17:57:47.086
+fcff12d4-1930-4d21-9f7a-6e45515e062d,SYS00004,관리자관리,"","",/view/system/admin/adminManagement,2,c6dbca91-aeb8-4c39-87f6-93d36c1ba563,"",0,Y,N,insert,2025-08-01 17:57:55.175,insert,2025-08-01 17:57:55.175
+"23838116-670a-4c04-9fb1-393aec7a3491",SYS00005,관리자권한관리,"","",/view/system/adminAuth/adminAuthManagement,2,c6dbca91-aeb8-4c39-87f6-93d36c1ba563,"",0,Y,N,insert,2025-08-01 17:58:04.806,insert,2025-08-01 17:58:04.806
+"6d69fd76-a06b-4351-b518-257c29e7f66b","",테스트하위,"","","",2,"8343dc07-24f1-4c01-a570-5e50ac906cc2","",1,Y,N,"4522a6f1-88fa-432a-959f-63de4950b099",2025-08-13 10:01:18.889,"4522a6f1-88fa-432a-959f-63de4950b099",2025-08-13 10:01:18.889
+a6bca066-31f5-424f-be33-bc42afebf016,"",테스트하위2,"","","",2,"8343dc07-24f1-4c01-a570-5e50ac906cc2","",2,Y,N,"4522a6f1-88fa-432a-959f-63de4950b099",2025-08-13 10:01:34.215,"4522a6f1-88fa-432a-959f-63de4950b099",2025-08-13 10:01:34.215
+cf91854c-f8ff-40bc-ade8-8615432e9d7d,"",새 메뉴,"","","",2,"8343dc07-24f1-4c01-a570-5e50ac906cc2","",3,Y,N,"4522a6f1-88fa-432a-959f-63de4950b099",2025-08-13 10:01:41.587,"4522a6f1-88fa-432a-959f-63de4950b099",2025-08-13 10:01:41.587
+"8343dc07-24f1-4c01-a570-5e50ac906cc2","",테스트용,"","","",1,,"",2,Y,N,"4522a6f1-88fa-432a-959f-63de4950b099",2025-08-13 10:01:10.077,"4522a6f1-88fa-432a-959f-63de4950b099",2025-08-13 10:01:10.077
+c6dbca91-aeb8-4c39-87f6-93d36c1ba563,SYS00001,시스템 관리,"",/static/images/icon_menu_M001000.svg,"",1,,"",0,Y,N,insert,2025-08-01 17:57:08.868,insert,2025-08-01 17:57:08.868

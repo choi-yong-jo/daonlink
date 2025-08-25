@@ -15,7 +15,6 @@ import java.util.List;
 @AllArgsConstructor
 @RequiredArgsConstructor
 @JsonIgnoreProperties(ignoreUnknown = true)
-@Schema(description = "관리자 권한 그룹 상세 목록", example = "관리자 권한 그룹 상세 목록")
 public class ReqSaveAdminAuthGrpDtlDTO {
 
     @Schema(description = "관리자권한그룹고유ID", example = "user-uuid-456")

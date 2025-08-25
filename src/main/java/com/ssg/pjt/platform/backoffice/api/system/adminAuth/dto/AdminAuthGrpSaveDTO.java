@@ -12,7 +12,6 @@ import lombok.*;
 @AllArgsConstructor
 @RequiredArgsConstructor
 @JsonIgnoreProperties(ignoreUnknown = true)
-@Schema(description = "관리자 그룹 목록", example = "관리자 그룹 목록")
 public class AdminAuthGrpSaveDTO {
 
     @Schema(description = "권한그룹관리고유ID", example = "user-uuid-456")
