@@ -11,6 +11,7 @@ import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.context.annotation.Primary;
 import org.springframework.core.io.support.PathMatchingResourcePatternResolver;
 
 import com.zaxxer.hikari.HikariConfig;
@@ -25,6 +26,7 @@ import lombok.extern.slf4j.Slf4j;
 
 public class PostgreSqlConfig {
 
+    @Primary
     @Bean(name = "jdbcPostgreSqlConfig")
     @ConfigurationProperties(prefix = "spring.multi-datasources.postgre-sql" )
     public HikariConfig hikariConfig()
