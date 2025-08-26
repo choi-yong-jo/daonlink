@@ -4,6 +4,7 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
 
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
+import lombok.Setter;
 
 /**
  * Spring boot application const 값 가져오기
@@ -12,6 +13,7 @@ import lombok.RequiredArgsConstructor;
  */
 @RequiredArgsConstructor
 @ConfigurationProperties(prefix = "const")
+@Setter
 @Getter
 public final class ConstructorProperties {
     private final String fix1;	// AES256 암/복호화 키 생성시 사용 1

@@ -1,0 +1,38 @@
+@startuml
+'https://plantuml.com/sequence-diagram
+
+autonumber 1.0.0
+
+
+actor ADMIN as ADMIN
+participant "BackOffice" as BO
+participant "API" as API
+participant "External" as EXTERNAL
+database "DB" as DB
+
+title 로그인
+
+ADMIN -> BO : 로그인 화면 접근
+BO -> API : 로그인 요청 \n /api/common/login/loginProc
+
+API -> DB : 로그인 사용자 유효성 및 인증/인가 체크
+note over API, DB
+sample.admin_mst
+sample.admin_auth_grp_mst
+sample.admin_auth_grp_dtl
+end note
+API <-- DB : 로그인 사용자 유효성 및 인증/인가 체크 응답
+API -> API : Jwt Refresh Token 생성
+API -> API : Jwt Access Token 생성
+API -> DB : 로그인 이력 관리 등록
+note over API, DB
+sample.login_log
+end note
+API <-- DB : 로그인 이력 관리 등록 응답
+BO <-- API : 로그인 요청 응답
+
+alt 정상
+BO -> BO : 메인화면 이동 \n /view/dashboard/dashboard
+end
+
+@enduml

@@ -1,0 +1,70 @@
+@startuml
+'https://plantuml.com/sequence-diagram
+
+autonumber 1.0.0
+
+
+actor ADMIN as ADMIN
+participant "BackOffice" as BO
+participant "API" as API
+participant "External" as EXTERNAL
+database "DB" as DB
+
+title 공통 코드 관리
+
+BO -> BO : 시스템관리 > 공통코드 메뉴 접근 \n /view/system/commonCode/commonCode
+
+BO -> API : 공통코드 그룹 목록 조회 요청 \n /api/commonCode/getCommonCodeGrpList
+API -> DB : 공통코드그룹코드 목록 조회
+note over API, DB
+sample.comm_cd_mst
+end note
+API <-- DB : 공통코드그룹코드 목록 조회 응답
+BO <-- API : 공통코드 그룹 목록 조회 요청 응답
+BO -> BO : 공통코드 그룹 목록 노출
+
+opt 공통코드그룹 마스터 추가 버튼 클릭시
+BO -> BO : 팝업 호출
+
+alt 공통코드그룹 마스터 Grid Cell 클릭 후 추가 버튼 클릭시
+    BO -> API : 공통코드 그룹 상세 조회 요청 \n /api/commonCode/getCommonCodeGrp
+    BO <-- API : 공통코드 그룹 상세 조회 요청 응답
+    BO -> BO : 공통코드그룹 상세 정보 노출
+end
+
+BO -> BO : 공통코드그롭 마스터 정보 입력
+BO -> API : 공통코드그룹 마스터 등록 처리 요청 \n /api/commonCode/saveCommonCodeGrp
+BO <-- API : 공통코드그룹 마스터 등록 처리 요청 응답
+
+end
+
+opt 공통코드 그룹 checkbox 선택 후 삭제 버튼 클릭시
+    BO -> API : 공통코드 그룹 삭제 요청 \n /api/commonCode/removeCommonCodeGrp
+    BO <-- API : 공통코드 그룹 삭제 요청 응답
+end
+
+opt 공통코드그룹 마스터 Grid Cell 선택 시
+
+BO -> API : 공통코드 그룹 상세 목록 조회 요청 \n /api/commonCode/getCommonCodeGrpDtlList
+BO <-- API : 공통코드 그룹 상세 목록 조회 요청 응답
+
+opt 공통코드그룹 공통코드 Grid Cell 더블클릭 및 cell 클릭 후 추가 버튼 클릭시
+BO -> BO : 팝업 호출
+
+opt 수정시
+BO -> API : 공통코드 그룹 공통코드 상세 조회 요청 \n /api/commonCode/getCommonCodeGrpDtl
+BO <-- API : 공통코드 그룹 공통코드 상세 조회 요청 응답
+end
+
+BO -> BO : 공통코드그롭 공통코드 정보 입력
+BO -> API : 공통코드그룹 공통코드 등록 처리 요청 \n /api/commonCode/saveCommonCode
+BO <-- API : 공통코드그룹 공통코드 등록 처리 요청 응답
+
+end
+
+opt 공통코드 그룹 공통코드 목록 checkbox 선택 후 삭제 버튼 클릭시
+    BO -> API : 공통코드 그룹 공통코드 삭제 요청 \n /api/commonCode/removeCommonCodeGrpDtl
+    BO <-- API : 공통코드 그룹 공통코드 삭제 요청 응답
+end
+
+@enduml

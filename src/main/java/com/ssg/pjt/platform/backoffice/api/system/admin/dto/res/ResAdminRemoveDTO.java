@@ -32,7 +32,6 @@ import java.io.Serializable;
 @AllArgsConstructor
 @RequiredArgsConstructor
 @JsonIgnoreProperties(ignoreUnknown = true)
-@Schema(description = "관리자 삭제 응답", example = "관리자 삭제 응답")
 public class ResAdminRemoveDTO implements Serializable {
 
     @Schema(description = "관리자고유ID", example = "")

@@ -329,7 +329,7 @@ let do_utils = {
              *   { "codeId": "003", "codeName": "탈퇴" }
              * ]
              */
-            let rows    = result.resultData.commCdDtlList;
+            let rows    = result.resultData.commCdList;
             if (Array.isArray(rows)) {
                 rows.forEach(function(item) {
                     $select.append($("<option>", {

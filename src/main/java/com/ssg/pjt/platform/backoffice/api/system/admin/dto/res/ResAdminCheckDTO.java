@@ -12,7 +12,6 @@ import lombok.*;
 @AllArgsConstructor
 @RequiredArgsConstructor
 @JsonIgnoreProperties(ignoreUnknown = true)
-@Schema(description = "관리자 중복 체크", example = "관리자 중복 체크")
 public class ResAdminCheckDTO {
 
     @Schema(description = "관리자중복여부", example = "N")

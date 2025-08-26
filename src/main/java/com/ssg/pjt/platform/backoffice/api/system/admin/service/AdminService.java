@@ -23,7 +23,7 @@ public interface AdminService {
      * @return
      * @throws Exception
      */
-    ResAdminAuthGrpListDTO getAdminAuthGrpList() throws Exception;
+    ResAdminAdminAuthGrpListDTO getAdminAuthGrpList() throws Exception;
 
     /**
      * 시스템 관리 > 관리자 관리 > 조회 조건
@@ -31,7 +31,7 @@ public interface AdminService {
      * @return
      * @throws Exception
      */
-    ResAdminAuthGrpDtlListDTO getAdminAuthGrpDtlList(ReqAdminAuthGrpDtlListDTO pReqAdminAuthGrpDtlListDTO) throws Exception;
+    ResAdminAdminAuthGrpDtlListDTO getAdminAuthGrpDtlList(ReqAdminAdminAuthGrpDtlListDTO pReqAdminAdminAuthGrpDtlListDTO) throws Exception;
 
 
     /**
