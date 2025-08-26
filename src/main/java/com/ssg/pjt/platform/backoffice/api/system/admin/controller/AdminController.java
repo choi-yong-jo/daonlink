@@ -113,6 +113,42 @@ public class AdminController {
         return cAdminService.getAdminLoginIdCheck(cReqAdminCheckDTO);
     }
 
+    /**
+     * 시스템 관리 > 관리자 관리 > 조회조건
+     * 시스템 관리 > 관리자 관리 > 등록/수정 팝업
+     * 관리자 권한 그룹 목록 조회
+     * @param request
+     * @param response
+     * @param session
+     * @param cApiHeaderDTO
+     * @return
+     * @throws Exception
+     */
+    @Operation(summary = "관리자 권한 그룹 목록 조회", description = "관리자 권한 그룹 목록 조회")
+    @PostMapping(value = "/getAdminAuthGrpList")
+    public ResAdminAdminAuthGrpListDTO getAdminAuthGrpList(HttpServletRequest request, HttpServletResponse response, HttpSession session
+            , @RequestBody ApiHeaderDTO cApiHeaderDTO ) throws Exception {
+        return cAdminService.getAdminAuthGrpList();
+    }
+
+    /**
+     * 시스템 관리 > 관리자 관리 > 조회조건
+     * 시스템 관리 > 관리자 관리 > 등록/수정 팝업
+     * 관리자 권한 그룹 상세 목록 조회
+     * @param request
+     * @param response
+     * @param session
+     * @param cApiHeaderDTO
+     * @return
+     * @throws Exception
+     */
+    @Operation(summary = "관리자 권한 그룹 상세 목록 조회", description = "관리자 권한 그룹 상세 목록 조회")
+    @PostMapping(value = "/getAdminAuthGrpDtlList")
+    public ResAdminAdminAuthGrpDtlListDTO getAdminAuthGrpDtlList(HttpServletRequest request, HttpServletResponse response, HttpSession session
+            ,@Valid @RequestBody ReqAdminAdminAuthGrpDtlListDTO cReqAdminAdminAuthGrpDtlListDTO, @RequestBody ApiHeaderDTO cApiHeaderDTO ) throws Exception {
+        return cAdminService.getAdminAuthGrpDtlList(cReqAdminAdminAuthGrpDtlListDTO);
+    }
+
 
 
 }

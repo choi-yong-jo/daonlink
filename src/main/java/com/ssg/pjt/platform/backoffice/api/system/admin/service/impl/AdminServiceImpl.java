@@ -72,7 +72,7 @@ public class AdminServiceImpl implements AdminService {
      * @throws Exception
      */
     @Override
-    public ResAdminAuthGrpListDTO getAdminAuthGrpList() throws Exception {
+    public ResAdminAdminAuthGrpListDTO getAdminAuthGrpList() throws Exception {
 
         SrchBizAdminDTO cSrchBizAdminDTO = SrchBizAdminDTO.builder().build();
 
@@ -88,7 +88,7 @@ public class AdminServiceImpl implements AdminService {
             alAdminList.add( cAdminAuthGrpDTO );
         }
 
-        return ResAdminAuthGrpListDTO.builder()
+        return ResAdminAdminAuthGrpListDTO.builder()
                 .adminAuthGrpList(alAdminList)
                 .build();
     }
@@ -100,9 +100,9 @@ public class AdminServiceImpl implements AdminService {
      * @throws Exception
      */
     @Override
-    public ResAdminAuthGrpDtlListDTO getAdminAuthGrpDtlList(ReqAdminAuthGrpDtlListDTO pReqAdminAuthGrpDtlListDTO) throws Exception {
+    public ResAdminAdminAuthGrpDtlListDTO getAdminAuthGrpDtlList(ReqAdminAdminAuthGrpDtlListDTO pReqAdminAuthGrpDtlListDTO) throws Exception {
 
-        List<BizAdminAuthGrpDtlDTO> rsAdminAuthGrpDtlList = cBizAdminAuthGrp.findAdminAuthGroupDetailList( pReqAdminAuthGrpDtlListDTO.getSrchAdminAuthGrpUuid() );
+        List<BizAdminAuthGrpDtlDTO> rsAdminAuthGrpDtlList = cBizAdminAuthGrp.findAdminAuthGroupDetailList( pReqAdminAuthGrpDtlListDTO.getAdminAuthGrpUuid() );
 
         List<AdminAuthGrpDtlDTO> alAdminAuthGrpDtlList = new ArrayList<>();
 
@@ -116,7 +116,7 @@ public class AdminServiceImpl implements AdminService {
             alAdminAuthGrpDtlList.add( cAdminAuthGrpDtlDTO );
         }
 
-        return ResAdminAuthGrpDtlListDTO.builder()
+        return ResAdminAdminAuthGrpDtlListDTO.builder()
                 .adminAuthGrpDtlList(alAdminAuthGrpDtlList)
                 .build();
     }
@@ -171,7 +171,7 @@ public class AdminServiceImpl implements AdminService {
         String sFullEmailAddr = sEmailId + "@" + sEmailAddrCd;
 
         BizAdminDTO cBizAdminDTO = BizAdminDTO.builder()
-//                .adminUuid( pAdminDTO.getAdminUuid() )
+                .adminUuid( pReqSaveAdminDTO.getAdminUuid() )
                 .adminLoginId(pReqSaveAdminDTO.getAdminLoginId())
                 .adminPw(pReqSaveAdminDTO.getAdminPw())
                 .adminNm(pReqSaveAdminDTO.getAdminNm())

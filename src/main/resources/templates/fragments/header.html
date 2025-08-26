@@ -94,9 +94,24 @@
 
             do_ajax.ajax(url, params, callbackFn, false);
         }
+
+    //******************************************************************
+    //* 새로고침 버튼 클릭 이벤트
+    //******************************************************************
+    function fnRefresh() {
+        location.reload();
+    }
     </script>
     
     <header id="hd">
+        <div class="hd-title">
+            <span class="hd-title__parent" id="titleParent"></span> >
+            <h2 class="hd-title__current" id="titleCurrent"></h2>
+            <button class="refresh-btn">
+                <img src="/static/images/icon_refresh.svg" alt="새로고침" onclick="fnRefresh();">
+            </button>
+        </div>
+
         <div class="my-menu">
             <div class="my-menu__head">
                 <span class="my-menu__img"><img src="/static/images/icon_profile.svg" alt=""></span>

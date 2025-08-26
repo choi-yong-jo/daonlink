@@ -51,8 +51,6 @@
 
             //콤보박스 생성
             do_utils.createCommCdCombo("modalEmailRegTypeCd", "EMAIL_REG_TYPE_CD", "선택");
-            do_utils.createCommCdCombo("modalAdminStatCd", "ADMIN_STAT_CD", "선택");
-            do_utils.createCommCdCombo("srchAdminStatCd", "ADMIN_STAT_CD", "전체");
 
             //권리권한그룹 조회가져오기
             fetchAdminAuthGrpList('srchAdminAuthGrpUuid');
@@ -82,8 +80,6 @@
                     {label: 'adminUuid', name: 'adminUuid', index: 'adminUuid', width: 80, align: 'center', hidden: true , key: true},
                     {label: '관리자ID', name: 'adminLoginId',index: 'adminNm', width: 80, align: 'center'},
                     {label: '관리자명', name: 'adminNm',index: 'adminNm', width: 100, align: 'center'},
-                    {label: '관리자상태코드',name: 'adminStatCd',index: 'adminStatCd',width: 80,align: 'center',hidden: true},
-                    {label: '관리자직원상태',name: 'adminStatCdNm',index: 'adminStatCdNm',width: 80,align: 'center'},
                     {label: '이메일',name: 'fullEmailAddr',index: 'fullEmailAddr',width: 150,align: 'center'}
                 ]
                 , aginationEnabled: false
@@ -138,22 +134,6 @@
             fnSrchForm();
         }
 
-        // 선택 취소 기능 (모든 체크박스 해제)
-        function cancelSelection() {
-            let checkIds = jqg.fnGetSelectedRowIds("grid");
-            let checkLen = checkIds.length;
-
-            if (checkLen === 0) {
-                do_swal.alert("선택된 항목이 없습니다.");
-                return;
-            }
-
-            do_swal.confirm("선택된"+checkLen+"건 항목을 모두 취소하시겠습니까?", function(isConfirmed) {
-                if(isConfirmed) {
-                    $("#grid").resetSelection();
-                }
-            });
-        }
 
         //******************************************************************
         // 관리자 삭제 처리
@@ -275,7 +255,6 @@
                 $('#modalAdminPw').prop('required', true);
 
                 // 기본값 설정
-                $('#modalAdminStatCd').val('');
                 $('#modalFaAuthYn').val('N');
                 fetchAdminAuthGrpList('adminAuthGrpCombo');
 
@@ -347,7 +326,6 @@
             $('#modalEmailId').val(adminData.emailId || '');
             $('#modalEmailAddrCd').val(adminData.emailAddrCd || '');
             $('#modalEmailRegTypeCd').val(adminData.emailRegTypeCd || '');
-            $('#modalAdminStatCd').val(adminData.adminStatCd || '');
             $('#modalFaAuthYn').val(adminData.faAuthYn || 'N');
             $('#adminAuthGrpCombo').val(adminData.adminAuthGrpId || '');
             $('#checkLoginId').val('Y');
@@ -381,7 +359,6 @@
             let requiredFields = [
                 { id: 'modalAdminLoginId', message: '로그인ID를 입력해주세요.' },
                 { id: 'modalAdminNm', message: '관리자명을 입력해주세요.' },
-                { id: 'modalAdminStatCd', message: '관리자상태를 선택해주세요.' },
                 { id: 'adminAuthGrpCombo', message: '관리자 권한 그룹을 선택해주세요.' },
                 { id: 'adminAuthCombo', message: '관리자 권한을 선택해주세요.' },
                 { id: 'modalMobileNo', message: '휴대전화를 입력해주세요.' },
@@ -602,9 +579,9 @@
             };
             let callBackFn = ( result ) => {
                     console.log("권한 상세 data:", result);
-                let adminAuthGrpList = result.resultData.adminAuthGrpList;
-                if ( adminAuthGrpList.length > 0 ) {
-                    adminAuthGrpList.forEach(auth => {
+                let adminAuthGrpDtlList = result.resultData.adminAuthGrpDtlList;
+                if ( adminAuthGrpDtlList.length > 0 ) {
+                    adminAuthGrpDtlList.forEach(auth => {
                         const opt = document.createElement('option');
                         opt.value = auth.adminAuthUuid;
                         opt.textContent = auth.adminAuthNm;
@@ -730,7 +707,6 @@
     <div class="content-header">
         <h3 class="sub-title">관리자관리 목록</h3>
         <div class="btn-group mLAuto">
-            <button class="btn" onclick="cancelSelection();">취소</button>
             <button class="btn btnDelete" onclick="deleteSelectedAdmins();">삭제</button>
             <button class="btn btn--primary btnAdd" onclick="openAdminModal('add')">추가</button>
         </div>
@@ -774,14 +750,6 @@
                             <input type="password" id="modalAdminPw" name="adminPw" maxlength="100"  required>
                             <!--<div class="error-message" id="adminPwError">비밀번호를 입력해주세요.</div>-->
                             <small id="passwordHelpText" style="color: #6c757d; font-size: 12px;">신규 등록 시 필수입니다.</small>
-                        </div>
-
-                        <div class="label-box">
-                            <label for="modalAdminStatCd"><span class="label-required">*</span>관리자상태</label>
-                            <select id="modalAdminStatCd" name="adminStatCd" class="form-select w-auto">
-                                <option value="">선택</option>
-                            </select>
-                            <!--<div class="error-message" id="adminStatCdError">관리자상태를 선택해주세요.</div>-->
                         </div>
                         <div class="label-box">
                             <label for="adminAuthGrpCombo"><span class="label-required">*</span>관리자 권한 그룹</label>
