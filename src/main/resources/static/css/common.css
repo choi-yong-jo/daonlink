@@ -166,6 +166,10 @@ body {
   font-weight: 400 !important; /* 폰트 기본 굵기 */
 }
 
+.border-none {
+  border: none !important; /* 보더 제거 */
+}
+
 /* 체크박스, 라디오 라벨 */
 .label-text {
   font-size: 13px;
@@ -187,12 +191,25 @@ body {
 }
 
 /* 폰트 사이즈 */
-.fs-20 {
-  font-size: 20px;
+.fs-13 {
+  font-size: 13px;
+}
+
+.fs-14 {
+  font-size: 14px;
+}
+
+.fs-15 {
+  font-size: 15px;
 }
 
 .fs-16 {
   font-size: 16px;
+  line-height: 1.4;
+}
+
+.fs-20 {
+  font-size: 20px;
   line-height: 1.4;
 }
 
@@ -249,6 +266,10 @@ body .mB15 {
 
 body .mB20 {
   margin-bottom: 20px;
+}
+
+body .mB30 {
+  margin-bottom: 30px;
 }
 
 body .mB40 {
@@ -428,7 +449,6 @@ textarea {
 /* 검색바 */
 .custom-search {
   position: relative;
-  max-width: 357px;
 }
 
 .custom-search__input {
@@ -509,13 +529,18 @@ textarea {
 /* 검색영역 - 상세 */
 .search-detail-box {
   display: none;
-  flex-wrap: wrap;
-  gap: 20px;
   width: 100%;
 }
 
-.search-detail-box.on {
+.search-detail-item {
   display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 20px;
+}
+
+.search-detail-item:not(:last-child) {
+  margin-bottom: 20px;
 }
 
 /* 인풋 그룹 */
@@ -674,6 +699,7 @@ textarea {
   display: inline-block;
   width: 15px;
   height: 15px;
+  flex: 0 0 auto;
   background: url("/static/images/icon_check.svg") no-repeat center var(--color-white);
   border: 1px solid var(--color-main-02);
   border-radius: 2px;
@@ -703,7 +729,6 @@ textarea {
 .custom-radio input + label {
   position: relative;
   display: inline-flex;
-  align-items: center;
   gap: 6px;
   line-height: 1;
   cursor: pointer;
@@ -714,6 +739,7 @@ textarea {
   display: inline-block;
   width: 15px;
   height: 15px;
+  flex: 0 0 auto;
   background-color: var(--color-white);
   border: 1px solid var(--color-main-02);
   border-radius: var(--border-radius-circle);
@@ -912,8 +938,8 @@ textarea {
   display: block;
 }
 
-/* 잘림 방지 (하단 2개 위치 변경) */
-.custom-table table tr:nth-last-child(-n + 2) .help-box {
+/* 잘림 방지 (테이블 하단 행) */
+.help-tooltip--btm .help-box {
   top: auto;
   bottom: -8px;
 }
@@ -971,14 +997,6 @@ textarea {
 /* 화면에 맞게 팝업 너비 축소 */
 .popup-box--maxW {
   max-width: 90%;
-}
-
-/* 별도 윈도우 팝업에서 사용 */
-.popup-box--window {
-  position: static !important;
-  transform: none !important;
-  width: 100% !important;
-  max-width: 100% !important;
 }
 
 .popup-header {
@@ -1440,6 +1458,7 @@ textarea {
 
 /* 서브 타이틀 */
 .sub-title {
+  display: block;
   font-size: 16px;
   font-weight: 500;
 }
@@ -1585,6 +1604,29 @@ textarea {
   text-align: center;
 }
 
+/* 동의 박스 */
+.agree-box {
+  font-size: 16px;
+}
+
+.agree-all {
+  padding-bottom: 10px;
+  margin-bottom: 15px;
+  border-bottom: 1px solid var(--color-secondary-03);
+}
+
+.agree-list li {
+  position: relative;
+  padding-right: 30px;
+  margin: 12px 0;
+}
+
+.agree-list li button {
+  position: absolute;
+  top: 0;
+  right: 0;
+}
+
 /* 페이지 상태 안내 (에러, 점검 등) */
 .system-status-box {
   text-align: center;
@@ -1601,7 +1643,7 @@ textarea {
   line-height: 1.6;
 }
 
-/* 테이블 (jqGrid 커스텀) */
+/* jqGrid 스타일 커스텀 */
 body .ui-widget {
   font-family: 'NotoSansCJKkr', sans-serif;
 }
@@ -1615,31 +1657,53 @@ body .ui-jqgrid.ui-widget.ui-widget-content {
   border: 0;
 }
 
+/* 테이블 최소 너비 지정 */
 body .ui-jqgrid .ui-jqgrid-view {
-  min-width: 900px; /* 테이블 900px 이하일 경우 스크롤 생김 */
+  min-width: 900px; /* 900px 이하 스크롤 */
 }
 
-/* 테이블 컬럼 적을 때 (400px 이하 스크롤) */
+/* 작은 테이블용 (.grid-minSm) */
 body .grid-minSm .ui-jqgrid .ui-jqgrid-view {
-  min-width: 400px;
+  min-width: 400px; /* 400px 이하 스크롤 */
 }
 
-/* 테이블 컬럼 많을 때 (1800px 이하 스크롤) */
-body .grid-scroll .ui-jqgrid .ui-jqgrid-view {
-  min-width: 1800px;
-}
-
-/* jqGrid width 문제로 100% 지정 */
-body .ui-jqgrid-htable,
-body .ui-jqgrid-btable,
-body .ui-jqgrid-pager,
-body .ui-jqgrid-view,
-body .ui-jqgrid-bdiv,
-body .ui-jqgrid-hdiv,
-body .ui-jqgrid-hbox,
-body .ui-jqgrid {
-  width:100% !important;
+/* 테이블 너비를 100%로 지정 (.grid-scroll 내부 테이블 제외) */
+body :is(
+  .ui-jqgrid-htable,
+  .ui-jqgrid-btable,
+  .ui-jqgrid-pager,
+  .ui-jqgrid-view,
+  .ui-jqgrid-bdiv,
+  .ui-jqgrid-hdiv,
+  .ui-jqgrid-hbox,
+  .ui-jqgrid
+):not(.grid-scroll *) {
+  width: 100% !important;
   max-width: 100% !important;
+}
+
+/*
+  고정 폭 그리드 컨테이너 (.grid-scroll)
+  jqGrid 옵션에서 지정한 width 유지, 컨테이너 폭이 더 좁으면 가로 스크롤 생성
+*/
+.grid-scroll {
+  overflow-x: auto;
+}
+
+.grid-scroll .ui-jqgrid.ui-widget.ui-widget-content {
+  overflow-x: visible;
+}
+
+.grid-scroll .ui-jqgrid .ui-jqgrid-view {
+  min-width: auto;
+}
+
+/* 테이블 캡션 */
+body .ui-jqgrid .ui-jqgrid-titlebar {
+  font-size: 13px;
+  padding: 8px 16px;
+  background-color: var(--color-secondary-03);
+  border: 0;
 }
 
 /* 테이블 head */
@@ -1663,11 +1727,16 @@ body .ui-jqgrid .ui-jqgrid-htable th.ui-th-column-header {
   border-left: 0;
 }
 
+body .ui-jqgrid .ui-jqgrid-htable th.ui-th-column[rowspan] {
+  border-right: 1px solid var(--color-secondary-03);
+}
+
 body .ui-jqgrid .ui-jqgrid-htable th.ui-th-column {
   height: 53px;
   padding: 0 4px;
   font-size: 14px;
   font-weight: 700;
+  letter-spacing: -0.6px;
   border: 0;
 }
 
@@ -1706,7 +1775,6 @@ body .ui-jqgrid tr.jqgrow {
 }
 
 body .ui-jqgrid tr.jqgrow td {
-  height: auto;
   border: 0;
   height: 53px;
   padding: 0 4px;
@@ -1719,6 +1787,19 @@ body .ui-jqgrid tr.jqgrow td {
 body .ui-jqgrid tr.jqgrow td.fS0 {
   font-size: 0;
   padding: 0;
+}
+
+body .ui-jqgrid tr.jqgrow td.auto-line {
+  height: auto;
+  padding: 18px 4px;
+  white-space: normal;
+  word-break: break-word;
+}
+
+body .ui-jqgrid tr.jqgrow td.underline:hover {
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 /* 테이블 body No 컬럼 */
@@ -1751,7 +1832,7 @@ body .grid-edit .ui-jqgrid .input-group {
   justify-content: center;
 }
 
-/* 셀렉트 (Select2 커스텀) */
+/* Select2 스타일 커스텀 */
 .select2-container * {
   font-size: 13px;
 }
@@ -1777,7 +1858,7 @@ body .grid-edit .ui-jqgrid .input-group {
   transform: translateY(-50%);
   width: 18px;
   height: 18px;
-  background: url(/static/images/icon_select_arrow.svg) no-repeat center;
+  background: url("/static/images/icon_select_arrow.svg") no-repeat center;
 }
 
 .select2-container--default .select2-selection--single .select2-selection__arrow b {
@@ -1853,6 +1934,124 @@ body .grid-edit .ui-jqgrid .input-group {
 
 .lang-btn.on span {
   color: var(--color-black);
+}
+
+/* 텍스트 리스트 */
+.text-list > li {
+  position: relative;
+  padding-left: 12px;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.text-list > li:not(:last-child) {
+  margin-bottom: 20px;
+}
+
+.text-list > li::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  position: absolute;
+  top: 9px;
+  left: 0;
+  background: var(--color-main-01);
+}
+
+.text-list--dot > li {
+  font-size: 14px;
+  padding-left: 10px;
+}
+
+.text-list--dot > li:not(:last-child) {
+  margin-bottom: 6px;
+}
+
+.text-list--dot > li::before {
+  top: 9px;
+  width: 4px;
+  height: 4px;
+  border-radius: var(--border-radius-circle);
+  background: var(--color-secondary-02);
+}
+
+.text-list > li p {
+  font-size: 14px;
+}
+
+.text-list:not(.text-list--dot) > li > strong {
+  display: block;
+  margin-bottom: 10px;
+}
+
+/* ====================================
+   PG 홈페이지 CSS
+==================================== */
+/* FAQ */
+.faq-q {
+  position: relative;
+  padding: 18px 80px 18px 40px;
+  width: 100%;
+  font-size: 16px;
+  line-height: 1.4;
+  font-weight: 700;
+  text-align: left;
+  border-radius: var(--border-radius-md) var(--border-radius-md) 0 0;
+  border-bottom: 2px solid var(--color-secondary-01);
+  transition: 0.3s;
+}
+
+.faq-q::after {
+  content: "";
+  width: 18px;
+  height: 18px;
+  background: url("/static/images/icon_select_arrow.svg") no-repeat center;
+  position: absolute;
+  top: 22px;
+  right: 40px;
+  transition: 0.3s;
+}
+
+.faq-q.on {
+  background-color: var(--color-secondary-01);
+}
+
+.faq-q.on::after {
+  transform: rotate(-180deg);
+}
+
+.faq-a {
+  display: none;
+  padding: 10px 60px 30px;
+  font-size: 16px;
+  line-height: 1.4;
+  background-color: var(--color-secondary-01);
+  border-radius: 0 0 var(--border-radius-md) var(--border-radius-md);
+}
+
+/* 구비서류 안내 */
+.guide-table {
+  overflow-x: auto;
+}
+
+.guide-table table {
+  width: 100%;
+  min-width: 900px;
+  text-align: center;
+}
+
+.guide-table tr {
+  border-bottom: 2px solid var(--color-secondary-01);
+}
+
+.guide-table th,
+.guide-table td {
+  font-size: 16px;
+  padding: 18px 4px;
+}
+
+.guide-table th {
+  font-weight: 500;
 }
 
 /* ====================================
