@@ -70,6 +70,16 @@
             , coalesce(amm.print_yn ,'N') as print_yn
         from sample.menu_mst mm
         left outer join sample.auth_menu_mpp amm on mm.menu_uuid = amm.menu_uuid and amm.admin_auth_uuid = #{srchAdminAuthUuid}
+        where 1=1
+        <if test='srchMenuDept > 0'>
+            and mm.menu_dept = #{srchMenuDept}
+        </if>
+        <if test='srchUpperMenuUuid != null and srchUpperMenuUuid != ""'>
+            and mm.upper_menu_uuid = #{srchUpperMenuUuid}
+        </if>
+
+        order by mm.sort_seq
+
 
     </select>
 

@@ -119,7 +119,7 @@
                         fnAuthorAdminPopup(rowData);
                     }
 
-                    fnSearch003(rowData.adminAuthUuid);
+                    fnSearch003(rowData.adminAuthGrpUuid, rowData.adminAuthUuid);
                 },
                 rowNum		: 0,
                 height		: 200,
@@ -133,14 +133,14 @@
         function fnGridLoad003() {
             let $colModel	= [
                 {label : '메뉴명', name: 'menuNm',				index: 'menuNm',width: 100,		sortable: true,	align: "left"		},
-                {label : `노출 <span class="custom-ck"><input type="checkbox" id="all_viewYn"><label for="all_viewYn" onclick="fnGrid003AllYn('viewYn');"></label></span>`, name: 'viewYnChk',				index: 'viewYnChk',width: 80,		sortable: false,	align: "center",	...fnGrid003CheckboxFormatter("viewYn")		},
+                {label : `노출 <span class="custom-ck"><input type="checkbox" id="all_viewYn"><label for="all_viewYn" onclick="fnGrid003AllYn('viewYn');"></label></span>`, name: 'viewYnChk',				index: 'viewYnChk',             width: 80,		sortable: false,	align: "center",	...fnGrid003CheckboxFormatter("viewYn")		},
                 {label : `저장 <span class="custom-ck"><input type="checkbox" id="all_saveYn"><label for="all_saveYn" onclick="fnGrid003AllYn('saveYn');"></label></span>`, name: 'saveYnChk',    			index: 'saveYnChk',    			width: 80,		sortable: false,	align: "center",	...fnGrid003CheckboxFormatter("saveYn")		},
                 {label : `결제 <span class="custom-ck"><input type="checkbox" id="all_apprYn"><label for="all_apprYn" onclick="fnGrid003AllYn('apprYn');"></label></span>`, name: 'apprYnChk',    			index: 'apprYnChk',     		width: 80,  	sortable: false,	align: "center",	...fnGrid003CheckboxFormatter("apprYn")		},
                 {label : `출력 <span class="custom-ck"><input type="checkbox" id="all_printYn"><label for="all_printYn" onclick="fnGrid003AllYn('printYn');"></label></span>`, name: 'printYnChk',    		index: 'printYnChk',     		width: 80,  	sortable: false,	align: "center",	...fnGrid003CheckboxFormatter("printYn")	},
                 {label : '', name: 'rowStatus', 	 		index: 'rowStatus', 			hidden: true	},
                 {label : '', name: 'adminAuthMenuMppUuid',	index: 'adminAuthMenuMppUuid',	hidden: true	},
                 {label : '', name: 'adminAuthUuid',			index: 'adminAuthUuid',			hidden: true	},
-                {label : '', name: 'menuUuid',				index: 'menuUuid',				hidden: true,	key: true			},
+                {label : '', name: 'menuUuid',				index: 'menuUuid',				hidden: true,	key: true   },
                 {label : '', name: 'upperMenuUuid',    		index: 'upperMenuUuid',     	hidden: true	},
                 {label : '', name: 'menuDept',    			index: 'menuDept',     			hidden: true	},
                 {label : '', name: 'viewYn',    			index: 'viewYn',    			hidden: true 	},
@@ -154,34 +154,50 @@
 
             $("#grid003").jqGrid({
                 datatype    : "json"
-                , treedatatype : "json"
+                , colModel : $colModel
                 , jsonReader: {
-                    repeatitems : false
-                    , root: "resultData.adminAuthMenuMappingList"
+                    root: "resultData.adminAuthMenuMappingList"
                 }
-                , colModel    : jqg.fnApplyDefaultFormatter( $colModel )
-
                 , treeGrid :true
-                , gridview :false
-                , ExpandColumn : "menuNm"
-                // , ExpandColClick : true
                 , treeGridModel : "adjacency"
                 , treeReader : {
-                     id : "menuUuid"
-                    , level_field : "menuDept"
-                    , parent_id : "upperMenuUuid"
-
-                    // , "left_field":"resultData.adminAuthMenuMappingList.menuDept"
-                    // , "right_field":"resultData.adminAuthMenuMappingList.menuDept"
-                    // , "leaf_field":"isLeaf"
-                    // , "expanded_field":"expanded"
-                    // , "loaded":"loaded"
-                    // , "icon_field":"icon"
+                    level_field : "menuDept"
+                    , parent_id_field : "upperMenuUuid"
+                    , id : "menuUuid"
                 }
-                // , paginationEnabled	: true
-                // , rowNum		: 0
-                // height		: 200,
+                , ExpandColumn : "menuNm"
             });
+
+            // $("#grid003").jqGrid({
+            //     datatype    : "json"
+            //     , treedatatype : "json"
+            //     , jsonReader: {
+            //         repeatitems : false
+            //         , root: "resultData.adminAuthMenuMappingList"
+            //     }
+            //     , colModel    : jqg.fnApplyDefaultFormatter( $colModel )
+            //
+            //     , treeGrid :true
+            //     , gridview :false
+            //     , ExpandColumn : "menuNm"
+            //     // , ExpandColClick : true
+            //     , treeGridModel : "adjacency"
+            //     , treeReader : {
+            //          id : "menuUuid"
+            //         , level_field : "menuDept"
+            //         , parent_id : "upperMenuUuid"
+            //
+            //         // , "left_field":"resultData.adminAuthMenuMappingList.menuDept"
+            //         // , "right_field":"resultData.adminAuthMenuMappingList.menuDept"
+            //         // , "leaf_field":"isLeaf"
+            //         // , "expanded_field":"expanded"
+            //         // , "loaded":"loaded"
+            //         // , "icon_field":"icon"
+            //     }
+            //     // , paginationEnabled	: true
+            //     // , rowNum		: 0
+            //     // height		: 200,
+            // });
         }
 
         //******************************************************************
@@ -351,13 +367,16 @@
 
         //******************************************************************
         //* 권한 상세 - 메뉴 메핑 조회
+        //* Params : adminAuthGrpUuid : 관리자 권한 그룹 고유ID
+        //           adminAuthUuid : 관리자 권한 고유ID
         //******************************************************************
-        function fnSearch003(adminAuthUuid) {
+        function fnSearch003(adminAuthGrpUuid, adminAuthUuid) {
             fnGrid003Reset();
 
             let jqGridFn = (result)=>{
                 let params = {
-                    srchAdminAuthUuid : adminAuthUuid
+                    adminAuthGrpUuid : adminAuthGrpUuid
+                    , adminAuthUuid : adminAuthUuid
                 };
 
                 $("#grid003").setGridParam({
@@ -370,8 +389,8 @@
                             , 'Authorization': do_ACCESS_TOKEN.getBearerToken()
                         }
                     }
-                    , datatype: "json"
-                    , page: 1
+                    // , datatype: "json"
+                    // , page: 1
                     // , treeGrid : true // treeGrid 사용
                     // , treeGridModel : "adjacency"
                     // , treeReader : {
@@ -556,7 +575,7 @@
                 let resultData = result.resultData;
                 if( result.resultCode === "0000" )
                 {
-                    fnSearch003( resultData.adminAuthUuid );
+                    fnSearch003( resultData.adminAuthGrpUuid, resultData.adminAuthUuid );
                 }
             };
 

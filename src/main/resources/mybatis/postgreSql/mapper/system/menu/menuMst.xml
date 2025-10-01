@@ -90,7 +90,7 @@
         and mm.upper_menu_uuid = #{srchMenuUuid}
         </if>
 
-        order by mm.sort_seq desc
+        order by mm.sort_seq
 
     </select>
 

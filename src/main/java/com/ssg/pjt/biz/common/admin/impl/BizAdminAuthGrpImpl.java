@@ -62,13 +62,42 @@ public class BizAdminAuthGrpImpl implements BizAdminAuthGrp {
     /**
      * 관리자 권한 메뉴 목록 조회
      * @date 2025-08-20
-     * @param pSrchBizAdminDTO
+     * @param adminAuthGrpUuid  : 관리자 권한 그룹 고유ID
+     * @param adminAuthUuid  : 관리자 권한 고유ID
+     * @param menuDept : 메뉴DEPT
      * @return
      * @throws Exception
      */
     @Override
-    public List<BizAdminAuthMenuMappingDTO> findAdminAuthMenuMappingList(SrchBizAdminDTO pSrchBizAdminDTO) throws Exception {
-        return cBizAdminAuthGrpMapper.findAdminAuthMenuMappingList(pSrchBizAdminDTO);
+    public List<BizAdminAuthMenuMappingDTO> findAdminAuthMenuMappingList(String adminAuthGrpUuid, String adminAuthUuid, int menuDept) throws Exception {
+
+        SrchBizAdminDTO cSrchBizAdminDTO = SrchBizAdminDTO.builder()
+                .srchAdminAuthGrpUuid( adminAuthGrpUuid )
+                .srchAdminAuthUuid(adminAuthUuid)
+                .srchMenuDept(menuDept)
+                .build();
+
+        return cBizAdminAuthGrpMapper.findAdminAuthMenuMappingList(cSrchBizAdminDTO);
+    }
+
+    /**
+     * 관리자 권한 메뉴 목록 조회
+     * @date 2025-08-20
+     * @param pAdminAuthGrpUuid : 관리자 권한 그룹 고유ID
+     * @param pAdminAuthUuid : 관리자 권한 고유ID
+     * @param pUpperMenuUuid  : 메뉴 고유ID
+     * @return
+     * @throws Exception
+     */
+    @Override
+    public List<BizAdminAuthMenuMappingDTO> findAdminAuthMenuMappingList(String pAdminAuthGrpUuid, String pAdminAuthUuid, String pUpperMenuUuid) throws Exception {
+        SrchBizAdminDTO cSrchBizAdminDTO = SrchBizAdminDTO.builder()
+                .srchAdminAuthGrpUuid( pAdminAuthGrpUuid )
+                .srchAdminAuthUuid( pAdminAuthUuid )
+                .srchUpperMenuUuid( pUpperMenuUuid )
+                .build();
+
+        return cBizAdminAuthGrpMapper.findAdminAuthMenuMappingList(cSrchBizAdminDTO);
     }
 
     /**
