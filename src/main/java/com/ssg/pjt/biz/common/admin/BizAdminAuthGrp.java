@@ -36,11 +36,24 @@ public interface BizAdminAuthGrp {
 
     /**
      * 관리자 권한 메뉴 목록 조회
-     * @param pSrchBizAdminDTO
+     * @param pAdminAuthGrpUuid
+     * @param pAdminAuthUuid
+     * @param pMenuDept
      * @return
      * @throws Exception
      */
-    List<BizAdminAuthMenuMappingDTO> findAdminAuthMenuMappingList(SrchBizAdminDTO pSrchBizAdminDTO) throws Exception;
+    List<BizAdminAuthMenuMappingDTO> findAdminAuthMenuMappingList(String pAdminAuthGrpUuid, String pAdminAuthUuid, int pMenuDept) throws Exception;
+
+
+    /**
+     * 관리자 권한 메뉴 목록 조회
+     * @param pAdminAuthGrpUuid
+     * @param pAdminAuthUuid
+     * @param pUpperMenuUuid
+     * @return
+     * @throws Exception
+     */
+    List<BizAdminAuthMenuMappingDTO> findAdminAuthMenuMappingList(String pAdminAuthGrpUuid, String pAdminAuthUuid, String pUpperMenuUuid) throws Exception;
 
 
     /**

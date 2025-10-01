@@ -34,10 +34,10 @@ import lombok.*;
 public class ReqAdminAuthMenuMappingListDTO {
 
     @Schema(description = "관리자권한그룹고유ID", example = "")
-    @JsonProperty( value = "srchAdminAuthGrpUuid")
+    @JsonProperty( value = "adminAuthGrpUuid")
     private String srchAdminAuthGrpUuid;    /* 관리자권한그룹고유ID */
 
     @Schema(description = "관리자권한고유ID", example = "")
-    @JsonProperty( value = "srchAdminAuthUuid")
+    @JsonProperty( value = "adminAuthUuid")
     private String srchAdminAuthUuid;    /* 관리자권한고유ID */
 }

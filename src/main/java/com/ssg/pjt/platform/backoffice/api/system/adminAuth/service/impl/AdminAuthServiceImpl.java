@@ -3,6 +3,7 @@ package com.ssg.pjt.platform.backoffice.api.system.adminAuth.service.impl;
 import com.ssg.pjt.biz.common.admin.BizAdmin;
 import com.ssg.pjt.biz.common.admin.BizAdminAuthGrp;
 import com.ssg.pjt.biz.common.admin.dto.*;
+import com.ssg.pjt.biz.common.menu.BizMenu;
 import com.ssg.pjt.core.constant.InitStatus;
 import com.ssg.pjt.core.utils.logs.LogUtils;
 import com.ssg.pjt.platform.backoffice.api.system.adminAuth.dto.req.ReqAdminAuthAdminListDTO;
@@ -104,37 +105,53 @@ public class AdminAuthServiceImpl implements AdminAuthService {
     @Override
     public ResAdminAuthMenuMappingListDTO getAuthMenuMappingList(ReqAdminAuthMenuMappingListDTO pReqAdminAuthMenuMappingListDTO) throws Exception {
 
-        SrchBizAdminDTO cSrchBizAdminDTO = SrchBizAdminDTO.builder()
-                .srchAdminAuthUuid( pReqAdminAuthMenuMappingListDTO.getSrchAdminAuthUuid() )
-                .build();
+        String sAdminAuthGrpUuid = pReqAdminAuthMenuMappingListDTO.getSrchAdminAuthGrpUuid();
+        String sAdminAuthUuid = pReqAdminAuthMenuMappingListDTO.getSrchAdminAuthUuid();
 
-        List<BizAdminAuthMenuMappingDTO> rsBizAdminAuthMenuMappingList = cBizAdminAuthGrp.findAdminAuthMenuMappingList( cSrchBizAdminDTO );
+         List<BizAdminAuthMenuMappingDTO> rsBizAdminAuthMenuMappingList = cBizAdminAuthGrp.findAdminAuthMenuMappingList( sAdminAuthGrpUuid, sAdminAuthUuid , 1);
+
         List<AdminAuthMenuMappingListDTO>  alAdminAuthMenuMappingList = new ArrayList<>();
         for(BizAdminAuthMenuMappingDTO rsDTO : rsBizAdminAuthMenuMappingList){
+            alAdminAuthMenuMappingList.add( this.makeAdminAuthMenuData(rsDTO));
 
-            AdminAuthMenuMappingListDTO cAdminAuthMenuMappingListDTO = AdminAuthMenuMappingListDTO.builder()
-                    .adminAuthMenuMppUuid(rsDTO.getAdminAuthMenuMppUuid())
-                    .adminAuthUuid(rsDTO.getAdminAuthUuid())
-                    .menuUuid(rsDTO.getMenuUuid())
-                    .menuNm(rsDTO.getMenuNm())
-                    .menuDept( rsDTO.getMenuDept() )
-                    .upperMenuUuid( rsDTO.getUpperMenuUuid() )
-                    .viewYn(rsDTO.getViewYn())
-                    .srchYn(rsDTO.getSrchYn())
-                    .saveYn(rsDTO.getSaveYn())
-                    .reqYn(rsDTO.getReqYn())
-                    .apprYn(rsDTO.getApprYn())
-                    .printYn(rsDTO.getPrintYn())
-                    .isLeaf(true)
-                    .expanded(true)
-                    .loaded(true)
-                    .build();
-            alAdminAuthMenuMappingList.add(cAdminAuthMenuMappingListDTO);
+
+            List<BizAdminAuthMenuMappingDTO> rsBizAdminAuthSubMenuMappingList = cBizAdminAuthGrp.findAdminAuthMenuMappingList( sAdminAuthGrpUuid, sAdminAuthUuid , rsDTO.getMenuUuid());
+
+            for(BizAdminAuthMenuMappingDTO rsSubDTO : rsBizAdminAuthSubMenuMappingList){
+                alAdminAuthMenuMappingList.add(this.makeAdminAuthMenuData(rsSubDTO));
+            }
+
         }
 
         return ResAdminAuthMenuMappingListDTO.builder()
                 .adminAuthMenuMappingList(alAdminAuthMenuMappingList)
                 .build();
+    }
+
+    /**
+     * [공통] 관리자 권한 메뉴 상위, 하위 메뉴 데이터 매핑 생성
+     * @param rsDTO
+     * @return
+     */
+    private AdminAuthMenuMappingListDTO makeAdminAuthMenuData(BizAdminAuthMenuMappingDTO rsDTO){
+        AdminAuthMenuMappingListDTO cAdminAuthMenuMappingListDTO = AdminAuthMenuMappingListDTO.builder()
+                .adminAuthMenuMppUuid(rsDTO.getAdminAuthMenuMppUuid())
+                .adminAuthUuid(rsDTO.getAdminAuthUuid())
+                .menuUuid(rsDTO.getMenuUuid())
+                .menuNm(rsDTO.getMenuNm())
+                .menuDept( rsDTO.getMenuDept() )
+                .upperMenuUuid( rsDTO.getUpperMenuUuid() )
+                .viewYn(rsDTO.getViewYn())
+                .srchYn(rsDTO.getSrchYn())
+                .saveYn(rsDTO.getSaveYn())
+                .reqYn(rsDTO.getReqYn())
+                .apprYn(rsDTO.getApprYn())
+                .printYn(rsDTO.getPrintYn())
+                .isLeaf(true)
+                .expanded(true)
+                .loaded(true)
+                .build();
+        return cAdminAuthMenuMappingListDTO;
     }
 
 

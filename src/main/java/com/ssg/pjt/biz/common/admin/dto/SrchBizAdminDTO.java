@@ -22,5 +22,7 @@ public class SrchBizAdminDTO implements Serializable {
     private String srchAdminAuthGrpUuid; /* 관리자권한그룹고유ID */
     private String srchAdminAuthGrpNm;  /* 관리자권한그룹명 */
     private String srchAdminAuthUuid; /* 관리자권한상세고유ID */
+    private int srchMenuDept; /*메뉴Dept*/
+    private String srchUpperMenuUuid; /*상위메뉴고유ID*/
 
 }
