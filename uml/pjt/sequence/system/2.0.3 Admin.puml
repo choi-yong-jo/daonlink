@@ -1,6 +1,10 @@
 @startuml
 'https://plantuml.com/sequence-diagram
 
+' 관리자 관리 처리 프로세스
+' History
+' v1.0 - 2025-08-26 kys 최초 작성
+
 autonumber 1.0.0
 
 
