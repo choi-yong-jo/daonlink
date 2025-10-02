@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
 
-<mapper namespace="com.ssg.pjt.biz.common.menu.mapper.BizMenuMapper" >
+<mapper namespace="com.daon.pjt.biz.common.menu.mapper.BizMenuMapper" >
 
     <!--  메뉴 정보 조회  -->
-    <select id="findOne" parameterType="com.ssg.pjt.biz.common.menu.dto.SrchBizMenuDTO" resultType="com.ssg.pjt.biz.common.menu.dto.BizMenuMstDTO" >
+    <select id="findOne" parameterType="com.daon.pjt.biz.common.menu.dto.SrchBizMenuDTO" resultType="com.daon.pjt.biz.common.menu.dto.BizMenuMstDTO" >
         /** menuMst.xml BizMenuMapper.findOne */
         select
             menu_uuid
@@ -35,7 +35,7 @@
     </select>
 
     <!--  메뉴 목록 조회  -->
-    <select id="findList" parameterType="com.ssg.pjt.biz.common.menu.dto.SrchBizMenuDTO" resultType="com.ssg.pjt.biz.common.menu.dto.BizMenuDTO" >
+    <select id="findList" parameterType="com.daon.pjt.biz.common.menu.dto.SrchBizMenuDTO" resultType="com.daon.pjt.biz.common.menu.dto.BizMenuDTO" >
         /** menuMst.xml BizMenuMapper.findList */
         select
                   menu_uuid
@@ -58,7 +58,7 @@
 
     </select>
     <!--  권한 메뉴 목록 조회  -->
-    <select id="findListByAuthMenuList" parameterType="com.ssg.pjt.biz.common.menu.dto.SrchBizMenuDTO" resultType="com.ssg.pjt.biz.common.menu.dto.BizMenuDTO" >
+    <select id="findListByAuthMenuList" parameterType="com.daon.pjt.biz.common.menu.dto.SrchBizMenuDTO" resultType="com.daon.pjt.biz.common.menu.dto.BizMenuDTO" >
         /** menuMst.xml BizMenuMapper.findListByAuthMenuList */
         select
                 amm.menu_uuid
@@ -95,7 +95,7 @@
     </select>
 
     <!-- 메뉴 정보 등록   -->
-    <insert id="insertMenuMst" parameterType="com.ssg.pjt.biz.common.menu.dto.BizMenuMstDTO"  >
+    <insert id="insertMenuMst" parameterType="com.daon.pjt.biz.common.menu.dto.BizMenuMstDTO"  >
         /** menuMst.xml BizMenuMapper.insertMenuMst */
         insert into sample.menu_mst (
             menu_uuid
@@ -136,7 +136,7 @@
     </insert>
 
     <!-- 메뉴 수정 -->
-    <update id="updateMenuMst" parameterType="com.ssg.pjt.biz.common.menu.dto.BizMenuMstDTO"  >
+    <update id="updateMenuMst" parameterType="com.daon.pjt.biz.common.menu.dto.BizMenuMstDTO"  >
         /** menuMst.xml BizMenuMapper.updateMenuMst */
         update sample.menu_mst set
             menu_nm = #{menuNm}                       /* 메뉴명 */
@@ -152,7 +152,7 @@
     </update>
 
     <!-- 메뉴 삭제 -->
-    <update id="removeOne" parameterType="com.ssg.pjt.biz.common.menu.dto.BizMenuMstDTO"  >
+    <update id="removeOne" parameterType="com.daon.pjt.biz.common.menu.dto.BizMenuMstDTO"  >
         /** menuMst.xml BizMenuMapper.removeOne */
         update sample.menu_mst set
               del_yn = 'Y'           /* 삭제 여부 (기본값: 'N') */
@@ -167,7 +167,7 @@
         </if>
     </update>
 
-    <delete id="deleteOne" parameterType="com.ssg.pjt.biz.common.menu.dto.BizMenuMstDTO"  >
+    <delete id="deleteOne" parameterType="com.daon.pjt.biz.common.menu.dto.BizMenuMstDTO"  >
         /** menuMst.xml BizMenuMapper.deleteOne */
         delete from sample.menu_mst
         where 1=1

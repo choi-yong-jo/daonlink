@@ -64,7 +64,7 @@ jasypt:
 
 #swagger springdoc-ui 설정
 springdoc:
-  packages-to-scan: com.ssg.pjt
+  packages-to-scan: com.daon.pjt.platform.api
   paths-to-match: # 일치할 경로 목록(쉼표로 구분)
   - /api/** # 여기에 경로 패턴을 추가 (예: /api/*, /daon/*)
 
