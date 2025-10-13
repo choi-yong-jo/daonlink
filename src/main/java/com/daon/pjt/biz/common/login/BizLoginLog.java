@@ -1,7 +1,5 @@
 package com.daon.pjt.biz.common.login;
 
-import com.daon.pjt.platform.api.bo.common.login.dto.req.ReqLoginDTO;
-
 /**
  * 로그인 이력 관리
  * @date 2025-07-31
@@ -10,11 +8,12 @@ public interface BizLoginLog {
 
     /**
      * 로그인 이력 관리 등록 처리
-     * @param sRegistId :로그인요청ID
-     * @param sCode : 결과 코드
-     * @param sMsg  : 결과 메시지
-     * @param cReqLoginDTO : 로그인 요청 DTO
+     * @param pAdminLoginId :로그인요청ID
+     * @param pCode : 결과 코드
+     * @param pMsg  : 결과 메시지
+     * @param pClientIp : 접속 IP
+     * @param pUserAgent : user-Agent
      * @throws Exception
      */
-    void saveLoginLog(String sRegistId, String sCode, String sMsg, ReqLoginDTO cReqLoginDTO) throws Exception;
+    void saveLoginLog( String pAdminLoginId, String pCode, String pMsg, String pClientIp, String pUserAgent ) throws Exception;
 }

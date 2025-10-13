@@ -6,11 +6,13 @@ import com.daon.pjt.biz.common.login.BizLogin;
 import com.daon.pjt.biz.common.login.BizLoginLog;
 import com.daon.pjt.core.constant.ResultCode;
 import com.daon.pjt.core.config.security.constant.SecurityConst;
+import com.daon.pjt.core.utils.RequestUtils;
 import com.daon.pjt.core.utils.constant.ExpireTime;
 import com.daon.pjt.core.utils.logs.LogUtils;
 import com.daon.pjt.platform.api.bo.common.login.service.LoginService;
 import com.daon.pjt.platform.api.bo.common.login.dto.req.ReqLoginDTO;
 import com.daon.pjt.platform.api.bo.common.login.dto.res.ResLoginDTO;
+import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -41,10 +43,18 @@ public class LoginServiceImpl implements LoginService {
      * @return 액세스 토큰을 담은 결과(Map)
      */
     @Override
-    public ResLoginDTO loginProcess( HttpServletResponse response, ReqLoginDTO cReqLoginDTO ) throws Exception {
+    public ResLoginDTO loginProcess(HttpServletRequest request, HttpServletResponse response, ReqLoginDTO cReqLoginDTO ) throws Exception {
 
         String sOperation = LogUtils.getOperation(this.getClass(), "loginProcess");
-        
+
+        String sClientIp = RequestUtils.getClientIp(request);
+        String sUserAgent = RequestUtils.getUserAgent(request);
+
+        // 접속자 IP
+        cReqLoginDTO.setClientIp(sClientIp);
+        // user-Agent
+        cReqLoginDTO.setUserAgent(sUserAgent);
+
         // 로그인 사용자 유효성 및 인증/인가 체크
         BizAdminDTO rsBizAdminDTO = cBizLogin.loginUserAuthenticationCheck( cReqLoginDTO );
 
@@ -65,8 +75,15 @@ public class LoginServiceImpl implements LoginService {
                 .build();
         response.setHeader("Set-Cookie", cookie.toString());
 
+
         // 로그인 이력 관리 등록
-        cBizLoginLog.saveLoginLog( cReqLoginDTO.getLoginId(),ResultCode.OK, ResultCode.OK_MSG, cReqLoginDTO );
+        cBizLoginLog.saveLoginLog(
+                cReqLoginDTO.getLoginId()
+                , ResultCode.OK
+                , ResultCode.OK_MSG
+                , sClientIp
+                , sUserAgent
+        );
 
         return ResLoginDTO.builder()
                 .adminLoginId( rsBizAdminDTO.getAdminLoginId() )

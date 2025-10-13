@@ -2,6 +2,7 @@ package com.daon.pjt.platform.api.bo.common.login.service;
 
 import com.daon.pjt.platform.api.bo.common.login.dto.req.ReqLoginDTO;
 import com.daon.pjt.platform.api.bo.common.login.dto.res.ResLoginDTO;
+import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
 public interface LoginService {
@@ -12,6 +13,6 @@ public interface LoginService {
      * @param response
      * @return
      */
-    ResLoginDTO loginProcess( HttpServletResponse response, ReqLoginDTO cReqLoginDTO) throws Exception;
+    ResLoginDTO loginProcess(HttpServletRequest request, HttpServletResponse response, ReqLoginDTO cReqLoginDTO) throws Exception;
 
 }

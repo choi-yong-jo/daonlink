@@ -33,8 +33,7 @@ import java.io.Serializable;
 @AllArgsConstructor
 @RequiredArgsConstructor
 @JsonIgnoreProperties(ignoreUnknown = true)
-public class ReqLoginDTO extends CommonDTO implements Serializable {
-    private static final long serialVersionUID = 1L;
+public class ReqLoginDTO implements Serializable {
 
     @NotBlank(message = "E9100,로그인ID")
     @JsonProperty(value = "loginId")

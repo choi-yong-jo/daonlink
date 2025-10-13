@@ -37,13 +37,7 @@ public class LoginController {
     @PostMapping("/loginProc")
     public ResLoginDTO signInProcess(HttpServletRequest request, HttpServletResponse response, HttpSession session
             , @Valid @RequestBody ReqLoginDTO cReqLoginDTO) throws Exception {
-
-        ApiHeaderDTO cApiHeaderDTO = RequestUtils.getRequestHeaderData( request );
-
-        cReqLoginDTO.setClientIp( cApiHeaderDTO.getHdrClientIp() );  /* clientIp */
-        cReqLoginDTO.setUserAgent( cApiHeaderDTO.getHdrUserAgent() ); /* user-agent */
-
-        return loginService.loginProcess( response, cReqLoginDTO );
+        return loginService.loginProcess( request, response, cReqLoginDTO );
     }
 
     /**
