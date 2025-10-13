@@ -17,6 +17,23 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+/**
+ * AdminController.java
+ * 시스템 관리 > 관리자 관리 화면용 api Controller
+ *
+ * @author 김윤섭
+ * @since 2025-07-14
+ * @version 1.0
+ * @see
+ *
+ * <pre>
+ * << 개정이력(Modification Information) >>
+ *
+ *   수정일      수정자           수정내용
+ *  -------    -------------    ----------------------
+ *   2025-07-14	김윤섭				최초 작성 - Sample 코드
+ * </pre>
+ */
 @Slf4j
 @RequiredArgsConstructor
 @RestController(value = "BackOfficeApiAdminController")

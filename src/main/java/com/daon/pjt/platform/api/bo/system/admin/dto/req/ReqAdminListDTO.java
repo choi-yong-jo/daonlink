@@ -7,7 +7,7 @@ import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.*;
 
 /**
- * SrchAdminListDTO.java
+ * ReqAdminListDTO.java
  * 관리자 조회 요청 DTO
  *
  * @author 김윤섭

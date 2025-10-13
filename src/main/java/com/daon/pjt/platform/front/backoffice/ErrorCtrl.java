@@ -1,4 +1,4 @@
-package com.daon.pjt.platform.backoffice.view;
+package com.daon.pjt.platform.front.backoffice;
 
 import com.daon.pjt.core.utils.logs.LogUtils;
 import jakarta.servlet.RequestDispatcher;

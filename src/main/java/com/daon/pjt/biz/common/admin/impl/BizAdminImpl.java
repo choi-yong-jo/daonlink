@@ -15,7 +15,22 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
-
+/**
+ * BizAdminImpl.java Class
+ * 관리자 관리 관련 비즈니스 서비스
+ * @author 김윤섭
+ * @since 2025-07-14
+ * @version 1.0
+ * @see
+ *
+ * <pre>
+ * << 개정이력(Modification Information) >>
+ *
+ *   수정일      수정자           수정내용
+ *  -------    -------------    ----------------------
+ *   2025-07-14	김윤섭				최초 작성 - Sample 코드
+ * </pre>
+ */
 @Slf4j
 @Service
 @RequiredArgsConstructor
