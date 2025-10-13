@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
 
-<mapper namespace="com.ssg.pjt.biz.common.login.mapper.BizLoginLogMapper" >
+<mapper namespace="com.daon.pjt.biz.common.login.mapper.BizLoginLogMapper" >
 
     <!--  로그인 이력관리 등록  -->
-    <insert id="insertLoginLog" parameterType="com.ssg.pjt.biz.common.login.dto.BizLoginLogDTO" >
+    <insert id="insertLoginLog" parameterType="com.daon.pjt.biz.common.login.dto.BizLoginLogDTO" >
         /** loginLog.xml BizLoginLogMapper.insertLoginLog */
         INSERT INTO sample.login_log (
                 login_log_uuid

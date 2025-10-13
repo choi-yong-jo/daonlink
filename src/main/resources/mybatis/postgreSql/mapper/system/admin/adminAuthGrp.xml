@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
 
-<mapper namespace="com.ssg.pjt.biz.common.admin.mapper.BizAdminAuthGrpMapper" >
+<mapper namespace="com.daon.pjt.biz.common.admin.mapper.BizAdminAuthGrpMapper" >
 
     <!-- 관리자 권한 그룹 목록 조회   -->
-    <select id="findAdminAuthGrpList" parameterType="com.ssg.pjt.biz.common.admin.dto.SrchBizAdminDTO" resultType="com.ssg.pjt.biz.common.admin.dto.BizAdminAuthGrpDTO">
+    <select id="findAdminAuthGrpList" parameterType="com.daon.pjt.biz.common.admin.dto.SrchBizAdminDTO" resultType="com.daon.pjt.biz.common.admin.dto.BizAdminAuthGrpDTO">
         /** adminAuthGrp.xml BizAdminAuthGrpMapper.findAdminAuthGrpList */
 
         select
@@ -27,7 +27,7 @@
     </select>
 
     <!-- 관리자 권한 그룹 상세 목록 조회   -->
-    <select id="findAdminAuthGrpDtlList" parameterType="com.ssg.pjt.biz.common.admin.dto.SrchBizAdminDTO" resultType="com.ssg.pjt.biz.common.admin.dto.BizAdminAuthGrpDtlDTO">
+    <select id="findAdminAuthGrpDtlList" parameterType="com.daon.pjt.biz.common.admin.dto.SrchBizAdminDTO" resultType="com.daon.pjt.biz.common.admin.dto.BizAdminAuthGrpDtlDTO">
         /** adminAuthGrp.xml BizAdminAuthGrpMapper.findAdminAuthGrpDtlList */
 
         select
@@ -52,7 +52,7 @@
     </select>
 
     <!-- 관리자 권한 메뉴 목록 조회   -->
-    <select id="findAdminAuthMenuMappingList" parameterType="com.ssg.pjt.biz.common.admin.dto.SrchBizAdminDTO" resultType="com.ssg.pjt.biz.common.admin.dto.BizAdminAuthMenuMappingDTO">
+    <select id="findAdminAuthMenuMappingList" parameterType="com.daon.pjt.biz.common.admin.dto.SrchBizAdminDTO" resultType="com.daon.pjt.biz.common.admin.dto.BizAdminAuthMenuMappingDTO">
         /** adminAuthGrp.xml BizAdminAuthGrpMapper.findAdminAuthMenuMappingList */
 
         select
@@ -84,7 +84,7 @@
     </select>
 
     <!-- 관리자 권한 그룹 정보 등록   -->
-    <insert id="insertAdminAuthGrpMst" parameterType="com.ssg.pjt.biz.common.admin.dto.BizAdminAuthGrpDTO" >
+    <insert id="insertAdminAuthGrpMst" parameterType="com.daon.pjt.biz.common.admin.dto.BizAdminAuthGrpDTO" >
         /** adminAuthGrp.xml BizAdminAuthGrpMapper.insertAdminAuthGrpMst */
         <selectKey order="BEFORE" resultType="string" keyProperty="adminAuthGrpUuid"  >
             select gen_random_uuid()
@@ -116,7 +116,7 @@
 
 
     <!-- 관리자 권한 그룹 정보 수정   -->
-    <update id="updateAdminAuthGrpMst" parameterType="com.ssg.pjt.biz.common.admin.dto.BizAdminAuthGrpDTO" >
+    <update id="updateAdminAuthGrpMst" parameterType="com.daon.pjt.biz.common.admin.dto.BizAdminAuthGrpDTO" >
         /** adminAuthGrp.xml BizAdminAuthGrpMapper.updateAdminAuthGrpMst */
         update sample.admin_auth_grp_mst
         set
@@ -129,7 +129,7 @@
     </update>
 
     <!-- 관리자 권한 그룹 정보 삭제   -->
-    <update id="removeAdminAuthGrpMst" parameterType="com.ssg.pjt.biz.common.admin.dto.BizAdminAuthGrpDTO" >
+    <update id="removeAdminAuthGrpMst" parameterType="com.daon.pjt.biz.common.admin.dto.BizAdminAuthGrpDTO" >
         /** adminAuthGrp.xml BizAdminAuthGrpMapper.removeAdminAuthGrpMst */
         update sample.admin_auth_grp_mst
         set
@@ -141,7 +141,7 @@
     </update>
 
     <!-- 관리자 권한 그룹 정보 삭제   -->
-    <delete id="deleteAdminAuthGrpMst" parameterType="com.ssg.pjt.biz.common.admin.dto.BizAdminAuthGrpDTO" >
+    <delete id="deleteAdminAuthGrpMst" parameterType="com.daon.pjt.biz.common.admin.dto.BizAdminAuthGrpDTO" >
         /** adminAuthGrp.xml BizAdminAuthGrpMapper.deleteAdminAuthGrpMst */
         delete from sample.admin_auth_grp_mst
         where admin_auth_grp_uuid = #{adminAuthGrpUuid}
@@ -149,7 +149,7 @@
     </delete>
 
     <!-- 관리자 권한 그룹 상세 정보 등록   -->
-    <insert id="insertAdminAuthGrpDtl" parameterType="com.ssg.pjt.biz.common.admin.dto.BizAdminAuthGrpDtlDTO" >
+    <insert id="insertAdminAuthGrpDtl" parameterType="com.daon.pjt.biz.common.admin.dto.BizAdminAuthGrpDtlDTO" >
         /** adminAuthGrp.xml BizAdminAuthGrpMapper.insertAdminAuthGrpDtl */
         <selectKey order="BEFORE" resultType="string" keyProperty="adminAuthUuid"  >
             select gen_random_uuid()
@@ -183,7 +183,7 @@
 
 
     <!-- 관리자 권한 그룹 상세 정보 수정   -->
-    <update id="updateAdminAuthGrpDtl" parameterType="com.ssg.pjt.biz.common.admin.dto.BizAdminAuthGrpDtlDTO" >
+    <update id="updateAdminAuthGrpDtl" parameterType="com.daon.pjt.biz.common.admin.dto.BizAdminAuthGrpDtlDTO" >
         /** adminAuthGrp.xml BizAdminAuthGrpMapper.updateAdminAuthGrpDtl */
         update sample.admin_auth_grp_dtl
         set
@@ -199,7 +199,7 @@
 
 
     <!-- 관리자 권한 그룹 상세 정보 삭제   -->
-    <update id="removeAdminAuthGrpDtl" parameterType="com.ssg.pjt.biz.common.admin.dto.BizAdminAuthGrpDtlDTO" >
+    <update id="removeAdminAuthGrpDtl" parameterType="com.daon.pjt.biz.common.admin.dto.BizAdminAuthGrpDtlDTO" >
         /** adminAuthGrp.xml BizAdminAuthGrpMapper.removeAdminAuthGrpDtl */
         update sample.admin_auth_grp_dtl
         set
@@ -216,7 +216,7 @@
 
 
     <!-- 관리자 권한 그룹 상세 정보 삭제   -->
-    <delete id="deleteAdminAuthGrpDtl" parameterType="com.ssg.pjt.biz.common.admin.dto.BizAdminAuthGrpDtlDTO" >
+    <delete id="deleteAdminAuthGrpDtl" parameterType="com.daon.pjt.biz.common.admin.dto.BizAdminAuthGrpDtlDTO" >
         /** adminAuthGrp.xml BizAdminAuthGrpMapper.deleteAdminAuthGrpDtl */
         delete from sample.admin_auth_grp_dtl
         where admin_auth_grp_uuid =  #{adminAuthGrpUuid}
@@ -228,7 +228,7 @@
 
 
     <!-- 관리자 권한 그룹 메뉴 매핑 등록   -->
-    <insert id="insertAuthMenuMpp" parameterType="com.ssg.pjt.biz.common.admin.dto.BizAdminAuthMenuMappingDTO" >
+    <insert id="insertAuthMenuMpp" parameterType="com.daon.pjt.biz.common.admin.dto.BizAdminAuthMenuMappingDTO" >
         /** adminAuthGrp.xml BizAdminAuthGrpMapper.insertAuthMenuMpp */
         <selectKey order="BEFORE" resultType="string" keyProperty="adminAuthMenuMppUuid"  >
             select gen_random_uuid()
@@ -271,7 +271,7 @@
 
 
     <!-- 관리자 권한 그룹 메뉴 매핑 수정   -->
-    <update id="updateAuthMenuMpp" parameterType="com.ssg.pjt.biz.common.admin.dto.BizAdminAuthMenuMappingDTO" >
+    <update id="updateAuthMenuMpp" parameterType="com.daon.pjt.biz.common.admin.dto.BizAdminAuthMenuMappingDTO" >
         /** adminAuthGrp.xml BizAdminAuthGrpMapper.updateAuthMenuMpp */
 
         update sample.auth_menu_mpp
@@ -292,7 +292,7 @@
 
 
     <!-- 관리자 권한 그룹 상세 정보 삭제   -->
-    <delete id="deleteAuthMenuMpp" parameterType="com.ssg.pjt.biz.common.admin.dto.BizAdminAuthMenuMappingDTO" >
+    <delete id="deleteAuthMenuMpp" parameterType="com.daon.pjt.biz.common.admin.dto.BizAdminAuthMenuMappingDTO" >
         /** adminAuthGrp.xml BizAdminAuthGrpMapper.deleteAuthMenuMpp */
         delete from sample.auth_menu_mpp
         where admin_auth_uuid = #{adminAuthUuid}

@@ -4,7 +4,7 @@
 <mapper namespace="com.ssg.pjt.biz.jdbc.oracle.mapper.AmlQueryResponseMapper" >
 
     <!-- WLF(WatchList Filtering) 조회-->
-    <select id="selectWatchListFilteringList" parameterType="com.ssg.pjt.platform.api.dto.ReqAmlQueryResponseDTO">
+    <select id="selectWatchListFilteringList" parameterType="com.daon.pjt.platform.api.dto.ReqAmlQueryResponseDTO">
         /** com.ssg.pjt.biz.jdbc.oracle.mapper.AmlQueryResponseMapper.selectWatchListFilteringList [WLF(WatchList Filtering) 조회] */
         select
             case when release_dt is null then 'N' else 'Y' end as reject_yn
@@ -17,7 +17,7 @@
 
 
     <!-- RA(Risk Assessment) 조회-->
-    <select id="selectRiskAssessmentList" parameterType="com.ssg.pjt.platform.api.dto.ReqAmlQueryResponseDTO">
+    <select id="selectRiskAssessmentList" parameterType="com.daon.pjt.platform.api.dto.ReqAmlQueryResponseDTO">
         /** com.ssg.pjt.biz.jdbc.oracle.mapper.AmlQueryResponseMapper.selectRiskAssessmentList [RA(Risk Assessment) 조회] */
         select
         case when release_dt is null then 'N' else 'Y' end as reject_yn
@@ -29,7 +29,7 @@
     </select>
 
     <!-- AML 인증 결과 조회-->
-    <select id="selectAmlAuthResultList" parameterType="com.ssg.pjt.platform.api.dto.ReqAmlQueryResponseDTO">
+    <select id="selectAmlAuthResultList" parameterType="com.daon.pjt.platform.api.dto.ReqAmlQueryResponseDTO">
         /** com.ssg.pjt.biz.jdbc.oracle.mapper.AmlQueryResponseMapper.selectAmlAuthResultList [AML 인증 결과 조회] */
         select
         case when release_dt is null then 'N' else 'Y' end as reject_yn

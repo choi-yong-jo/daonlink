@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
 
-<mapper namespace="com.ssg.pjt.biz.sample.mapper.BizSampleMapper" >
+<mapper namespace="com.daon.pjt.biz.sample.mapper.BizSampleMapper" >
 
     <select id="selectSampleInfo" resultType="string">
-    /** test.xml com.ssg.pjt.biz.sample.mapper.BizSampleMapper.selectSampleInfo */
+        /** test.xml com.daon.pjt.biz.sample.mapper.BizSampleMapper.selectSampleInfo */
 
-	SELECT 'a'    
+        SELECT 'a'
 
     </select>
 
