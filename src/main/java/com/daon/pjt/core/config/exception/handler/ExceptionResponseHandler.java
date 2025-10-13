@@ -6,9 +6,11 @@ import com.daon.pjt.core.config.exception.BadRequestException;
 import com.daon.pjt.core.config.exception.LoginException;
 import com.daon.pjt.core.config.exception.ValidationCheckException;
 import com.daon.pjt.core.config.message.utils.LocaleMessageUtils;
+import com.daon.pjt.core.utils.RequestUtils;
 import com.daon.pjt.core.utils.StringUtils;
 import com.daon.pjt.core.utils.logs.LogUtils;
 import com.daon.pjt.platform.api.bo.common.login.dto.req.ReqLoginDTO;
+import jakarta.servlet.http.HttpServletRequest;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.core.annotation.Order;
@@ -95,7 +97,7 @@ public class ExceptionResponseHandler extends ResponseEntityExceptionHandler {
             try {
                 ReqLoginDTO cReqLoginDTO = ( ReqLoginDTO ) e.getData();
                 // 로그인 이력 관리 등록 처리
-                cBizLoginLog.saveLoginLog( cReqLoginDTO.getLoginId(), e.getCode(), sErrMsg, cReqLoginDTO );
+                cBizLoginLog.saveLoginLog( cReqLoginDTO.getLoginId(), e.getCode(), sErrMsg, cReqLoginDTO.getClientIp(),  cReqLoginDTO.getUserAgent());
             }catch (Exception ex){
                 log.error( "### LoginException : {}" , ex.getMessage() );
             }
