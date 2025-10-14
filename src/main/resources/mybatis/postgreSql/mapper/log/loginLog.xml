@@ -6,7 +6,7 @@
     <!--  로그인 이력관리 등록  -->
     <insert id="insertLoginLog" parameterType="com.daon.pjt.biz.common.login.dto.BizLoginLogDTO" >
         /** loginLog.xml BizLoginLogMapper.insertLoginLog */
-        INSERT INTO sample.login_log (
+        INSERT INTO login_log (
                 login_log_uuid
                 , admin_login_id
                 , client_ip
@@ -29,7 +29,6 @@
                 , #{registId}
                 , NOW()
             )
-
     </insert>
 
 </mapper>
