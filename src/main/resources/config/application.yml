@@ -19,7 +19,7 @@ server:
 # Spring 설정
 spring:
   profiles:
-    active: dev
+    active: local
   config:
     additional-location: classpath:/config/
 # thymeleaf 설정
