@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.ssg.pjt.biz.jdbc.oracle.mapper.NoticeManageMapper" >
+
+    <sql id="include001">
+        SELECT b.BOARD_UUID
+        , b.BOARD_CTGRY_CD
+        , b.VIEW_TYP_CD
+        , b.BOARD_STATUS_TYP_CD
+        , b.STT_DT
+        , b.STT_TM
+        , b.STP_DT
+        , b.STP_TM
+        , b.TITLE
+        , b.CNTNT
+        , b.VIEW_YN
+        , b.DEL_YN
+        , b.CRTR_UUID
+        , FN_GET_ADMIN_NAME(b.CRTR_UUID) AS CRTR_NM
+        , b.CRTN_DTTM
+        , b.MODR_UUID
+        , FN_GET_ADMIN_NAME(b.MODI_DTTM) AS MODI_Nm
+        , b.MODI_DTTM
+        FROM BOARD b
+        WHERE 1 = 1
+        <if test="srchDelYn != null and srchDelYn != ''">
+            AND B.DEL_YN = #{srchDelYn}
+        </if>
+        <if test="srchBoardCtgryCd != null and srchBoardCtgryCd != ''">
+            AND B.BOARD_CTGRY_CD = #{srchBoardCtgryCd}
+        </if>
+    </sql>
+
+    <!-- 게시판 조회 -->
+    <select id="selectBoardList" resultType="com.ssg.pjt.biz.dto.BoardDTO">
+        <include refid="include001"/>
+        ORDER BY b.CRTN_DTTM desc
+        OFFSET ${offset} ROWS FETCH NEXT ${limit} ROWS ONLY
+    </select>
+
+</mapper>

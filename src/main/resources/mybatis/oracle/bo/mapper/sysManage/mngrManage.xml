@@ -1,0 +1,201 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.ssg.pjt.biz.jdbc.oracle.mapper.MngrManageMapper" >
+
+    <!-- 공통 컬럼 정의 -->
+    <sql id="adminColumns">
+        ADMIN_UUID,
+        ADMIN_LOGIN_ID,
+        ADMIN_PW,
+        ADMIN_NM,
+        MOBILE_NO,
+        EMAIL_REG_TYPE_CD,
+        EMAIL_ID,
+        EMAIL_ADDR_CD,
+        FN_GET_CODE_NAME('emailAddrCd', EMAIL_ADDR_CD) AS EMAIL_ADDR_CD_NM,
+        FULL_EMAIL_ADDR,
+        FA_AUTH_YN,
+        FA_AUTH_TYPE_CD,
+        FN_GET_CODE_NAME('faAuthTypeCd', FA_AUTH_TYPE_CD) AS FA_AUTH_TYPE_CD_NM,
+        LAST_LOGIN_DTTM,
+        LAST_PW_MODI_DTTM,
+        PW_EXPR_DTTM,
+        ADMIN_STAT_CD,
+        FN_GET_CODE_NAME('adminStatCd', ADMIN_STAT_CD) AS ADMIN_STAT_CD_NM,
+        ADMIN_AUTH_GRP_UUID,
+        ADMIN_AUTH_UUID,
+        DEL_YN,
+        CRTR_UUID,
+        CRTN_DTTM,
+        MODR_UUID,
+        MODI_DTTM,
+        EMP_NO,        /* 임직원 번호[CUBEONE] */
+        ASSIGN_PART_NM,        /* 소속부서명 */
+        POSITION_NM        /* 직책 */
+    </sql>
+
+    <!-- 검색 조건 -->
+    <sql id="searchCondition">
+        <where>
+            DEL_YN = 'N'
+            <if test="srchAdminNm != null and srchAdminNm != ''">
+                AND ADMIN_NM LIKE '%' || #{srchAdminNm} || '%'
+            </if>
+            <if test="srchAdminLoginId != null and srchAdminLoginId != ''">
+                AND ADMIN_LOGIN_ID LIKE '%' || #{srchAdminLoginId} || '%'
+            </if>
+            <if test="srchAdminStatCd != null and srchAdminStatCd != ''">
+                AND ADMIN_STAT_CD = #{srchAdminStatCd}
+            </if>
+            <if test="srchMobileNo != null and srchMobileNo != ''">
+                AND MOBILE_NO LIKE '%' || #{srchMobileNo} || '%'
+            </if>
+        </where>
+    </sql>
+
+    <!-- 관리자 목록 조회 -->
+    <select id="selectAdminList" parameterType="com.ssg.pjt.biz.dto.MngrManageDTO" resultType="com.ssg.pjt.biz.dto.MngrManageDTO">
+        SELECT ROWNUM AS NO ,T.* FROM
+        (
+        SELECT
+        <include refid="adminColumns"/>,
+        TO_CHAR(LAST_LOGIN_DTTM, 'YYYY-MM-DD HH24:MI:SS') AS lastLoginDateStr,
+        TO_CHAR(CRTN_DTTM, 'YYYY-MM-DD HH24:MI:SS') AS crtnDttmStr
+        FROM ADMIN_MST
+        <include refid="searchCondition"/>
+        ORDER BY CRTN_DTTM DESC, ADMIN_LOGIN_ID ASC
+        OFFSET #{offset} ROWS FETCH NEXT #{limit} ROWS ONLY
+        ) T
+    </select>
+
+    <!-- 관리자 총 건수 조회 -->
+    <select id="selectAdminCount" parameterType="com.ssg.pjt.biz.dto.MngrManageDTO" resultType="int">
+        SELECT COUNT(*)
+        FROM ADMIN_MST
+        <include refid="searchCondition"/>
+    </select>
+
+    <!-- 관리자 등록 -->
+    <insert id="insertAdmin" parameterType="com.ssg.pjt.biz.dto.MngrManageDTO">
+        INSERT INTO ADMIN_MST (
+        ADMIN_UUID       /* 관리자고유ID */
+        , ADMIN_LOGIN_ID       /* 관리자로그인ID */
+        , ADMIN_PW       /* 관리자비밀번호 */
+        , ADMIN_NM       /* 관리자명 */
+        , MOBILE_NO       /* 휴대폰번호 */
+        , EMAIL_REG_TYPE_CD       /* 이메일등록구분코드(직접입력, 코드선택) */
+        , EMAIL_ID       /* 이메일ID */
+        , EMAIL_ADDR_CD       /* 이메일주소코드 */
+        , FULL_EMAIL_ADDR       /* 전체이메일주소 */
+        , FA_AUTH_YN       /*  */
+        , FA_AUTH_TYPE_CD       /*  */
+        , LAST_LOGIN_DTTM       /* 마지막로그인일시 */
+        , LAST_PW_MODI_DTTM       /* 마지막비밀번호변경일시 */
+        , PW_EXPR_DTTM       /* 비밀번호유효일시(3개월) */
+        , ADMIN_STAT_CD       /* 관리자상태코드 */
+        , ADMIN_AUTH_GRP_UUID       /* 권한그룹관리고유ID */
+        , ADMIN_AUTH_UUID       /* 관리자권한고유ID */
+        , DEL_YN       /* 삭제여부 */
+        , CRTR_UUID       /* 생성자고유ID */
+        , CRTN_DTTM       /* 생성일시 */
+        , MODR_UUID       /* 변경자고유ID */
+        , MODI_DTTM       /* 변경일시 */
+        , EMP_NO       /* 임직원 번호[CUBEONE] */
+        , ASSIGN_PART_NM       /* 소속부서명 */
+        , POSITION_NM       /* 직책 */
+        ) VALUES (
+          FN_GET_UNIQUE_UUID       /* 관리자고유ID */
+        , #{adminLoginId, jdbcType=VARCHAR}       /* 관리자로그인ID */
+        , #{adminPw, jdbcType=VARCHAR}       /* 관리자비밀번호 */
+        , #{adminNm, jdbcType=VARCHAR}       /* 관리자명 */
+        , #{mobileNo, jdbcType=VARCHAR}       /* 휴대폰번호 */
+        , #{emailRegTypeCd, jdbcType=VARCHAR}       /* 이메일등록구분코드(직접입력, 코드선택) */
+        , #{emailId, jdbcType=VARCHAR}       /* 이메일ID */
+        , #{emailAddrCd, jdbcType=VARCHAR}       /* 이메일주소코드 */
+        , #{fullEmailAddr, jdbcType=VARCHAR}       /* 전체이메일주소 */
+        , #{faAuthYn, jdbcType=VARCHAR}       /*  */
+        , #{faAuthTypeCd, jdbcType=VARCHAR}       /*  */
+        , #{lastLoginDttm, jdbcType=TIMESTAMP}       /* 마지막로그인일시 */
+        , #{lastPwModiDttm, jdbcType=TIMESTAMP}       /* 마지막비밀번호변경일시 */
+        , #{pwExprDttm, jdbcType=TIMESTAMP}       /* 비밀번호유효일시(3개월) */
+        , #{adminStatCd, jdbcType=VARCHAR}       /* 관리자상태코드 */
+        , #{adminAuthGrpUuid, jdbcType=VARCHAR}       /* 권한그룹관리고유ID */
+        , #{adminAuthUuid, jdbcType=VARCHAR}       /* 관리자권한고유ID */
+        , #{delYn, jdbcType=VARCHAR}       /* 삭제여부 */
+        , #{crtrUuid, jdbcType=VARCHAR}       /* 생성자고유ID */
+        , #{crtnDttm, jdbcType=TIMESTAMP}       /* 생성일시 */
+        , #{modrUuid, jdbcType=VARCHAR}       /* 변경자고유ID */
+        , #{modiDttm, jdbcType=TIMESTAMP}       /* 변경일시 */
+        , #{empNo, jdbcType=VARCHAR}       /* 임직원 번호[CUBEONE] */
+        , #{assignPartNm, jdbcType=VARCHAR}       /* 소속부서명 */
+        , #{positionNm, jdbcType=VARCHAR}       /* 직책 */
+        )
+    </insert>
+
+    <!-- 관리자 상세 조회 -->
+    <select id="selectAdminDetail" parameterType="com.ssg.pjt.biz.dto.MngrManageDTO" resultType="com.ssg.pjt.biz.dto.MngrManageDTO">
+        SELECT
+        <include refid="adminColumns"/>,
+        TO_CHAR(LAST_LOGIN_DTTM, 'YYYY-MM-DD HH24:MI:SS') AS lastLoginDateStr,
+        TO_CHAR(CRTN_DTTM, 'YYYY-MM-DD HH24:MI:SS') AS crtnDttmStr
+        FROM ADMIN_MST
+        WHERE ADMIN_UUID = #{adminUuid}
+        AND DEL_YN = 'N'
+    </select>
+
+    <!-- 관리자 수정 -->
+    <update id="updateAdmin" parameterType="com.ssg.pjt.biz.dto.MngrManageDTO">
+        UPDATE ADMIN_MST SET
+              ADMIN_LOGIN_ID = #{adminLoginId, jdbcType=VARCHAR}      /* 관리자로그인ID */
+            , ADMIN_NM = #{adminNm, jdbcType=VARCHAR}      /* 관리자명 */
+            , MOBILE_NO = #{mobileNo, jdbcType=VARCHAR}      /* 휴대폰번호 */
+            , EMAIL_REG_TYPE_CD = #{emailRegTypeCd, jdbcType=VARCHAR}      /* 이메일등록구분코드(직접입력, 코드선택) */
+            , EMAIL_ID = #{emailId, jdbcType=VARCHAR}      /* 이메일ID */
+            , EMAIL_ADDR_CD = #{emailAddrCd, jdbcType=VARCHAR}      /* 이메일주소코드 */
+            , FULL_EMAIL_ADDR = #{fullEmailAddr, jdbcType=VARCHAR}      /* 전체이메일주소 */
+            , FA_AUTH_YN = #{faAuthYn, jdbcType=VARCHAR}      /*  */
+            , FA_AUTH_TYPE_CD = #{faAuthTypeCd, jdbcType=VARCHAR}      /*  */
+            , LAST_LOGIN_DTTM = #{lastLoginDttm, jdbcType=VARCHAR}      /* 마지막로그인일시 */
+            , ADMIN_STAT_CD = #{adminStatCd, jdbcType=VARCHAR}      /* 관리자상태코드 */
+            , ADMIN_AUTH_GRP_UUID = #{adminAuthGrpUuid, jdbcType=VARCHAR}      /* 권한그룹관리고유ID */
+            , ADMIN_AUTH_UUID = #{adminAuthUuid, jdbcType=VARCHAR}      /* 관리자권한고유ID */
+            , MODR_UUID = #{modrUuid, jdbcType=VARCHAR}      /* 변경자고유ID */
+            , MODI_DTTM = #{modiDttm, jdbcType=VARCHAR}      /* 변경일시 */
+            , EMP_NO = #{empNo, jdbcType=VARCHAR}      /* 임직원 번호[CUBEONE] */
+            , ASSIGN_PART_NM = #{assignPartNm, jdbcType=VARCHAR}      /* 소속부서명 */
+            , POSITION_NM = #{positionNm, jdbcType=VARCHAR}      /* 직책 */
+        <if test="adminPw != null and adminPw != ''">
+            , ADMIN_PW = #{adminPw, jdbcType=VARCHAR}      /* 관리자비밀번호 */
+            , LAST_PW_MODI_DTTM = #{lastPwModiDttm, jdbcType=VARCHAR}      /* 마지막비밀번호변경일시 */
+            , PW_EXPR_DTTM = #{pwExprDttm, jdbcType=VARCHAR}      /* 비밀번호유효일시(3개월) */
+        </if>
+        WHERE admin_uuid = #{adminUuid, jdbcType=VARCHAR}      /* 관리자고유ID */
+        AND del_yn = 'N'
+    </update>
+
+    <!-- 관리자 삭제 (다중) -->
+    <update id="deleteAdmins">
+        UPDATE ADMIN_MST SET
+        DEL_YN = 'Y',
+        MODR_UUID = #{modrUuid, jdbcType=VARCHAR},
+        MODI_DTTM = SYSDATE
+        WHERE ADMIN_UUID IN
+        <foreach collection="adminUuids" item="adminUuid" open="(" separator="," close=")">
+            #{adminUuid, jdbcType=VARCHAR}
+        </foreach>
+        AND del_yn = 'N'
+    </update>
+
+    <!-- 로그인ID 중복 체크 -->
+    <select id="checkLoginIdDuplicate" resultType="int">
+        SELECT COUNT(*)
+        FROM admin_mst
+        WHERE admin_login_id = #{adminLoginId}
+        AND del_yn = 'N'
+        <if test="excludeAdminUuid != null and excludeAdminUuid != ''">
+            AND admin_uuid != #{excludeAdminUuid}
+        </if>
+    </select>
+
+</mapper>

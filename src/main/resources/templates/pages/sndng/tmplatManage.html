@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="ko"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layouts/layout_default}"
+      layout:fragment="Content"
+      th:with="bodyClass='layout-one-body'"
+>
+<!--<style>-->
+<!--    .swal2-container { /* 임시 팝업 CSS수정*/-->
+<!--        z-index: 20000 !important;-->
+<!--    }-->
+
+<!--</style>-->
+<body>
+<main class="main-content">
+<!--    <div class="component-container">-->
+<!--        <div class="component-box">-->
+
+<!--            <div class="mB10"><strong>템플릿 검색영역</strong></div>-->
+            <!-- 검색영역 -->
+            <div class="search-area">
+                <div class="search-area__content">
+                    <form id="searchForm" class="search-form border-bottom pb-3 mb-3" onsubmit="return false;">
+                    <div class="label-box">
+                        <label>발송구분</label>
+                        <select id="srchSndTypCd" name="srchSndTypCd" class="form-select w-auto">
+                            <option value="">전체</option>
+                            <option value="공지">공지</option>
+                            <option value="이벤트">이벤트</option>
+                        </select>
+                    </div>
+
+                    <div class="label-box">
+                        <label>템플릿구분</label>
+                        <select id="srchTmpltTypCd" name="srchTmpltTypCd" class="form-select w-auto">
+                            <option value="">전체</option>
+                            <option value="공지">공지</option>
+                            <option value="이벤트">이벤트</option>
+                        </select>
+                    </div>
+                    <div class="label-box label-box--lg"> <!-- 06.24 퍼블 .label-box--lg 추가, .search-area__input 제거 -->
+                        <label for="srchTitle">제목</label>
+                        <input type="text" id="srchTitle" name="srchTitle" placeholder="제목 입력">
+                    </div>
+                    </form>
+
+                </div>
+                <div class="btn-group mLAuto">
+<!--                    <button class="btn btn&#45;&#45;line" onclick="resetSrchOption();">초기화</button>-->
+                    <button class="btn btn--line" onclick="srchGridData();">검색</button>
+                </div>
+<!--                <div class="mLAuto">-->
+<!--                    <button class="btn btn&#45;&#45;line" onclick="resetSrchOption();">초기화</button>-->
+<!--                </div>-->
+
+<!--                <div class="mLAuto">-->
+<!--                    <button class="btn btn&#45;&#45;line" onclick="srchGridData();">검색</button>-->
+<!--                </div>-->
+            </div><!-- search-area end -->
+
+<!--        </div>&lt;!&ndash; component-box end &ndash;&gt;-->
+        <div class="content-header">
+            <h3 class="sub-title">템플릿 목록</h3>
+            <div class="btn-group mLAuto">
+                <button class="btn" onclick="cancelSelection();">취소</button>
+                <button class="btn btnDelete" onclick="deleteSelectedTmplt();">삭제</button>
+                <button class="btn btn--primary btnAdd" onclick="tmplatPopupOpen();">추가</button>
+            </div>
+        </div>
+        <div class="grid-container">
+            <div id="printCnt" class="mB10"></div>
+            <table id="grid"></table>
+            <div id="pager"></div>
+        </div>
+
+        <!-- 팝업 레이어 -->
+        <div class="popup-layer" id="tmplatPopup">
+            <form id="tmplatPopupForm">
+                <input type="hidden" id="tmpltUuid" name="tmpltUuid" value="">
+<!--                <input type="hidden" id="cntnt" name="cntnt" value="">-->
+                <div class="popup-overlay"></div>
+                <div class="popup-box">
+                    <div class="popup-header">
+                        <h2 class="popup-title" id="tmplatPopupTitle">템플릿 등록</h2>
+                    </div>
+                    <div class="popup-body">
+                        <!-- 단독 사용 (width 100%) -->
+                        <div class="label-box w100 mB20">
+                            <label for="title"><span class="label-required">*</span>제목</label>
+                            <input type="text" id="title" name="title" placeholder="placeholder" maxlength="50" required>
+                        </div>
+                        <div class="field-group mB20">
+                            <div class="label-box">
+                                <label><span class="label-required">*</span>발송구분</label>
+                                    <select id="sndTypCd" name="sndTypCd" class="form-select w-auto">
+                                        <option value="">선택</option>
+                                    </select>
+                            </div>
+                            <div class="label-box">
+                                <label><span class="label-required">*</span>템플릿구분</label>
+                                <select id="tmpltTypCd" name="tmpltTypCd" class="form-select w-auto">
+                                    <option value="">선택</option>
+                                </select>
+                            </div>
+                        </div>
+                        <!-- 단독 사용 (width 100%) -->
+                        <div class="label-box w100 mB20">
+                            <label for="tmpltTypDesc"><span class="label-required">*</span>템플릿 설명</label>
+                            <input type="text" id="tmpltTypDesc" name="tmpltTypDesc" placeholder="placeholder" maxlength="200">
+                        </div>
+
+                        <!-- 단독 사용 (width 100%)  -->
+                        <div class="label-box w100 mB20">
+                            <label for="cntnt"><span class="label-required">*</span>내용</label>
+                            <textarea id="cntnt" name="cntnt" style="height: 200px;" maxlength="4000"></textarea>
+                        </div>
+                    </div>
+                    <div class="popup-footer">
+                        <div class="btn-group">
+                            <button type="button" class="btn btn--cancel popup-close" id="popupFormCancel">취소</button>
+                            <button type="button" class="btn btn--save btnSave" onclick="fnTmplatPopupFormSubmit();">저장</button>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+<!--    </div>-->
+
+</main>
+<script type="text/javascript">
+    $(function () {
+
+
+        // 템플릿 조회그리드
+        $("#grid").jqGrid({
+            datatype: "local",
+            // rownumbers: false, // 번호 사용 안 함
+
+            colModel: [
+                { name: "tmpltUuid", label: "tmpltUuid", width: 100 , hidden : true },
+                {
+                    name: "select",
+                    label: "선택",
+                    width: 60,
+                    align: "center",
+                    classes: "fS0",
+                    formatter: function (cellValue, options, rowObject) {
+                        const id = `detailCk-${options.rowId}`;
+                        console.log("cellValue:{}",cellValue);
+                        console.log("rowObject:{}",rowObject);
+                        console.log("id:{}",id);
+                        // <span class="custom-ck">
+                        //     <input type="checkbox" id="${id}" ${cellValue ? "checked" : ""}/>
+                        //     <label for="${id}"></label>
+                        // </span>
+                        return `
+
+                                <span class="custom-ck">
+                                    <input type="checkbox" class="select-checkbox" id="${id}" value="${rowObject.tmpltUuid}" />
+                                    <label for="${id}"></label>
+                                </span>
+                            `;
+                    }
+                },
+                { name: "tmpltTypCdNm", label: "템플릿구분코드", width: 100 },
+                { name: "sndTypCdNm", label: "발송구분코드", width: 100 },
+                { name: "tmpltTypDesc", label: "템플릿구분설명", width: 100 },
+                { name: "title", label: "제목", width: 100 },
+                { name: "crtrUuid", label: "등록자", width: 100 },
+                { name: "crtnDttm", label: "등록일자", width: 100 }
+
+            ],
+            gridComplete: function() {
+                // 선택 컬럼 인덱스 자동 추출 (name: 'select')
+                const colIndex = $("#grid").jqGrid("getGridParam", "colModel")
+                    .findIndex(col => col.name === "select");
+
+                // 컬럼 index 유효성 체크
+                if (colIndex >= 0) {
+                    let $th = $('#grid').closest('.ui-jqgrid').find('.ui-jqgrid-htable th').eq(colIndex);
+                    if ($th.find('#grid_selectAll').length === 0) {
+                        $th.html('<span class="custom-ck"><input type="checkbox" id="grid_selectAll"/><label for="grid_selectAll"></label></span>');
+                    }
+                }
+
+                // 전체선택 체크박스 클릭시 모든 행 체크/해제
+                $('#grid_selectAll').off('change').on('change', function() {
+                    const checked = $(this).is(':checked');
+                    $('#grid').find('tbody input.select-checkbox').prop('checked', checked);
+                });
+
+                // 개별 체크박스 변경시 헤더 전체선택 체크박스와 동기화
+                $('#grid').find('tbody').off('change', '.select-checkbox').on('change', '.select-checkbox', function() {
+                    const total = $('#grid').find('tbody input.select-checkbox').length;
+                    const checked = $('#grid').find('tbody input.select-checkbox:checked').length;
+                    $('#grid_selectAll').prop('checked', total > 0 && total === checked);
+                });
+            },
+            ondblClickRow: function(rowid, iRow, iCol, e) {
+                // 더블클릭시 상세조회 후 팝업
+                // 1. 행의 모든 데이터 가져오기
+                var rowData = $(this).jqGrid('getRowData', iRow);
+                console.log("rowData:{}",rowData.tmpltUuid);
+                // 2. boardUuid 값 얻기
+                var tmpltUuid = rowData.tmpltUuid;
+
+                console.log("id:{}",tmpltUuid);
+                $.ajax({
+                    url: '/api/bo/sndng/tmplatManage/getDetailTmplatManage',
+                    type: 'POST',
+                    contentType: 'application/json',
+                    data: JSON.stringify({ tmpltUuid: tmpltUuid }),
+                    success: function(data) {
+                        console.log("data:{}",data.data);
+                        var detailData = data.data.data;
+                        console.log("detailData:{}",detailData.tmpltUuid);
+                        // 상세 데이터 세팅
+                        $('#tmpltUuid').val(detailData.tmpltUuid);
+                        $('#title').val(detailData.title);
+                        $('#sndTypCd').val(detailData.sndTypCd);
+                        $('#tmpltTypCd').val(detailData.tmpltTypCd);
+                        $('#tmpltTypDesc').val(detailData.tmpltTypDesc);
+                        $('#cntnt').val(detailData.cntnt);
+                        // editors["cntntEditors"]?.setHTML(detailData.cntnt);
+
+                        // 첨부파일 처리 (필요시 구현)
+                        $('#tmplatPopupTitle').text('템플릿 수정');
+                        document.getElementById("tmplatPopup")?.classList.add('is-open');
+                    }
+                });
+            }
+            // data: [
+            //     { detailCk: false, tmpltTypCd: "템플릿구분코드2", sndTypCd: "발송구분코드1", srchTmpltTypDesc: "템플릿구분설명2",title: 2, crtrUuid: "제목", crtnDttm: "2023-10-30"  },
+            //     { detailCk: false, tmpltTypCd: "템플릿구분코드3", sndTypCd: "발송구분코드1", srchTmpltTypDesc: "템플릿구분설명2",title: 3, crtrUuid: "제목", crtnDttm: "2023-10-28"  },
+            //     { detailCk: false, tmpltTypCd: "템플릿구분코드4", sndTypCd: "발송구분코드1", srchTmpltTypDesc: "템플릿구분설명2",title: 4, crtrUuid: "제목", crtnDttm: "2023-10-26"  },
+            //     { detailCk: true,  tmpltTypCd: "템플릿구분코드1", sndTypCd: "발송구분코드1", srchTmpltTypDesc: "템플릿구분설명2",title: 1, crtrUuid: "제목", crtnDttm: "2023-10-30"  },
+            //     { detailCk: false, tmpltTypCd: "템플릿구분코드5", sndTypCd: "발송구분코드1", srchTmpltTypDesc: "템플릿구분설명2",title: 5, crtrUuid: "제목", crtnDttm: "2023-10-31"  }
+            // ],
+
+        });
+        // 검색 기능
+        srchGridData();
+        //에디터 생성
+        // createEditor();
+
+
+        // 취소버튼 클릭시
+        $('#popupFormCancel').on('click', function() {
+
+            $('#tmplatPopupForm')[0].reset();
+            $('#tmpltUuid').val('');
+            // $('#popupFileList').empty();
+            // editors["cntntEditors"].setHTML(''); // 에디터 내용 비우기
+
+            document.getElementById("tmplatPopup")?.classList.remove('is-open');
+        });
+
+        //공통코드 가져오기
+        do_utils.createCommCdCombo("srchSndTypCd", "SND_TYP_CD", "전체");
+        do_utils.createCommCdCombo("sndTypCd", "SND_TYP_CD", "선택");
+        do_utils.createCommCdCombo("srchTmpltTypCd", "TMPLT_TYP_CD", "전체");
+        do_utils.createCommCdCombo("tmpltTypCd", "TMPLT_TYP_CD", "선택");
+
+        // 검색어 입력란에서 Enter 키 처리
+        do_utils.fnBindEnterSearch("#srchTitle", 	srchGridData);	// 제목 엔터 이벤트
+
+    });
+
+    // 검색 기능
+    function srchGridData() {
+        $("#grid").setGridParam({
+            postData    : $.extend({}, jqg.fnReloadGridWithForm("grid", "searchForm"), {
+                offset: 0
+            }),
+            url         : "/api/bo/sndng/tmplatManage/getTmplatManageList",
+            datatype    : "json",
+            page        : 1
+        }).trigger("reloadGrid");
+        //전체 체크 초기화
+        $('#grid_selectAll').prop('checked', false);
+    }
+
+    //초기화
+    function resetSrchOption() {
+        $('#searchForm')[0].reset();
+
+        srchGridData();
+    }
+
+    // 추가버튼 클릭시.
+    function tmplatPopupOpen() {
+
+        $('#tmplatPopupForm')[0].reset();
+        $('#tmpltUuid').val('');
+        // $('#popupFileList').empty();
+        // editors["cntntEditors"].setHTML(''); // 에디터 내용 비우기
+
+        $('#tmplatPopupTitle').text('템플릿 등록');
+        document.getElementById("tmplatPopup")?.classList.add('is-open');
+    }
+
+    //******************************************************************
+    //* 에디터 생성
+    //******************************************************************
+    // function createEditor() {
+    //     if (typeof toastui !== "undefined") {
+    //         do_utils?.createEditor?.("cntntEditors");
+    //     }
+    // }
+
+    //팝업 저장
+    function fnTmplatPopupFormSubmit(e) {
+        if (!validateTmplatForm()) {
+            // 하나라도 통과 못하면 중지
+            return false;
+        }
+
+        var isUpdate = $('#tmpltUuid').val() !== '';
+        console.log("isUpdate:{}",isUpdate);
+        let url = isUpdate ? '/api/bo/sndng/tmplatManage/updateTmplatManage' : '/api/bo/sndng/tmplatManage/insertTmplatManage';
+        var responseResult ;
+        // $("#tmplatPopupForm").find("#cntnt").val(editors["cntntEditors"]?.getHTML());
+        let formData    = do_utils.fnCreateFormData("tmplatPopupForm");
+
+          do_ajax.ajax(url, formData, function(result) {
+            console.log("result:", result);
+            console.log('서버 응답data:', result.data);  // 디버깅용 로그
+            responseResult = result.data;
+            if (responseResult.success == true || responseResult.success == 'true') {
+
+                do_swal.alert(isUpdate ? '수정 완료 되었습니다' : '등록 완료 되었습니다', function() {
+                    $("#popupFormCancel").trigger("click");
+                    $("#grid").trigger("reloadGrid");
+                });
+            } else {
+                do_swal.alert( isUpdate ? '수정 실패 되었습니다' : '수정 실패 되었습니다');
+            }
+
+        }, false);
+    }
+
+    // 유효성 검사 함수
+    function validateTmplatForm() {
+        // 제목
+        var title = $("#title").val().trim();
+        if (title === '') {
+
+            do_swal.alert("제목을 입력해주세요.");
+            $("#title").focus();
+            return false;
+        }
+
+        // 발송구분
+        var sndTypCd = $("#sndTypCd").val();
+        if (sndTypCd === '' || sndTypCd === null) {
+            do_swal.alert("발송구분을 선택해주세요.");
+            $("#sndTypCd").focus();
+            return false;
+        }
+
+        // 템플릿구분
+        var tmpltTypCd = $("#tmpltTypCd").val();
+        if (tmpltTypCd === '' || tmpltTypCd === null) {
+            do_swal.alert("템플릿구분을 선택해주세요.");
+            $("#tmpltTypCd").focus();
+            return false;
+        }
+
+        // 템플릿설명 (필수라면)
+        var tmpltTypDesc = $("#tmpltTypDesc").val().trim();
+        if (tmpltTypDesc === '') {
+            do_swal.alert("템플릿 설명을 입력해주세요.");
+            $("#tmpltTypDesc").focus();
+            return false;
+        }
+
+        // 내용 (필요시: 예를 들어 #cntntEditors가 에디터라면 #cntnt의 값으로 체크)
+         var cntnt = $("#cntnt").val().trim() ;
+        console.log("cntnt:{}",cntnt);
+        if (cntnt.trim() === '') {
+            do_swal.alert("내용을 입력해주세요.");
+            // 에디터가 있다면 포커스 추가
+            return false;
+        }
+
+        // 모든 항목 통과
+        return true;
+    }
+
+    // 선택 취소 기능 (모든 체크박스 해제)
+    function cancelSelection() {
+        var checkedCount = $('.select-checkbox:checked').length;
+
+        if (checkedCount === 0) {
+            // Swal.fire({
+            //     title: '알림',
+            //     text: '선택된 항목이 없습니다.',
+            //     icon: 'info',
+            //     confirmButtonText: '확인'
+            // });
+            do_swal.alert('선택된 항목이 없습니다.');
+            return;
+        }
+        do_swal.confirm("선택된"+checkedCount+"건 항목을 모두 취소하시겠습니까?", function(isConfirmed) {
+            if(isConfirmed) {
+                // 모든 체크박스 해제
+                $('.select-checkbox:checked').each(function() {
+                    $(this).prop('checked', false);
+                    $(this).closest('tr').removeClass('selected-row');
+                });
+                // 전체 선택 체크박스 해제
+                $('#grid_selectAll').prop('checked', false);
+
+                do_swal.alert('모든 선택이 취소되었습니다.');
+            }
+        });
+        // Swal.fire({
+        //     title: '선택 취소',
+        //     text: '선택된 ' + checkedCount + '건 항목을 모두 취소하시겠습니까?',
+        //     icon: 'question',
+        //     showCancelButton: true,
+        //     confirmButtonText: '확인',
+        //     cancelButtonText: '취소'
+        // }).then((result) => {
+        //     if (result.isConfirmed) {
+        //         // 모든 체크박스 해제
+        //         $('.select-checkbox:checked').each(function() {
+        //             $(this).prop('checked', false);
+        //             $(this).closest('tr').removeClass('selected-row');
+        //         });
+        //         // 전체 선택 체크박스 해제
+        //         $('#grid_selectAll').prop('checked', false);
+        //
+        //         Swal.fire({
+        //             title: '완료',
+        //             text: '모든 선택이 취소되었습니다.',
+        //             icon: 'success',
+        //             confirmButtonText: '확인',
+        //             timer: 1500,
+        //             timerProgressBar: true
+        //         });
+        //     }
+        // });
+    }
+
+    // 선택된 템플릿 삭제
+    function deleteSelectedTmplt() {
+        var selectedUuids = [];
+        $('.select-checkbox:checked').each(function() {
+            selectedUuids.push($(this).val());
+        });
+        console.log("selectedUuids{} ",selectedUuids);
+        if (selectedUuids.length === 0) {
+            do_swal.alert('삭제할 템플릿을 선택해주세요.');
+            return;
+        }
+
+        do_swal.confirm("선택된"+selectedUuids.length+"건의 템플릿을 삭제하시겠습니까?", function(isConfirmed) {
+            if(isConfirmed) {
+                $.ajax({
+                    url: '/api/bo/sndng/tmplatManage/deleteTmplatManage',
+                    type: 'DELETE',
+                    contentType: 'application/json',
+                    data: JSON.stringify(selectedUuids),
+                    success: function(response) {
+                        console.log(response);
+                        let responseData = response.data;
+                        if (responseData.success) {
+                            do_swal.alert("삭제 되었습니다.", function() {
+                                $('#grid_selectAll').prop('checked', false);
+                                srchGridData();
+                            });
+                        } else {
+                            do_swal.alert("삭제 실패 \n" + response.message);
+                        }
+                    },
+                    error: function() {
+                        do_swal.alert("템플릿 삭제 중 오류가 발생했습니다.");
+                    }
+                });
+
+                // do_ajax.ajax(url, params, callbackFn, false);
+            }
+        });
+
+    }
+
+
+</script>
+</body>
+
+</html>

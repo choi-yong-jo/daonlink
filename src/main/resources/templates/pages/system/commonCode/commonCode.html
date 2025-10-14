@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="ko"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layouts/layout_default}"
+      layout:fragment="Content"
+>
+<body>
+<script>
+    $(document).ready(function () {
+        setGrid1();
+        setGrid2();
+        searchGrid1();
+
+        // 검색어 필드 Enter 처리
+        do_utils.fnBindEnterSearch("#srchCommCdGrpId", searchGrid1);
+        do_utils.fnBindEnterSearch("#srchCommCdGrpNm", searchGrid1);
+    });
+
+    //******************************************************************
+    // 마스터 코드 - 그리드1 생성
+    //******************************************************************
+    function setGrid1() {
+        $("#grid1").jqGrid({
+            datatype: "local",
+            jsonReader: {root: "resultData.commCdGrpList"},
+            colNames: [
+                '마스터 코드', '마스터 코드명', '삭제여부', '등록자', '등록일자', '상태(히든)', '공통코드그룹고유ID(히든)'
+            ],
+            colModel: [
+                {name: 'commCdGrpId',   index: 'commCdGrpId',   width: 100,     sortable: false,    align: 'center', editable: false   },
+                {name: 'commCdGrpNm',   index: 'commCdGrpNm',   width: 100,     sortable: false,    align: 'center', editable: false   },
+                {name: 'delYn',       index: 'delYn',       width: 100,     sortable: false,    align: 'center', editable: false   },
+                {name: 'crtrNm',        index: 'crtrNm',        width: 100,     sortable: false,    align: 'center', editable: false   },
+                {name: 'crtnDttm',      index: 'crtnDttm',      width: 100,     sortable: false,    align: 'center', editable: false   },
+                {name: '_rowStatus',    index: '_rowStatus',    hidden: true    },
+                {name: 'commCdGrpUuid', index: 'commCdGrpUuid', hidden: true,   key: true           }
+            ],
+            paginationEnabled: false,
+            cellEdit: true,
+            rownumbers: false,
+            rowNum: 0,
+            height: 318,
+            multiselect: true,
+            onCellSelect: function (rowId, iCol, cellcontent, e) {
+                if (jqg.isSkipEvent(rowId, e, this)) return;
+                searchGrid2(rowId); // 공통 코드 그리드 데이터 로딩
+            },
+            ondblClickRow: function (rowId, iRow, iCol, e) {
+                if (jqg.isSkipEvent(rowId, e, this)) return;
+
+                // 마스터 코드 상세정보 조회 팝업 열기
+                openMasterCodePop();
+            },
+        });
+    }
+
+    //******************************************************************
+    // 일반 코드 - 그리드2 생성
+    //******************************************************************
+    function setGrid2() {
+        $("#grid2").jqGrid({
+            datatype: "local",
+            jsonReader: {
+                root: "resultData.commCdGrpDtlList"
+            },
+            colModel: [
+                {label: '공통 코드', name: 'commCd',        index: 'commCd',        width: 100,     sortable: false, align: 'center', editable: false},
+                {label: '공통 코드명', name: `commCdNm`,      index: 'commCdNm',      width: 100,     sortable: false, align: 'center', editable: false},
+                {label: '정렬순서', name: `sortSeq`,       index: 'sortSeq',       width: 100,     sortable: false, align: 'center', editable: false},
+                {label: '삭제여부', name: 'delYn',         index: 'delYn',       width: 100,     sortable: false, align: 'center', editable: false},
+                {label: '등록자', name: 'crtrNm',        index: 'crtrNm',        width: 100,     sortable: false, align: 'center', editable: false},
+                {label: '등록일자', name: 'crtnDttm',      index: 'crtnDttm',      width: 100,     sortable: false, align: 'center', editable: false},
+                {label: '상태', name: '_rowStatus',    index: '_rowStatus',    hidden: true    },
+                {label: '공통코드상세고유ID', name: 'commCdDtlUuid', index: 'commCdDtlUuid', hidden: true,   key: true},
+                {label: '공통코드그룹고유ID', name: 'commCdGrpUuid', index: 'commCdGrpUuid', hidden: true    }
+            ],
+            paginationEnabled: false,
+            cellEdit: true, // 셀 편집 활성화
+            rownumbers: false, // 번호 사용 안 함
+            rowNum: 0,
+            multiselect: true,
+            onCellSelect: function (rowId, iCol, cellcontent, e) {
+                if (jqg.isSkipEvent(rowId, e, this)) return;
+            },
+            ondblClickRow: function (rowId, iRow, iCol, e) {
+                if (jqg.isSkipEvent(rowId, e, this)) return;
+
+                // 공통 코드 상세정보 조회 팝업 열기
+                openCommonCodePop(rowId);
+            }
+        });
+    }
+
+
+
+    //******************************************************************
+    // 마스터 코드 - 목록 조회(검색)
+    //******************************************************************
+    function searchGrid1() {
+        // 공통코드상세 Grid 초기화
+        clearGrid2();
+
+        let jqGridFn = (result)=>{
+
+            let params = do_utils.fnCreateFormData("searchForm");
+
+            $("#grid1").setGridParam({
+                url: "/api/commonCode/getCommonCodeGrpList"
+                , postData : JSON.stringify(params)
+                , ajaxGridOptions: {
+                    contentType: "application/json"
+                    , headers: {
+                        "Content-Type": "application/json"
+                        , 'Authorization': do_ACCESS_TOKEN.getBearerToken()
+                    }
+                }
+                , datatype: "json"
+                , page: 1
+            }).trigger("reloadGrid");
+        }
+
+        do_ajax.tokenJqGridAjax( jqGridFn );
+    }
+
+    //******************************************************************
+    // 일반 코드 - 목록 조회
+    //******************************************************************
+    function searchGrid2(rowId) {
+
+        let jqGridFn = ( result ) => {
+            let params = {
+                commCdGrpUuid : rowId
+            };
+
+            $("#grid2").setGridParam({
+                url: "/api/commonCode/getCommonCodeGrpDtlList"
+                , postData : JSON.stringify(params)
+                , ajaxGridOptions: {
+                    contentType: "application/json"
+                    , headers: {
+                        "Content-Type": "application/json"
+                        , 'Authorization': do_ACCESS_TOKEN.getBearerToken()
+                    }
+                }
+                , datatype: "json"
+                , page: 1
+            }).trigger("reloadGrid");
+        }
+
+        do_ajax.tokenJqGridAjax( jqGridFn );
+    }
+
+    //******************************************************************
+    // 마스터 코드 팝업 - 오픈
+    //******************************************************************
+    function openMasterCodePop() {
+        // 공통코드 마스터 목록의 선택된 rowid 가져오기
+        let rowId = $("#grid1").getGridParam("selrow");
+
+        resetFormFields("masterCodeForm");
+        $("#masterCodePopup").addClass('is-open'); // 팝업 오픈
+
+        if (!do_utils.isEmpty(rowId)) {
+            // 기존 마스터 코드 선택: 팝업에 마스터 코드 데이터 로딩
+            loadMasterCodeData(rowId);
+        }
+    }
+
+    //******************************************************************
+    // 공통 코드 팝업 - 오픈
+    //******************************************************************
+    function openCommonCodePop() {
+        if (isNotSelectMasterCode()) return;
+
+        // 공통코드 마스터 목록의 선택된 rowid 가져오기
+        let commCdGrpUuid = $("#grid1").getGridParam("selrow");
+
+        // 공통코드 상세 목록의 선택된 rowid 가져오기
+        let commCdDtlUuid = $("#grid2").getGridParam("selrow");
+
+        resetFormFields("commonCodeForm");
+        $("#commonCodePopup").addClass('is-open'); // 팝업 오픈
+        if (!do_utils.isEmpty(commCdDtlUuid)) {
+            // 기존 공통 코드 선택: 팝업에 공통 코드 데이터 로딩
+            loadCommonCodeData(commCdDtlUuid);
+        } else {
+            // 신규 공통 코드 추가: 팝업에 마스터 코드 UUID 만 세팅
+            $("#common_commCdGrpUuid").val( commCdGrpUuid );
+        }
+    }
+
+    //******************************************************************
+    // 팝업 - 닫기
+    // - codeType = 'master' or 'common'
+    //******************************************************************
+    function closePopup(codeType) {
+        resetFormFields(codeType + "CodeForm");
+        $("#" + codeType + "CodePopup").removeClass('is-open');
+    }
+
+    //******************************************************************
+    // 마스터 코드 팝업 - 조회
+    //******************************************************************
+    function loadMasterCodeData(commCdGrpUuid) {
+        let url = "/api/commonCode/getCommonCodeGrp";
+        let params = {
+            srchCommCdGrpUuid: commCdGrpUuid
+        };
+        let callbackFn = (result) => {
+            let data = result.resultData.commCdMst;
+            setFormValues(data, 'masterCodeForm');
+        }
+        do_ajax.tokenAjax(url, params, callbackFn);
+    }
+
+    //******************************************************************
+    // 공통 코드 팝업 - 조회
+    //******************************************************************
+    function loadCommonCodeData(commCdDtlUuid) {
+        // 공통코드 마스터 목록의 선택된 rowid 가져오기
+        let commCdGrpUuid = $("#grid1").getGridParam("selrow");
+
+        let url = "/api/commonCode/getCommonCodeGrpDtl";
+        let params = {
+            srchCommCdGrpUuid : commCdGrpUuid
+            , srchCommCdDtlUuid: commCdDtlUuid
+        };
+        let callbackFn = function (result) {
+            let data = result.resultData.commCdDtl;
+            setFormValues(data, 'commonCodeForm');
+        }
+        do_ajax.tokenAjax(url, params, callbackFn);
+    }
+
+    //******************************************************************
+    // 마스터 코드 상세 팝업 - 저장 (추가+수정)
+    //******************************************************************
+    function saveMasterCode() {
+        if (!validateFormFields("masterCodeForm")) return;
+
+        let params = buildParamsInForm("masterCodeForm");
+        let url = "/api/commonCode/saveCommonCodeGrp";
+        let callbackFn = function (result) {
+            if( result.resultCode === "0000" )
+            {
+                do_swal.alert(result.resultMsg);
+                closePopup("master");
+                searchGrid1();
+                clearGrid2();
+            }
+        }
+        do_ajax.tokenAjax(url, params, callbackFn);
+    }
+
+    //******************************************************************
+    // 공통 코드 상세 팝업 - 저장 (추가+수정)
+    //******************************************************************
+    function saveCommonCode() {
+        if (isNotSelectMasterCode()) return; // 마스터 코드 선택 여부
+        if (!validateFormFields("commonCodeForm")) return;
+
+        let url = "/api/commonCode/saveCommonCode";
+        let params = do_utils.fnCreateFormData("commonCodeForm");
+        let callbackFn = function (result) {
+            if( result.resultCode === "0000" )
+            {
+                do_swal.alert("저장이 완료되었습니다.");
+                closePopup("common");
+
+                let commCdGrpUuid = result.resultData.commCdGrpUuid;
+                searchGrid2(commCdGrpUuid);
+            }
+        }
+        do_ajax.tokenAjax(url, params, callbackFn);
+    }
+
+    //******************************************************************
+    // 일반 코드 - 그리드2 데이터 초기화
+    //******************************************************************
+    function clearGrid2() {
+        $("#grid2").clearGridData();
+    }
+
+    //******************************************************************
+    // 마스터 코드 - 체크된 마스터 코드 일괄 삭제
+    // - 하위 코드도 함께 삭제
+    //******************************************************************
+    function deleteDataGrid1() {
+        let deleteTargetIds = jqg.fnGetSelectedRowIds("grid1");
+        if (do_utils.isEmpty(deleteTargetIds) || deleteTargetIds.length === 0) {
+            do_swal.alert("선택된 데이터가 없습니다.");
+            return;
+        }
+
+        do_swal.confirm("공통코드 그룹을 삭제 하시겠습니까?", function(isConfirmed) {
+            if(isConfirmed) {
+                const url = "/api/commonCode/removeCommonCodeGrp";
+                let params = {
+                    removeTargetKeyList : deleteTargetIds
+                };
+                const callbackFn = function (result) {
+                    if (result.resultCode === "0000") {
+                        do_swal.alert( result.resultMsg , function () {
+                            searchGrid1(); // 마스터 코드 그리드 reload
+                        });
+                    }
+                };
+                do_ajax.tokenAjax(url, params, callbackFn, false);
+            }
+        });
+    }
+
+    //******************************************************************
+    // 일반 코드 - 체크된 일반 코드 일괄 삭제
+    //******************************************************************
+    function deleteDataGrid2() {
+        if (isNotSelectMasterCode()) return;
+
+        let commCdGrpUuid = $("#grid1").getGridParam("selrow");
+
+        let deleteTargetIds = jqg.fnGetSelectedRowIds("grid2");
+        if (do_utils.isEmpty(deleteTargetIds) || deleteTargetIds.length === 0) {
+            do_swal.alert("선택된 데이터가 없습니다.");
+            return;
+        }
+
+        do_swal.confirm("상세 코드를 삭제 하시겠습니까?", function(isConfirmed) {
+            if(isConfirmed) {
+                let url = "/api/commonCode/removeCommonCodeGrpDtl";
+                let params = {
+                    commCdGrpUuid : commCdGrpUuid
+                    , removeTargetKeyList : deleteTargetIds
+                };
+
+                let callbackFn = function (result) {
+                    if (result.resultCode === "0000") {
+                        let commCdGrpUuid = result.resultData.commCdGrpUuid;
+
+                            do_swal.alert( result.resultMsg , function () {
+                            searchGrid2(commCdGrpUuid); // 일반 코드 그리드 reload
+                        });
+                    }
+                };
+
+                do_ajax.tokenAjax(url, params, callbackFn);
+            }
+        });
+    }
+
+
+
+    //******************************************************************
+    // 마스터 코드 - 행 선택 여부 반환
+    // - 행 선택 안하면 true
+    //******************************************************************
+    function isNotSelectMasterCode() {
+        let commCdGrpUuid = $("#grid1").getGridParam("selrow");
+        if (do_utils.isEmpty( commCdGrpUuid )) {
+            do_swal.alert('마스터 코드를 선택하세요.');
+            return true;
+        }
+        return false;
+    }
+
+    //******************************************************************
+    // 마스터 코드 상세 팝업 - 저장을 위한 validation
+    //******************************************************************
+    function validateFormFields(formId) {
+        const form = $('#' + formId)[0];
+        if (!form.checkValidity()) {
+            form.reportValidity(); // 검증 오류 메시지 표시
+            return false;
+        }
+
+        const rules = generateValidationRules(formId);
+        return validateFieldsByRules(rules);
+    }
+
+    //******************************************************************
+    // 필드 별 validation rules 생성
+    //******************************************************************
+    function generateValidationRules(formId) {
+        const rules = [];
+        $('#' + formId + ' input').each(function () {
+            const $input = $(this);
+            const id = $input.attr('id');
+
+            // hidden 필드나 id가 없는 경우 건너뛰기
+            if (!id || $input.attr('type') === 'hidden') return;
+
+            // 라벨 텍스트 찾기
+            const labelText = $(`label[for="${id}"]`).text().trim() || id;
+
+            // data 속성 우선, 없으면 기존 함수 사용
+            const maxByte = $input.data('max-byte');
+            const isCode = $input.data('is-code') === true || $input.data('is-code') === 'true';
+
+            const rule = {
+                id: id,
+                name: labelText
+            };
+
+            // maxByte가 있는 경우에만 추가
+            if (maxByte) {
+                rule.maxByte = maxByte;
+            }
+            // isCode가 true인 경우에만 추가
+            if (isCode) {
+                rule.isCode = true;
+            }
+
+            rules.push(rule);
+        });
+        return rules;
+    }
+
+    //******************************************************************
+    // validate fields
+    // - 입력 가능한 최대 바이트 길이 체크: DB 컬럼 크기 기준(byte)
+    // - 코드 형식 체크: 영문 대문자, 숫자, 밑줄(_)만 입력 가능
+    //******************************************************************
+    function validateFieldsByRules(rules) {
+        const codeRegex = new RegExp("^[A-Z0-9_]+$"); // 영문 대문자, 숫자, 밑줄(_)
+
+        for (const rule of rules) {
+            const val = $("#" + rule.id).val();
+
+            // 값이 입력된 경우만 검증
+            // 필수값 유무 검증은 input 태그의 required로 처리
+            if (!do_utils.isEmpty(val)) {
+
+                // 입력 가능한 최대 바이트 길이 체크
+                if (rule.maxByte) {
+                    const valByte = new TextEncoder().encode(val).length;
+                    if (valByte > rule.maxByte) {
+                        const errorMessage = `${rule.name}는(은) ${rule.maxByte}byte를 초과할 수 없습니다. (${valByte}/${rule.maxByte} byte)`;
+                        do_swal.alert(errorMessage);
+                        return false;
+                    }
+                }
+
+                // 코드 형식인지 체크
+                if (rule.isCode) {
+                    if (!codeRegex.test(val)) {
+                        const errorMessage = `${rule.name}는(은) 영문 대문자, 숫자, 밑줄(_)만 입력 가능합니다.`;
+                        do_swal.alert(errorMessage);
+                        return false;
+                    }
+                }
+            }
+        }
+        return true;
+    }
+
+    //******************************************************************
+    // 팝업 - 저장을 위한 parameter object 생성
+    //******************************************************************
+    function buildParamsInForm(formId) {
+        const $form = $('#' + formId);
+        const formArray = $form.serializeArray();
+        const formData = {};
+        $.each(formArray, function (i, field) {
+            formData[field.name] = field.value;
+        });
+        return formData;
+    }
+
+    //******************************************************************
+    // 폼 필드 초기화
+    //******************************************************************
+    function resetFormFields(formId) {
+        $("#" + formId)[0].reset();
+        clearHiddenFields(formId);
+    }
+
+    //******************************************************************
+    // 폼의 모든 hidden input 값 초기화
+    //******************************************************************
+    function clearHiddenFields(formId) {
+        $('#' + formId + ' input[type="hidden"]').val('');
+    }
+
+    //******************************************************************
+    // 폼 값 자동 설정 함수
+    // - 데이터 객체의 각 키(**name 속성)에 대해 같은 ID를 가진 input을 찾아서 값 설정
+    //******************************************************************
+    function setFormValues(data, formId) {
+        Object.keys(data).forEach(function (key) {
+            const $input = $("#" + formId + " [name='" + key + "']");  // name 속성 선택자 사용
+            if ($input.length > 0 && $input.is('input, textarea, select')) {
+                const value = data[key] || '';
+                $input.val(value);
+            }
+
+            let first = key.substring(0,1).toUpperCase();
+            let last = key.substring(1);
+
+            console.log( "'org" + first + last + "'" );
+
+            const $orgInput = $("#" + formId + " [name='org" + first + last + "']");  // name 속성 선택자 사용
+            if ($orgInput.length > 0 && $orgInput.is('input, textarea, select')) {
+                const value = data[key] || '';
+                $orgInput.val(value);
+            }
+        });
+    }
+
+</script>
+<main class="main-content">
+    <!-- 상단 검색 -->
+    <form id="searchForm" class="search-form border-bottom pb-3 mb-3" onsubmit="return false;">
+    <div class="search-area">
+        <div class="search-area__content">
+            <div class="label-box">
+                <label for="srchCommCdGrpId">마스터 코드</label>
+                <input type="text" id="srchCommCdGrpId" name="srchCommCdGrpId">
+            </div>
+            <div class="label-box">
+                <label for="srchCommCdGrpNm">마스터 코드명</label>
+                <input type="text" id="srchCommCdGrpNm" name="srchCommCdGrpNm">
+            </div>
+            <div class="label-box">
+                <label for="srchDelYn">삭제여부</label>
+                <select id="srchDelYn">
+                    <option value="">전체</option>
+                    <option value="N">사용</option>
+                    <option value="Y">삭제</option>
+                </select>
+            </div>
+        </div>
+        <div class="btn-group mLAuto">
+            <button type="button" class="btn btn--line" onclick="searchGrid1()">검색</button>
+        </div>
+    </div>
+    </form>
+
+    <!-- 마스터 코드 그리드 -->
+    <div class="content-header">
+        <h3 class="sub-title">마스터 코드</h3>
+        <div class="btn-group mLAuto">
+            <button class="btn btnDelete" onclick="deleteDataGrid1();">삭제</button>
+            <button class="btn btn--primary btnAdd" onclick="openMasterCodePop()">추가</button>
+        </div>
+    </div>
+    <div class="grid-container grid-scroll grid-maxH">
+        <table id="grid1"></table>
+    </div>
+
+    <!-- 공통 코드 그리드 -->
+    <div class="content-header">
+        <h3 class="sub-title">공통 코드</h3>
+        <div class="btn-group mLAuto">
+            <button class="btn btnDelete" onclick="deleteDataGrid2();">삭제</button>
+            <button class="btn btn--primary btnAdd" onclick="openCommonCodePop()">추가</button>
+        </div>
+    </div>
+    <div class="grid-container grid-scroll grid-maxH">
+        <table id="grid2"></table>
+    </div>
+
+<!-- 마스터 코드 팝업 -->
+<div class="popup-layer" id="masterCodePopup">
+    <div class="popup-overlay" onclick="closePopup('master')"></div>
+    <div class="popup-box">
+        <div class="popup-header">
+            <h2 class="popup-title">마스터 코드 상세</h2>
+            <button class="popup-close flex-none" onclick="closePopup('master')">
+                <img src="/static/images/icon_close.svg" alt="닫기">
+            </button>
+        </div>
+        <div class="popup-body">
+            <form id="masterCodeForm" onsubmit="return false;">
+                <input type="hidden" id="master_commCdGrpUuid" name="commCdGrpUuid"><!-- 공통코드그룹고유ID -->
+                <input type="hidden" id="master_orgCommCdGrpId" name="orgCommCdGrpId"><!-- 이전공통코드그룹ID -->
+                <!----------------------------------------------------------------------------------->
+                <div class="field-row mB10">
+
+                    <!-- 공통코드그룹ID -->
+                    <div class="label-box">
+                        <label for="master_commCdGrpId"><span class="label-required">*</span>마스터 코드</label>
+                        <input type="text" id="master_commCdGrpId" name="commCdGrpId" data-max-byte="40" data-is-code="true" required/>
+                    </div>
+
+                    <!-- 공통코드그룹명 -->
+                    <div class="label-box">
+                        <label for="master_commCdGrpNm"><span class="label-required">*</span>마스터 코드명</label>
+                        <input type="text" id="master_commCdGrpNm" name="commCdGrpNm" data-max-byte="100" required/>
+                    </div>
+
+                </div>
+                <!----------------------------------------------------------------------------------->
+                <div class="field-row mB10">
+
+                    <!-- 공통코드그룹설명 -->
+                    <div class="label-box w100" style="flex-basis: 100%;">
+                        <label for="master_commCdGrpDesc">설명</label>
+                        <input type="text" id="master_commCdGrpDesc" name="commCdGrpDesc" data-max-byte="200"/>
+                    </div>
+
+                </div>
+                <!----------------------------------------------------------------------------------->
+                <div class="field-row mB10">
+
+                    <!-- 속성값01 -->
+                    <div class="label-box">
+                        <label for="master_ref01">속성값01 설명</label>
+                        <input type="text" id="master_ref01" name="ref01" data-max-byte="20"/>
+                    </div>
+
+                    <!-- 속성값02 -->
+                    <div class="label-box">
+                        <label for="master_ref02">속성값02 설명</label>
+                        <input type="text" id="master_ref02" name="ref02" data-max-byte="20"/>
+                    </div>
+
+                    <!-- 속성값03 -->
+                    <div class="label-box">
+                        <label for="master_ref03">속성값03 설명</label>
+                        <input type="text" id="master_ref03" name="ref03" data-max-byte="20"/>
+                    </div>
+
+                </div>
+                <!----------------------------------------------------------------------------------->
+                <div class="field-row mB10">
+
+                    <!-- 속성값04 -->
+                    <div class="label-box">
+                        <label for="master_ref04">속성값04 설명</label>
+                        <input type="text" id="master_ref04" name="ref04" data-max-byte="20"/>
+                    </div>
+
+                    <!-- 속성값05 -->
+                    <div class="label-box">
+                        <label for="master_ref05">속성값05 설명</label>
+                        <input type="text" id="master_ref05" name="ref05" data-max-byte="20"/>
+                    </div>
+
+                    <!-- 속성값06 -->
+                    <div class="label-box">
+                        <label for="master_ref06">속성값06 설명</label>
+                        <input type="text" id="master_ref06" name="ref06" data-max-byte="20"/>
+                    </div>
+
+                </div>
+                <!----------------------------------------------------------------------------------->
+                <div class="field-row mB10">
+
+                    <!-- 속성값07 -->
+                    <div class="label-box">
+                        <label for="master_ref07">속성값07 설명</label>
+                        <input type="text" id="master_ref07" name="ref07" data-max-byte="20"/>
+                    </div>
+
+                    <!-- 속성값08 -->
+                    <div class="label-box">
+                        <label for="master_ref08">속성값08 설명</label>
+                        <input type="text" id="master_ref08" name="ref08" data-max-byte="20"/>
+                    </div>
+
+                    <!-- 속성값09 -->
+                    <div class="label-box">
+                        <label for="master_ref09">속성값09 설명</label>
+                        <input type="text" id="master_ref09" name="ref09" data-max-byte="20"/>
+                    </div>
+
+                </div>
+                <!----------------------------------------------------------------------------------->
+                <div class="field-row mB10">
+
+                    <!-- 속성값10 -->
+                    <div class="label-box">
+                        <label for="master_ref10">속성값10 설명</label>
+                        <input type="text" id="master_ref10" name="ref10" data-max-byte="20"/>
+                    </div>
+
+                    <!-- 정렬 순서 -->
+                    <!--
+                    <div class="label-box">
+                        <label for="master_sortSeq"><span class="label-required">*</span>정렬 순서</label>
+                        <input type="number" id="master_sortSeq" name="sortSeq" min="0" required>
+                    </div>
+                    -->
+
+                </div>
+                <!----------------------------------------------------------------------------------->
+            </form>
+        </div>
+        <div class="popup-footer">
+            <div class="btn-group">
+                <button type="button" class="btn btn--cancel popup-close" onclick="closePopup('master')">취소</button>
+                <button type="button" class="btn btn--save" onclick="saveMasterCode()">저장</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 공통 코드 팝업 레이어 -->
+<div class="popup-layer" id="commonCodePopup">
+    <div class="popup-overlay" onclick="closePopup('common')"></div>
+    <div class="popup-box">
+        <div class="popup-header">
+            <h2 class="popup-title">공통 코드 상세</h2>
+            <button class="popup-close flex-none" onclick="closePopup('common')">
+                <img src="/static/images/icon_close.svg" alt="닫기">
+            </button>
+        </div>
+        <div class="popup-body">
+            <form id="commonCodeForm" onsubmit="return false;">
+                <input type="hidden" id="common_commCdDtlUuid" name="commCdDtlUuid"><!-- 공통코드상세고유ID -->
+                <input type="hidden" id="common_commCdGrpUuid" name="commCdGrpUuid"><!-- 공통코드그룹고유ID -->
+                <!----------------------------------------------------------------------------------->
+                <div class="field-row mB10">
+
+                    <!-- 공통코드 -->
+                    <div class="label-box">
+                        <label for="common_commCd"><span class="label-required">*</span>공통 코드</label>
+                        <input type="text" id="common_commCd" name="commCd" data-max-byte="40" data-is-code="true" required/>
+                    </div>
+
+                    <!-- 공통코드명 -->
+                    <div class="label-box">
+                        <label for="common_commCdNm"><span class="label-required">*</span>공통 코드명</label>
+                        <input type="text" id="common_commCdNm" name="commCdNm" data-max-byte="100" required/>
+                    </div>
+
+                </div>
+                <!----------------------------------------------------------------------------------->
+                <div class="field-row mB10">
+
+                    <!-- 공통코드설명 -->
+                    <div class="label-box w100" style="flex-basis: 100%;">
+                        <label for="common_commCdDesc">설명</label>
+                        <input type="text" id="common_commCdDesc" name="commCdDesc" data-max-byte="200"/>
+                    </div>
+
+                </div>
+                <!----------------------------------------------------------------------------------->
+                <div class="field-row mB10">
+
+                    <!-- 속성값01 -->
+                    <div class="label-box">
+                        <label for="common_ref01">속성값01</label>
+                        <input type="text" id="common_ref01" name="ref01" data-max-byte="20"/>
+                    </div>
+
+                    <!-- 속성값02 -->
+                    <div class="label-box">
+                        <label for="common_ref02">속성값02</label>
+                        <input type="text" id="common_ref02" name="ref02" data-max-byte="20"/>
+                    </div>
+
+                    <!-- 속성값03 -->
+                    <div class="label-box">
+                        <label for="common_ref03">속성값03</label>
+                        <input type="text" id="common_ref03" name="ref03" data-max-byte="20"/>
+                    </div>
+
+                </div>
+                <!----------------------------------------------------------------------------------->
+                <div class="field-row mB10">
+
+                    <!-- 속성값04 -->
+                    <div class="label-box">
+                        <label for="common_ref04">속성값04</label>
+                        <input type="text" id="common_ref04" name="ref04" data-max-byte="20"/>
+                    </div>
+
+                    <!-- 속성값05 -->
+                    <div class="label-box">
+                        <label for="common_ref05">속성값05</label>
+                        <input type="text" id="common_ref05" name="ref05" data-max-byte="20"/>
+                    </div>
+
+                    <!-- 속성값06 -->
+                    <div class="label-box">
+                        <label for="common_ref06">속성값06</label>
+                        <input type="text" id="common_ref06" name="ref06" data-max-byte="20"/>
+                    </div>
+
+                </div>
+                <!----------------------------------------------------------------------------------->
+                <div class="field-row mB10">
+
+                    <!-- 속성값07 -->
+                    <div class="label-box">
+                        <label for="common_ref07">속성값07</label>
+                        <input type="text" id="common_ref07" name="ref07" data-max-byte="20"/>
+                    </div>
+
+                    <!-- 속성값08 -->
+                    <div class="label-box">
+                        <label for="common_ref08">속성값08</label>
+                        <input type="text" id="common_ref08" name="ref08" data-max-byte="20"/>
+                    </div>
+
+                    <!-- 속성값09 -->
+                    <div class="label-box">
+                        <label for="common_ref09">속성값09</label>
+                        <input type="text" id="common_ref09" name="ref09" data-max-byte="20"/>
+                    </div>
+
+                </div>
+                <!----------------------------------------------------------------------------------->
+                <div class="field-row mB10">
+
+                    <!-- 속성값10 -->
+                    <div class="label-box">
+                        <label for="common_ref10">속성값10</label>
+                        <input type="text" id="common_ref10" name="ref10" data-max-byte="20"/>
+                    </div>
+
+                    <!-- 정렬 순서 -->
+                    <div class="label-box">
+                        <label for="common_sortSeq"><span class="label-required">*</span>정렬 순서</label>
+                        <input type="number" id="common_sortSeq" name="sortSeq" min="0" required>
+                    </div>
+
+                </div>
+                <!----------------------------------------------------------------------------------->
+            </form>
+        </div>
+        <div class="popup-footer">
+            <div class="btn-group">
+                <button type="button" class="btn btn--cancel popup-close" onclick="closePopup('common')">취소</button>
+                <button type="button" class="btn btn--save" onclick="saveCommonCode()">저장</button>
+            </div>
+        </div>
+    </div>
+</div>
+</main>
+
+</body>
+</html>

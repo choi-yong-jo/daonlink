@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html
+    lang="ko"
+    xmlns:th="http://www.thymeleaf.org"
+    th:fragment="HeaderFragment"
+>
+<body>
+    <!-- Header 영역 -->
+    <script type="text/javascript">
+        //******************************************************************
+        //* window.onload
+        //******************************************************************
+        $(document).ready(function() {
+            $('.my-menu__btn').click(function () {
+                $(this).toggleClass('on');
+                $('.my-menu__list').stop().fadeToggle(300);
+            });
+        });
+    </script>
+    
+    <header id="hd">
+        <div class="my-menu">
+            <div class="my-menu__head">
+                <span class="my-menu__img"><img src="/static/images/icon_profile.svg" alt=""></span>
+                <button class="my-menu__btn" type="button">
+                    <span class="ellipsis">퍼블리싱담당자</span>
+                </button>
+            </div>
+            <ul class="my-menu__list">
+                <li class="my-menu__item">
+                    <a href="#" class="on">로그아웃</a>
+                </li>
+                <li class="my-menu__item">
+                    <a href="#">로그인 이력</a>
+                </li>
+            </ul>
+        </div>
+    </header>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ko"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{/publish/layouts/layout_one}"
+      layout:fragment="Content"
+      th:with="bodyClass='layout-one-body'"
+>
+<!-- Page::KYC 인증 고객확인등록 -->
+
+<body>
+
+<div class="lang-box">
+    <a href="#" class="lang-btn on">
+        <img src="/static/images/lang_kr.svg" alt="한국어">
+        <span>KR</span>
+    </a>
+    <a href="#" class="lang-btn">
+        <img src="/static/images/lang_en.svg" alt="English">
+        <span>EN</span>
+    </a>
+</div>
+
+<h1 class="page-title">고객확인등록</h1>
+
+<P class="fs-20 mB40">고객확인제도에 따라 정보 확인 후 등록해 주세요.</P>
+
+<div class="panel-box panel-box--center">
+    <div class="panel-box__text mB40">
+        <img src="/static/images/icon_warning_circle.svg" alt="경고 아이콘" class="mB15">
+        <p class="fs-16">미등록 시 정산대금 출금이 제한될 수 있습니다.</p>
+    </div>
+    <P class="fs-16 mB40">
+        [특정금융거래정보법] 제 5조의 2에 따라, 고객님의 신원정보 확인 절차가 필요합니다. <br>
+        이에 고객확인을 완료하지 않을 경우 서비스 이용이 제한 될 수 있으니, 고객 확인 정보를 반드시 입력해 주시기 바랍니다.
+    </P>
+    <button class="btn">필요 서류 확인하기</button>
+</div>
+
+<script type='text/javascript'>
+    $(document).ready(function () {
+        // 언어 선택 이벤트
+        $('.lang-box .lang-btn').on('click', function () {
+            $('.lang-box .lang-btn').removeClass('on');
+            $(this).addClass('on');
+        });
+    });
+</script>
+
+</body>
+</html>

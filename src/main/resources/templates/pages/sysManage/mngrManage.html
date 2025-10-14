@@ -1,0 +1,1386 @@
+<!DOCTYPE html>
+<html lang="ko"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{/layouts/layout_default}"
+      layout:fragment="Content"
+>
+
+<head>
+
+    <style>
+        .manager-container {
+            padding: 20px;
+            background-color: #fff;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #333;
+            border-bottom: 2px solid #007bff;
+            padding-bottom: 5px;
+        }
+
+        .search-area {
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .search-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .search-area label {
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        .search-area input[type="text"] {
+            flex: 1;
+            max-width: 300px;
+            padding: 8px 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        .search-area button, .button-group button {
+            padding: 8px 16px;
+            border: 1px solid #007bff;
+            background-color: #007bff;
+            color: white;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: background-color 0.3s;
+            white-space: nowrap;
+        }
+
+        .search-area button:hover, .button-group button:hover {
+            background-color: #0056b3;
+        }
+
+        .search-area button.reset {
+            background-color: #6c757d;
+            border-color: #6c757d;
+            margin-left: 5px;
+        }
+
+        .search-area button.reset:hover {
+            background-color: #545b62;
+        }
+
+        .button-group {
+            text-align: right;
+            margin-bottom: 20px;
+        }
+
+        .button-group button {
+            margin-left: 5px;
+        }
+
+        .button-group button.cancel {
+            background-color: #6c757d;
+            border-color: #6c757d;
+        }
+
+        .button-group button.cancel:hover {
+            background-color: #545b62;
+        }
+
+        .button-group button.delete {
+            background-color: #dc3545;
+            border-color: #dc3545;
+        }
+
+        .button-group button.delete:hover {
+            background-color: #c82333;
+        }
+
+        .grid-wrapper {
+            margin-top: 20px;
+            width: 100%;
+        }
+
+        /* 모달 스타일 */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+        }
+
+        .modal-content {
+            background-color: #fff;
+            margin: 5% auto;
+            padding: 0;
+            border-radius: 8px;
+            width: 600px;
+            max-width: 90%;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            animation: modalShow 0.3s ease-out;
+        }
+
+        @keyframes modalShow {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .modal-header {
+            background-color: #007bff;
+            color: white;
+            padding: 15px 20px;
+            border-radius: 8px 8px 0 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-title {
+            font-size: 18px;
+            font-weight: bold;
+            margin: 0;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+            padding: 0;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-close:hover {
+            background-color: rgba(255,255,255,0.2);
+            border-radius: 50%;
+        }
+
+        .modal-body {
+            padding: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+            box-sizing: border-box;
+        }
+
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: #007bff;
+            box-shadow: 0 0 0 2px rgba(0,123,255,0.25);
+        }
+
+        .form-group.required label:after {
+            content: ' *';
+            color: #dc3545;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 15px;
+        }
+
+        .form-row .form-group {
+            flex: 1;
+        }
+
+        .modal-footer {
+            padding: 15px 20px;
+            border-top: 1px solid #dee2e6;
+            text-align: right;
+            background-color: #f8f9fa;
+            border-radius: 0 0 8px 8px;
+        }
+
+        .modal-footer button {
+            padding: 8px 20px;
+            margin-left: 10px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: background-color 0.3s;
+        }
+
+        .modal-footer .btn-primary {
+            background-color: #007bff;
+            color: white;
+        }
+
+        .modal-footer .btn-primary:hover {
+            background-color: #0056b3;
+        }
+
+        .modal-footer .btn-secondary {
+            background-color: #6c757d;
+            color: white;
+        }
+
+        .modal-footer .btn-secondary:hover {
+            background-color: #545b62;
+        }
+
+        .error-message {
+            color: #dc3545;
+            font-size: 12px;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .success-message {
+            color: #28a745;
+            font-size: 12px;
+            margin-top: 5px;
+            display: none;
+        }
+
+        /* jqGrid 반응형 스타일 */
+        .ui-jqgrid {
+            width: 100% !important;
+        }
+
+        .ui-jqgrid-view {
+            width: 100% !important;
+        }
+
+        .ui-jqgrid .ui-jqgrid-htable {
+            width: 100% !important;
+        }
+
+        .ui-jqgrid .ui-jqgrid-btable {
+            width: 100% !important;
+        }
+
+        .ui-jqgrid .ui-jqgrid-htable th {
+            background-color: #f8f9fa;
+            border: 1px solid #dee2e6;
+            font-weight: bold;
+            text-align: center;
+            padding: 8px 4px;
+            font-size: 13px;
+        }
+
+        .ui-jqgrid .ui-jqgrid-btable td {
+            border: 1px solid #dee2e6;
+            text-align: center;
+            padding: 6px 4px;
+            font-size: 12px;
+        }
+
+        .editable-row {
+            cursor: pointer;
+        }
+
+        .editable-row:hover {
+            background-color: #f8f9fa;
+        }
+
+        /* 선택된 행 스타일 */
+        .selected-row {
+            background-color: #e3f2fd !important;
+        }
+
+        /* 반응형 처리 */
+        @media (max-width: 768px) {
+            .search-row {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 10px;
+            }
+
+            .search-area input[type="text"] {
+                max-width: 100%;
+            }
+
+            .manager-container {
+                padding: 10px;
+            }
+
+            .form-row {
+                flex-direction: column;
+            }
+
+            .modal-content {
+                width: 95%;
+                margin: 10% auto;
+            }
+        }
+    </style>
+</head>
+
+
+<body>
+<div class="manager-container">
+    <div class="section-title">시스템관리 &gt; 관리자 관리</div>
+
+    <!-- 검색 영역 -->
+    <div class="search-area">
+        <div class="search-row">
+            <label for="srchAdminNm">관리자명:</label>
+            <input type="text" id="srchAdminNm" placeholder="관리자명을 입력하세요">
+            <button onclick="searchManagers()">검색</button>
+            <button class="reset" onclick="resetSearch()">초기화</button>
+        </div>
+    </div>
+
+    <!-- 버튼 영역 -->
+    <div class="button-group">
+        <button onclick="openAdminModal('add')">추가</button>
+        <button class="delete" onclick="deleteSelectedAdmins()">삭제</button>
+        <button class="cancel" onclick="cancelSelection()">선택취소</button>
+    </div>
+
+    <!-- 관리자 목록 -->
+    <div class="section-title">관리자 목록</div>
+    <div class="grid-wrapper">
+        <table id="managerGrid"></table>
+        <div id="managerPager"></div>
+    </div>
+</div>
+
+<div id="adminModal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3 class="modal-title" id="modalTitle">관리자 등록</h3>
+            <button class="modal-close" onclick="closeAdminModal()">&times;</button>
+        </div>
+        <div class="modal-body">
+            <form id="adminForm">
+                <input type="hidden" id="adminUuid" name="adminUuid">
+
+                <div class="form-row">
+                    <div class="form-group required">
+                        <label for="modalAdminLoginId">로그인ID</label>
+                        <input type="text" id="modalAdminLoginId" name="adminLoginId" maxlength="50" required>
+                        <div class="error-message" id="loginIdError">로그인ID를 입력해주세요.</div>
+                        <div class="success-message" id="loginIdSuccess">사용 가능한 로그인ID입니다.</div>
+                    </div>
+                    <div class="form-group required">
+                        <label for="modalAdminNm">관리자명</label>
+                        <input type="text" id="modalAdminNm" name="adminNm" maxlength="100" required>
+                        <div class="error-message" id="adminNmError">관리자명을 입력해주세요.</div>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group required">
+                        <label for="modalEmpNo">사원번호</label>
+                        <input type="text" id="modalEmpNo" name="empNo" maxlength="20" required>
+                        <div class="error-message" id="empNoError">사원번호를 입력해주세요.</div>
+                    </div>
+                    <div class="form-group">
+                        <label for="modalAdminPw">비밀번호</label>
+                        <input type="password" id="modalAdminPw" name="adminPw" maxlength="100">
+                        <div class="error-message" id="adminPwError">비밀번호를 입력해주세요.</div>
+                        <small id="passwordHelpText" style="color: #6c757d; font-size: 12px;">신규 등록 시 필수입니다.</small>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="modalDeptNm">소속부서명</label>
+                        <input type="text" id="modalDeptNm" name="deptNm" maxlength="100" placeholder="소속부서명을 입력하세요">
+                    </div>
+                    <div class="form-group">
+                        <label for="modalPositionNm">직책명</label>
+                        <input type="text" id="modalPositionNm" name="positionNm" maxlength="100" placeholder="직책명을 입력하세요">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="modalMobileNo">휴대전화</label>
+                        <input type="tel" id="modalMobileNo" name="mobileNo" maxlength="20" placeholder="010-1234-5678">
+                    </div>
+                    <div class="form-group">
+                        <label for="modalAdminStatCd">관리자상태</label>
+                        <select id="modalAdminStatCd" name="adminStatCd">
+                            <option value="ACTIVE">활성</option>
+                            <option value="INACTIVE">비활성</option>
+                            <option value="RETIRED">퇴사</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="adminAuthGrpCombo">관리자 권한 그룹</label>
+                        <select id="adminAuthGrpCombo" name="adminAuthGrpId" required onchange="handleAuthGrpChange()">
+                            <option value="">선택</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="adminAuthCombo">관리자 권한</label>
+                        <select id="adminAuthCombo" name="adminAuthId" required>
+                            <option value="">선택</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="modalEmailId">이메일ID</label>
+                        <input type="text" id="modalEmailId" name="emailId" maxlength="100" placeholder="example">
+                    </div>
+                    <div class="form-group">
+                        <label for="modalEmailAddrCd">이메일도메인</label>
+                        <select id="modalEmailAddrCd" name="emailAddrCd">
+                            <option value="">선택하세요</option>
+                            <option value="GMAIL">gmail.com</option>
+                            <option value="NAVER">naver.com</option>
+                            <option value="DAUM">daum.net</option>
+                            <option value="COMPANY">company.com</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="modalFaAuthYn">2단계인증</label>
+                        <select id="modalFaAuthYn" name="faAuthYn">
+                            <option value="N">미사용</option>
+                            <option value="Y">사용</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <!-- 빈 공간 유지 -->
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="modalFullEmailAddr">전체이메일주소</label>
+                    <input type="email" id="modalFullEmailAddr" name="fullEmailAddr" readonly placeholder="이메일ID와 도메인을 선택하면 자동 생성됩니다. &#10; 직접입력시 이메일 ID에 메일전체를 등록해주세요.">
+                </div>
+            </form>
+        </div>
+        <div class="modal-footer">
+            <button type="button" class="btn-secondary" onclick="closeAdminModal()">취소</button>
+            <button type="button" class="btn-primary" onclick="saveAdminData()">저장</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    $(document).ready(function() {
+        initManagerGrid();
+        resizeGrid();
+
+        $(window).resize(function() {
+            resizeGrid();
+        });
+
+        // 모달 외부 클릭시 닫기
+        $(window).on('click', function(e) {
+            if (e.target.id === 'adminModal') {
+                closeAdminModal();
+            }
+        });
+
+        // 로그인ID 중복 체크
+        $('#modalAdminLoginId').on('blur', function() {
+            checkLoginIdDuplicate();
+        });
+
+        // 이메일 주소 자동 생성
+        $('#modalEmailId, #modalEmailAddrCd').on('change', function() {
+            generateFullEmailAddr();
+        });
+
+        //콤보박스 생성
+        do_utils.createCommCdCombo("modalEmailAddrCd", "emailAddrCd", "선택");
+        do_utils.createCommCdCombo("modalAdminStatCd", "adminStatCd", "선택");
+
+    });
+
+    // 그리드 크기 조정 함수
+    function resizeGrid() {
+        var containerWidth = $('.manager-container').width();
+        var gridWidth = containerWidth - 40;
+        $("#managerGrid").jqGrid('setGridWidth', gridWidth);
+    }
+
+    // jqGrid 초기화 - ADMIN_MST 테이블 구조에 맞춤
+    function initManagerGrid() {
+        var containerWidth = $('.manager-container').width();
+        var gridWidth = containerWidth - 40;
+
+        $("#managerGrid").jqGrid({
+            url: '/view/sysManage/mngrManage/api/list',
+            // mtype: "POST",
+            datatype: "json",
+            colModel: [
+                {
+                    label: 'No',
+                    name: 'no',
+                    width: 50,
+                    align: 'center',
+                    sortable: false,
+                    resizable: false
+                    // ,
+                    // formatter: function(cellvalue, options, rowObject) {
+                    //     var page = $("#managerGrid").jqGrid('getGridParam', 'page');
+                    //     var rowNum = $("#managerGrid").jqGrid('getGridParam', 'rowNum');
+                    //     return (page - 1) * rowNum + options.pos + 1;
+                    // }
+                },
+                {
+                    label: 'adminUuid',
+                    name: 'adminUuid',
+                    width: 80,
+                    align: 'center',
+                    hidden: true
+                },
+                {
+                    label: '관리자ID',
+                    name: 'adminLoginId',
+                    width: 80,
+                    align: 'center',
+                    hidden: false
+                },
+                // {
+                //     label: '사원번호',
+                //     name: 'empNo',
+                //     width: 80,
+                //     align: 'center'
+                // },
+                {
+                    label: '관리자명',
+                    name: 'adminNm',
+                    width: 100,
+                    align: 'center'
+                },
+                {
+                    label: '부서코드',
+                    name: 'deptCd',
+                    width: 80,
+                    align: 'center',
+                    hidden: true
+                },
+                {
+                    label: '소속부서',
+                    name: 'assignPartNm',
+                    width: 100,
+                    align: 'center'
+                },
+                {
+                    label: '직책코드',
+                    name: 'pstnCd',
+                    width: 80,
+                    align: 'center',
+                    hidden: true
+                },
+                {
+                    label: '직책',
+                    name: 'positionNm',
+                    width: 80,
+                    align: 'center'
+                },
+                // {
+                //     label: '관리자구분',
+                //     name: 'adminType',
+                //     width: 100,
+                //     align: 'center',
+                //     formatter: function(cellvalue, options, rowObject) {
+                //         return cellvalue === 'SYSTEM' ? '시스템관리' : '시스템전환';
+                //     }
+                // },
+                {
+                    label: '관리자상태코드',
+                    name: 'adminStatCd',
+                    width: 80,
+                    align: 'center',
+                    hidden: true
+                    // formatter: function(cellvalue, options, rowObject) {
+                    //     var statusClass = cellvalue === 'ACTIVE' ? 'text-success' : 'text-danger';
+                    //     var statusText = cellvalue === 'ACTIVE' ? '재직' : '퇴사';
+                    //     return '<span class="' + statusClass + '">' + statusText + '</span>';
+                    // }
+                },
+                {
+                    label: '관리자직원상태',
+                    name: 'adminStatCdNm',
+                    width: 80,
+                    align: 'center'
+                },
+                {
+                    label: '이메일',
+                    name: 'fullEmailAddr',
+                    width: 150,
+                    align: 'center'
+                },
+                {
+                    label: '연락처',
+                    name: 'mobileNo',
+                    width: 120,
+                    align: 'center'
+                },
+                {
+                    label: '선택',
+                    name: 'select',
+                    width: 50,
+                    align: 'center',
+                    sortable: false,
+                    resizable: false,
+                    formatter: function(cellvalue, options, rowObject) {
+                        return '<input type="checkbox" class="select-checkbox" data-id="' + rowObject.adminUuid + '">';
+                    }
+                }
+            ],
+            viewrecords: true,
+            width: gridWidth,
+            height: 400,
+            rowNum: 15,
+            rowList: [5,10, 15, 20, 30],
+            pager: "#managerPager",
+            sortname: 'empNo',
+            sortorder: "asc",
+            multiselect: false,
+            autowidth: true,
+            shrinkToFit: true,
+            // 페이징 처리를 위한 설정 추가
+            jsonReader: {
+                root: "data.rows",       // 데이터 배열
+                page: "page",       // 현재 페이지
+                total: "total",     // 총 페이지 수
+                records: "data.records", // 총 레코드 수
+                // repeatitems: false,
+                id: "adminUuid"
+            },
+            loadComplete: function(data) {
+                console.log("Grid loaded successfully", data);
+                updateGridInfo(data.data);
+            },
+
+
+            // 페이지 변경시 검색 조건 유지
+            onPaging: function(pgButton) {
+                console.log("페이징 버튼 클릭:", pgButton);
+
+                // 현재 검색 조건 유지
+                var currentPostData = $(this).jqGrid('getGridParam', 'postData');
+                var srchAdminNm = $('#srchAdminNm').val().trim();
+
+                // 페이징시에도 검색 조건 유지
+                $(this).jqGrid('setGridParam', {
+                    postData: {
+                        ...currentPostData,
+                        srchAdminNm: srchAdminNm || ""
+                    }
+                });
+            },
+            gridComplete: function() {
+                // 체크박스 이벤트 바인딩
+                $('.select-checkbox').off('change').on('change', function() {
+                    var isChecked = $(this).is(':checked');
+                    var rowId = $(this).closest('tr').attr('id');
+
+                    if (isChecked) {
+                        $(this).closest('tr').addClass('selected-row');
+                    } else {
+                        $(this).closest('tr').removeClass('selected-row');
+                    }
+
+                    // 선택된 개수 표시 업데이트
+                    updateSelectionInfo();
+                });
+
+                // 행 더블클릭 이벤트 (수정 모달)
+                $("#managerGrid tbody tr").addClass('editable-row').off('dblclick').on('dblclick', function() {
+                    var rowId = $(this).attr('id');
+                    var rowData = $("#managerGrid").jqGrid('getRowData', rowId);
+                    openAdminModal('edit', rowData);
+                });
+
+                // 선택된 개수 표시 초기화
+                updateSelectionInfo();
+            }
+        });
+
+        loadManagerData();
+    }
+
+
+    // 그리드 정보 업데이트
+    function updateGridInfo(data) {
+        var totalRecords = data.records || 0;
+
+        $('.grid-info').remove();
+        $('.grid-wrapper').prepend('<div class="grid-info" style="margin-bottom: 10px; color: #666;">총 ' + totalRecords + '건</div>');
+    }
+
+    // 선택된 항목 정보 업데이트
+    function updateSelectionInfo() {
+        var selectedCount = $('.select-checkbox:checked').length;
+        $('.selection-info').remove();
+
+        if (selectedCount > 0) {
+            $('.grid-info').after('<div class="selection-info" style="margin-bottom: 10px; color: #007bff; font-weight: bold;">선택된 항목: ' + selectedCount + '건</div>');
+        }
+    }
+
+    // 관리자 데이터 로드
+    function loadManagerData() {
+        console.log("loadManagerData");
+        // 현재 그리드의 페이징 정보 가져오기
+        var currentPage = $("#managerGrid").jqGrid('getGridParam', 'page') || 1;
+        var currentRows = $("#managerGrid").jqGrid('getGridParam', 'rowNum') || 15;
+
+        var srchAdminNm = $('#srchAdminNm').val().trim();
+
+        // if (srchAdminNm) {
+        //     searchParams.srchAdminNm = srchAdminNm;
+        // }
+
+        // postData를 완전히 새로 설정 (기존 조건 초기화)
+        var searchParams = {
+            page: currentPage,          // 현재 페이지
+            rows: currentRows,          // 페이지당 행 수
+            srchAdminNm: srchAdminNm || ""  // 빈 문자열로 명시적 설정
+        };
+        console.log("검색 파라미터:", searchParams);
+
+
+        $("#managerGrid").jqGrid('setGridParam', {
+            postData: searchParams
+        }).trigger('reloadGrid');
+    }
+
+    // 검색 기능
+    function searchManagers() {
+        // loadManagerData();
+        console.log("검색 실행");
+
+        var srchAdminNm = $('#srchAdminNm').val().trim();
+
+        $("#managerGrid").jqGrid('setGridParam', {
+            postData: {
+                page: 1,                    // 검색시 첫 페이지로
+                rows: 15,                   // 기본 행 수
+                srchAdminNm: srchAdminNm || ""
+            },
+            page: 1                         // 그리드 페이지도 1로 설정
+        }).trigger('reloadGrid');
+
+    }
+
+    // 검색 초기화
+    function resetSearch() {
+        $('#srchAdminNm').val("");
+        // postData 완전 초기화
+        $("#managerGrid").jqGrid('setGridParam', {
+            postData: {
+                page: 1,
+                rows: 15,
+                srchAdminNm: ""
+            },
+            page: 1
+        }).trigger('reloadGrid');
+
+        loadManagerData();
+    }
+
+    // 선택 취소 기능 (모든 체크박스 해제)
+    function cancelSelection() {
+        var checkedCount = $('.select-checkbox:checked').length;
+
+        if (checkedCount === 0) {
+            Swal.fire({
+                title: '알림',
+                text: '선택된 항목이 없습니다.',
+                icon: 'info',
+                confirmButtonText: '확인'
+            });
+            return;
+        }
+
+        Swal.fire({
+            title: '선택 취소',
+            text: '선택된 ' + checkedCount + '개 항목을 모두 취소하시겠습니까?',
+            icon: 'question',
+            showCancelButton: true,
+            confirmButtonText: '확인',
+            cancelButtonText: '취소'
+        }).then((result) => {
+            if (result.isConfirmed) {
+                // 모든 체크박스 해제
+                $('.select-checkbox:checked').each(function() {
+                    $(this).prop('checked', false);
+                    $(this).closest('tr').removeClass('selected-row');
+                });
+
+                // 선택 정보 업데이트
+                updateSelectionInfo();
+
+                Swal.fire({
+                    title: '완료',
+                    text: '모든 선택이 취소되었습니다.',
+                    icon: 'success',
+                    confirmButtonText: '확인',
+                    timer: 1500,
+                    timerProgressBar: true
+                });
+            }
+        });
+    }
+
+    // 선택된 관리자 삭제
+    function deleteSelectedAdmins() {
+        var selectedUuids = [];
+        $('.select-checkbox:checked').each(function() {
+            selectedUuids.push($(this).data('id'));
+        });
+        console.log(selectedUuids);
+        if (selectedUuids.length === 0) {
+            Swal.fire({
+                title: '알림',
+                text: '삭제할 관리자를 선택해주세요.',
+                icon: 'warning',
+                confirmButtonText: '확인'
+            });
+            return;
+        }
+
+        Swal.fire({
+            title: '관리자 삭제',
+            text: '선택된 ' + selectedUuids.length + '명의 관리자를 삭제하시겠습니까?',
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonText: '삭제',
+            cancelButtonText: '취소',
+            confirmButtonColor: '#dc3545'
+        }).then((result) => {
+            if (result.isConfirmed) {
+                $.ajax({
+                    url: '/view/sysManage/mngrManage/api/delete',
+                    type: 'DELETE',
+                    contentType: 'application/json',
+                    data: JSON.stringify(selectedUuids),
+                    success: function(response) {
+                        console.log(response);
+                        let responseData = response.data;
+                        if (responseData.success) {
+                            Swal.fire({
+                                title: '삭제 완료',
+                                text: response.message,
+                                icon: 'success',
+                                confirmButtonText: '확인'
+                            }).then(() => {
+                                loadManagerData();
+                            });
+                        } else {
+                            Swal.fire({
+                                title: '삭제 실패',
+                                text: response.message,
+                                icon: 'error',
+                                confirmButtonText: '확인'
+                            });
+                        }
+                    },
+                    error: function() {
+                        Swal.fire({
+                            title: '오류',
+                            text: '관리자 삭제 중 오류가 발생했습니다.',
+                            icon: 'error',
+                            confirmButtonText: '확인'
+                        });
+                    }
+                });
+            }
+        });
+    }
+
+    // 로그인ID 중복 체크
+    function checkLoginIdDuplicate() {
+        var adminLoginId = $('#modalAdminLoginId').val().trim();
+        var adminUuid = $('#adminUuid').val();
+
+        if (!adminLoginId) {
+            $('#loginIdError').hide();
+            $('#loginIdSuccess').hide();
+            return;
+        }
+
+        $.ajax({
+            url: '/view/sysManage/mngrManage/api/checkLoginId',
+            type: 'GET',
+            data: {
+                adminLoginId: adminLoginId,
+                adminUuid: adminUuid
+            },
+            success: function(response) {
+                console.log("response:", response);
+                if (response.data.exists) {
+                    $('#loginIdError').text(response.message).show();
+                    $('#loginIdSuccess').hide();
+                } else {
+                    $('#loginIdError').hide();
+                    $('#loginIdSuccess').text(response.message).show();
+                }
+            },
+            error: function() {
+                $('#loginIdError').text('로그인ID 중복 체크 중 오류가 발생했습니다.').show();
+                $('#loginIdSuccess').hide();
+            }
+        });
+    }
+
+    // 전체 이메일 주소 생성
+    function generateFullEmailAddr() {
+        var emailId = $('#modalEmailId').val().trim();
+        var emailAddrCd = $('#modalEmailAddrCd').val();
+        var emailAddrCdNm = $('#modalEmailAddrCd option:selected').text();
+
+
+        if (emailId && emailAddrCd) {
+            // var domain = '';
+            // switch(emailAddrCd) {
+            //     case '999': domain = 'gmail.com'; break;
+            //     case 'NAVER': domain = 'naver.com'; break;
+            //     case 'DAUM': domain = 'daum.net'; break;
+            //     case 'COMPANY': domain = 'company.com'; break;
+            // }
+            if("999" == emailAddrCd){ //직접입력이면 이메일 아이디에 다 넣어서 작업(임시)
+                $('#modalFullEmailAddr').val(emailId);
+            }else{
+                $('#modalFullEmailAddr').val(emailId + '@' + emailAddrCdNm);
+            }
+        } else {
+            $('#modalFullEmailAddr').val('');
+        }
+    }
+
+    // 관리자 모달 열기
+    // 관리자 모달 열기 (등록/수정)
+    function openAdminModal(mode, rowData) {
+        if (mode === 'add') {
+            // 등록 모드
+            $('#modalTitle').text('관리자 등록');
+            $('#adminForm')[0].reset();
+            $('#adminUuid').val('');
+            $('#passwordHelpText').text('신규 등록 시 필수입니다.');
+            $('#modalAdminPw').prop('required', true);
+
+            // 기본값 설정
+            $('#modalAdminStatCd').val('');
+            $('#modalFaAuthYn').val('N');
+            fetchAdminAuthGrpList().then(() => {
+                document.getElementById('adminAuthCombo').innerHTML = '<option value="">선택</option>';
+            });
+
+            $('#adminModal').show();
+        } else if (mode === 'edit' && rowData) {
+            console.log("rowData: ", rowData);
+            // 수정 모드 - DB에서 상세 데이터 조회
+            $('#modalTitle').text('관리자 수정');
+            $('#passwordHelpText').text('변경하지 않으려면 비워두세요.');
+            $('#modalAdminPw').prop('required', false);
+
+            // adminId로 상세 정보 조회
+            loadAdminDetailForEdit(rowData.adminUuid);
+        }
+    }
+    // 관리자 상세 정보 조회 (수정용)
+    function loadAdminDetailForEdit(adminUuid) {
+        if (!adminUuid) {
+            Swal.fire({
+                title: '오류',
+                text: '관리자 ID가 없습니다.',
+                icon: 'error',
+                confirmButtonText: '확인'
+            });
+            return;
+        }
+        // DTO를 사용한 POST 방식 요청
+        var requestDto = {
+            adminUuid: adminUuid
+
+        };
+        $.ajax({
+            url: '/view/sysManage/mngrManage/api/detail',
+            type: 'POST',
+            contentType: 'application/json; charset=UTF-8',
+            dataType: 'json',
+            data: JSON.stringify(requestDto),
+            success: function(response) {
+                Swal.close();
+                console.log('관리자 상세 조회 응답:', response);
+                let responseData = response.data;
+
+                if (responseData.success && responseData.data) {
+                    bindAdminDataToForm(responseData.data);
+                    $('#adminModal').show();
+                } else {
+                    Swal.fire({
+                        title: '조회 실패',
+                        text: response.message || '관리자 정보를 조회할 수 없습니다.',
+                        icon: 'error',
+                        confirmButtonText: '확인'
+                    });
+                }
+            },
+            error: function(xhr, status, error) {
+                Swal.close();
+                console.error('관리자 상세 조회 오류:', xhr.responseText);
+
+                var errorMessage = '관리자 정보 조회 중 오류가 발생했습니다.';
+                if (xhr.responseJSON && xhr.responseJSON.message) {
+                    errorMessage = xhr.responseJSON.message;
+                }
+
+                Swal.fire({
+                    title: '조회 오류',
+                    text: errorMessage,
+                    icon: 'error',
+                    confirmButtonText: '확인'
+                });
+            }
+        });
+    }
+    // 관리자 데이터를 폼에 바인딩
+    function bindAdminDataToForm(adminData) {
+        $('#adminUuid').val(adminData.adminUuid || '');
+        $('#modalAdminLoginId').val(adminData.adminLoginId || '');
+        $('#modalAdminNm').val(adminData.adminNm || '');
+        $('#modalEmpNo').val(adminData.empNo || '');
+        $('#modalDeptNm').val(adminData.assignPartNm || '');
+        $('#modalPositionNm').val(adminData.positionNm || '');
+        $('#modalMobileNo').val(adminData.mobileNo || '');
+        $('#modalEmailId').val(adminData.emailId || '');
+        $('#modalEmailAddrCd').val(adminData.emailAddrCd || '');
+        $('#modalFullEmailAddr').val(adminData.fullEmailAddr || '');
+        $('#modalAdminStatCd').val(adminData.adminStatCd || '');
+        $('#modalFaAuthYn').val(adminData.faAuthYn || 'N');
+
+        // 비밀번호는 보안상 비움
+        $('#modalAdminPw').val('');
+
+        console.log('폼 데이터 바인딩 완료:', adminData);
+    }
+
+    // 관리자 모달 닫기
+    function closeAdminModal() {
+        $('#adminModal').hide();
+        $('.error-message').hide();
+        $('.success-message').hide();
+    }
+
+    function validateAdminForm() {
+        var isValid = true;
+        $('.error-message').hide();
+
+        // 필수 필드 검증
+        var requiredFields = [
+            { id: 'modalAdminLoginId', errorId: 'loginIdError', message: '로그인ID를 입력해주세요.' },
+            { id: 'modalAdminNm', errorId: 'adminNmError', message: '관리자명을 입력해주세요.' },
+            { id: 'modalEmpNo', errorId: 'empNoError', message: '사원번호를 입력해주세요.' }
+        ];
+
+        requiredFields.forEach(function(field) {
+            if (!$('#' + field.id).val().trim()) {
+                $('#' + field.errorId).text(field.message).show();
+                isValid = false;
+            }
+        });
+
+        // 비밀번호 검증
+        var adminUuid = $('#adminUuid').val();
+        var password = $('#modalAdminPw').val();
+
+        if (!adminUuid) {
+            // 신규 등록 시 비밀번호 필수
+            if (!password) {
+                $('#adminPwError').text('신규 등록 시 비밀번호는 필수입니다.').show();
+                isValid = false;
+            } else if (password.length < 8) {
+                $('#adminPwError').text('비밀번호는 최소 8자 이상이어야 합니다.').show();
+                isValid = false;
+            }
+        } else {
+            // 수정 시 비밀번호가 입력된 경우에만 검증
+            if (password && password.length < 8) {
+                $('#adminPwError').text('비밀번호는 최소 8자 이상이어야 합니다.').show();
+                isValid = false;
+            }
+        }
+
+        // 이메일 형식 검증
+        var fullEmail = $('#modalFullEmailAddr').val().trim();
+        if (fullEmail && !isValidEmail(fullEmail)) {
+            if (typeof Swal !== 'undefined') {
+                Swal.fire({
+                    title: '이메일 형식 오류',
+                    text: '올바른 이메일 형식을 입력해주세요.',
+                    icon: 'warning',
+                    confirmButtonText: '확인'
+                });
+            } else {
+                alert('올바른 이메일 형식을 입력해주세요.');
+            }
+            isValid = false;
+        }
+
+        // 휴대전화 형식 검증
+        var mobileNo = $('#modalMobileNo').val().trim();
+        if (mobileNo && !isValidMobileNumber(mobileNo)) {
+            if (typeof Swal !== 'undefined') {
+                Swal.fire({
+                    title: '휴대전화 형식 오류',
+                    text: '올바른 휴대전화 형식을 입력해주세요. (예: 010-1234-5678)',
+                    icon: 'warning',
+                    confirmButtonText: '확인'
+                });
+            } else {
+                alert('올바른 휴대전화 형식을 입력해주세요. (예: 010-1234-5678)');
+            }
+            isValid = false;
+        }
+
+        return isValid;
+    }
+
+    // 관리자 데이터 저장
+    function saveAdminData() {
+        if (!validateAdminForm()) {
+            return;
+        }
+
+        var adminUuid = $('#adminUuid').val();
+        var isEdit = adminUuid && adminUuid.length > 0;
+
+        var adminData = {
+            adminUuid: "",  /* 관리자고유ID */
+            adminLoginId: $('#modalAdminLoginId').val().trim(), /* 관리자로그인ID */
+            adminNm: $('#modalAdminNm').val().trim(), /* 관리자명 */
+            empNo: $('#modalEmpNo').val().trim(), /* 임직원 번호[CUBEONE] */
+            assignPartNm: $('#modalDeptNm').val().trim(), /* 소속부서명 */
+            positionNm: $('#modalPositionNm').val().trim(), /* 직책 */
+            mobileNo: $('#modalMobileNo').val().trim(), /* 휴대폰번호 */
+            emailId: $('#modalEmailId').val().trim(), /* 이메일ID */
+            emailAddrCd: $('#modalEmailAddrCd').val(), /* 이메일주소코드 */
+            fullEmailAddr: $('#modalFullEmailAddr').val().trim(), /* 전체이메일주소 */
+            adminStatCd: $('#modalAdminStatCd').val(), /* 관리자상태코드 */
+            faAuthYn: $('#modalFaAuthYn').val() /* faAuthYn */
+
+            ,delYn: "N" /* 삭제여부 */
+            ,adminAuthGrpUuid: $('#adminAuthGrpCombo').val() /* 권한그룹관리고유ID */
+            ,adminAuthUuid: $('#adminAuthId').val() /* 관리자권한고유ID */
+
+        };
+
+        // 등록 모드일 때만 비밀번호 필수
+        if (!isEdit) {
+            var adminPw = $('#modalAdminPw').val().trim();
+            if (!adminPw) {
+                showFieldError('modalAdminPw', '비밀번호를 입력해주세요.');
+                return;
+            }
+            adminData.adminPw = adminPw;
+        } else {
+            adminData.adminUuid = adminUuid;
+            var adminPw = $('#modalAdminPw').val().trim();
+            if (adminPw) {
+                adminData.adminPw = adminPw;
+            }
+        }
+
+        var url = isEdit ? '/view/sysManage/mngrManage/api/update' : '/view/sysManage/mngrManage/api/create';
+        var method = isEdit ? 'PUT' : 'POST';
+        var responseResult ;
+
+        $.ajax({
+            url: url,
+            type: method,
+            contentType: 'application/json',
+            data: JSON.stringify(adminData),
+            success: function(response) {
+                console.log('서버 응답:', response);  // 디버깅용 로그
+                console.log('서버 응답data:', response.data);  // 디버깅용 로그
+                responseResult = response.data;
+                if (responseResult.success == true || responseResult.success == 'true') {
+                    Swal.fire({
+                        title: isEdit ? '수정 완료' : '등록 완료',
+                        text: response.message,
+                        icon: 'success',
+                        confirmButtonText: '확인'
+                    }).then(() => {
+                        closeAdminModal();
+                        loadManagerData();
+                    });
+                } else {
+                    Swal.fire({
+                        title: isEdit ? '수정 실패' : '등록 실패',
+                        text: response.message,
+                        icon: 'error',
+                        confirmButtonText: '확인'
+                    });
+                }
+            },
+            error: function() {
+                Swal.fire({
+                    title: '오류',
+                    text: '관리자 ' + (isEdit ? '수정' : '등록') + ' 중 오류가 발생했습니다.',
+                    icon: 'error',
+                    confirmButtonText: '확인'
+                });
+            }
+        });
+    }
+    // 유효성체크
+    function showFieldError(selector, message) {
+        const target = document.querySelector(selector);
+        console.log("target:",target);
+        if (!target) return;
+        const errorElement = target.parentElement.querySelector('.error-message');
+        if (errorElement) {
+            errorElement.textContent = message;
+            errorElement.style.display = 'block';
+        }
+    }
+    // 이메일 유효성 검사
+    function isValidEmail(email) {
+        var emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        return emailRegex.test(email);
+    }
+
+    // 휴대전화 유효성 검사
+    function isValidMobileNumber(mobile) {
+        var mobileRegex = /^01[0-9]-\d{4}-\d{4}$/;
+        return mobileRegex.test(mobile);
+    }
+    // 권한 그룹 옵션 로드
+    function fetchAdminAuthGrpList(selectedGrpId) {
+        return fetch('/api/bo/sysManage/authorManage/selectAdminAuthGrpMstList')
+            .then(res => res.json())
+            .then(data => {
+                const grpSel = document.getElementById('adminAuthGrpCombo');
+                console.log("권한그룹 data:", data);
+                let AuthGrp = data.data;
+                grpSel.innerHTML = '<option value="">선택</option>';
+                if (AuthGrp.rows) {
+                    AuthGrp.rows.forEach(grp => {
+                        const opt = document.createElement('option');
+                        opt.value = grp.adminAuthGrpUuid;
+                        opt.textContent = grp.authGrpNm || grp.adminAuthGrpNm || grp.name;
+                        if (selectedGrpId && String(grp.adminAuthGrpUuid) === String(selectedGrpId)) {
+                            opt.selected = true;
+                        }
+                        grpSel.appendChild(opt);
+                    });
+                }
+            });
+    }
+
+    // 권한 옵션 로드 (선택된 권한그룹 기준)
+    function fetchAdminAuthList(grpId, selectedAuthId) {
+        const authSel = document.getElementById('adminAuthCombo');
+        authSel.innerHTML = '<option value="">선택</option>';
+        if (!grpId) return Promise.resolve();
+
+
+        return fetch('/api/bo/sysManage/authorManage/selectAdminAuthGrpDtlList?srchAdminAuthGrpUuid=' + encodeURIComponent(grpId),{
+            method: 'GET'
+            })
+            .then(res => res.json())
+            .then(data => {
+                console.log("권한 data:", data);
+                adminAuthData = data.data;
+                if (adminAuthData.rows) {
+
+                    adminAuthData.rows.forEach(auth => {
+                        const opt = document.createElement('option');
+                        opt.value = auth.adminAuthUuid;
+                        opt.textContent = auth.adminAuthNm;
+                        if (selectedAuthId && String(auth.adminAuthId) === String(selectedAuthId)) {
+                            opt.selected = true;
+                        }
+                        authSel.appendChild(opt);
+                    });
+                }
+            });
+    }
+
+    // 권한 그룹 변경 시 권한 콤보 옵션 변경
+    function handleAuthGrpChange() {
+        const grpId = document.getElementById('adminAuthGrpCombo').value;
+        console.log("grpId:", grpId);
+        fetchAdminAuthList(grpId);
+    }
+
+    // 등록용 - 폼 리셋 & 콤보박스 초기화
+    function openAdminAddModal() {
+        document.getElementById('adminForm').reset();
+        document.getElementById('adminModalTitle').textContent = '관리자 등록';
+        fetchAdminAuthGrpList().then(() => {
+            document.getElementById('adminAuthCombo').innerHTML = '<option value="">선택</option>';
+        });
+        document.getElementById('adminModal').style.display = 'block';
+    }
+
+    // 수정용 - 값 세팅 후 콤보박스 세팅
+    function openAdminEditModal(data) {
+        // data: { adminAuthGrpId, adminAuthId, ... }
+        document.getElementById('adminForm').reset();
+        document.getElementById('adminModalTitle').textContent = '관리자 수정';
+        // 예시로 추가필드: document.getElementById('adminName').value = data.adminName || "";
+
+        fetchAdminAuthGrpList(data.adminAuthGrpId).then(() => {
+            fetchAdminAuthList(data.adminAuthGrpId, data.adminAuthId);
+        });
+        document.getElementById('adminModal').style.display = 'block';
+    }
+
+    // 모달 닫기
+    function closeAdminModal() {
+        document.getElementById('adminModal').style.display = 'none';
+    }
+
+    // 저장 예시
+    function doSaveAdmin() {
+        // 저장 로직을 여기에 구현
+        // const formData = new FormData(document.getElementById('adminForm'));
+        closeAdminModal();
+    }
+
+    // // 진입시 권한그룹 미리 불러오고 싶으면 아래 사용
+    // document.addEventListener('DOMContentLoaded', function () {
+    //     fetchAdminAuthGrpList();
+    // });
+
+</script>
+
+</body>
+
+</html>

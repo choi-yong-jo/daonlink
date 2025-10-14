@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.daon.pjt.biz.common.localemessage.mapper.BizLocaleMessageMapper" >
+
+    <insert id="insertData" parameterType="com.daon.pjt.biz.common.localemessage.dto.LocaleMessageDTO" >
+        /** localeMessage.xml com.daon.pjt.biz.common.localemessage.mapper.BizLocaleMessageMapper.insertData */
+        INSERT INTO locale_message_mst
+        (
+        locale_msg_mst_uuid /* 지역메시지마스터고유ID */
+        , msg_cd /* 메시지코드 */
+        , msg_ko /* 메시지한국어 */
+        , msg_en /* 메시지영어 */
+        , crtr_uuid
+        , crtn_dttm
+        , modr_uuid
+        , modi_dttm
+        ) VALUES(
+        gen_random_uuid()
+        , #{msgCd}
+        , #{msgKo}
+        , #{msgEn}
+        , 'insert'
+        , NOW()
+        , 'insert'
+        , NOW()
+        )
+
+
+    </insert>
+
+    <select id="findOne" parameterType="com.daon.pjt.biz.common.localemessage.dto.LocaleMessageDTO" resultType="com.daon.pjt.biz.common.localemessage.dto.LocaleMessageDTO">
+        /** localeMessage.xml com.daon.pjt.biz.common.localemessage.mapper.BizLocaleMessageMapper.findOne */
+
+        SELECT
+        locale_msg_mst_uuid /* 지역메시지마스터고유ID */
+        , msg_cd /* 메시지코드 */
+        , msg_ko /* 메시지한국어 */
+        , msg_en /* 메시지영어 */
+        , crtr_uuid
+        , crtn_dttm
+        , modr_uuid
+        , modi_dttm
+        FROM locale_message_mst
+        WHERE msg_cd = #{msgCd}
+
+    </select>
+
+    <select id="findAll" resultType="com.daon.pjt.biz.common.localemessage.dto.LocaleMessageDTO">
+        /** localeMessage.xml com.daon.pjt.biz.common.localemessage.mapper.BizLocaleMessageMapper.findAll */
+
+        SELECT
+        locale_msg_mst_uuid /* 지역메시지마스터고유ID */
+        , msg_cd /* 메시지코드 */
+        , msg_ko /* 메시지한국어 */
+        , msg_en /* 메시지영어 */
+        , crtr_uuid
+        , crtn_dttm
+        , modr_uuid
+        , modi_dttm
+        FROM locale_message_mst
+
+    </select>
+
+
+</mapper>

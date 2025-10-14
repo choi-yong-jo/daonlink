@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.ssg.pjt.biz.jdbc.oracle.mapper.MenuManageMapper" >
+    <select id="selectMenuList" parameterType="com.ssg.pjt.biz.dto.SrchMenuDTO" resultType="com.ssg.pjt.biz.dto.MenuMasterDTO">
+    /** menu.xml */
+        SELECT
+            MENU_UUID /* 메뉴고유ID */
+            , MENU_CODE /* 메뉴코드 */
+            , MENU_NM /* 메뉴명 */
+            , MENU_DESC /* 메뉴설명 */
+            , MENU_ICON_IMG_PATH /* 메뉴아이콘이미지경로 */
+            , MENU_URL /* 메뉴URL */
+            , MENU_DEPT /* 메뉴깊이 */
+            , UPPER_MENU_UUID /* 상위메뉴고유ID */
+            , UPPER_MENU_CD /* 상위메뉴코드 */
+            , SORT_SEQ /* 정렬순서 */
+            , VIEW_YN/* 노출여부 */
+            , DEL_YN /* 삭제여부 */
+            , LEVEL AS DEPTH
+            , SYS_CONNECT_BY_PATH(TO_CHAR(SORT_SEQ, 'FM000'), '/') AS SNO
+        FROM
+            MENU_MST  /* 메뉴 마스터 */
+        <where>
+            <if test="menuNm != null and menuNm.trim() != ''">
+                AND LOWER(TRIM(MENU_NM)) LIKE LOWER('%' || TRIM(#{menuNm}) || '%')
+            </if>
+            <!-- 다른 조건들도 필요하면 여기에 추가 -->
+        </where>
+        START WITH
+        MENU_DEPT = '1'
+        CONNECT BY
+        PRIOR MENU_CODE = UPPER_MENU_CD
+        ORDER BY SNO
+    </select>
+
+    <!-- 메뉴 생성 -->
+    <insert id="insertMenu" parameterType="com.ssg.pjt.biz.dto.MenuMasterDTO">
+        INSERT INTO MENU_MST (
+        MENU_UUID, MENU_CODE, MENU_NM, MENU_DESC, MENU_ICON_IMG_PATH, MENU_URL, MENU_DEPT,
+        UPPER_MENU_UUID, UPPER_MENU_CD,
+        VIEW_YN, SORT_SEQ, DEL_YN, CRTR_UUID, CRTN_DTTM, MODR_UUID, MODI_DTTM
+        ) VALUES (
+        FN_GET_UNIQUE_UUID, #{menuCode}, #{menuNm}, #{menuDesc}, #{menuIconImgPath},#{menuUrl}, #{menuDept, jdbcType=VARCHAR},
+        #{upperMenuUuid}, #{upperMenuCd},
+        #{viewYn}, #{sortSeq}, #{delYn}, #{crtrUuid}, SYSDATE, #{modrUuid}, SYSDATE
+        )
+    </insert>
+
+    <!-- 메뉴 수정 -->
+    <update id="updateMenu">
+        UPDATE MENU_MST
+        SET
+        MENU_NM = #{menuNm},
+        MENU_DESC = #{menuDesc},
+        MENU_ICON_IMG_PATH = #{menuIconImgPath},
+        MENU_URL = #{menuUrl},
+        MENU_DEPT = #{menuDept},
+        UPPER_MENU_UUID = #{upperMenuUuid},
+        UPPER_MENU_CD = #{upperMenuCd},
+        VIEW_YN = #{viewYn},
+        DEL_YN = #{delYn},
+        SORT_SEQ = #{sortSeq},
+        MODR_UUID = #{modrUuid},
+        MODI_DTTM = SYSDATE
+        WHERE MENU_CODE = #{menuCode}
+    </update>
+
+    <!-- 메뉴 삭제 -->
+    <delete id="deleteMenu">
+        DELETE FROM MENU_MST WHERE MENU_CODE = #{menuCode}
+    </delete>
+
+    <!-- 메뉴 상세 조회 -->
+    <select id="selectMenuByCode" resultType="com.ssg.pjt.biz.dto.MenuMasterDTO">
+        SELECT * FROM MENU_MST WHERE MENU_CODE = #{menuCode}
+    </select>
+
+    <!-- 상위 메뉴 코드 조회 -->
+    <select id="selectNextMenuUpperCode" resultType="String">
+        SELECT
+        DECODE(LENGTH(MAX(TO_NUMBER(SUBSTR(A.MENU_CODE, 2, 3))+1)),2,'M0','M')||MAX(TO_NUMBER(SUBSTR(A.MENU_CODE, 2, 3))+1)||'000' AS NEXT_CODE
+        FROM
+        (SELECT * FROM MENU_MST mm
+        WHERE MM.MENU_DEPT =1
+        ORDER BY MENU_CODE DESC) A
+    </select>
+
+    <!-- 하위 메뉴 코드 조회 -->
+    <select id="selectNextMenuCode" parameterType="String" resultType="String">
+        SELECT
+        SUBSTR(#{upperMenuCd},1,4) || LPAD(TO_CHAR(NVL(TO_NUMBER(SUBSTR(MAX(B.MENU_CODE), 2, 6)), 0) + 10, 'FM999999'), 3, '0') AS NEXT_MENU_CODE
+        FROM (
+        SELECT *
+        FROM MENU_MST mm
+        WHERE mm.MENU_DEPT = 2
+        AND mm.MENU_CODE LIKE SUBSTR(#{upperMenuCd}, 1, 4) || '%'
+        ORDER BY MENU_CODE DESC
+        ) B
+        WHERE B.MENU_CODE LIKE SUBSTR(#{upperMenuCd}, 1, 4) || '%'
+    </select>
+
+    <!-- 상위 메뉴 UUID 조회 -->
+    <select id="selectUpperMenuUuid" parameterType="String" resultType="String">
+        SELECT MENU_UUID
+        FROM MENU_MST B
+        WHERE B.MENU_CODE =#{upperMenuCd}
+    </select>
+
+    <select id="selectNextMenuUpperSeq" resultType="Integer">
+        SELECT NVL(MAX(SORT_SEQ),0)+1 FROM MENU_MST  WHERE MENU_DEPT = 1
+    </select>
+
+    <select id="selectNextMenuSeq" parameterType="String" resultType="Integer">
+        SELECT NVL(MAX(SORT_SEQ),0)+1 FROM MENU_MST WHERE MENU_DEPT = 2 AND UPPER_MENU_CD = #{upperMenuCd}
+    </select>
+</mapper>

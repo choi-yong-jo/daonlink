@@ -30,7 +30,7 @@
         </encoder>
     </appender>
 
-    <!-- service 용 로그 -->
+    <!-- service 용 로그 1-->
     <appender name="SERVICE" class="ch.qos.logback.core.ConsoleAppender">
         <encoder>
             <charset> UTF-8 </charset>
@@ -94,33 +94,38 @@
         <appender-ref ref="CONSOLE" />
     </logger>
 
-    <logger name="com.exam.pjt.core" additivity="false">
+    <logger name="org.springframework.security" additivity="false">
+        <level value="DEBUG" />
+        <appender-ref ref="CONSOLE" />
+    </logger>
+
+    <logger name="com.daon.pjt.core" additivity="false">
         <level value="INFO" />
         <appender-ref ref="CONFIGURE" />
     </logger>
 
-    <logger name="com.exam.pjt.service" additivity="false">
+    <logger name="com.daon.pjt.service" additivity="false">
         <level value="INFO" />
         <appender-ref ref="SERVICE" />
     </logger>
 
     <!-- Nexacro xapi jar 파일 내부 Log -->
-    <logger name="com.nexacro.java.xapi" additivity="false">
-        <level value="DEBUG" />
-        <appender-ref ref="CONSOLE" />
-    </logger>
-    <logger name="com.nexacro.java.xapi.data" additivity="false">
-        <level value="DEBUG" />
-        <appender-ref ref="CONSOLE" />
-    </logger>
-    <logger name="com.nexacro.java.xeni" additivity="false">
-        <level value="DEBUG" />
-        <appender-ref ref="CONSOLE" />
-    </logger>
-    <logger name="com.nexacro.uiadapter" additivity="false">
-        <level value="DEBUG" />
-        <appender-ref ref="CONSOLE" />
-    </logger>
+<!--    <logger name="com.nexacro.java.xapi" additivity="false">-->
+<!--        <level value="DEBUG" />-->
+<!--        <appender-ref ref="CONSOLE" />-->
+<!--    </logger>-->
+<!--    <logger name="com.nexacro.java.xapi.data" additivity="false">-->
+<!--        <level value="DEBUG" />-->
+<!--        <appender-ref ref="CONSOLE" />-->
+<!--    </logger>-->
+<!--    <logger name="com.nexacro.java.xeni" additivity="false">-->
+<!--        <level value="DEBUG" />-->
+<!--        <appender-ref ref="CONSOLE" />-->
+<!--    </logger>-->
+<!--    <logger name="com.nexacro.uiadapter" additivity="false">-->
+<!--        <level value="DEBUG" />-->
+<!--        <appender-ref ref="CONSOLE" />-->
+<!--    </logger>-->
 
     <!-- Nexacro xapi jar 파일 내부 Log -->
 
@@ -139,6 +144,8 @@
             <level value="INFO" />
             <appender-ref ref="QUERY" />
         </logger>
+
+        <logger name="jdbc.resultsettable" level="INFO" appender-ref="console-infolog" />
 
     </springProfile>
 

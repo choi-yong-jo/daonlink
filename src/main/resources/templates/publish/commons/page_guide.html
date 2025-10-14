@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="ko"
+    xmlns:th="http://www.thymeleaf.org"
+    xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+    layout:decorate="~{/publish/layouts/layout_default}"
+    layout:fragment="Content"
+>
+<body>
+    <!--
+        06.24 퍼블
+        페이지 레이아웃 정의
+        필요에 따라 복사해 사용해주시면 됩니다.
+    -->
+    <script type="text/javascript">
+        $(function () {
+            // grid1 생성
+            $("#grid1").jqGrid({
+                colModel: [
+                    {
+                        name: "",
+                        label: "",
+                        width: 60,
+                        align: "center",
+                        classes: "fS0",
+                        formatter: function (cellValue, options, rowObject) {
+                            const id = `masterCk-${options.rowId}`;
+                            return `
+                                <span class="custom-ck">
+                                    <input type="checkbox" id="${id}" ${cellValue ? "checked" : ""}/>
+                                    <label for="${id}"></label>
+                                </span>
+                            `;
+                        }
+                    },
+                    { name: "code", label: "마스터 코드", width: 260 },
+                    { name: "name", label: "마스터명", width: 160 }
+                ],
+                data: [
+                    { masterCk: false, code: "COMM_CO_NM_01", name: "공통 코드그룹1" },
+                    { masterCk: true,  code: "COMM_CO_NM_02", name: "공통 코드그룹2" },
+                    { masterCk: false, code: "COMM_CO_NM_03", name: "공통 코드그룹3" },
+                    { masterCk: false, code: "COMM_CO_NM_04", name: "공통 코드그룹4" },
+                    { masterCk: false, code: "COMM_CO_NM_05", name: "공통 코드그룹5" },
+                    { masterCk: false, code: "COMM_CO_NM_06", name: "공통 코드그룹6" },
+                    { masterCk: true,  code: "COMM_CO_NM_07", name: "공통 코드그룹7" },
+                    { masterCk: false, code: "COMM_CO_NM_08", name: "공통 코드그룹8" },
+                    { masterCk: false, code: "COMM_CO_NM_09", name: "공통 코드그룹9" },
+                    { masterCk: false, code: "COMM_CO_NM_10", name: "공통 코드그룹10" }
+                ],
+                datatype: "local",
+                rownumbers: false, // 번호 사용 안 함
+                height: 318, // 테이블 body 영역 높이
+            });
+            
+            // grid2 생성
+            $("#grid2").jqGrid({
+                colModel: [
+                    {
+                        name: "",
+                        label: "",
+                        width: 60,
+                        align: "center",
+                        classes: "fS0",
+                        formatter: function (cellValue, options, rowObject) {
+                            const id = `test_ck1-${options.rowId}`;
+                            return `
+                                <span class="custom-ck">
+                                    <input type="checkbox" id="${id}" ${cellValue ? "checked" : ""}/>
+                                    <label for="${id}"></label>
+                                </span>
+                            `;
+                        }
+                    },
+                    { name: "test_code1", label: "마스터 코드", width: 260 },
+                    { name: "test_name1", label: "마스터명", width: 160 }
+                ],
+                data: [
+                    { test_ck1: false, test_code1: "COMM_CO_NM_01", test_name1: "공통 코드그룹1" },
+                    { test_ck1: true,  test_code1: "COMM_CO_NM_02", test_name1: "공통 코드그룹2" },
+                    { test_ck1: false, test_code1: "COMM_CO_NM_03", test_name1: "공통 코드그룹3" },
+                    { test_ck1: false, test_code1: "COMM_CO_NM_04", test_name1: "공통 코드그룹4" },
+                    { test_ck1: false, test_code1: "COMM_CO_NM_05", test_name1: "공통 코드그룹5" },
+                    { test_ck1: false, test_code1: "COMM_CO_NM_06", test_name1: "공통 코드그룹6" },
+                    { test_ck1: true,  test_code1: "COMM_CO_NM_07", test_name1: "공통 코드그룹7" },
+                    { test_ck1: false, test_code1: "COMM_CO_NM_08", test_name1: "공통 코드그룹8" },
+                    { test_ck1: false, test_code1: "COMM_CO_NM_09", test_name1: "공통 코드그룹9" },
+                    { test_ck1: false, test_code1: "COMM_CO_NM_10", test_name1: "공통 코드그룹10" }
+                ],
+                datatype: "local",
+                rownumbers: false, // 번호 사용 안 함
+                height: 318, // 테이블 body 영역 높이
+            });
+            
+            // grid3 생성
+            $("#grid3").jqGrid({
+                colModel: [
+                    {
+                        name: "",
+                        label: "",
+                        width: 60,
+                        align: "center",
+                        classes: "fS0",
+                        formatter: function (cellValue, options, rowObject) {
+                            const id = `test_ck2-${options.rowId}`;
+                            return `
+                                <span class="custom-ck">
+                                    <input type="checkbox" id="${id}" ${cellValue ? "checked" : ""}/>
+                                    <label for="${id}"></label>
+                                </span>
+                            `;
+                        }
+                    },
+                    { name: "test_code2", label: "마스터 코드", width: 260 },
+                    { name: "test_name2", label: "마스터명", width: 160 }
+                ],
+                data: [
+                    { test_ck2: false, test_code2: "COMM_CO_NM_01", test_name2: "공통 코드그룹1" },
+                    { test_ck2: true,  test_code2: "COMM_CO_NM_02", test_name2: "공통 코드그룹2" },
+                    { test_ck2: false, test_code2: "COMM_CO_NM_03", test_name2: "공통 코드그룹3" },
+                    { test_ck2: false, test_code2: "COMM_CO_NM_04", test_name2: "공통 코드그룹4" },
+                    { test_ck2: false, test_code2: "COMM_CO_NM_05", test_name2: "공통 코드그룹5" },
+                    { test_ck2: false, test_code2: "COMM_CO_NM_06", test_name2: "공통 코드그룹6" },
+                    { test_ck2: true,  test_code2: "COMM_CO_NM_07", test_name2: "공통 코드그룹7" },
+                    { test_ck2: false, test_code2: "COMM_CO_NM_08", test_name2: "공통 코드그룹8" },
+                    { test_ck2: false, test_code2: "COMM_CO_NM_09", test_name2: "공통 코드그룹9" },
+                    { test_ck2: false, test_code2: "COMM_CO_NM_10", test_name2: "공통 코드그룹10" }
+                ],
+                datatype: "local",
+                rownumbers: false, // 번호 사용 안 함
+                height: 318, // 테이블 body 영역 높이
+            });
+            
+            // grid4 생성
+            $("#grid4").jqGrid({
+                colModel: [
+                    {
+                        name: "",
+                        label: "",
+                        width: 60,
+                        align: "center",
+                        classes: "fS0",
+                        formatter: function (cellValue, options, rowObject) {
+                            const id = `detailCk-${options.rowId}`;
+                            return `
+                                <span class="custom-ck">
+                                    <input type="checkbox" id="${id}" ${cellValue ? "checked" : ""}/>
+                                    <label for="${id}"></label>
+                                </span>
+                            `;
+                        }
+                    },
+                    { name: "codeName", label: "공통 코드명", width: 100 },
+                    { name: "attrValue1", label: "속성값1", width: 100 },
+                    { name: "attrValue2", label: "속성값2", width: 100 },
+                    { name: "writer", label: "등록자", width: 100 },
+                    { name: "date", label: "등록일자", width: 100 },
+                    { name: "sort", label: "정렬", width: 60 }
+                ],
+                data: [
+                    { detailCk: true,  codeName: "COMM_CO_NM_01", attrValue1: "속성값1", attrValue2: "속성값2", writer: "홍길동", date: "2023-10-30", sort: 1 },
+                    { detailCk: false, codeName: "COMM_CO_NM_02", attrValue1: "속성값1", attrValue2: "속성값2", writer: "홍길동", date: "2023-10-30", sort: 2 },
+                    { detailCk: false, codeName: "COMM_CO_NM_03", attrValue1: "속성값1", attrValue2: "속성값2", writer: "홍길동", date: "2023-10-28", sort: 3 },
+                    { detailCk: false, codeName: "COMM_CO_NM_04", attrValue1: "속성값1", attrValue2: "속성값2", writer: "홍길동", date: "2023-10-26", sort: 4 },
+                    { detailCk: false, codeName: "COMM_CO_NM_05", attrValue1: "속성값1", attrValue2: "속성값2", writer: "홍길동", date: "2023-10-31", sort: 5 }
+                ],
+                datatype: "local",
+                rownumbers: false, // 번호 사용 안 함
+            });
+            
+            // grid5 생성
+            $("#grid5").jqGrid({
+            colModel: [
+                {
+                    name: "",
+                    label: "",
+                    width: 60,
+                    align: "center",
+                    classes: "fS0",
+                    formatter: function (cellValue, options, rowObject) {
+                        const id = `masterCk-${options.rowId}`;
+                        return `
+                            <span class="custom-ck">
+                                <input type="checkbox" id="${id}" ${cellValue ? "checked" : ""}/>
+                                <label for="${id}"></label>
+                            </span>
+                        `;
+                    }
+                },
+                { name: "masterCode", label: "마스터 코드", width: 200 },
+                { name: "masterName", label: "마스터명", width: 200 },
+                { name: "masterDesc", label: "설명", width: 200 },
+                { name: "masterAttr1", label: "속성값1", width: 100 },
+                { name: "masterAttr2", label: "속성값2", width: 100 },
+                { name: "masterAttr3", label: "속성값3", width: 100 },
+                { name: "masterAttr4", label: "속성값4", width: 100 },
+                { name: "masterAttr5", label: "속성값5", width: 100 },
+                { name: "masterAttr6", label: "속성값6", width: 100 },
+                { name: "masterAttr7", label: "속성값7", width: 100 },
+                { name: "masterAttr8", label: "속성값8", width: 100 },
+                { name: "masterAttr9", label: "속성값9", width: 100 },
+                { name: "masterAttr10", label: "속성값10", width: 100 },
+                { name: "masterWriter", label: "등록자", width: 100 },
+                { name: "masterDate", label: "등록일자", width: 200 }
+            ],
+            data: [
+                {
+                    masterCk: false,
+                    masterCode: "COMM_CO_NM_01",
+                    masterName: "마스터명1",
+                    masterDesc: "이 항목은 공통 코드 설명입니다.",
+                    masterAttr1: "값1",
+                    masterAttr2: "값2",
+                    masterAttr3: "값3",
+                    masterAttr4: "값4",
+                    masterAttr5: "값5",
+                    masterAttr6: "값6",
+                    masterAttr7: "값7",
+                    masterAttr8: "값8",
+                    masterAttr9: "값9",
+                    masterAttr10: "값10",
+                    masterWriter: "홍길동",
+                    masterDate: "2025-07-14 10:30:00"
+                },
+                {
+                    masterCk: false,
+                    masterCode: "COMM_CO_NM_02",
+                    masterName: "마스터명2",
+                    masterDesc: "이 항목은 공통 코드 설명입니다.",
+                    masterAttr1: "값1",
+                    masterAttr2: "값2",
+                    masterAttr3: "값3",
+                    masterAttr4: "값4",
+                    masterAttr5: "값5",
+                    masterAttr6: "값6",
+                    masterAttr7: "값7",
+                    masterAttr8: "값8",
+                    masterAttr9: "값9",
+                    masterAttr10: "값10",
+                    masterWriter: "홍길동",
+                    masterDate: "2025-07-14 10:30:00"
+                },
+            ],
+            datatype: "local",
+            rownumbers: false, // 번호 사용 안 함
+        });
+        });
+    </script>
+    
+    <main class="main-content">
+        <!-- 데이터 상세 영역 -->
+        <div class="detail-bg-box">
+            <!-- label-box--lg: width 357px 고정 -->
+            <div class="label-box label-box--lg">
+                <label for="detail_01">마스터 코드</label>
+                <input type="text" id="detail_01" name="" placeholder="placeholder">
+            </div>
+            <div class="label-box label-box--lg">
+                <label for="detail_02">마스터명</label>
+                <input type="text" id="detail_02" name="" placeholder="placeholder">
+            </div>
+            <!-- w100: width 100% 고정 -->
+            <div class="label-box w100">
+                <label for="detail_03">공통 코드 상세 목록</label>
+                <textarea id="detail_03" name=""></textarea>
+            </div>
+            <!-- 기본: 한줄에 5개씩 배치 -->
+            <div class="label-box">
+                <label for="detail_04">마스터 코드</label>
+                <input type="text" id="detail_04" name="" placeholder="placeholder">
+            </div>
+            <div class="label-box">
+                <label for="detail_05">마스터명</label>
+                <input type="text" id="detail_05" name="" placeholder="placeholder">
+            </div>
+            <div class="label-box">
+                <label for="detail_06">마스터 코드</label>
+                <input type="text" id="detail_06" name="" placeholder="placeholder">
+            </div>
+            <div class="label-box">
+                <label for="detail_07">마스터명</label>
+                <input type="text" id="detail_07" name="" placeholder="placeholder">
+            </div>
+            <div class="label-box">
+                <label for="detail_08">마스터 코드</label>
+                <input type="text" id="detail_08" name="" placeholder="placeholder">
+            </div>
+        </div>
+        
+        <div class="mB20"></div>
+        
+        <!-- 구조: 상단 검색 영역 -->
+        <div class="search-area">
+            <div class="search-area__content">
+                <div class="label-box label-box--lg">
+                    <label for="input_search">Label</label>
+                    <input type="text" id="input_search" name="" placeholder="검색어 입력">
+                </div>
+            </div>
+            <div class="mLAuto">
+                <button class="btn btn--line">검색</button>
+            </div>
+        </div><!-- search-area end -->
+        
+        <!-- 구조: 콘텐츠 왼쪽 고정(480px) 형태 -->
+        <div class="content-row">
+            <div class="content-row__left">
+                <div class="content-header">
+                    <h3 class="sub-title">마스터 코드</h3>
+                    <div class="btn-group mLAuto">
+                        <button class="btn">삭제</button>
+                        <button class="btn btn--primary">추가</button>
+                    </div>
+                </div>
+                <div class="grid-container">
+                    <table id="grid1"></table>
+                </div>
+            </div>
+            <div class="content-row__right">
+                <div class="content-header">
+                    <h3 class="sub-title">마스터 코드 상세 <span>(0)</span></h3>
+                    <div class="btn-group mLAuto">
+                        <button class="btn btn--secondary">저장</button>
+                    </div>
+                </div>
+                <!--
+                    06.25 퍼블
+                    왼쪽 그리드, 오른쪽 상세 높이가 동일해야 하는 경우
+                    상세 영역(detail-bg-box)에 style height 지정해주세요.
+                    (height: 그리드의 head, body 영역을 포함한 전체 높이만큼)
+                 -->
+                <div class="detail-bg-box" style="height: 370px;">
+                    <div class="label-box label-box--lg">
+                        <label for="master_code">마스터 코드</label>
+                        <input type="text" id="master_code" name="" placeholder="placeholder">
+                    </div>
+                    <div class="label-box label-box--lg">
+                        <label for="master_name">마스터명</label>
+                        <input type="text" id="master_name" name="" placeholder="placeholder">
+                    </div>
+                    <div class="label-box w100">
+                        <label for="master_desc">공통 코드 상세 목록</label>
+                        <textarea id="master_desc" name=""></textarea>
+                    </div>
+                </div>
+            </div>
+        </div><!-- content-row end -->
+        
+        <!-- 구조: 콘텐츠 왼쪽, 오른쪽 너비 동일한 형태 -->
+        <div class="content-row content-row--50">
+            <div class="content-row__left">
+                <div class="content-header">
+                    <h3 class="sub-title">마스터 코드</h3>
+                    <div class="btn-group mLAuto">
+                        <button class="btn">삭제</button>
+                        <button class="btn btn--primary">추가</button>
+                    </div>
+                </div>
+                <div class="grid-container">
+                    <table id="grid2"></table>
+                </div>
+            </div>
+            <div class="content-row__right">
+                <div class="content-header">
+                    <h3 class="sub-title">마스터 코드</h3>
+                    <div class="btn-group mLAuto">
+                        <button class="btn">삭제</button>
+                        <button class="btn btn--primary">추가</button>
+                    </div>
+                </div>
+                <div class="grid-container">
+                    <table id="grid3"></table>
+                </div>
+            </div>
+        </div><!-- content-row end -->
+        
+        <!--
+            07.15 퍼블
+            토글 콘텐츠는 아래 클래스를 추가해 사용해주세요.
+            .content-row--toggle: 토글 부모 컨테이너
+            .toggle-btn: 토글 버튼
+            .toggle-box: 토글 영역
+            
+            *토글 버튼과 영역에 동일한 data-toggle 값을 부여해주세요.
+        -->
+        <div class="content-row content-row--toggle">
+            <button class="toggle-btn" data-toggle="menuTree" title="닫기">
+                <img src="/static/images/icon_arrow_left.svg" alt="" />
+            </button>
+            
+            <div class="content-row__left toggle-box" data-toggle="menuTree">
+                <div style="background: #f5f5f5; padding: 30px; height: 400px;">
+                    왼쪽 토글 영역(확인용 div)
+                </div>
+            </div>
+            
+            <div class="content-row__right">
+                <div style="background: #f5f5f5; padding: 30px; height: 400px;">
+                    오른쪽 영역(확인용 div)
+                </div>
+            </div>
+        </div>
+        
+        <script type="text/javascript">
+            $(function () {
+                // 토글 이벤트
+                $('.toggle-btn').on('click', function () {
+                    const toggleKey = $(this).data('toggle'); // data-toggle 값
+                    const $target = $(`.toggle-box[data-toggle="${toggleKey}"]`);
+                    
+                    // 버튼
+                    $(this).toggleClass('on');
+                    
+                    // 콘텐츠
+                    $target.toggleClass('hidden');
+                
+                    // 타이틀
+                    const isHidden = $target.hasClass('hidden');
+                    $(this).attr('title', isHidden ? '열기' : '닫기');
+                });
+            });
+        </script>
+        
+        <!--
+            07.14 퍼블
+            테이블 높이 지정 없이 사용: .grid-maxH 추가 (최대 높이 지정)
+            테이블 컬럼 수가 많을 경우: .grid-scroll 추가 (가로 스크롤 생성)
+        -->
+        <div class="content-header">
+            <h3 class="sub-title">공통 코드 상세 목록</h3>
+            <div class="btn-group mLAuto">
+                <button class="btn">취소</button>
+                <button class="btn">삭제</button>
+                <button class="btn btn--primary">추가</button>
+            </div>
+        </div>
+        <div class="grid-container grid-maxH">
+            <table id="grid4"></table>
+        </div>
+        
+        <!--
+            07.16 퍼블
+            타이틀 영역이 다중 행일 경우: .content-header--end 추가
+            타이틀 단독 사용, 우측 텍스트(.sub-desc) 쓰일 때도 해당 클래스 적용
+        -->
+        <div class="content-header content-header--end">
+            <h3 class="sub-title">마스터 코드 (컬럼 많은 형태)</h3>
+            <div class="mLAuto flex-none">
+                <div class="btn-group mB10">
+                    <button class="btn">취소</button>
+                    <button class="btn btn--primary">전송</button>
+                </div>
+                <div class="btn-group">
+                    <button class="btn btn--secondary">버튼</button>
+                    <button class="btn btn--secondary">버튼</button>
+                    <button class="btn btn--secondary">버튼</button>
+                </div>
+            </div>
+        </div>
+        <div class="grid-container grid-scroll grid-maxH">
+            <table id="grid5"></table>
+        </div>
+    </main>
+
+</body>
+</html>

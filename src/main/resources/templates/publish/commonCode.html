@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ko"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{publish/layouts/layout_default}"
+      layout:fragment="Content"
+>
+<body>
+<!-- Page::공통코드관리 -->
+
+<script type="text/javascript">
+    $(function () {
+        // 마스터 코드 그리드 생성
+        $("#grid1").jqGrid({
+            colModel: [
+                {
+                    name: "",
+                    label: "",
+                    width: 60,
+                    align: "center",
+                    classes: "fS0",
+                    formatter: function (cellValue, options, rowObject) {
+                        const id = `masterCk-${options.rowId}`;
+                        return `
+                            <span class="custom-ck">
+                                <input type="checkbox" id="${id}" ${cellValue ? "checked" : ""}/>
+                                <label for="${id}"></label>
+                            </span>
+                        `;
+                    }
+                },
+                { name: "masterCode", label: "마스터 코드", width: 200 },
+                { name: "masterName", label: "마스터명", width: 200 },
+                { name: "masterDesc", label: "설명", width: 200 },
+                { name: "masterAttr1", label: "속성값1", width: 100 },
+                { name: "masterAttr2", label: "속성값2", width: 100 },
+                { name: "masterAttr3", label: "속성값3", width: 100 },
+                { name: "masterAttr4", label: "속성값4", width: 100 },
+                { name: "masterAttr5", label: "속성값5", width: 100 },
+                { name: "masterAttr6", label: "속성값6", width: 100 },
+                { name: "masterAttr7", label: "속성값7", width: 100 },
+                { name: "masterAttr8", label: "속성값8", width: 100 },
+                { name: "masterAttr9", label: "속성값9", width: 100 },
+                { name: "masterAttr10", label: "속성값10", width: 100 },
+                { name: "masterWriter", label: "등록자", width: 100 },
+                { name: "masterDate", label: "등록일자", width: 200 }
+            ],
+            data: [
+                {
+                    masterCk: false,
+                    masterCode: "COMM_CO_NM_01",
+                    masterName: "마스터명1",
+                    masterDesc: "이 항목은 공통 코드 설명입니다.",
+                    masterAttr1: "값1",
+                    masterAttr2: "값2",
+                    masterAttr3: "값3",
+                    masterAttr4: "값4",
+                    masterAttr5: "값5",
+                    masterAttr6: "값6",
+                    masterAttr7: "값7",
+                    masterAttr8: "값8",
+                    masterAttr9: "값9",
+                    masterAttr10: "값10",
+                    masterWriter: "홍길동",
+                    masterDate: "2025-07-14 10:30:00"
+                },
+                {
+                    masterCk: false,
+                    masterCode: "COMM_CO_NM_02",
+                    masterName: "마스터명2",
+                    masterDesc: "이 항목은 공통 코드 설명입니다.",
+                    masterAttr1: "값1",
+                    masterAttr2: "값2",
+                    masterAttr3: "값3",
+                    masterAttr4: "값4",
+                    masterAttr5: "값5",
+                    masterAttr6: "값6",
+                    masterAttr7: "값7",
+                    masterAttr8: "값8",
+                    masterAttr9: "값9",
+                    masterAttr10: "값10",
+                    masterWriter: "홍길동",
+                    masterDate: "2025-07-14 10:30:00"
+                },
+            ],
+            datatype: "local",
+            rownumbers: false, // 번호 사용 안 함
+        });
+        
+        // 공통 코드 그리드 생성
+        $("#grid2").jqGrid({
+            colModel: [
+                {
+                    name: "",
+                    label: "",
+                    width: 60,
+                    align: "center",
+                    classes: "fS0",
+                    formatter: function (cellValue, options, rowObject) {
+                        const id = `commonCk-${options.rowId}`;
+                        return `
+                            <span class="custom-ck">
+                                <input type="checkbox" id="${id}" ${cellValue ? "checked" : ""}/>
+                                <label for="${id}"></label>
+                            </span>
+                        `;
+                    }
+                },
+                { name: "commonCode", label: "공통 코드", width: 200 },
+                { name: "commonName", label: "공통 코드명", width: 200 },
+                { name: "commonAttr1", label: "속성값1", width: 100 },
+                { name: "commonAttr2", label: "속성값2", width: 100 },
+                { name: "commonAttr3", label: "속성값3", width: 100 },
+                { name: "commonAttr4", label: "속성값4", width: 100 },
+                { name: "commonAttr5", label: "속성값5", width: 100 },
+                { name: "commonAttr6", label: "속성값6", width: 100 },
+                { name: "commonAttr7", label: "속성값7", width: 100 },
+                { name: "commonAttr8", label: "속성값8", width: 100 },
+                { name: "commonAttr9", label: "속성값9", width: 100 },
+                { name: "commonAttr10", label: "속성값10", width: 100 },
+                { name: "commonWriter", label: "등록자", width: 100 },
+                { name: "commonDate", label: "등록일자", width: 200 }
+            ],
+            data: [
+                {
+                    commonCk: false,
+                    commonCode: "COMM_CO_NM_01",
+                    commonName: "공통 코드그룹1",
+                    commonAttr1: "값1",
+                    commonAttr2: "값2",
+                    commonAttr3: "값3",
+                    commonAttr4: "값4",
+                    commonAttr5: "값5",
+                    commonAttr6: "값6",
+                    commonAttr7: "값7",
+                    commonAttr8: "값8",
+                    commonAttr9: "값9",
+                    commonAttr10: "값10",
+                    commonWriter: "홍길동",
+                    commonDate: "2025-07-14 10:30:00"
+                },
+                {
+                    commonCk: false,
+                    commonCode: "COMM_CO_NM_02",
+                    commonName: "공통 코드그룹2",
+                    commonAttr1: "값1",
+                    commonAttr2: "값2",
+                    commonAttr3: "값3",
+                    commonAttr4: "값4",
+                    commonAttr5: "값5",
+                    commonAttr6: "값6",
+                    commonAttr7: "값7",
+                    commonAttr8: "값8",
+                    commonAttr9: "값9",
+                    commonAttr10: "값10",
+                    commonWriter: "홍길동",
+                    commonDate: "2025-07-14 10:30:00"
+                },
+            ],
+            datatype: "local",
+            rownumbers: false, // 번호 사용 안 함
+        });
+    });
+</script>
+
+<main class="main-content">
+    <!-- 상단 검색 -->
+    <div class="search-area">
+        <div class="search-area__content">
+            <div class="label-box label-box--lg">
+                <label for="input_search">마스터명</label>
+                <input type="text" id="input_search" name="" placeholder="검색어 입력">
+            </div>
+        </div>
+        
+        <div class="btn-group mLAuto">
+            <button class="btn btn--line">검색</button>
+            <button class="btn btn--line">초기화</button>
+        </div>
+    </div>
+    
+    <!-- 마스터 코드 -->
+    <div class="content-header">
+        <h3 class="sub-title">마스터 코드</h3>
+        <div class="btn-group mLAuto">
+            <button class="btn">취소</button>
+            <button class="btn">삭제</button>
+            <button class="btn btn--primary">추가</button>
+            <button class="btn btn--secondary">저장</button>
+        </div>
+    </div>
+    <div class="grid-container grid-scroll grid-maxH">
+        <table id="grid1"></table>
+    </div>
+    
+    <!-- 공통 코드 -->
+    <div class="content-header">
+        <h3 class="sub-title">공통 코드</h3>
+        <div class="btn-group mLAuto">
+            <button class="btn">취소</button>
+            <button class="btn">삭제</button>
+            <button class="btn btn--primary">추가</button>
+            <button class="btn btn--secondary">저장</button>
+        </div>
+    </div>
+    <div class="grid-container grid-scroll grid-maxH">
+        <table id="grid2"></table>
+    </div>
+</main>
+
+</body>
+</html>

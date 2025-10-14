@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="ko"
+    xmlns:th="http://www.thymeleaf.org"
+    xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+    layout:decorate="~{/publish/layouts/layout_default}"
+    layout:fragment="Content"
+>
+<body>
+    <script type="text/javascript">
+        //******************************************************************
+        //* window.onload
+        //******************************************************************
+        $(document).ready(function () {
+            do_utils.createCommCdCombo("emailRegTypeCd", "EMAIL_ADDR_CD", "선택", `[[${adminDetail.getEmailRegTypeCd()}]]`);   // 에미일 주소 selectbox
+        });
+
+        //******************************************************************
+        //* 비밀번호 변경 버튼 클릭 이벤트
+        //******************************************************************
+        function fnPwChangeLayerOpen() {
+            document.getElementById("adminPwChangeLayer")?.classList.add('is-open');
+        }
+
+        //******************************************************************
+        //* 비밀번호 변경 레이어 닫기
+        //******************************************************************
+        function fnPwChangeLayerClose() {
+            document.getElementById("adminPwChangeLayer")?.classList.remove('is-open');
+        }
+
+        //******************************************************************
+        //* 이메일 콤보박스 변경 이벤트
+        //******************************************************************
+        function fnEmailAddrCdChg(obj) {
+            let text    = $(obj).find("option:selected").text();
+            let value   = $(obj).val();
+
+            if(value === "999") {
+                text    = "";
+            }
+
+            $("#userInfoForm").find("#emailAddrCd").val(text);
+        }
+
+        //******************************************************************
+        //* 저장 버튼 클릭 이벤트
+        //******************************************************************
+        function fnSave() {
+            let $form       = $("#userInfoForm");
+            let emailId     = $form.find("#emailId").val();
+            let emailAddrCd = $form.find("#emailAddrCd").val();
+            let errorMsg    = "은(는) 필수입력값 ";
+
+            if(do_utils.isEmpty(emailId)) {
+                do_swal.alert("이메일ID" + errorMsg);
+                return;
+            } else if(do_utils.isEmpty(emailAddrCd)) {
+                do_swal.alert("이메일 주소" + errorMsg);
+                return;
+            }
+
+            $form.find("#fullEmailAddr").val(emailId + "@" + emailAddrCd);  // 이메일 전체 주소
+
+            let url         = "/api/bo/sysManage/mngrManage/updateMngrManage";
+            let params      = do_utils.fnCreateFormData("userInfoForm");
+            let callbackFn  = function(result) {
+                if(result.httpStatus === 200) {
+                    do_swal.alert("저장 되었습니다.");
+                }
+            }
+
+            do_ajax.ajax(url, params, callbackFn, false);
+        }
+
+        //******************************************************************
+        //* 비밀번호 저장 이벤트
+        //******************************************************************
+        function fnPwSave() {
+            let $form       = $("#adminPwChangeForm");
+            let adminPw01   = $form.find("#adminPw01").val();
+            let adminPw02   = $form.find("#adminPw02").val();
+            let adminPw03   = $form.find("#adminPw03").val();
+
+            // 비밀번호 체크
+            if(adminPw01 === adminPw02) {
+                do_swal.alert("현재 비밀번호를 사용할 수 없습니다.");
+                return
+            } else if(!do_utils.fnPasswordCheck(adminPw02)) {
+                return;
+            } else if(adminPw02 !== adminPw03) {
+                do_swal.alert("비밀번호를 확인해 주세요.");
+                return
+            }
+
+            let url         = "/api/bo/sysManage/mngrManage/updateAdminPw";
+            let params      = do_ajax.fnCreateFormData("adminPwChangeForm");
+            let callbackFn  = function(result) {
+                if(result.httpStatus === 200) {
+                    do_swal.alert("변경 되었습니다.", function() {
+                        $("#adminPwChangeLayer").find("input").val("");
+                        fnPwChangeLayerClose();
+                    });
+                }
+            }
+
+            do_ajax.ajax(url, params, callbackFn, false);
+        }
+    </script>
+
+    <main class="main-content">
+        <div class="custom-table mB20">
+            <form id="userInfoForm" onsubmit="return false;">
+                <input type="hidden" name="adminUuid" id="adminUuid" th:value="${adminDetail.getAdminUuid()}">
+                <input type="hidden" name="adminLoginId" id="adminLoginId" th:value="${adminDetail.getAdminLoginId()}">
+                <input type="hidden" name="adminAuthGrpUuid" id="adminAuthGrpUuid" th:value="${adminDetail.getAdminAuthGrpUuid()}">
+                <input type="hidden" name="adminAuthUuid" id="adminAuthUuid" th:value="${adminDetail.getAdminAuthUuid()}">
+                <input type="hidden" name="fullEmailAddr" id="fullEmailAddr" th:value="${adminDetail.getFullEmailAddr()}">
+                <input type="hidden" name="adminStatCd" id="adminStatCd" th:value="${adminDetail.getAdminStatCd()}">
+                <input type="hidden" name="faAuthYn" id="faAuthYn" th:value="${adminDetail.getFaAuthYn()}">
+                <input type="hidden" name="faAuthTypeCd" id="faAuthTypeCd" th:value="${adminDetail.getFaAuthTypeCd()}">
+
+                <table>
+                    <tbody>
+                    <tr>
+                        <th>
+                            <label for="adminNm">관리자명</label>
+                        </th>
+                        <td>
+                            <div class="input-group flex-nowrap">
+                                <input type="text" name="adminNm" id="adminNm" th:value="${adminDetail.getAdminNm()}" required>
+                            </div>
+                        </td>
+                        <th>
+                            <label for="empNo">사원번호</label>
+                        </th>
+                        <td>
+                            <input type="text" name="empNo" id="empNo" th:value="${adminDetail.getEmpNo()}">
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>
+                            <label>로그인ID</label>
+                        </th>
+                        <td>
+                            [[${adminDetail.getAdminLoginId()}]]
+                        </td>
+                        <th>
+                            <label>비밀번호</label>
+                        </th>
+                        <td>
+                            <button type="button" class="btn btn--primary" onclick="fnPwChangeLayerOpen();">비밀번호 변경</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>
+                            <label for="mobileNo"><span class="label-required">*</span>휴대전화번호</label>
+                        </th>
+                        <td colspan="3">
+                            <input type="text" name="mobileNo" id="mobileNo" th:value="${adminDetail.getMobileNo()}" placeholder="010-0000-0000" required>
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>
+                            <label><span class="label-required">*</span>이메일</label>
+                        </th>
+                        <td colspan="3">
+                            <div class="input-group">
+                                <input type="text" name="emailId" id="emailId" placeholder="이메일 아이디" th:value="${adminDetail.getEmailId()}" required>@
+                                <input type="text" name="emailAddrCd" id="emailAddrCd" placeholder="이메일 주소" th:value="${adminDetail.getEmailAddrCd()}" required>
+                                <select id="emailRegTypeCd" name="emailRegTypeCd" class="form-select w-auto" onchange="fnEmailAddrCdChg(this);"></select>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>
+                            <label for="positionNm">직책</label>
+                        </th>
+                        <td>
+                            <input type="text" name="positionNm" id="positionNm" th:value="${adminDetail.getPositionNm()}">
+                        </td>
+                        <th>
+                            <label for="assignPartNm">소속부서</label>
+                        </th>
+                        <td>
+                            <input type="text" name="assignPartNm" id="assignPartNm" th:value="${adminDetail.getAssignPartNm()}">
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>
+                            <label>관리자권한그룹</label>
+                        </th>
+                        <td>
+                            [[${adminDetail.getAdminAuthGrpNm()}]]
+                        </td>
+                        <th>
+                            <label>관리자권한</label>
+                        </th>
+                        <td>
+                            [[${adminDetail.getAdminAuthNm()}]]
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </form>
+        </div>
+        <div class="btn-group">
+            <button class="btn" onclick="refresh()">취소</button>
+            <button class="btn btn--primary" onclick="fnSave()">저장</button>
+        </div>
+    </main>
+
+    <!-- 비밀번호 변경 레이어 -->
+    <div class="popup-layer" id="adminPwChangeLayer">
+        <div class="popup-overlay"></div>
+        <div class="popup-box popup-box--sm">
+            <div class="popup-header">
+                <h2 class="popup-title">비밀번호 변경</h2>
+                <button class="popup-close flex-none">
+                    <img src="/static/images/icon_close.svg" alt="닫기" onclick="fnPwChangeLayerClose();">
+                </button>
+            </div>
+            <div class="popup-body">
+                <form id="adminPwChangeForm" onsubmit="return false;">
+                    <div class="custom-table custom-table--noScroll">
+                        <table>
+                            <tbody>
+                            <tr>
+                                <th>
+                                    <label for="adminPw01">현재비밀번호</label>
+                                </th>
+                                <td>
+                                    <input type="password" name="adminPw01" id="adminPw01">
+                                </td>
+                            </tr>
+                            <tr>
+                                <th>
+                                    <label for="adminPw02">변경할 비밀번호</label>
+                                </th>
+                                <td>
+                                    <input type="password" name="adminPw02" id="adminPw02">
+                                </td>
+                            </tr>
+                            <tr>
+                                <th>
+                                    <label for="adminPw03">비밀번호 확인</label>
+                                </th>
+                                <td>
+                                    <input type="password" name="adminPw03" id="adminPw03">
+                                </td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <span class="custom-ck">* 특수문자, 대문자, 소문자, 소문자를 조합하여 8자리 이상</span>
+                </form>
+            </div>
+            <div class="popup-footer">
+                <div class="btn-group">
+                    <button type="button" class="btn btn--cancel popup-close" onclick="fnPwChangeLayerClose();">취소</button>
+                    <button type="button" class="btn btn--confirm" onclick="fnPwSave();">확인</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

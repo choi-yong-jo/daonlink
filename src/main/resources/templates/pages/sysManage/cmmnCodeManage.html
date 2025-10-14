@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="ko"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{/layouts/layout_default}"
+      layout:fragment="Content"
+>
+<style>
+    body {
+        font-family: 'Malgun Gothic', sans-serif;
+        margin: 0;
+        padding: 10px;
+        background-color: #f5f5f5;
+    }
+
+    .main-container {
+        display: flex;
+        flex-direction: column;
+        height: calc(100vh - 40px);
+        gap: 10px;
+    }
+
+    /* 상단 검색 영역 */
+    .search-section {
+        width: 100%;
+        background: white;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+        padding: 15px;
+        height: 120px;
+    }
+
+    /* 하단 컨테이너 */
+    .bottom-container {
+        display: flex;
+        flex: 1;
+        gap: 10px;
+    }
+
+    /* 하단 왼쪽: 마스터코드 그리드 */
+    .left-panel {
+        width: 40%;
+        background: white;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+        padding: 10px;
+        display: flex;
+        flex-direction: column;
+    }
+
+    /* 하단 오른쪽 패널 */
+    .right-panel {
+        width: 60%;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    /* 하단 오른쪽 상단: 마스터코드 상세정보 */
+    .right-top {
+        height: 40%;
+        background: white;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+        padding: 15px;
+    }
+
+    /* 하단 오른쪽 하단: 일반코드 그리드 */
+    .right-bottom {
+        height: 60%;
+        background: white;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+        padding: 10px;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .panel-title {
+        font-size: 16px;
+        font-weight: bold;
+        margin-bottom: 10px;
+        color: #333;
+        border-bottom: 2px solid #007bff;
+        padding-bottom: 5px;
+    }
+
+    .form-group {
+        margin-bottom: 15px;
+        display: flex;
+        align-items: center;
+    }
+
+    .form-group label {
+        width: 120px;
+        font-weight: bold;
+        color: #555;
+    }
+
+    .form-group input, .form-group select, .form-group textarea {
+        flex: 1;
+        padding: 8px;
+        border: 1px solid #ddd;
+        border-radius: 3px;
+        font-size: 14px;
+    }
+
+    .form-group textarea {
+        resize: vertical;
+        height: 60px;
+    }
+
+    .btn-group {
+        text-align: left;
+        margin-top: 15px;
+        margin-bottom: 15px;
+    }
+
+    .btn {
+        padding: 8px 15px;
+        margin-left: 5px;
+        border: none;
+        border-radius: 3px;
+        cursor: pointer;
+        font-size: 14px;
+    }
+
+    .btn-primary {
+        background-color: #007bff;
+        color: white;
+    }
+
+    .btn-secondary {
+        background-color: #6c757d;
+        color: white;
+    }
+
+    .btn-success {
+        background-color: #28a745;
+        color: white;
+    }
+
+    .btn-danger {
+        background-color: #dc3545;
+        color: white;
+    }
+
+    .btn:hover {
+        opacity: 0.8;
+    }
+
+    .toolbar {
+        margin-bottom: 10px;
+        text-align: right;
+    }
+
+    /* jqGrid 스타일 조정 */
+    .ui-jqgrid .ui-jqgrid-bdiv {
+        position: relative;
+        margin: 0;
+        padding: 0;
+        overflow: auto;
+        border: 1px solid #ddd;
+    }
+
+    .search-area {
+        margin-bottom: 10px;
+        padding: 10px;
+        background-color: #f8f9fa;
+        border-radius: 5px;
+        border: 1px solid #e9ecef;
+    }
+
+    .search-area input[type="text"] {
+        flex: 1;
+        padding: 6px;
+        border: 1px solid #ddd;
+        border-radius: 3px;
+        font-size: 14px;
+    }
+
+    .search-area select {
+        width: 120px;
+        padding: 6px;
+        border: 1px solid #ddd;
+        border-radius: 3px;
+        font-size: 14px;
+    }
+
+    .search-area .btn {
+        padding: 6px 12px;
+        font-size: 14px;
+    }
+
+    /* 그리드 컨테이너 - 고정 높이 설정 */
+    .grid-container {
+        flex: 1;
+        overflow: hidden;
+        min-height: 300px; /* 최소 높이 보장 */
+    }
+
+    /* 메인 그리드 (grid) 고정 높이 */
+    #gbox_grid {
+        height: 100% !important;
+        min-height: 300px !important;
+    }
+
+    #grid {
+        height: 100% !important;
+    }
+
+    /* 서브 그리드 (subGrid) 고정 높이 */
+    #gbox_subGrid {
+        height: 100% !important;
+        min-height: 200px !important;
+    }
+
+    #subGrid {
+        height: 100% !important;
+    }
+
+    /* jqGrid wrapper 높이 조정 */
+    .ui-jqgrid {
+        height: 100% !important;
+    }
+
+    .ui-jqgrid .ui-jqgrid-view {
+        height: 100% !important;
+    }
+
+    /* 데이터가 없을 때도 그리드 본문 영역 최소 높이 보장 */
+    .ui-jqgrid .ui-jqgrid-bdiv {
+        min-height: 200px !important;
+        height: calc(100% - 50px) !important; /* 헤더 높이를 제외한 나머지 */
+    }
+
+    /* 빈 그리드일 때 메시지 영역 스타일 */
+    .ui-jqgrid .ui-jqgrid-bdiv .ui-jqgrid-empty {
+        height: 100% !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        color: #999 !important;
+        font-size: 14px !important;
+    }
+</style>
+
+<div class="main-container">
+    <!-- 1. 상단 검색 영역 -->
+    <div class="search-section">
+        <div class="panel-title">마스터코드 검색</div>
+        <div style="display: flex; align-items: center; gap: 10px;">
+            <label for="searchType">검색 조건:</label>
+            <select id="searchType" style="width: 120px; padding: 6px; border: 1px solid #ddd; border-radius: 3px;">
+                <option value="commCdGrpId">마스터코드</option>
+                <option value="commCdGrpNm">마스터명</option>
+            </select>
+            <input type="text" id="searchKeyword" placeholder="검색어를 입력하세요"
+                   style="flex: 1; padding: 6px; border: 1px solid #ddd; border-radius: 3px;">
+            <button class="btn btn-primary" onclick="srchGridData()">검색</button>
+            <button class="btn btn-secondary" onclick="resetSearch()">초기화</button>
+        </div>
+    </div>
+
+    <!-- 하단 컨테이너 -->
+    <div class="bottom-container">
+        <!-- 2. 하단 왼쪽: 마스터코드 그리드 -->
+        <div class="left-panel">
+            <div class="panel-title">마스터코드 목록</div>
+            <div class="toolbar">
+                <button class="btn btn-primary" onclick="clearDetailForm()">추가</button>
+                <button class="btn btn-danger" onclick="deleteCheckedMasterCds()">삭제</button>
+            </div>
+            <div class="grid-container">
+                <table id="grid"></table>
+            </div>
+        </div>
+
+        <!-- 오른쪽 패널 -->
+        <div class="right-panel">
+            <!-- 3. 하단 오른쪽 상단: 마스터코드 상세정보 -->
+            <div class="right-top">
+                <div class="panel-title">마스터코드 상세정보</div>
+                <div class="btn-group">
+                    <button type="button" class="btn btn-success" onclick="saveAll()">저장</button>
+                </div>
+                <form id="masterCdDetailForm">
+                    <input type="hidden" id="commCdGrpUuid">
+                    <div class="form-group">
+                        <label for="commCdGrpId">마스터 코드:</label>
+                        <input type="text" id="commCdGrpId" name="commCdGrpId">
+                    </div>
+                    <div class="form-group">
+                        <label for="commCdGrpNm">마스터명:</label>
+                        <input type="text" id="commCdGrpNm" name="commCdGrpNm">
+                    </div>
+                    <div class="form-group">
+                        <label for="commCdGrpDesc">코드 설명:</label>
+                        <textarea id="commCdGrpDesc" name="commCdGrpDesc" placeholder="그룹코드에 대한 설명을 입력하세요"></textarea>
+                    </div>
+                </form>
+            </div>
+
+            <!-- 4. 하단 오른쪽 하단: 일반코드 그리드 -->
+            <div class="right-bottom">
+                <div class="panel-title">일반코드 목록</div>
+                <div class="toolbar">
+                    <button class="btn btn-danger" onclick="uncheckedCheckboxes('subGrid')">취소</button>
+                    <button class="btn btn-primary" onclick="addNewSubGridRow()">추가</button>
+                    <button class="btn btn-danger" onclick="deleteCheckedCds()">삭제</button>
+                </div>
+                <div class="grid-container">
+                    <table id="subGrid"></table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    $(document).ready(function () {
+        setGrid();
+        setSubGrid();
+        srchGridData();
+
+        // 검색어 입력란에서 Enter 키 처리
+        $('#searchKeyword').keypress(function (e) {
+            if (e.which === 13) { // Enter 키
+                srchGridData();
+            }
+        });
+    });
+
+    //******************************************************************
+    // 마스터 코드 - 목록 그리드 생성
+    // - 마스터 코드 = 그룹 코드
+    //******************************************************************
+    function setGrid() {
+        $("#grid").jqGrid({
+            datatype: "local",
+            colNames: ['', '그룹코드', '그룹명', '공통코드그룹고유ID'],
+            colModel: [
+                {
+                    name: 'check',
+                    index: 'check',
+                    width: 30,
+                    sortable: false,
+                    align: "center", ...jqg.fnGridCreateCheckboxConfig("Y:N", false)
+                },
+                {name: 'commCdGrpId', index: 'commCdGrpId', width: 100, sortable: false, align: 'left'},
+                {name: 'commCdGrpNm', index: 'commCdGrpNm', width: 100, sortable: false, align: 'left'},
+                {name: 'commCdGrpUuid', index: 'commCdGrpUuid', key: true, hidden: true},
+            ],
+            paginationEnabled: false,
+            cellEdit: false, 	// 셀 편집 비활성화
+            rowNum: -1,
+            onCellSelect: function (rowId, iRow, iCol, e) {	// 셀 클릭 이벤트
+                let rowData = $("#grid").jqGrid("getRowData", rowId); // 해당 행 데이터
+                loadMasterCdDetail(rowData.commCdGrpUuid);
+            }
+        });
+    }
+
+    //******************************************************************
+    // 마스터 코드 - 목록 검색
+    //******************************************************************
+    function srchGridData() {
+        const searchType = $('#searchType').val();
+        const searchKeyword = $('#searchKeyword').val().trim();
+
+        $("#grid").setGridParam({
+            url: "/api/bo/sysManage/cmmnCodeManage/srchCommonCodeMasterList",
+            postData: {
+                commCdGrpId: searchType === 'commCdGrpId' ? searchKeyword : "",
+                commCdGrpNm: searchType === 'commCdGrpNm' ? searchKeyword : ""
+            },
+            datatype: "json"
+        }).trigger("reloadGrid");
+
+        clearDetailForm();
+    }
+
+    //******************************************************************
+    // 일반 코드 - 목록 그리드 생성
+    //******************************************************************
+    function setSubGrid() {
+        $("#subGrid").jqGrid({
+            datatype: "local",
+            colNames: ['', '공통 코드', '공통 코드명', '속성값1', '속성값2', '등록자', '등록일자', '공통코드상세고유ID', '공통코드그룹고유ID'],
+            colModel: [
+                {
+                    name: 'check',
+                    index: 'check',
+                    width: 30,
+                    sortable: false,
+                    align: 'center', ...jqg.fnGridCreateCheckboxConfig("Y:N", false)
+                },
+                {name: 'commCd', index: 'commCd', width: 100, sortable: false, align: 'left', editable: true},
+                {name: 'commCdNm', index: 'commCdNm', width: 100, sortable: false, align: 'left', editable: true},
+                {name: 'ref01', index: 'ref01', width: 100, sortable: false, align: 'left', editable: true},
+                {name: 'ref02', index: 'ref02', width: 100, sortable: false, align: 'left', editable: true},
+                {name: 'crtrNm', index: 'crtrNm', width: 100, sortable: false, align: 'left'},
+                {name: 'crtnDttm', index: 'crtnDttm', width: 100, sortable: false, align: 'left'},
+                {name: 'commCdDtlUuid', index: 'commCdDtlUuid', hidden: true, key: true},
+                {name: 'commCdGrpUuid', index: 'commCdGrpUuid', hidden: true},
+            ],
+            paginationEnabled: false,
+            cellEdit: true, // 셀 편집 활성화
+            rowNum: -1,
+        });
+    }
+
+    //******************************************************************
+    // 일반 코드 - 목록 조회
+    //******************************************************************
+    function loadSubGridData(commCdGrpUuid) {
+        if (do_utils.isEmpty(commCdGrpUuid)) {
+            return;
+        }
+
+        $("#subGrid").setGridParam({
+            url: "/api/bo/sysManage/cmmnCodeManage/getCommonCodeList",
+            postData: {
+                commCdGrpUuid: commCdGrpUuid
+            },
+            datatype: "json"
+        }).trigger("reloadGrid");
+    }
+
+    //******************************************************************
+    // 마스터 코드 상세 조회
+    //******************************************************************
+    function loadMasterCdDetail(commCdGrpUuid) {
+        const url = "/api/bo/sysManage/cmmnCodeManage/getCommonCodeMaster";
+        const params = {
+            commCdGrpUuid: commCdGrpUuid
+        };
+        const callbackFn = function (result) {
+            const data = result.data;
+            $("#commCdGrpUuid").val(data.commCdGrpUuid);
+            $("#commCdGrpId").val(data.commCdGrpId);
+            $("#commCdGrpNm").val(data.commCdGrpNm);
+            $("#commCdGrpDesc").val(data.commCdGrpDesc);
+
+            loadSubGridData(commCdGrpUuid); // 하위 코드 그리드 데이터 로딩
+        }
+        do_ajax.ajax(url, params, callbackFn);
+    }
+
+    //******************************************************************
+    // 그룹 코드 - 상세 정보 초기화
+    // - 서브 그리드 초기화 포함
+    //******************************************************************
+    function clearDetailForm() {
+        const $form = $("#masterCdDetailForm");
+        $form.find("input, textarea").val("");
+        $("#commCdGrpUuid").val('');
+        clearSubGrid();
+    }
+
+    //******************************************************************
+    // 일반 코드 - 서브 그리드 데이터 초기화
+    //******************************************************************
+    function clearSubGrid() {
+        $("#subGrid").clearGridData();
+    }
+
+    //******************************************************************
+    // 일반 코드 - 서브 그리드 행 추가
+    //******************************************************************
+    function addNewSubGridRow() {
+        const commCdGrpUuid = $("#commCdGrpUuid").val();
+        if (do_utils.isEmpty(commCdGrpUuid)) {
+            do_swal.alert('추가할 그룹 코드를 선택하세요.');
+            return;
+        }
+
+        const tempRowId = 'NEW_' + new Date().getTime(); // 임시 아이디
+        const rowData = {
+            commCdGrpUuid: commCdGrpUuid,
+            commCdDtlUuid: tempRowId,
+        };
+
+        jqg.fnGridAddRow("subGrid", rowData);
+    }
+
+    //******************************************************************
+    // 마스터 코드 - 그리드 새로고침 (현재 검색 조건 유지)
+    //******************************************************************
+    function refresh() {
+        resetSearch();
+        clearDetailForm();
+    }
+
+    //******************************************************************
+    // 마스터 코드 - 그리드 초기화
+    //******************************************************************
+    function resetSearch() {
+        $('#searchType').val('commCdGrpId');
+        $('#searchKeyword').val('');
+        srchGridData();
+    }
+
+
+    //******************************************************************
+    // 그리드에서 체크된 행들의 ID 값을 가져오는 함수
+    //******************************************************************
+    function getSelectedRowIds(gridId) {
+        const selectedIds = [];
+        const grid = $('#' + gridId);
+        const rowIds = grid.jqGrid('getDataIDs');
+
+        rowIds.forEach(function (rowId) {
+            const rowData = grid.jqGrid('getRowData', rowId);
+            if (rowData.check === 'Y') {
+                if (gridId === 'grid') {
+                    selectedIds.push(rowData.commCdGrpUuid);
+                } else if (gridId === 'subGrid') {
+                    selectedIds.push(rowData.commCdDtlUuid);
+                }
+            }
+        });
+
+        return selectedIds;
+    }
+
+    //******************************************************************
+    // 마스터 코드 - 체크된 마스터 코드 일괄 삭제
+    // - 하위 코드도 함께 삭제
+    //******************************************************************
+    function deleteCheckedMasterCds() {
+        const commCdGrpUuids = getSelectedRowIds('grid');
+        if (commCdGrpUuids.length === 0) {
+            do_swal.alert('삭제할 항목을 선택해주세요.');
+            return;
+        }
+
+        do_swal.confirm(`선택된 ${commCdGrpUuids.length}개 항목을 삭제하시겠습니까?`, (isConfirmed) => {
+            if (!isConfirmed) {
+                return;
+            }
+            const url = "/api/bo/sysManage/cmmnCodeManage/deleteCommonCodeMasterList";
+            const params = {commCdGrpUuids: commCdGrpUuids};
+            const callbackFn = function (result) {
+                do_swal.alert('삭제가 완료되었습니다.');
+                srchGridData(); // 현재 검색 조건을 유지하여 새로고침
+            }
+            do_ajax.ajax(url, params, callbackFn);
+        });
+    }
+
+    //******************************************************************
+    // 일반 코드 - 체크된 일반 코드 일괄 삭제
+    //******************************************************************
+    function deleteCheckedCds() {
+        const commCdDtlUuids = getSelectedRowIds('subGrid');
+        if (commCdDtlUuids.length === 0) {
+            do_swal.alert('삭제할 항목을 선택해주세요.');
+            return;
+        }
+
+        do_swal.confirm(`선택된 ${commCdDtlUuids.length}개 항목을 삭제하시겠습니까?`, (isConfirmed) => {
+            if (!isConfirmed) {
+                return;
+            }
+            const url = "/api/bo/sysManage/cmmnCodeManage/deleteCommonCodeList";
+            const params = {commCdDtlUuids: commCdDtlUuids};
+            const callbackFn = function (result) {
+                do_swal.alert('삭제가 완료되었습니다.');
+                const commCdGrpUuid = $("#commCdGrpUuid").val();
+                loadMasterCdDetail(commCdGrpUuid);
+            }
+            do_ajax.ajax(url, params, callbackFn);
+        });
+    }
+
+    //******************************************************************
+    // 특정 그리드의 전체 체크박스 선택 해제
+    //******************************************************************
+    function uncheckedCheckboxes(gridId) {
+        const grid = $('#' + gridId);
+        const rowIds = grid.jqGrid('getDataIDs');
+        rowIds.forEach(function (rowId) {
+            grid.jqGrid('setCell', rowId, 'check', 'N');
+        });
+    }
+
+    //******************************************************************
+    // 마스터 코드 - 저장
+    // - 공통 코드 마스터 1건
+    // - 연관 공통 코드 중 추가/수정 여러 건
+    //******************************************************************
+    function saveAll() {
+        const masterCdParams = buildMasterCdParams();
+        if (!validateMasterCdDetail(masterCdParams) || !validateCds()) {
+            return;
+        }
+        const commCdGrpUuid = $("#commCdGrpUuid").val();
+        if (do_utils.isEmpty(commCdGrpUuid)) {
+            // 마스터 코드 - 추가
+            addMasterCd(masterCdParams);
+        } else {
+            // 마스터 코드 수정
+            // - callback으로 일반 코드 추가/수정 진행
+            updateMasterCd(masterCdParams);
+        }
+    }
+
+    //******************************************************************
+    // 마스터 코드 - 저장을 위한 parameter object 생성
+    //******************************************************************
+    function buildMasterCdParams() {
+        const $form = $("#masterCdDetailForm");
+        return {
+            commCdGrpUuid: $form.find("#commCdGrpUuid").val(),
+            commCdGrpId: $form.find("#commCdGrpId").val(),
+            commCdGrpNm: $form.find("#commCdGrpNm").val(),
+            commCdGrpDesc: $form.find("#commCdGrpDesc").val(),
+        };
+    }
+
+    //******************************************************************
+    // 마스터 코드 - 저장을 위한 validation
+    //******************************************************************
+    function validateMasterCdDetail(masterCodeDetail) {
+        if (do_utils.isEmpty(masterCodeDetail.commCdGrpId)) {
+            do_swal.alert('마스터 코드는 필수입니다.');
+            return false;
+        }
+        if (do_utils.isEmpty(masterCodeDetail.commCdGrpNm)) {
+            do_swal.alert('마스터명은 필수입니다.');
+            return false;
+        }
+        return true;
+    }
+
+    //******************************************************************
+    // 일반 코드 - 저장을 위한 validation
+    //******************************************************************
+    function validateCds() {
+        const changedCds = $("#subGrid").getChangedCells("all");
+        if (changedCds.length === 0) {
+            return true;
+        }
+
+        for (let i = 0; i < changedCds.length; i++) {
+            const commCd = changedCds[i].commCd;
+            const commCdNm = changedCds[i].commCdNm;
+
+            if (do_utils.isEmpty(commCd)) {
+                do_swal.alert('공통코드는 필수입니다.');
+                return false;
+            }
+            if (do_utils.isEmpty(commCdNm)) {
+                do_swal.alert('공통코드명은 필수입니다.');
+                return false;
+            }
+        }
+        return true;
+    }
+
+    //******************************************************************
+    // 마스터 코드 - 추가
+    //******************************************************************
+    function addMasterCd(params) {
+        const url = "/api/bo/sysManage/cmmnCodeManage/addCommonCodeMaster";
+        const callbackFn = function () {
+            do_swal.alert('저장이 완료되었습니다.');
+            srchGridData();
+        }
+        do_ajax.ajax(url, params, callbackFn);
+    }
+
+    //******************************************************************
+    // 마스터 코드 - 수정
+    //******************************************************************
+    function updateMasterCd() {
+        const $form = $("#masterCdDetailForm");
+        const url = "/api/bo/sysManage/cmmnCodeManage/updateCommonCodeMaster";
+        const params = {
+            commCdGrpUuid: $form.find("#commCdGrpUuid").val(),
+            commCdGrpId: $form.find("#commCdGrpId").val(),
+            commCdGrpNm: $form.find("#commCdGrpNm").val(),
+            commCdGrpDesc: $form.find("#commCdGrpDesc").val(),
+        };
+        const callbackFn = function () {
+            const changedCds = $("#subGrid").getChangedCells("all");
+            if (changedCds.length === 0) {
+                do_swal.alert('저장이 완료되었습니다.');
+                srchGridData();
+            } else {
+                saveCds(); // 일반 코드 일괄 추가/수정 (콜백)
+            }
+
+        }
+        do_ajax.ajax(url, params, callbackFn);
+    }
+
+    //******************************************************************
+    // 일반 코드 -  일괄 추가/수정 (콜백)
+    //******************************************************************
+    function saveCds() {
+        let url = "/api/bo/sysManage/cmmnCodeManage/saveCommonCodes";
+        let callbackFn = function (result) {
+            do_swal.alert('저장이 완료되었습니다.');
+            srchGridData();
+        };
+        jqg.fnSaveGridChangedCells("subGrid", url, callbackFn);
+    }
+</script>
+</html>

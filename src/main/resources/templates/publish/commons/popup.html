@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="ko"
+    xmlns:th="http://www.thymeleaf.org"
+    xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+    layout:decorate="~{/publish/layouts/layout_default}"
+    layout:fragment="Content"
+    th:with="bodyClass='layout-one-body'"
+>
+
+<body>
+    <!--
+        공통 팝업
+        팝업 오픈 버튼의 data-popup-open 속성과 팝업 레이어의 id를 연결해 사용해 주시면 됩니다.
+    -->
+    <main class="main-content">
+        <!-- 팝업 버튼 -->
+        <button data-popup-open="popupSample1" class="btn btn--primary">팝업(기본)</button>
+        <button data-popup-open="popupSample2" class="btn btn--primary">팝업(중간)</button>
+        <button data-popup-open="popupSample3" class="btn btn--primary">팝업(작은)</button>
+        <button data-popup-open="popupSample4" class="btn btn--primary">팝업(알럿)</button>
+        
+        <!-- 팝업 레이어(Default size) -->
+        <div class="popup-layer" id="popupSample1">
+            <div class="popup-overlay"></div>
+            <div class="popup-box">
+                <div class="popup-header">
+                    <h2 class="popup-title">팝업 타이틀</h2>
+                    <button class="popup-close flex-none">
+                        <img src="/static/images/icon_close.svg" alt="닫기">
+                    </button>
+                </div>
+                <div class="popup-body">
+                    <!--
+                        field-group: 필드 3개씩 동일 너비로 배치 (줄바꿈 허용)
+                        *date 타입처럼 기본 너비가 큰 경우 적용 X
+                    -->
+                    <div class="field-group mB20">
+                        <div class="label-box">
+                            <label for="pop_test_01"><span class="label-required">*</span>Label</label>
+                            <input type="text" id="pop_test_01" name="" placeholder="placeholder" required>
+                        </div>
+                        <div class="label-box">
+                            <label for="pop_test_02"><span class="label-required">*</span>Label</label>
+                            <input type="text" id="pop_test_02" name="" placeholder="placeholder" required>
+                        </div>
+                        <div class="label-box">
+                            <label for="pop_test_03"><span class="label-required">*</span>Label</label>
+                            <input type="text" id="pop_test_03" name="" placeholder="placeholder" required>
+                        </div>
+                        <div class="label-box">
+                            <label for="pop_test_04"><span class="label-required">*</span>Label</label>
+                            <input type="text" id="pop_test_04" name="" placeholder="placeholder" required>
+                        </div>
+                        <div class="label-box">
+                            <label>Label</label>
+                            <div class="custom-select">
+                                <button class="custom-select__btn">
+                                    <span class="custom-select__value">선택</span>
+                                </button>
+                                <ul class="custom-select__list">
+                                    <li class="custom-select__option">목록</li>
+                                    <li class="custom-select__option selected">목록</li>
+                                    <li class="custom-select__option">목록</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="label-box">
+                            <label>Label</label>
+                            <div class="custom-select">
+                                <button class="custom-select__btn">
+                                    <span class="custom-select__value">선택</span>
+                                </button>
+                                <ul class="custom-select__list">
+                                    <li class="custom-select__option">목록</li>
+                                    <li class="custom-select__option selected">목록</li>
+                                    <li class="custom-select__option">목록</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!--
+                        07.16 퍼블
+                        .field-group: 3개씩
+                        .field-group--col4: 4개씩
+                        .field-group--col5: 5개씩
+                    -->
+                    <div class="field-group field-group--col4 mB20">
+                        <div class="label-box">
+                            <label for=""><span class="label-required">*</span>Label</label>
+                            <input type="text" id="" name="" placeholder="placeholder" required>
+                        </div>
+                        <div class="label-box">
+                            <label for=""><span class="label-required">*</span>Label</label>
+                            <input type="text" id="" name="" placeholder="placeholder" required>
+                        </div>
+                        <div class="label-box">
+                            <label for=""><span class="label-required">*</span>Label</label>
+                            <input type="text" id="" name="" placeholder="placeholder" required>
+                        </div>
+                        <div class="label-box">
+                            <label for=""><span class="label-required">*</span>Label</label>
+                            <input type="text" id="" name="" placeholder="placeholder" required>
+                        </div>
+                        <div class="label-box">
+                            <label for=""><span class="label-required">*</span>Label</label>
+                            <input type="text" id="" name="" placeholder="placeholder" required>
+                        </div>
+                        <div class="label-box">
+                            <label for=""><span class="label-required">*</span>Label</label>
+                            <input type="text" id="" name="" placeholder="placeholder" required>
+                        </div>
+                        <div class="label-box">
+                            <label>Label</label>
+                            <select name="" id="">
+                                <option value="">선택</option>
+                                <option value="">목록</option>
+                                <option value="">목록</option>
+                            </select>
+                        </div>
+                        <div class="label-box">
+                            <label>Label</label>
+                            <select name="" id="">
+                                <option value="">선택</option>
+                                <option value="">목록</option>
+                                <option value="">목록</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <!-- field-row: 필드 한 줄 배치 (줄바꿈 X) -->
+                    <div class="field-row mB20">
+                        <div class="label-box">
+                            <label for="pop_test_05"><span class="label-required">*</span>Label</label>
+                            <input type="text" id="pop_test_05" name="" placeholder="placeholder" required>
+                        </div>
+                        <div class="label-box">
+                            <label for="pop_test_06"><span class="label-required">*</span>Label</label>
+                            <input type="text" id="pop_test_06" name="" placeholder="placeholder" required>
+                        </div>
+                        <div class="label-box">
+                            <label for="date_start">Label</label>
+                            <div class="custom-date">
+                                <input type="date" id="date_start" name="">
+                                <span class="custom-date__dash">-</span>
+                                <input type="date" name="">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 단독 사용 (width 100%) -->
+                    <div class="label-box w100 mB20">
+                        <label for="pop_test_07"><span class="label-required">*</span>Label</label>
+                        <textarea id="pop_test_07" style="height: 200px;"></textarea>
+                    </div>
+                    
+                    <!-- 단독 사용 -->
+                    <div class="label-box mB20">
+                        <label>Label</label>
+                        <div class="custom-date">
+                            <input type="date" name="">
+                            <span class="custom-date__dash">-</span>
+                            <input type="date" name="">
+                        </div>
+                    </div>
+                    
+                    <!-- 타이틀 -->
+                    <div class="content-header">
+                        <h3 class="sub-title">계좌 목록</h3>
+                        <div class="btn-group mLAuto">
+                            <button class="btn">취소</button>
+                            <button class="btn">삭제</button>
+                            <button class="btn btn--primary">추가</button>
+                        </div>
+                    </div>
+                    
+                    <!-- 테이블 -->
+                    <div class="grid-container">
+                        <table id="popup-grid"></table>
+                    </div>
+                </div>
+                <div class="popup-footer">
+                    <div class="btn-group">
+                        <button type="button" class="btn btn--cancel popup-close">취소</button>
+                        <button type="button" class="btn btn--save">저장</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 팝업 레이어(Medium size): popup-box--md 클래스 추가 -->
+        <div class="popup-layer" id="popupSample2">
+            <div class="popup-overlay"></div>
+            <div class="popup-box popup-box--md">
+                <div class="popup-header">
+                    <h2 class="popup-title">개인정보 수집 동의</h2>
+                    <button class="popup-close flex-none">
+                        <img src="/static/images/icon_close.svg" alt="닫기">
+                    </button>
+                </div>
+                <div class="popup-body">
+                    <!-- 동의 확인 박스 -->
+                    <div class="panel-box">
+                        <div class="panel-box__text">
+                            <p>
+                                [특정 금융거래정보의 보고 및 이용 등에 관한 법률] 제5조의2고객확인의무) 및
+                                시행령 제10조의5실소유자 확인)세 따라 실소유자 정보 작성 및 자료 제출을 해주셔야 합니다.
+                            </p>
+                            <p class="mB10">
+                                수집항목: 이름, 이메일, 생년월일, 주민등록번호, 은행명, 계좌번호, 예금주명
+                                아래의 정보는 동법 제5조의 4에 따라 금융거래관계가 종료한 때부터 5년간 보존됩니다.
+                            </p>
+                            <p>
+                                * 당사는 [특정 금융거래정보의 보고 및 이용 등에 관한 법률]에 따라 고객 확인을 위해 정보, 문서, 자료 등을
+                                추가로 요청할 수 있으며, 만일 정보자료 제출이 되지 않을 경우 거래가 거절 또는 중단될 수 있습니다.
+                            </p>
+                        </div>
+                        <span class="custom-ck">
+                        <input type="checkbox" name="" id="agree_ck">
+                        <label for="agree_ck">위의 내용을 확인하였으며, 동의합니다.</label>
+                    </span>
+                    </div>
+                </div>
+                <div class="popup-footer">
+                    <div class="btn-group">
+                        <button type="button" class="btn btn--confirm">확인</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 팝업 레이어(Small size): popup-box--sm 클래스 추가 -->
+        <div class="popup-layer" id="popupSample3">
+            <div class="popup-overlay"></div>
+            <div class="popup-box popup-box--sm">
+                <div class="popup-header">
+                    <h2 class="popup-title">팝업 타이틀</h2>
+                    <button class="popup-close flex-none">
+                        <img src="/static/images/icon_close.svg" alt="닫기">
+                    </button>
+                </div>
+                <div class="popup-body">
+                    <div class="auth-row">
+                        <div class="label-box w100">
+                            <label for="loginCrtfcNum">인증번호</label>
+                            <div class="auth-row__field">
+                                <input type="text" id="loginCrtfcNum" name="loginCrtfcNum" placeholder="인증번호를 입력하세요">
+                                <span id="validTime">03:00</span>
+                            </div>
+                        </div>
+                        <button type="button" class="btn btn--line flex-none" onclick="fnSendSms();">인증번호 요청</button>
+                    </div>
+                </div>
+                <div class="popup-footer">
+                    <div class="btn-group">
+                        <button type="button" class="btn btn--cancel popup-close">취소</button>
+                        <button type="button" class="btn btn--confirm">확인</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!--
+            알럿창은 SweetAlert2 라이브러리를 사용하며,
+            라이브러리에서 제공하는 기본 클래스를 사용해 스타일이 작성되어 있습니다.
+        -->
+        <!-- 팝업 레이어(alert) -->
+        <div class="popup-layer" id="popupSample4">
+            <div class="popup-overlay"></div>
+            <div class="popup-box">
+                <div class="popup-body">
+                    <p>삭제를 진행하시겠습니까?</p>
+                </div>
+                <div class="popup-footer">
+                    <div class="btn-group">
+                        <button type="button" class="btn btn--cancel popup-close">취소</button>
+                        <button type="button" class="btn btn--confirm">확인</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <!-- 팝업 스크립트 -->
+    <script type="text/javaScript" >
+        // 팝업 제어 함수
+        const openPopup = id => document.getElementById(id)?.classList.add('is-open');
+        const closePopup = el => el.closest('.popup-layer')?.classList.remove('is-open');
+        
+        // 열기
+        document.querySelectorAll('[data-popup-open]').forEach(btn => {
+          btn.addEventListener('click', e => {
+            openPopup(e.currentTarget.dataset.popupOpen);
+          });
+        });
+        
+        // 닫기 (버튼, 오버레이)
+        document.querySelectorAll('.popup-close, .popup-overlay').forEach(el => {
+          el.addEventListener('click', () => closePopup(el));
+        });
+    </script>
+    
+    <!-- 테스트용 그리드 -->
+    <script type="text/javascript">
+        $(function () {
+            $("#popup-grid").jqGrid({
+                colModel: [
+                    {
+                        name: "",
+                        label: "",
+                        width: 60,
+                        align: "center",
+                        classes: "fS0",
+                        formatter: function (cellValue, options, rowObject) {
+                            const id = `test_ck1-${options.rowId}`;
+                            return `
+                                <span class="custom-ck">
+                                    <input type="checkbox" id="${id}" ${cellValue ? "checked" : ""}/>
+                                    <label for="${id}"></label>
+                                </span>
+                            `;
+                        }
+                    },
+                    { name: "test_code1", label: "마스터 코드", width: 260 },
+                    { name: "test_name1", label: "마스터명", width: 160 }
+                ],
+                data: [
+                    { test_ck1: false, test_code1: "COMM_CO_NM_01", test_name1: "공통 코드그룹1" },
+                    { test_ck1: true,  test_code1: "COMM_CO_NM_02", test_name1: "공통 코드그룹2" },
+                    { test_ck1: false, test_code1: "COMM_CO_NM_03", test_name1: "공통 코드그룹3" },
+                    { test_ck1: false, test_code1: "COMM_CO_NM_04", test_name1: "공통 코드그룹4" },
+                    { test_ck1: false, test_code1: "COMM_CO_NM_05", test_name1: "공통 코드그룹5" },
+                    { test_ck1: false, test_code1: "COMM_CO_NM_06", test_name1: "공통 코드그룹6" },
+                    { test_ck1: true,  test_code1: "COMM_CO_NM_07", test_name1: "공통 코드그룹7" },
+                    { test_ck1: false, test_code1: "COMM_CO_NM_08", test_name1: "공통 코드그룹8" },
+                    { test_ck1: false, test_code1: "COMM_CO_NM_09", test_name1: "공통 코드그룹9" },
+                    { test_ck1: false, test_code1: "COMM_CO_NM_10", test_name1: "공통 코드그룹10" }
+                ],
+                datatype: "local",
+                rownumbers: false, // 번호 사용 안 함
+                height: 318, // 테이블 body 영역 높이
+            });
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ko"
+    xmlns:th="http://www.thymeleaf.org"
+    xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+    layout:decorate="~{layouts/layout_default}"
+    layout:fragment="Content"
+>
+<body>
+
+    <script type="text/javascript">
+        //******************************************************************
+        //* window.onload
+        //******************************************************************
+        $(function () {
+            fnExcelListGrid();
+        });
+
+        //******************************************************************
+        //* 엑셀 그리드 생성
+        //******************************************************************
+        function fnExcelListGrid() {
+            $("#excelGrid").jqGrid({
+                datatype    : "local",
+                colNames    : ['기관코드', '판매자ID', '송금액(원화)', '통화구분', '수취인명(영문)', '수취인주소(영문)', 'ABA/WIRE', '은행명', '은행지점명', '은행주소', '국가', 'SWIFT CODE', '수취인계좌'],
+                colModel    : [
+                    {name: 'insttCode',         index: 'insttCode',         width: 100, sortable: false},
+                    {name: 'selerId',           index: 'selerId',           width: 100, sortable: false},
+                    {name: 'remitAm',           index: 'remitAm',           width: 100, sortable: false},
+                    {name: 'crncySe',           index: 'crncySe',           width: 100, sortable: false},
+                    {name: 'addrseNmEng',       index: 'addrseNmEng',       width: 100, sortable: false},
+                    {name: 'addrseAdresEng',    index: 'addrseAdresEng',    width: 100, sortable: false},
+                    {name: 'abaChase',          index: 'abaChase',          width: 100, sortable: false},
+                    {name: 'bankNm',            index: 'bankNm',            width: 100, sortable: false},
+                    {name: 'bankSpotNm',        index: 'bankSpotNm',        width: 100, sortable: false},
+                    {name: 'bankAdres',         index: 'bankAdres',         width: 100, sortable: false},
+                    {name: 'nation',            index: 'nation',            width: 100, sortable: false},
+                    {name: 'swiftCode',         index: 'swiftCode',         width: 100, sortable: false},
+                    {name: 'addrseAcnut',       index: 'addrseAcnut',       width: 100, sortable: false}
+                ],
+                paginationEnabled	: false,
+                rowNum		: 1000000
+            });
+        }
+
+        //******************************************************************
+        //* 엑셀 업로드
+        //******************************************************************
+        function fnExcelUpload() {
+            const fileInput = $("#uploadExcelFile")[0];
+            const formData = new FormData();
+
+            if (!fileInput || !fileInput.files.length) {
+                alert("엑셀 파일을 선택해주세요.");
+                return;
+            }
+
+            formData.append("file", fileInput.files[0]);
+
+            $.ajax({
+                url: '/api/bo/commons/excelUploadSample',
+                type: 'POST',
+                data: formData,
+                dataType: 'json',
+                contentType: false,
+                processData: false,
+                success: function (result) {
+                    if(result.httpStatus === 200) {
+                        let dataList    = result.data.dataList;
+
+                        console.log("dataList:", dataList);
+
+                        // 데이터 바인딩
+                        $("#excelGrid").jqGrid('setGridParam', {
+                            datatype: 'local', // 로컬 데이터 설정
+                            data: dataList     // 데이터 추가
+                        }).trigger("reloadGrid"); // 새로고침하여 UI에 반영
+                    }
+                },
+                error: function (xhr, status, error) {
+                    console.error("XHR Status:", xhr.status);  // 응답 상태 코드 출력
+                    console.error("XHR Response:", xhr.responseText);  // 응답 본문 출력
+
+                    alert("업로드 중 문제가 발생했습니다.");
+                }
+            });
+        }
+    </script>
+
+    <main class="main-content">
+        <button type="button" id="submit-button" onclick="fnExcelUpload();">엑셀 업로드</button>
+        <form id="dropzoneForm1" enctype="multipart/form-data">
+            <input type="file" id="uploadExcelFile" name="file" accept=".xlsx, .xls">
+            <!-- 업로드된 데이터를 표시할 공간 -->
+            <table id="excelGrid"></table>
+            <div>
+                * 엑셀 업로드를 하면 그리드에 데이터를 조회 합니다.<br/>
+                * 엑셀파일은 서버에 저장하지 않습니다.<br/>
+                * <a href="http://10.253.17.138/settlepay/document/-/blob/main/01.%20%EA%B0%9C%EB%B0%9C/01.%20%ED%8E%8C%EB%B1%85%ED%82%B9%20%EC%97%B0%EB%8F%99%20%EB%AC%B8%EC%84%9C/1000019020250401_A_01.xlsx?ref_type=heads" target="_blank" style="color: #b10606">양식 다운로드</a>
+            </div>
+        </form>
+    </main>
+
+</body>
+</html>

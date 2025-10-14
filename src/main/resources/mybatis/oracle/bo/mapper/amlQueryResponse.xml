@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.ssg.pjt.biz.jdbc.oracle.mapper.AmlQueryResponseMapper" >
+
+    <!-- WLF(WatchList Filtering) 조회-->
+    <select id="selectWatchListFilteringList" parameterType="com.daon.pjt.platform.api.dto.ReqAmlQueryResponseDTO">
+        /** com.ssg.pjt.biz.jdbc.oracle.mapper.AmlQueryResponseMapper.selectWatchListFilteringList [WLF(WatchList Filtering) 조회] */
+        select
+            case when release_dt is null then 'N' else 'Y' end as reject_yn
+            ,a.*
+        from aml_settlement_hold a
+        where a.bnk_cd = #{bnkCd}
+        and a.acc_no = #{accNo}
+        and a.biz_no = #{bizNo}
+    </select>
+
+
+    <!-- RA(Risk Assessment) 조회-->
+    <select id="selectRiskAssessmentList" parameterType="com.daon.pjt.platform.api.dto.ReqAmlQueryResponseDTO">
+        /** com.ssg.pjt.biz.jdbc.oracle.mapper.AmlQueryResponseMapper.selectRiskAssessmentList [RA(Risk Assessment) 조회] */
+        select
+        case when release_dt is null then 'N' else 'Y' end as reject_yn
+        ,a.*
+        from aml_settlement_hold a
+        where a.bnk_cd = #{bnkCd}
+        and a.acc_no = #{accNo}
+        and a.biz_no = #{bizNo}
+    </select>
+
+    <!-- AML 인증 결과 조회-->
+    <select id="selectAmlAuthResultList" parameterType="com.daon.pjt.platform.api.dto.ReqAmlQueryResponseDTO">
+        /** com.ssg.pjt.biz.jdbc.oracle.mapper.AmlQueryResponseMapper.selectAmlAuthResultList [AML 인증 결과 조회] */
+        select
+        case when release_dt is null then 'N' else 'Y' end as reject_yn
+        ,a.*
+        from aml_settlement_hold a
+        where a.bnk_cd = #{bnkCd}
+        and a.acc_no = #{accNo}
+        and a.biz_no = #{bizNo}
+    </select>
+
+    <!-- AML KYC 인증 등록요청 ( INC -> AML ) -->
+    <select id="selectAmlKycAuthRegister" parameterType="com.daon.pjt.platform.api.dto.ReqAmlQueryResponseDTO" resultType="java.util.Map">
+        /** com.ssg.pjt.biz.jdbc.oracle.mapper.AmlQueryResponseMapper.selectTestDatatList [Test Data Mapv조회] */
+        select  menu_code,
+        menu_nm,
+        sort_seq
+        from menu_mst
+        where menu_url is null
+        order by sort_seq
+    </select>
+
+</mapper>

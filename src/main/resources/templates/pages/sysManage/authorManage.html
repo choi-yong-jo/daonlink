@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="ko"
+	  xmlns:th="http://www.thymeleaf.org"
+	  xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+	  layout:decorate="~{/layouts/layout_default}"
+	  layout:fragment="Content"
+>
+<head>
+	<title>권한 관리</title>
+	<style>
+        /* 검색 조건 영역 스타일 */
+        .search-bar {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;  /* 왼쪽 정렬 */
+            flex-wrap: wrap;             /* 필요한 경우 줄바꿈 가능 */
+            gap: 15px;                   /* 항목 간격 */
+            padding: 15px 20px;          /* 안쪽 여백 */
+            border: 1px solid #e0e0e0;   /* 얇은 테두리 */
+            border-radius: 8px;          /* 둥근 모서리 */
+            background-color: #f9f9f9;   /* 부드러운 배경색 */
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1); /* 그림자 효과 */
+            margin-bottom: 20px;         /* 아래 영역과 간격 */
+        }
+
+        /* 검색바 내부 필드 레이블 스타일 */
+        .search-bar label {
+            font-weight: bold;
+            font-size: 14px;
+            color: #333;
+            margin-right: 5px;           /* 레이블과 필드 간격 */
+        }
+
+        /* 드롭다운 및 버튼 공통 스타일 */
+        .search-bar select, .search-bar button {
+            padding: 8px 12px;
+            font-size: 14px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            background-color: #ffffff;
+            color: #555;
+            outline: none;
+            transition: all 0.3s ease-in-out;
+        }
+
+        /* 드롭다운 포커스/호버 */
+        .search-bar select:focus, .search-bar select:hover {
+            border-color: #007bff;       /* 파란 테두리 색상 */
+            background-color: #eef6ff;   /* 부드러운 파란 배경색 */
+        }
+
+        /* 버튼 스타일 */
+        .search-bar button {
+            background-color: #007bff;   /* 기본 파란색 */
+            color: white;                /* 흰색 텍스트 */
+            cursor: pointer;
+            border: none;
+        }
+        .search-bar button:hover {
+            background-color: #0056b3;   /* 버튼 호버 시 어두운 파란색 */
+        }
+
+        .container {
+            display: flex;
+            flex-direction: column;
+            height: 650px;
+            gap: 10px;
+        }
+        .top-grid {
+            flex: 1;
+            border: 1px solid #ddd;
+            overflow: auto;
+            position: relative;
+        }
+        .bottom-section {
+            display: flex;
+            flex: 1;
+            gap: 10px;
+        }
+        .left-grid, .right-grid {
+            flex: 1;
+            border: 1px solid #ddd;
+            overflow: auto;
+            position: relative;
+        }
+        .button-bar {
+            display: flex;
+            justify-content: flex-end; /* 버튼을 오른쪽으로 배치 */
+            gap: 5px;
+            background-color: #f1f1f1;
+            border-bottom: 1px solid #ccc;
+            padding: 5px;
+            position: sticky;
+            top: 0;
+        }
+        .grid-content {
+            padding: 10px;
+        }
+        button {
+            border: none;
+            padding: 8px 12px;
+            color: #fff;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        button.cancel {
+            background-color: #ff5c5c; /* 빨강 */
+        }
+        button.add {
+            background-color: #5cb85c; /* 초록 */
+        }
+        button.save {
+            background-color: #5bc0de; /* 파랑 */
+        }
+        button:hover {
+            opacity: 0.9;
+        }
+	</style>
+
+	<script type="text/javascript">
+        //******************************************************************
+        //* window.onload
+        //******************************************************************
+        $(document).ready(function () {
+            // 그리드 생성
+            fnGridLoad001();
+            fnGridLoad002();
+            fnGridLoad003();
+
+            // 초기 조회
+            fnSearch001();
+        });
+
+        //******************************************************************
+        //* 권한 그룹 목록 그리드 생성
+        //******************************************************************
+        function fnGridLoad001() {
+            $("#grid001").jqGrid({
+                datatype    : "local",
+                colNames    : ['권한 그룹명', '권한 그룹 설명', '인원', '최근 작성자', '최근 작성일자', '삭제', '행상태(히든)', '삭제(히든)', '권한그룹관리고유ID(히든)'],
+                colModel    : [
+                    {name: 'adminAuthGrpNm', 	index: 'adminAuthGrpNm',  	width: 100, 	sortable: false, 	editable: true	},
+                    {name: 'adminAuthGrpDesc',  index: 'adminAuthGrpDesc',  width: 200, 	sortable: false, 	editable: true	},
+                    {name: 'grpUserCnt',    	index: 'grpUserCnt',     	width: 80,  	sortable: false		},
+                    {name: 'crtrNm',    		index: 'crtrNm',    		width: 80,  	sortable: false 	},
+                    {name: 'crtnDttm',   		index: 'crtnDttm',    		width: 80,  	sortable: false 	},
+                    {name: 'delYnChk',  		index: 'delYnChk', 			width: 80,		sortable: false,	align: "center",	...jqg.checkboxFormatter("delYn")	},
+                    {name: '_rowStatus', 	 	index: '_rowStatus', 		hidden: true	},
+                    {name: 'delYn', 	 		index: 'delYn', 			hidden: true	},
+                    {name: 'adminAuthGrpUuid',  index: 'adminAuthGrpUuid',  hidden: true,	key: true			}
+                ],
+                paginationEnabled	: false,
+                cellEdit			: true, 	// 셀 편집 활성화
+                onCellSelect		: function(rowId, iRow, iCol, e) {	// 셀 클릭 이벤트
+                    let rowData 	= $(this).getRowData(rowId); 			// 해당 행 데이터
+                    fnSearch002(rowData.adminAuthGrpUuid);
+                },
+                rowNum		: 0,
+                height		: 150
+            });
+        }
+
+        //******************************************************************
+        //* 권한 목록 그리드 생성
+        //******************************************************************
+        function fnGridLoad002() {
+            $("#grid002").jqGrid({
+                datatype    : "local",
+                colNames    : ['권한명', '설명', '인원', '삭제', '행상태(히든)', '삭제(히든)', '권한그룹관리고유ID(히든)', '권한UUID(히든)'],
+                colModel    : [
+                    {name: 'adminAuthNm', 		index: 'adminAuthNm',  		width: 100, 	sortable: false, 	editable: true 	},
+                    {name: 'adminAuthDesc', 	index: 'adminAuthDesc',  	width: 100, 	sortable: false, 	editable: true 	},
+                    {name: 'authUserCnt',   	index: 'authUserCnt',   	width: 80,		sortable: false 	},
+                    {name: 'delYnChk',  		index: 'delYnChk',   		width: 80,		sortable: false,	align: "center",	...jqg.checkboxFormatter("delYn")	},
+                    {name: '_rowStatus', 	 	index: '_rowStatus', 		hidden: true	},
+                    {name: 'delYn', 	 		index: 'delYn', 			hidden: true	},
+                    {name: 'adminAuthGrpUuid',	index: 'adminAuthGrpUuid',	hidden: true	},
+                    {name: 'adminAuthUuid',		index: 'adminAuthUuid',		hidden: true,	key: true			}
+                ],
+                paginationEnabled	: false,
+                cellEdit			: true, 	// 셀 편집 활성화
+                onCellSelect		: function(rowId, iRow, iCol, e) {	// 셀 클릭 이벤트
+                    let rowData = $(this).jqGrid("getRowData", rowId); // 해당 행 데이터
+
+                    fnSearch003(rowData.adminAuthUuid);
+                },
+                rowNum		: 0,
+                height		: 200
+            });
+        }
+
+        //******************************************************************
+        //* 권한 메뉴 관리 그리드 생성
+        //******************************************************************
+        function fnGridLoad003() {
+            $("#grid003").jqGrid({
+                datatype    : "local",
+                colNames    : ['메뉴명', '노출', '저장', '결제요청', '', '', '', '', '', '', ''],
+                colModel    : [
+                    {name: 'menuNm',    			index: 'menuNm',   				width: 100,		sortable: false },
+                    {name: 'viewYnChk',    			index: 'viewYnChk',    			width: 80,		sortable: false,	align: "center",	...fnGrid003CheckboxFormatter("viewYn")	},
+                    {name: 'saveYnChk',    			index: 'saveYnChk',    			width: 80,		sortable: false,	align: "center",	...fnGrid003CheckboxFormatter("saveYn")	},
+                    {name: 'reqYnChk',    			index: 'reqYnChk',     			width: 80,  	sortable: false,	align: "center",	...fnGrid003CheckboxFormatter("reqYn")	},
+                    {name: '_rowStatus', 	 		index: '_rowStatus', 			hidden: true	},
+                    {name: 'adminAuthMenuMppUuid',	index: 'adminAuthMenuMppUuid',	hidden: true	},
+                    {name: 'adminAuthUuid',			index: 'adminAuthUuid',			hidden: true	},
+                    {name: 'menuUuid',				index: 'menuUuid',				hidden: true,	key: true			},
+                    {name: 'viewYn',    			index: 'viewYn',    			hidden: true 	},
+                    {name: 'saveYn',    			index: 'saveYn',    			hidden: true 	},
+                    {name: 'reqYn',    				index: 'reqYn',     			hidden: true	},
+                ],
+                paginationEnabled	: false,
+                rowNum		: 0,
+                height		: 200
+            });
+        }
+
+        //******************************************************************
+        //* 메뉴 그리드에 체크박스 렌더링
+        //******************************************************************
+        function fnGrid003CheckboxFormatter(hiddenColName) {
+            return {
+                editable        : false,                 // 편집 가능
+                formatter       : function(cellvalue, options, rowObject) {
+                    let menuDept		= rowObject["menuDept"];
+					let colModelName	= options.colModel.name;
+
+                    if(menuDept === "1" && (colModelName === "saveYnChk" || colModelName === "reqYnChk"))
+                        return "";
+
+                    cellvalue = rowObject[hiddenColName];
+                    let checked = (cellvalue === "Y" || cellvalue === "1" || cellvalue === true) ? "checked" : "";
+                    return `<input type="checkbox"
+                       class="grid-formatter-checkbox"
+                       data-gridid="${options.gid}"
+                       data-rowid="${options.rowId}"
+                       data-hiddencolname="${hiddenColName}"
+                       onclick="jqg.fnGridCheckboxClick(this)"
+                       ${checked}
+                    >`;
+                }
+            };
+        }
+
+        //******************************************************************
+        //* 권한 그룹 검색
+        //******************************************************************
+        function fnSearch001() {
+            $("#grid001").setGridParam({
+                url         : "/api/bo/sysManage/authorManage/getAdminAuthGrpMstList",
+                datatype	: "json",
+				postData	: $("#searchForm").serialize()
+            }).trigger("reloadGrid");
+
+            $("#grid002").jqGrid("clearGridData");
+            $("#grid003").jqGrid("clearGridData");
+		}
+
+        //******************************************************************
+        //* 권한 그룹 상세 검색
+        //******************************************************************
+        function fnSearch002(srchAdminAuthGrpUuid) {
+            $("#grid002").setGridParam({
+                url     	: "/api/bo/sysManage/authorManage/getAdminAuthGrpDtlList",
+				postData	: {
+                    srchAdminAuthGrpUuid : srchAdminAuthGrpUuid
+				},
+                datatype	: "json"
+            }).trigger("reloadGrid");
+
+            $("#grid003").jqGrid("clearGridData");
+        }
+
+        //******************************************************************
+        //* 권한 상세 - 메뉴 메핑 조회
+        //******************************************************************
+        function fnSearch003(adminAuthUuid) {
+            $("#grid003").setGridParam({
+                url     	: "/api/bo/sysManage/authorManage/getAuthMenuMppList",
+                postData	: {
+                    adminAuthUuid : adminAuthUuid
+                },
+                datatype	: "json"
+            }).trigger("reloadGrid");
+        }
+
+        //******************************************************************
+        //* 그리드001 행추가
+        //******************************************************************
+        function fnGridAddRow001() {
+            let rowData = {
+                delYn		: "N",
+			};
+
+            jqg.fnGridAddRow("grid001", rowData);
+		}
+
+        //******************************************************************
+        //* 그리드002 행추가
+        //******************************************************************
+        function fnGridAddRow002() {
+            // 선택된 행 ID 가져오기
+			let $grid001			= $("#grid001");
+            let selectedRowId001	= $grid001.getGridParam("selrow");
+            let rowData001 			= $grid001.getRowData(selectedRowId001);
+			let adminAuthGrpUuid	= rowData001.adminAuthGrpUuid;
+
+            if(do_utils.isEmpty(adminAuthGrpUuid)) {
+                do_swal.alert("추가할 그룹을 선택하세요.");
+                return;
+			}
+
+			// 기본 세팅할 데이터
+            let rowData = {
+                adminAuthGrpUuid	: rowData001.adminAuthGrpUuid
+			};
+
+            jqg.fnGridAddRow("grid002", rowData);
+        }
+
+        //******************************************************************
+        //* 그리드001 저장
+        //******************************************************************
+        function fnSave001() {
+            let url			= "/api/bo/sysManage/authorManage/saveAdminAuthGrpMst";
+            let callbackFn	= function(result) {
+                fnSearch001();
+			};
+
+            jqg.fnSaveGridChangedCells("grid001", url, callbackFn);
+		}
+
+        //******************************************************************
+        //* 그리드002 저장
+        //******************************************************************
+        function fnSave002() {
+            let url			= "/api/bo/sysManage/authorManage/saveAdminAuthGrpDtl";
+            let callbackFn	= function(result) {
+                fnSearch002();
+            };
+
+            jqg.fnSaveGridChangedCells("grid002", url, callbackFn);
+        }
+
+        //******************************************************************
+        //* 그리드003 저장
+        //******************************************************************
+        function fnSave003() {
+            let url			= "/api/bo/sysManage/authorManage/saveAuthMenuMpp";
+            let callbackFn	= function(result) {
+                fnSearch003();
+            };
+
+            jqg.fnSaveGridChangedCells("grid003", url, callbackFn);
+        }
+	</script>
+</head>
+<body>
+<div class="container">
+	<!-- 검색 조건 영역 추가 -->
+	<form id="searchForm" name="searchForm" method="post" onsubmit="return false;">
+		<div class="search-bar">
+			<label for="srchAdminAuthGrpNm">권한그룹명</label>
+			<input type="text" name="srchAdminAuthGrpNm" id="srchAdminAuthGrpNm">
+
+			<button id="searchBtn" onclick="fnSearch001();">검색</button>
+		</div>
+	</form>
+
+	<!-- 상단 긴 그리드 -->
+	<div class="top-grid">
+		<div class="button-bar">
+			<button class="add" onclick="fnGridAddRow001();">추가</button>
+			<button class="save btnSave" onclick="fnSave001();">저장</button>
+		</div>
+		<div class="grid-content">
+			<table id="grid001"></table>
+		</div>
+	</div>
+
+	<!-- 하단 그리드 -->
+	<div class="bottom-section">
+		<!-- 왼쪽 그리드 -->
+		<div class="left-grid">
+			<div class="button-bar">
+				<button class="add" onclick="fnGridAddRow002();">추가</button>
+				<button class="save btnSave" onclick="fnSave002();">저장</button>
+			</div>
+			<div class="grid-content">
+				<table id="grid002"></table>
+			</div>
+		</div>
+
+		<!-- 오른쪽 그리드 -->
+		<div class="right-grid">
+			<div class="button-bar">
+				<button class="save btnSave" onclick="fnSave003();">저장</button>
+			</div>
+			<div class="grid-content">
+				<table id="grid003"></table>
+			</div>
+		</div>
+	</div>
+</div>
+</body>
+</html>

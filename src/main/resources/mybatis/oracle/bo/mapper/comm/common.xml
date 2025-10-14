@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ssg.pjt.platform.backoffice.web.comm.mapper.CommonMapper">
+
+    <!-- 공통 코드 목록 조회 -->
+    <select id="selectCommonCodeList" resultType="com.ssg.pjt.biz.dto.CommonCodeDTO">
+        select ccd.COMM_CD_DTL_UUID
+             , ccd.comm_cd
+             , ccd.comm_cd_nm
+             , ccd.SORT_SEQ
+        from COMM_CD_MST ccm
+                 LEFT JOIN COMM_CD_DTL ccd
+                           ON ccm.COMM_CD_GRP_UUID = ccd.COMM_CD_GRP_UUID
+                               AND ccd.DEL_YN = 'N'
+        where CCM.DEL_YN = 'N'
+          and ccm.COMM_CD_GRP_ID = #{srchCommCdGrpId}
+        order by SORT_SEQ
+    </select>
+
+    <!-- 화면 권한별 버튼 YN 여부 조회 -->
+    <select id="selectPageAuthBtnYn" resultType="com.ssg.pjt.biz.dto.AuthMenuMppDTO">
+        SELECT amm.VIEW_YN
+             , amm.SRCH_YN
+             , amm.SAVE_YN
+             , amm.REQ_YN
+             , amm.APPR_YN
+             , amm.PRINT_YN
+          FROM ADMIN_MST am
+          JOIN AUTH_MENU_MPP amm
+               ON am.ADMIN_AUTH_UUID = amm.ADMIN_AUTH_UUID
+         WHERE am.ADMIN_UUID = #{srchAdminUuid}
+           AND amm.MENU_UUID = #{srchMenuUuid}
+    </select>
+
+</mapper>

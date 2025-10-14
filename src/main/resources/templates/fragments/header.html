@@ -1,35 +1,131 @@
 <!DOCTYPE html>
 <html
-        lang="ko"
-        xmlns:th="http://www.thymeleaf.org"
-        th:fragment="HeaderFragment"
+    lang="ko"
+    xmlns:th="http://www.thymeleaf.org"
+    th:fragment="HeaderFragment"
 >
+<body>
+    <!-- Header 영역 -->
+    <script type="text/javascript">
+        //******************************************************************
+        //* window.onload
+        //******************************************************************
+        $(document).ready(function() {
 
-<!--Header 영역 입니다.-->
-<nav class="sb-topnav navbar navbar-expand navbar-dark bg-dark">
-        <!-- Navbar Brand-->
-        <a class="navbar-brand ps-3" href="index.html">System System</a>
-        <!-- Sidebar Toggle-->
-        <button class="btn btn-link btn-sm order-1 order-lg-0 me-4 me-lg-0" id="sidebarToggle" href="#!"><i class="fas fa-bars"></i></button>
-        <!-- Navbar Search-->
-        <form class="d-none d-md-inline-block form-inline ms-auto me-0 me-md-3 my-2 my-md-0">
-        <div class="input-group">
-                <!--<input class="form-control" type="text" placeholder="Search for..." aria-label="Search for..." aria-describedby="btnNavbarSearch" />
-                <button class="btn btn-primary" id="btnNavbarSearch" type="button"><i class="fas fa-search"></i></button>-->
+            // 로그인 여부 체크
+            fn_loginChecked();
+
+            $('.my-menu__btn').click(function () {
+                $(this).toggleClass('on');
+                $('.my-menu__list').stop().fadeToggle(300);
+            });
+
+
+        });
+
+        //******************************************************************
+        //* 로그인 여부 체크
+        //******************************************************************
+        let fn_loginChecked = function() {
+
+            let userInfo = do_utils.getStorage();
+            if( do_utils.isEmpty( userInfo ) ){
+                do_swal.alert("로그인 정보가 없습니다.", function() {
+                    do_utils.removeStorage();
+                    location.href = "/";
+                });
+            }
+            // header profile 사용자명 노출
+            $(".my-menu__btn").text( userInfo.adminNm );
+
+            // 2025-08-05 삭제 - sessionstrage 로 변경
+            // let adminInfo   = do_utils.getLoginUserInfo();
+            //
+            // if(do_utils.isEmpty(adminInfo.adminUuid)) {
+            //     do_swal.alert("로그인 정보가 없습니다.", function() {
+            //         location.href = "/";
+            //     });
+            // }
+        }
+
+        //******************************************************************
+        //* 로그아웃
+        //******************************************************************
+        function fn_logout() {
+            let url = "/api/common/login/logOut";
+            let callbackFn = function(result) {
+                if(result.httpStatus === 200) {
+                    do_swal.alert("로그아웃 되었습니다.", function() {
+                        // 로그인 사용자 정보 sessionStorage 삭제
+                        do_utils.removeStorage();
+                        location.href = "/";
+                    });
+                }
+            };
+
+            do_ajax.tokenAjax(url, null, callbackFn, false);
+        }
+
+        //******************************************************************
+        //* 권한별 버튼 컨트롤
+        //******************************************************************
+        function fnAuthBtnController() {
+            let url = "/common/getPageAuthBtnYn";
+            let params = {
+                srchMenuUuid    : "[[${menuUuid}]]"
+            };
+            let callbackFn = function(result) {
+                if(result.httpStatus === 200) {
+                    let data    = result.data;
+
+                    if(data.saveYn === "N") {
+                        $(".btnAdd").hide();        // 추가 버튼 숨김
+                        $(".btnInsert").hide();     // 등록 버튼 숨김
+                        $(".btnUpdate").hide();     // 수정 버튼 숨김
+                        $(".btnDelete").hide();     // 삭제 버튼 숨김
+                        $(".btnSave").hide();       // 저장 버튼 숨김
+                    }
+
+                    if(data.reqYn === "N") {
+                        $(".reqBtn").hide();        // 결제요청 버튼 숨김
+                    }
+                }
+            };
+
+            do_ajax.ajax(url, params, callbackFn, false);
+        }
+
+    //******************************************************************
+    //* 새로고침 버튼 클릭 이벤트
+    //******************************************************************
+    function fnRefresh() {
+        location.reload();
+    }
+    </script>
+    
+    <header id="hd">
+        <div class="hd-title">
+            <span class="hd-title__parent" id="titleParent"></span> >
+            <h2 class="hd-title__current" id="titleCurrent"></h2>
+            <button class="refresh-btn">
+                <img src="/static/images/icon_refresh.svg" alt="새로고침" onclick="fnRefresh();">
+            </button>
         </div>
-        </form>
-        <!-- Navbar-->
-        <ul class="navbar-nav ms-auto ms-md-0 me-3 me-lg-4">
-                <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle" id="navbarDropdown" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="fas fa-user fa-fw"></i></a>
-                        <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown">
-                        <li><a class="dropdown-item" href="#!">Settings</a></li>
-                        <li><a class="dropdown-item" href="#!">Activity Log</a></li>
-                        <li><hr class="dropdown-divider" /></li>
-                        <li><a class="dropdown-item" href="#!">Logout</a></li>
-                        </ul>
-                </li>
-        </ul>
-</nav>
 
+        <div class="my-menu">
+            <div class="my-menu__head">
+                <span class="my-menu__img"><img src="/static/images/icon_profile.svg" alt=""></span>
+                <button class="my-menu__btn" type="button" ></button>
+            </div>
+            <ul class="my-menu__list">
+                <li class="my-menu__item">
+                    <a href="#none;" class="on" onclick="fn_logout();">로그아웃</a>
+                </li>
+<!--                <li class="my-menu__item">-->
+<!--                    <a href="#none;">로그인 이력</a>-->
+<!--                </li>-->
+            </ul>
+        </div>
+    </header>
+</body>
 </html>

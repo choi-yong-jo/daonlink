@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+	<link rel="stylesheet" type="text/css" href="/static/css/juso/addrlink.css"/>
+
+	<script type="text/javaScript" src="/static/js/jquery-3.7.1.min.js" ></script>
+	<script type="text/javascript" src="/static/js/utils/common_utils.js"></script>
+	<script type="text/javascript" src="/static/js/juso/addrlink.js"></script>
+
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<title>주소정보연계 | 도로명주소 안내시스템</title>
+
+	<script language="javascript">
+        /**
+         * 주어진 객체의 입력 값을 검증하고 삭제합니다. 특수 문자와 SQL 관련 키워드를 제거하여 잠재적인 보안 취약점을 방지합니다.
+         *
+         * @param {Object} obj - 검사 및 삭제될 value 속성을 포함하는 객체입니다.
+         * @param {string} obj.value - 검증 및 삭제될 문자열입니다.
+         * @return {string} - 특수 문자와 SQL 키워드를 제거한 후 삭제된 문자열입니다.
+         */
+        function checkSearchedWord(obj) {
+            obj.value = obj.value + " ";
+            //특수문자 제거
+            if (obj.value.length > 0) {
+                let expText = /[%=><]/;
+                if (expText.test(obj.value) === true) {
+                    obj.value = obj.value.split(expText).join("");
+                }
+                //체크 문자열
+                let sqlArray = ["OR", "SELECT", "INSERT", "DELETE", "UPDATE", "CREATE", "DROP", "EXEC", "UNION", "FETCH", "DECLARE", "TRUNCATE"];
+
+                let regex;
+                let regex_plus;
+                for (let i = 0; i < sqlArray.length; i++) {
+                    regex = new RegExp("\\s" + sqlArray[i] + "\\s", "gi");
+                    if (regex.test(obj.value)) {
+                        obj.value = obj.value.replace(regex, "");
+                        alert("\"" + sqlArray[i] + "\"와(과) 같은 특정문자로 검색할 수 없습니다.");
+                    }
+                    regex_plus = new RegExp("\\+" + sqlArray[i] + "\\+", "gi");
+                    if (regex_plus.test(obj.value)) {
+                        obj.value = obj.value.replace(regex_plus, "");
+                        alert("\"" + sqlArray[i] + "\"와(과) 같은 특정문자로 검색할 수 없습니다.");
+                    }
+                }
+            }
+            return obj.value;
+        }
+
+        /**
+         * AJAX를 사용하여 주소 데이터 검색 요청을 실행합니다.
+         * 이 함수는 입력 키워드의 유효성을 검사하고, 서버에서 보낸 응답 XML을 처리하고,
+         * 검색 결과 목록(있는 경우)을 생성합니다.
+         * 또한 오류 및 결과 수가 너무 많은 상황도 처리합니다.
+         *
+         * @return {void} 이 메서드는 값을 반환하지 않습니다. DOM 조작 및 부작용을 통해 작업을 수행합니다.
+         */
+        function searchUrlJuso() {
+            $("#resultData").hide();
+            let frm = document.AKCFrm;
+            frm.keyword.value = checkSearchedWord(frm.keyword); // 특수문자 및 sql예약어 제거, 20160912
+
+            let $keyword = $("#keyword");
+
+            $keyword.val(validateJuso($keyword.val())); //공백 및 특수문자 제거
+            $keyword.val(regExpCheckJuso($keyword.val()));
+
+            $.ajax({
+                url: `[[${domain}]]/addrlink/addrLinkApiJsonp.do`  //인터넷망
+                , type: "post"
+                , data: $("#AKCFrm").serialize()
+                , dataType: "jsonp"
+                , crossDomain: true
+                , success: function (xmlStr) {
+                    let xmlData = null;
+                    if (navigator.appName.indexOf("Microsoft") > -1) {
+                        xmlData = new ActiveXObject("Microsoft.XMLDOM");
+                        xmlData.loadXML(xmlStr.returnXml)
+                    } else {
+                        xmlData = xmlStr.returnXml;
+                    }
+                    $(".popSearchNoResult").html("");
+                    let errCode = $(xmlData).find("errorCode").text();
+                    let errDesc = $(xmlData).find("errorMessage").text();
+
+                    let totalCount = $(xmlData).find("totalCount").text();
+                    let currentPage = $(xmlData).find("currentPage").text();
+
+                    if (parseInt(totalCount) > 1000 && currentPage === "1")
+                        alert("검색 결과가 너무 많습니다(1,000건 이상)\n검색어 예를 참조하여 검색하시기 바랍니다.");
+                    if (errCode !== "0") {
+                        alert(errDesc);
+                    } else {
+                        if (do_utils.isNotEmpty(xmlStr)) {
+                            makeList(xmlData);
+                        }
+                    }
+                }
+                , error: function (xhr, status, error) {
+                    //alert("에러발생");
+                    alert("검색에 실패하였습니다 \n 다시 검색하시기 바랍니다.");
+                }
+            });
+        }
+
+        function makeList(xmlStr) {
+            let htmlStr = "";
+            if ($(xmlStr).find("totalCount").text() === "0") {
+                htmlStr += ' ';
+                htmlStr += '<div class="popSearchNoResult" style="margin-top:10px; margin-bottom:5px;">';
+                htmlStr += '	검색된 내용이 없습니다.';
+                htmlStr += '</div>';
+                htmlStr += '';
+            } else {
+                htmlStr += '<p class="text-guide">도로명주소 검색 결과 <strong>(' + $(xmlStr).find("totalCount").text() + '건)</strong></p>';
+                htmlStr += '<table class="data-col" style="margin-top:3px;">';
+                htmlStr += '	<caption>검색 결과</caption>';
+                htmlStr += '	<colgroup>';
+                htmlStr += '		<col style="width:8%">';
+                htmlStr += '		<col>';
+                htmlStr += '		<col style="width:11%">';
+                htmlStr += '		<col style="width:14%">';
+                htmlStr += '	</colgroup>';
+                htmlStr += '	<thead>';
+                htmlStr += '		<tr>';
+                htmlStr += '			<th scope="col">No</th>';
+                htmlStr += '			<th scope="col">도로명주소</th>';
+                htmlStr += '			<th scope="col">&nbsp;</th>';
+                htmlStr += '			<th scope="col">우편번호</th>';
+                htmlStr += '		</tr>';
+                htmlStr += '	</thead>';
+                htmlStr += '	<tbody>';
+
+                let currentPage = parseInt($(xmlStr).find("currentPage").text());
+                let countPerPage = parseInt($(xmlStr).find("countPerPage").text());
+                let listNum = (currentPage * countPerPage) - (--countPerPage);
+                let num = 0;
+                $(xmlStr).find("juso").each(function () {
+                    num++;
+
+                    let resultType = `[[${resultType}]]`;
+
+                    htmlStr += '<tr>';
+                    htmlStr += '	<td class="subj" style="text-align:center;">' + (listNum++) + '</td>';
+
+                    if (resultType === "1") {
+                        htmlStr += '	<td class="subj" colspan="2" id="roadAddrTd' + num + ' style="text-align:left; padding-left: 5px; line-height: 0.5em;">';
+                        htmlStr += '		<a href="javascript:setMaping(\'' + num + '\')">';
+                        htmlStr += '			<div tabindex="6">';
+                        htmlStr += '				<div id="roadAddrDiv' + num + '"><b>' + $(this).find('roadAddr').text() + '</b></div>';
+                        htmlStr += '			</div>';
+                        htmlStr += '		</a>';
+                        htmlStr += '		<span id="jibunAddrDiv' + num + '" style="display:none;">' + $(this).find('jibunAddr').text() + '</span>';
+                        htmlStr += '		<div id="roadAddrPart1Div' + num + '" style="display:none;">' + $(this).find('roadAddrPart1').text() + '</div>';
+                        htmlStr += '		<div id="roadAddrPart2Div' + num + '" style="display:none;">' + $(this).find('roadAddrPart2').text() + '</div>';
+                        htmlStr += '		<div id="engAddrDiv' + num + '" style="display:none;">' + $(this).find('engAddr').text() + '</div>';
+                        htmlStr += '	</td>';
+                    } else if (resultType === "2") {
+                        htmlStr += '	<td class="subj" colspan="2" id="roadAddrTd' + num + ' style="text-align:left; padding-left: 5px; line-height: 0.5em;">';
+                        htmlStr += '		<a href="javascript:setMaping(\'' + num + '\')">';
+                        htmlStr += '			<div tabindex="6">';
+                        htmlStr += '				<div id="roadAddrDiv' + num + '"><b>' + $(this).find('roadAddr').text() + '</b></div>';
+                        htmlStr += '				<span style="font-size:11px;">[지번] <span id="jibunAddrDiv' + num + '">' + $(this).find('jibunAddr').text() + '</span></span>';
+                        htmlStr += '			</div>';
+                        htmlStr += '		</a>';
+                        htmlStr += '		<div id="roadAddrPart1Div' + num + '" style="display:none;">' + $(this).find('roadAddrPart1').text() + '</div>';
+                        htmlStr += '		<div id="roadAddrPart2Div' + num + '" style="display:none;">' + $(this).find('roadAddrPart2').text() + '</div>';
+                        htmlStr += '		<div id="engAddrDiv' + num + '" style="display:none;">' + $(this).find('engAddr').text() + '</div>';
+                        htmlStr += '	</td>';
+                    } else if (resultType === "3") {
+                        htmlStr += '	<td class="subj" id="roadAddrTd' + num + ' style="text-align:left; padding-left: 5px; line-height: 0.5em;">';
+                        htmlStr += '		<a href="javascript:setMaping(\'' + num + '\')">';
+                        htmlStr += '			<div tabindex="6">';
+                        htmlStr += '				<div id="roadAddrDiv' + num + '"><b>' + $(this).find('roadAddr').text() + '</b></div>';
+                        htmlStr += '			</div>';
+                        htmlStr += '		</a>';
+                        htmlStr += '		<div id="detListDivX' + num + '" style="display:none;"><span style="font-size:11px;"> [상세건물명]' + $(this).find('detBdNmList').text() + ' </span></div>';
+                        htmlStr += '		<span id="jibunAddrDiv' + num + '" style="display:none;">' + $(this).find('jibunAddr').text() + '</span>';
+                        htmlStr += '		<div id="roadAddrPart1Div' + num + '" style="display:none;">' + $(this).find('roadAddrPart1').text() + '</div>';
+                        htmlStr += '		<div id="roadAddrPart2Div' + num + '" style="display:none;">' + $(this).find('roadAddrPart2').text() + '</div>';
+                        htmlStr += '		<div id="engAddrDiv' + num + '" style="display:none;">' + $(this).find('engAddr').text() + '</div>';
+                        htmlStr += '	</td>';
+                        htmlStr += '	<td class="subj" style="text-align:center;">';
+                        htmlStr += '		<div id="detDiv' + num + '" style="font-size:12px;">';
+                        if (do_utils.isNotEmpty($(this).find('detBdNmList').text())) {
+                            htmlStr += '<a href="javascript:addrJuminRenew(' + num + ');">상세건물</br>보기</a>';
+                        }
+                        htmlStr += '		</div>';
+                        htmlStr += '		<div id="detDivX' + num + '" style="display:none;"><a href="javascript:addrJuminRenewX(' + num + ');">닫기</a></div>';
+                        htmlStr += '	</td>';
+                    } else {
+                        htmlStr += '	<td class="subj" id="roadAddrTd' + num + ' style="text-align:left; padding-left: 5px; line-height: 0.5em;">';
+                        htmlStr += '		<a href="javascript:setMaping(\'' + num + '\')">';
+                        htmlStr += '			<div tabindex="6">';
+                        htmlStr += '				<div id="roadAddrDiv' + num + '"><b>' + $(this).find('roadAddr').text() + '</b></div>';
+                        htmlStr += '				<span style="font-size:11px;">[지번] <span id="jibunAddrDiv' + num + '">' + $(this).find('jibunAddr').text() + '</span></span>';
+                        htmlStr += '			</div>';
+                        htmlStr += '		</a>';
+                        htmlStr += '		<div id="detListDivX' + num + '" style="display:none;"><span style="font-size:11px;"> [상세건물명]' + $(this).find('detBdNmList').text() + ' </span></div>';
+                        htmlStr += '		<div id="roadAddrPart1Div' + num + '" style="display:none;">' + $(this).find('roadAddrPart1').text() + '</div>';
+                        htmlStr += '		<div id="roadAddrPart2Div' + num + '" style="display:none;">' + $(this).find('roadAddrPart2').text() + '</div>';
+                        htmlStr += '		<div id="engAddrDiv' + num + '" style="display:none;">' + $(this).find('engAddr').text() + '</div>';
+                        htmlStr += '	</td>';
+                        htmlStr += '	<td class="subj" style="text-align:center;">';
+                        htmlStr += '		<div id="detDiv' + num + '" style="font-size:12px;">';
+                        if (do_utils.isNotEmpty($(this).find('detBdNmList').text())) {
+                            htmlStr += '<a href="javascript:addrJuminRenew(' + num + ');">상세건물</br>보기</a>';
+                        }
+                        htmlStr += '		</div>';
+                        htmlStr += '		<div id="detDivX' + num + '" style="display:none;"><a href="javascript:addrJuminRenewX(' + num + ');">닫기</a></div>';
+                        htmlStr += '	</td>';
+                    }
+
+                    htmlStr += '	<td class="subj" style="text-align:center" id="zipNoTd' + num + '"> ';
+                    htmlStr += '		<div id="zipNoDiv' + num + '">' + $(this).find('zipNo').text() + '</div>';
+                    htmlStr += '	</td>';
+                    htmlStr += '	<input type="hidden" id="admCdHid' + num + '" value="' + $(this).find('admCd').text() + '">';
+                    htmlStr += '	<input type="hidden" id="rnMgtSnHid' + num + '" value="' + $(this).find('rnMgtSn').text() + '">';
+                    htmlStr += '	<input type="hidden" id="bdMgtSnHid' + num + '" value="' + $(this).find('bdMgtSn').text() + '">';
+                    htmlStr += '	<input type="hidden" id="detBdNmListHid' + num + '" value="' + $(this).find('detBdNmList').text() + '"> ';
+                    htmlStr += '	<input type="hidden" id="bdNmHid' + num + '" value="' + $(this).find('bdNm').text() + '"> ';
+                    htmlStr += '	<input type="hidden" id="bdKdcdHid' + num + '" value="' + $(this).find('bdKdcd').text() + '"> ';
+                    htmlStr += '	<input type="hidden" id="siNmHid' + num + '" value="' + $(this).find('siNm').text() + '">';
+                    htmlStr += '	<input type="hidden" id="sggNmHid' + num + '" value="' + $(this).find('sggNm').text() + '"> ';
+                    htmlStr += '	<input type="hidden" id="emdNmHid' + num + '" value="' + $(this).find('emdNm').text() + '"> ';
+                    htmlStr += '	<input type="hidden" id="liNmHid' + num + '" value="' + $(this).find('liNm').text() + '"> ';
+                    htmlStr += '	<input type="hidden" id="rnHid' + num + '" value="' + $(this).find('rn').text() + '"> ';
+                    htmlStr += '	<input type="hidden" id="udrtYnHid' + num + '" value="' + $(this).find('udrtYn').text() + '">  ';
+                    htmlStr += '	<input type="hidden" id="buldMnnmHid' + num + '" value="' + $(this).find('buldMnnm').text() + '">  ';
+                    htmlStr += '	<input type="hidden" id="buldSlnoHid' + num + '" value="' + $(this).find('buldSlno').text() + '">  ';
+                    htmlStr += '	<input type="hidden" id="mtYnHid' + num + '" value="' + $(this).find('mtYn').text() + '">  ';
+                    htmlStr += '	<input type="hidden" id="lnbrMnnmHid' + num + '" value="' + $(this).find('lnbrMnnm').text() + '">   ';
+                    htmlStr += '	<input type="hidden" id="lnbrSlnoHid' + num + '" value="' + $(this).find('lnbrSlno').text() + '">  ';
+                    htmlStr += '	<input type="hidden" id="emdNoHid' + num + '" value="' + $(this).find('emdNo').text() + '">  ';
+                    htmlStr += '</tr> ';
+                });
+
+                htmlStr += '	</tbody>';
+                htmlStr += "</table>";
+                htmlStr += '<div class="paginate" id="pageApi"></div>';
+            }
+
+            let $popSearchNoResult = $(".popSearchNoResult");
+
+            $popSearchNoResult.addClass("result");
+            $popSearchNoResult.html(htmlStr);
+            $(".result").show();
+            $("#resultData").hide();
+            $popSearchNoResult.css("height", "");
+            $popSearchNoResult.css("height", "365px");
+            pageMake(xmlStr);
+        }
+
+        // xml타입 페이지 처리 (주소정보 리스트 makeList(xmlData); 다음에서 호출)
+        function pageMake(xmlStr) {
+            let total = $(xmlStr).find("totalCount").text(); // 총건수
+            let pageNum = $(xmlStr).find("currentPage").text();// 현재페이지
+            let paggingStr = "";
+            if (total < 1) {
+            } else {
+                let PAGEBLOCK = 10;
+                let pageSize = parseInt($(xmlStr).find("countPerPage").text());
+                let totalPages = Math.floor((total - 1) / pageSize) + 1;
+                let firstPage = Math.floor((pageNum - 1) / PAGEBLOCK) * PAGEBLOCK + 1;
+                if (firstPage <= 0) firstPage = 1;
+                let lastPage = firstPage - 1 + PAGEBLOCK;
+                if (lastPage > totalPages) lastPage = totalPages;
+                let nextPage = lastPage + 1;
+                let prePage = firstPage - 5;
+
+                if (totalPages > 1) {
+                    if (firstPage > PAGEBLOCK) {
+                        paggingStr += "<a class='skip prev' href='javascript: $(\"#currentPage\").val(" + prePage + ");  searchUrlJuso();'>이전으로</a>  ";
+                    }
+                    for (let i = firstPage; i <= lastPage; i++) {
+                        if (pageNum === i)
+                            paggingStr += "<strong>" + i + "</strong>  ";
+                        else
+                            paggingStr += "<a href='javascript:$(\"#currentPage\").val(" + i + ");  searchUrlJuso();'>" + i + "</a>  ";
+                    }
+                    if (lastPage < totalPages) {
+                        paggingStr += "<a class='skip next' href='javascript: $(\"#currentPage\").val(" + nextPage + ");  searchUrlJuso();'>다음으로</a>";
+                    }
+                }
+                $("#pageApi").html(paggingStr);
+            }
+        }
+
+        function setParent() {
+            let rtRoadAddr = $.trim($("#rtRoadAddr").val()); // 도로명 주소
+            let rtAddrPart1 = $.trim($("#rtAddrPart1").val()); // 주소 앞부분
+            let rtAddrPart2 = $.trim($("#rtAddrPart2").val()); // 주소 뒷부분
+            let rtEngAddr = $.trim($("#rtEngAddr").val()); // 영어 주소
+            let rtJibunAddr = $.trim($("#rtJibunAddr").val()); // 지번 주소
+            let rtAddrDetail = $.trim($("#rtAddrDetail").val()); // 상세 주소
+            let rtZipNo = $.trim($("#rtZipNo").val()); // 우편번호
+            let rtAdmCd = $.trim($("#rtAdmCd").val()); // 행정 코드
+            let rtRnMgtSn = $.trim($("#rtRnMgtSn").val()); // 도로명 관리번호
+            let rtBdMgtSn = $.trim($("#rtBdMgtSn").val()); // 건물 관리번호
+            let rtDetBdNmList = $.trim($("#rtDetBdNmList").val()); // 상세 건물명 리스트
+            let rtBdNm = $.trim($("#rtBdNm").val()); // 건물명
+            let rtBdKdcd = $.trim($("#rtBdKdcd").val()); // 건물 코드
+            let rtSiNm = $.trim($("#rtSiNm").val()); // 시 이름
+            let rtSggNm = $.trim($("#rtSggNm").val()); // 구 이름
+            let rtEmdNm = $.trim($("#rtEmdNm").val()); // 읍면동 이름
+            let rtLiNm = $.trim($("#rtLiNm").val()); // 리 이름
+            let rtRn = $.trim($("#rtRn").val()); // 도로명
+            let rtUdrtYn = $.trim($("#rtUdrtYn").val()); // 지하 여부 ('Y': 지하, 'N': 지상)
+            let rtBuldMnnm = $.trim($("#rtBuldMnnm").val()); // 건물 본번호
+            let rtBuldSlno = $.trim($("#rtBuldSlno").val()); // 건물 부번호
+            let rtMtYn = $.trim($("#rtMtYn").val()); // 산 여부 ('Y': 산, 'N': 평지)
+            let rtLnbrMnnm = $.trim($("#rtLnbrMnnm").val()); // 지번 본번
+            let rtLnbrSlno = $.trim($("#rtLnbrSlno").val()); // 지번 부번
+            let rtEmdNo = $.trim($("#rtEmdNo").val()); // 읍면동 번호
+
+            let rtRoadFullAddr = rtAddrPart1;
+            if (do_utils.isNotEmpty(rtAddrDetail)) {
+                rtRoadFullAddr += ", " + rtAddrDetail;
+            }
+            if (do_utils.isNotEmpty(rtAddrPart2)) {
+                rtRoadFullAddr += " " + rtAddrPart2;
+            }
+
+            // IE에서 opener관련 오류가 발생하는 경우, 부모창에서 지정한 이름으로 opener를 재정의
+            if (do_utils.isEmpty(opener)) opener = window.open("", "jusoPopup");
+
+            opener.fnJusoCallBack(rtRoadFullAddr, rtAddrPart1, rtAddrDetail, rtAddrPart2, rtEngAddr, rtJibunAddr, rtZipNo, rtAdmCd, rtRnMgtSn, rtBdMgtSn, rtDetBdNmList, rtBdNm, rtBdKdcd, rtSiNm, rtSggNm, rtEmdNm, rtLiNm, rtRn, rtUdrtYn, rtBuldMnnm, rtBuldSlno, rtMtYn, rtLnbrMnnm, rtLnbrSlno, rtEmdNo);
+            window.open("about:blank", "_self").close();
+
+        }
+
+        function setMaping(idx) {
+            $("#searchContentBox").css("height", "365px");  // 로고 위치 지정
+
+            let roadAddr = $("#roadAddrDiv" + idx).text();          // 도로명 주소
+            let addrPart1 = $("#roadAddrPart1Div" + idx).text();    // 주소 앞부분
+            let addrPart2 = $("#roadAddrPart2Div" + idx).text();    // 주소 뒷부분
+            let engAddr = $("#engAddrDiv" + idx).text();            // 영어 주소
+            let jibunAddr = $("#jibunAddrDiv" + idx).text();        // 지번 주소
+            let zipNo = $("#zipNoDiv" + idx).text();                // 우편번호
+            let admCd = $("#admCdHid" + idx).val();                 // 행정 코드
+            let rnMgtSn = $("#rnMgtSnHid" + idx).val();             // 도로명 관리번호
+            let bdMgtSn = $("#bdMgtSnHid" + idx).val();             // 건물 관리번호
+            let detBdNmList = $("#detBdNmListHid" + idx).val();     // 상세 건물명 리스트
+            let bdNm = $("#bdNmHid" + idx).val();                   // 건물명
+            let bdKdcd = $("#bdKdcdHid" + idx).val();               // 건물 코드
+            let siNm = $("#siNmHid" + idx).val();                   // 시 이름
+            let sggNm = $("#sggNmHid" + idx).val();                 // 구 이름
+            let emdNm = $("#emdNmHid" + idx).val();                 // 읍면동 이름
+            let liNm = $("#liNmHid" + idx).val();                   // 리 이름
+            let rn = $("#rnHid" + idx).val();                       // 도로명
+            let udrtYn = $("#udrtYnHid" + idx).val();               // 지하 여부 ('Y': 지하, 'N': 지상)
+            let buldMnnm = $("#buldMnnmHid" + idx).val();           // 건물 본번호
+            let buldSlno = $("#buldSlnoHid" + idx).val();           // 건물 부번호
+            let mtYn = $("#mtYnHid" + idx).val();                   // 산 여부 ('Y': 산, 'N': 평지)
+            let lnbrMnnm = $("#lnbrMnnmHid" + idx).val();           // 지번 본번
+            let lnbrSlno = $("#lnbrSlnoHid" + idx).val();           // 지번 부번
+            let emdNo = $("#emdNoHid" + idx).val();                 // 읍면동 번호
+
+            $("#rtRoadAddr").val(roadAddr);
+            $("#rtAddrPart1").val(addrPart1);
+            $("#rtAddrPart2").val(addrPart2);
+            $("#rtEngAddr").val(engAddr);
+            $("#rtJibunAddr").val(jibunAddr);
+            $("#rtZipNo").val(zipNo);
+            $("#rtAdmCd").val(admCd);
+            $("#rtRnMgtSn").val(rnMgtSn);
+            $("#rtBdMgtSn").val(bdMgtSn);
+            $("#rtDetBdNmList").val(detBdNmList);
+            $("#rtBdNm").val(bdNm);
+            $("#rtBdKdcd").val(bdKdcd);
+            $("#rtSiNm").val(siNm);
+            $("#rtSggNm").val(sggNm);
+            $("#rtEmdNm").val(emdNm);
+            $("#rtLiNm").val(liNm);
+            $("#rtRn").val(rn);
+            $("#rtUdrtYn").val(udrtYn);
+            $("#rtBuldMnnm").val(buldMnnm);
+            $("#rtBuldSlno").val(buldSlno);
+            $("#rtMtYn").val(mtYn);
+            $("#rtLnbrMnnm").val(lnbrMnnm);
+            $("#rtLnbrSlno").val(lnbrSlno);
+            $("#rtEmdNo").val(emdNo);
+
+            $(".result").hide();
+            $("#resultData").show();
+
+            $("#addrPart1").html(addrPart1);
+            $("#addrPart2").html(addrPart2);
+            $("#rtAddrDetail").focus();
+        }
+
+        function init() {
+            let browerName = navigator.appName;
+            let browerAgent = navigator.userAgent;
+            self.resizeTo(570, 520);
+        }
+
+        $(document).ready(function () {
+            placeHolder();
+            $('#searchRdNm').bind('click', function () {
+                $('.popWrap3').css({'display': 'block', 'top': '21px', 'right': '121px'});
+            });
+            $('#popupClose2').bind('click', function () {
+                $('.popWrap3').css('display', 'none');
+            });
+
+            let $roadNameList2  = $('#roadNameList2');
+
+            $('.choIdx a').click(function (event) {
+                $('.choIdx a').removeClass('on');
+                if ($(this).hasClass('off')) {
+                    return;
+                } else {
+                    $(this).addClass('on');
+                    event.preventDefault();
+                    let target = this.hash;
+                    let $target = $(target);
+                    let top = $(target).position().top - 106;
+                    if (prevPosition === 0) {
+                        $roadNameList2.scrollTop(top);
+                        prevPosition = top;
+                    } else {
+                        $roadNameList2.scrollTop(prevPosition + top);
+                        prevPosition = prevPosition + top;
+                    }
+
+                    if ($roadNameList2[0].scrollHeight - $roadNameList2.scrollTop() === $roadNameList2.innerHeight()) {
+                        prevPosition = $roadNameList2.scrollTop();
+                    }
+                }
+            });
+
+            $roadNameList2.children().css('display', 'none');
+            $roadNameList2.scroll(function () {
+                prevPosition = this.scrollTop;
+            });
+        });
+        window.onresize = placeHolderPoint;
+
+        function placeHolderPoint() {
+            $(":input[placeholderTxt]").each(function () {
+                let labelId = "label" + this.id;
+                let objVal = $(this).val();
+                let placeTxt = $(this).attr("placeholderTxt");
+                let left = parseInt($(this).offset().left);
+                let top = parseInt($(this).offset().top);
+
+                $("#" + labelId).css({"left": left + "px", "top": top + "px"});
+            });
+        }
+
+        function placeHolder() {
+            $(":input[placeholderTxt]").each(function () {
+                let labelId = "label" + this.id;
+                let objVal = $(this).val();
+                let placeTxt = $(this).attr("placeholderTxt");
+                let left = parseInt($(this).offset().left);
+                let top = parseInt($(this).offset().top);
+                $(this).after("<label for='" + this.id + "' id='" + labelId + "' style ='position:absolute;left:" + left + "px;top:" + top + "px; font-size:15px;color:#1898d2;font-weight:bold; padding-left:10px;padding-top:11px;'><b>" + placeTxt + "</b></label>");
+
+                if (do_utils.isNotEmpty(objVal)) {
+                    $("#" + labelId).hide();
+                }
+
+                $(this).focus(function () {
+                    $("#" + labelId).hide();
+                });
+
+                $(this).blur(function () {
+                    if (do_utils.isEmpty($(this).val())) {
+                        $("#" + labelId).show();
+                    }
+                });
+            });
+        }
+
+        function addrDetailChk() {
+            let evtCode = (window.netscape) ? ev.which : event.keyCode;
+            if (evtCode === 63 || evtCode === 35 || evtCode === 38 || evtCode === 43 || evtCode === 92 || evtCode === 34) { // # & + \ " 문자제한
+                alert('특수문자 ? # & + \\ " 를 입력 할 수 없습니다.');
+                if (event.preventDefault) {
+                    event.preventDefault();
+                } else {
+                    event.returnValue = false;
+                }
+            }
+        }
+
+        function addrDetailChk1(obj) {
+            if (obj.value.length > 0) {
+                let expText = /^[^?#&+\"\\]+$/;
+                if (expText.test(obj.value) !== true) {
+                    alert('특수문자 ? # & + \\ " 를 입력 할 수 없습니다.');
+                    obj.value = "";
+                }
+            }
+        }
+
+        function popClose() {
+            window.close();
+        }
+
+        function addrJuminRenew(idx) {
+            $("#detDivX" + idx).show();
+            $("#detListDivX" + idx).show();
+            $("#detDiv" + idx).hide();
+
+            var docHeight = $("#resultList").height(); // 결과 DIV 높이 가져옴
+            if (docHeight > 300) { // 높이가 310인 경우 로고 위치 조정
+                docHeight += 60;
+                $("#searchContentBox").css("height", docHeight + "px");// 로고 위치 지정
+            } else {
+                $("#searchContentBox").css("365px");// 로고 위치 지정
+            }
+        }
+
+        function addrJuminRenewX(idx) {
+            $("#detDivX" + idx).hide();
+            $("#detListDivX" + idx).hide();
+            $("#detDiv" + idx).show();
+
+            let docHeight = $("#resultList").height(); // 결과 DIV 높이 가져옴
+            if (docHeight > 300) { // 높이가 310인 경우 로고 위치 조정
+                docHeight += 60;
+                $("#searchContentBox").css("height", docHeight + "px");// 로고 위치 지정
+            } else {
+                $("#searchContentBox").css("365px");// 로고 위치 지정
+            }
+        }
+
+        $(function () {
+            let docHeight = $("#resultList").height(); // 결과 DIV 높이 가져옴
+
+            if (docHeight > 300) { // 높이가 310인 경우 로고 위치 조정
+                docHeight += 60;
+                $("#searchContentBox").css("height", docHeight + "px");// 로고 위치 지정
+            } else {
+                $("#searchContentBox").css("365px");// 로고 위치 지정
+            }
+
+            let $keyword    = $('#keyword');
+
+            $keyword.focus();
+            $keyword.on("keydown", function (event) {
+                if (event.which === 13) {
+                    event.keyCode = 0;
+                    $("#currentPage").val(1);
+                    searchUrlJuso();
+                }
+            });
+        });
+
+        function trim(strSource) {
+            return strSource.replace(/(^\s*)|(\s*$)/g, "");
+        }
+	</script>
+
+</head>
+
+<body onload="init();" class="visualSection">
+<form name="rtForm" id="rtForm" method="post">
+	<input type="hidden" name="inputYn" id="inputYn" value="Y"/>
+	<input type="hidden" name="roadFullAddr" id="roadFullAddr"/>
+	<input type="hidden" name="roadAddrPart1" id="roadAddrPart1"/>
+	<input type="hidden" name="roadAddrPart2" id="roadAddrPart2"/>
+	<input type="hidden" name="engAddr" id="engAddr"/>
+	<input type="hidden" name="jibunAddr" id="jibunAddr"/>
+	<input type="hidden" name="zipNo" id="zipNo"/>
+	<input type="hidden" name="addrDetail" id="addrDetail"/>
+	<input type="hidden" name="admCd" id="admCd"/>
+	<input type="hidden" name="rnMgtSn" id="rnMgtSn"/>
+	<input type="hidden" name="bdMgtSn" id="bdMgtSn"/>
+
+	<input type="hidden" name="detBdNmList" id="detBdNmList"/>
+	<input type="hidden" name="bdNm" id="bdNm"/>
+	<input type="hidden" name="bdKdcd" id="bdKdcd"/>
+	<input type="hidden" name="siNm" id="siNm"/>
+	<input type="hidden" name="sggNm" id="sggNm"/>
+	<input type="hidden" name="emdNm" id="emdNm"/>
+	<input type="hidden" name="liNm" id="liNm"/>
+	<input type="hidden" name="rn" id="rn"/>
+	<input type="hidden" name="udrtYn" id="udrtYn"/>
+	<input type="hidden" name="buldMnnm" id="buldMnnm"/>
+	<input type="hidden" name="buldSlno" id="buldSlno"/>
+	<input type="hidden" name="mtYn" id="mtYn"/>
+	<input type="hidden" name="lnbrMnnm" id="lnbrMnnm"/>
+	<input type="hidden" name="lnbrSlno" id="lnbrSlno"/>
+	<input type="hidden" name="emdNo" id="emdNo"/>
+</form>
+
+<form name="AKCFrm" id="AKCFrm" method="post">
+	<input type="hidden" name="iframe" value=""/>
+	<input type="hidden" name="confmKey" th:value="${confmKey}"/>
+	<input type="hidden" name="encodingType" value=""/>
+	<input type="hidden" name="cssUrl" value=""/>
+	<input type="hidden" name="resultType" th:value="${resultType}"/>
+	<input type="hidden" name="currentPage" id="currentPage" value="1"/>
+	<input type="hidden" name="countPerPage" value="5"/>
+
+	<input type="hidden" name="rtRoadAddr" id="rtRoadAddr"/>
+	<input type="hidden" name="rtAddrPart1" id="rtAddrPart1"/>
+	<input type="hidden" name="rtAddrPart2" id="rtAddrPart2"/>
+	<input type="hidden" name="rtEngAddr" id="rtEngAddr"/>
+	<input type="hidden" name="rtJibunAddr" id="rtJibunAddr"/>
+	<input type="hidden" name="rtZipNo" id="rtZipNo"/>
+	<input type="hidden" name="rtAdmCd" id="rtAdmCd"/>
+	<input type="hidden" name="rtRnMgtSn" id="rtRnMgtSn"/>
+	<input type="hidden" name="rtBdMgtSn" id="rtBdMgtSn"/>
+
+	<input type="hidden" name="rtDetBdNmList" id="rtDetBdNmList"/>
+	<input type="hidden" name="rtBdNm" id="rtBdNm"/>
+	<input type="hidden" name="rtBdKdcd" id="rtBdKdcd"/>
+	<input type="hidden" name="rtSiNm" id="rtSiNm"/>
+	<input type="hidden" name="rtSggNm" id="rtSggNm"/>
+	<input type="hidden" name="rtEmdNm" id="rtEmdNm"/>
+	<input type="hidden" name="rtLiNm" id="rtLiNm"/>
+	<input type="hidden" name="rtRn" id="rtRn"/>
+	<input type="hidden" name="rtUdrtYn" id="rtUdrtYn"/>
+	<input type="hidden" name="rtBuldMnnm" id="rtBuldMnnm"/>
+	<input type="hidden" name="rtBuldSlno" id="rtBuldSlno"/>
+	<input type="hidden" name="rtMtYn" id="rtMtYn"/>
+	<input type="hidden" name="rtLnbrMnnm" id="rtLnbrMnnm"/>
+	<input type="hidden" name="rtLnbrSlno" id="rtLnbrSlno"/>
+	<input type="hidden" name="rtEmdNo" id="rtEmdNo"/>
+
+	<input type="hidden" name="searchType" id="searchType"/>
+	<input type="hidden" name="dsgubuntext" id="dsgubuntext"/>
+	<input type="hidden" name="dscity1text" id="dscity1text"/>
+	<input type="hidden" name="dscounty1text" id="dscounty1text"/>
+	<input type="hidden" name="dsemd1text" id="dsemd1text"/>
+	<input type="hidden" name="dsri1text" id="dsri1text"/>
+	<input type="hidden" name="dsrd_nm1text" id="dsrd_nm1text"/>
+	<input type="hidden" name="dssan1text" id="dssan1text"/>
+
+	<div class="pop-address-search" style="width: 100%;">
+		<div class="pop-address-search-inner" style="border: 0px;">
+			<div style="height: 365px;" id="searchContentBox">
+				<fieldset>
+					<legend>도로명주소 검색</legend>
+					<span class="wrap">
+						<input type="text" class="popSearchInput"
+							   style="font-size: 13px; font-weight: bold; ime-mode:active;" title="검색어를 입력하세요"
+							   name="keyword" id="keyword" placeholder="도로명주소, 건물명 또는 지번입력" value="" tabindex="1"/>
+						<input type="button" title="검색" tabindex="2"
+							   onclick="javascript:$('#currentPage').val(1);  searchUrlJuso();"
+							   style=" cursor: pointer;"/>
+					</span>
+					<a class="close" href="javascript:popClose();" title="창닫기" tabindex="3">닫기</a>
+				</fieldset>
+				<p class="guide" style="margin-top:3px;">검색어 예 : 도로명(반포대로 58), 건물명(독립기념관), 지번(삼성동 25)</p>
+
+
+				<!-- nodata -->
+				<div class="popSearchNoResult" style="margin-top:10px; margin-bottom:5px;"></div>
+				<!-- //nodata -->
+
+				<!-- 상세주소 -->
+				<div class="detail" style="display:none;" id="resultData">
+					<p><strong>상세주소 입력</strong></p>
+					<table class="data-row">
+						<caption>주소 입력</caption>
+						<colgroup>
+							<col style="width:20%"></col>
+							<col></col>
+						</colgroup>
+						<tbody>
+						<tr>
+							<th scope="row">도로명주소</th>
+							<td id="addrPart1" style="font-size:15px; height:20px; line-height:20px;"></td>
+						</tr>
+						<tr>
+							<th scope="row"><label for="rtAddrDetail">상세주소입력</label></th>
+							<td>
+								<input type="text" name="rtAddrDetail" id="rtAddrDetail"
+									   style="width: 100%; font-size: 13px;" onkeypress="addrDetailChk();"
+									   onkeyup="addrDetailChk1(this);" title="상세주소"/>
+								<div id="addrPart2" style="font-size: 13px; line-height: 2em;"></div>
+							</td>
+						</tr>
+						</tbody>
+					</table>
+					<div class="btns-submit">
+						<a class="btn-bl" href="javascript:setParent();">주소입력</a>
+					</div>
+				</div>
+			</div>
+			<!-- //상세주소 입력 -->
+			<div class="logo" style="display: block;">&nbsp;</div>
+		</div>
+	</div>
+</form>
+</body>
+</html>

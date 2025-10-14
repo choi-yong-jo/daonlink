@@ -1,0 +1,10 @@
+"locale_msg_mst_uuid","msg_cd","msg_ko","msg_en","crtr_uuid","crtn_dttm","modr_uuid","modi_dttm"
+"36c78643-45a2-4364-bc5a-90743be36341","0000",정상 처리 되었습니다.,Normal processed.,insert,2025-07-15 11:27:34.298,insert,2025-07-15 11:27:34.298
+"08ac4e10-a4c2-4156-bab0-006a02e4a942",E9999,시스템 오류가 발생하였습니다.,System errors have occurred.,insert,2025-07-15 11:28:13.316,insert,2025-07-15 11:28:13.316
+"1f839021-9df8-4828-9936-e7fb77848c81",E9100,{0}값이 없습니다.,{0} There is no value.,insert,2025-07-15 11:28:41.912,insert,2025-07-15 11:28:41.912
+"87ad1357-7226-429e-8dc7-d0a37c18710f",E9998,Message Code 정보가 없습니다.,There is no Message Code information.,insert,2025-07-22 11:35:52.595,insert,2025-07-22 11:35:52.595
+"641ab4d9-b5f0-4492-a704-44e33a01a17c",E9101,등록되지 않은 사용자 입니다.,Unregistered user.,insert,2025-07-31 10:08:17.277,insert,2025-07-31 10:08:17.277
+"150f0ded-60bb-478c-a32e-646b6b50345a",E9103,자격 증명에 실패하였습니다.,Failed to be credited.,insert,2025-07-31 10:27:37.767,insert,2025-07-31 10:27:37.767
+"31340fa2-410e-4907-8a27-1e644c032006",E9102,로그인 정보가 잘못되었습니다.,Login information is wrong.,insert,2025-07-31 14:29:21.892,insert,2025-07-31 14:29:21.892
+"38bf253c-a3c9-4e80-9fd3-9ca6ee1ff1d1",E9151,관리자 권한 설정 정보가 없습니다.,There is no administrator setting information.,insert,2025-08-04 14:07:33.088,insert,2025-08-04 14:07:33.088
+"896425e0-91d8-4831-8e67-25935a5df550",E9104,중복된 값이 존재합니다.,There is no administrator setting information.,insert,2025-08-11 16:07:19.956,insert,2025-08-11 16:07:19.956

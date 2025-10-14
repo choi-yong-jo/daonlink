@@ -1,0 +1,217 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.ssg.pjt.biz.jdbc.oracle.mapper.AuthorManageMapper" >
+
+    <!-- 권한그룹 -->
+    <sql id="includeList001">
+        SELECT aagm.ADMIN_AUTH_GRP_UUID
+        , aagm.ADMIN_AUTH_GRP_NM
+        , aagm.ADMIN_AUTH_GRP_DESC
+        , aagm.DEL_YN
+        , aagm.CRTR_UUID
+        , aagm.CRTN_DTTM
+        , aagm.MODR_UUID
+        , aagm.MODI_DTTM
+        , (SELECT count(1) FROM ADMIN_MST am WHERE am.ADMIN_AUTH_GRP_UUID = aagm.ADMIN_AUTH_GRP_UUID) AS GRP_USER_CNT
+        FROM ADMIN_AUTH_GRP_MST aagm
+        where 1 = 1
+        <if test="srchAdminAuthGrpNm != null and srchAdminAuthGrpNm != ''">
+            and aagm.ADMIN_AUTH_GRP_NM like '%' || #{srchAdminAuthGrpNm} || '%'
+        </if>
+    </sql>
+
+    <!-- 권한그룹상세 -->
+    <sql id="includeList002">
+        SELECT aagd.ADMIN_AUTH_UUID
+        , aagd.ADMIN_AUTH_GRP_UUID
+        , aagd.ADMIN_AUTH_DESC
+        , aagd.ADMIN_AUTH_NM
+        , aagd.DEL_YN
+        , aagd.CRTR_UUID
+        , aagd.CRTN_DTTM
+        , aagd.MODR_UUID
+        , aagd.MODI_DTTM
+        , (SELECT count(1) FROM ADMIN_MST am WHERE am.ADMIN_AUTH_UUID = aagd.ADMIN_AUTH_UUID) AS AUTH_USER_CNT
+        FROM ADMIN_AUTH_GRP_DTL aagd
+        where aagd.ADMIN_AUTH_GRP_UUID = #{srchAdminAuthGrpUuid}
+    </sql>
+
+    <!-- 권한그룹메뉴메핑 -->
+    <sql id="includeList003">
+        SELECT LPAD(' ', (LEVEL - 1) * 4) || mm.MENU_NM AS MENU_NM
+        , mm.MENU_DESC
+        , amm.ADMIN_AUTH_MENU_MPP_UUID
+        , #{adminAuthUuid} AS ADMIN_AUTH_UUID
+        , mm.MENU_UUID
+        , mm.MENU_DEPT
+        , amm.VIEW_YN
+        , amm.SRCH_YN
+        , amm.SAVE_YN
+        , amm.REQ_YN
+        , amm.APPR_YN
+        , amm.PRINT_YN
+        FROM MENU_MST mm
+        LEFT JOIN AUTH_MENU_MPP amm
+        ON mm.MENU_UUID = amm.MENU_UUID
+        AND amm.ADMIN_AUTH_UUID = #{adminAuthUuid}
+        WHERE mm.DEL_YN = 'N'
+        START WITH mm.UPPER_MENU_UUID IS NULL
+        CONNECT BY PRIOR mm.MENU_UUID = mm.UPPER_MENU_UUID
+        ORDER SIBLINGS BY mm.SORT_SEQ
+    </sql>
+
+    <!-- 권한그룹목록 조회 -->
+    <select id="selectAdminAuthGrpMstList" resultType="com.ssg.pjt.biz.dto.AdminAuthGrpMstDTO">
+        <include refid="includeList001"/>
+        ORDER BY aagm.ADMIN_AUTH_GRP_NM
+    </select>
+
+    <!-- 권한그룹상세 조회 -->
+    <select id="selectAdminAuthGrpDtlList" resultType="com.ssg.pjt.biz.dto.AdminAuthGrpDtlDTO">
+        <include refid="includeList002"/>
+        ORDER BY aagd.ADMIN_AUTH_NM
+    </select>
+
+    <!-- 권한그룹메뉴메핑 조회 -->
+    <select id="selectAuthMenuMppList" resultType="com.ssg.pjt.biz.dto.AuthMenuMppDTO">
+        <include refid="includeList003"/>
+    </select>
+
+    <!-- 권한그룹 저장 -->
+    <insert id="insertAdminAuthGrpMst">
+        MERGE INTO ADMIN_AUTH_GRP_MST T
+        USING (SELECT
+                  #{adminAuthGrpUuid} AS ADMIN_AUTH_GRP_UUID,
+                  #{adminAuthGrpNm} AS ADMIN_AUTH_GRP_NM,
+                  #{adminAuthGrpDesc} AS ADMIN_AUTH_GRP_DESC,
+                  #{delYn} AS DEL_YN,
+                  #{crtrUuid} AS CRTR_UUID,
+                  #{modrUuid} AS MODR_UUID
+              FROM DUAL) S
+        ON (T.ADMIN_AUTH_GRP_UUID = S.ADMIN_AUTH_GRP_UUID)
+        WHEN MATCHED THEN
+            UPDATE SET
+                ADMIN_AUTH_GRP_NM = S.ADMIN_AUTH_GRP_NM,
+                ADMIN_AUTH_GRP_DESC = S.ADMIN_AUTH_GRP_DESC,
+                DEL_YN = S.DEL_YN,
+                MODR_UUID = S.MODR_UUID,
+                MODI_DTTM = SYSDATE
+        WHEN NOT MATCHED THEN
+            INSERT (
+                ADMIN_AUTH_GRP_UUID,
+                ADMIN_AUTH_GRP_NM,
+                ADMIN_AUTH_GRP_DESC,
+                DEL_YN,
+                CRTR_UUID,
+                CRTN_DTTM,
+                MODR_UUID,
+                MODI_DTTM
+            ) VALUES (
+                FN_GET_UNIQUE_UUID,
+                S.ADMIN_AUTH_GRP_NM,
+                S.ADMIN_AUTH_GRP_DESC,
+                nvl(S.DEL_YN, 'N'),
+                S.CRTR_UUID,
+                SYSDATE,
+                S.MODR_UUID,
+                SYSDATE
+            )
+    </insert>
+
+    <!-- 권한그룹 상세저장 -->
+    <insert id="insertAdminAuthGrpDtl">
+        MERGE INTO ADMIN_AUTH_GRP_DTL T
+                USING (
+            SELECT
+                #{adminAuthUuid}       AS ADMIN_AUTH_UUID,
+                #{adminAuthGrpUuid}    AS ADMIN_AUTH_GRP_UUID,
+                #{adminAuthDesc}       AS ADMIN_AUTH_DESC,
+                #{adminAuthNm}         AS ADMIN_AUTH_NM,
+                #{delYn}               AS DEL_YN,
+                #{crtrUuid}            AS CRTR_UUID,
+                #{modrUuid}            AS MODR_UUID
+            FROM DUAL
+        ) S
+        ON (T.ADMIN_AUTH_UUID = S.ADMIN_AUTH_UUID)
+        WHEN MATCHED THEN
+            UPDATE SET
+                ADMIN_AUTH_DESC     = S.ADMIN_AUTH_DESC,
+                ADMIN_AUTH_NM       = S.ADMIN_AUTH_NM,
+                DEL_YN              = S.DEL_YN,
+                MODR_UUID           = S.MODR_UUID,
+                MODI_DTTM           = SYSDATE
+        WHEN NOT MATCHED THEN
+            INSERT (
+                ADMIN_AUTH_UUID,
+                ADMIN_AUTH_GRP_UUID,
+                ADMIN_AUTH_DESC,
+                ADMIN_AUTH_NM,
+                DEL_YN,
+                CRTR_UUID,
+                CRTN_DTTM,
+                MODR_UUID,
+                MODI_DTTM
+            ) VALUES (
+                FN_GET_UNIQUE_UUID,
+                S.ADMIN_AUTH_GRP_UUID,
+                S.ADMIN_AUTH_DESC,
+                S.ADMIN_AUTH_NM,
+                nvl(S.DEL_YN, 'N'),
+                S.CRTR_UUID,
+                SYSDATE,
+                S.MODR_UUID,
+                SYSDATE
+            )
+    </insert>
+
+    <!-- 권한별 메뉴 매핑 -->
+    <insert id="insertAuthMenuMpp">
+        MERGE INTO AUTH_MENU_MPP T
+            USING (
+                SELECT
+                    #{adminAuthMenuMppUuid} AS ADMIN_AUTH_MENU_MPP_UUID,
+                    #{adminAuthUuid}        AS ADMIN_AUTH_UUID,
+                    #{menuUuid}             AS MENU_UUID,
+                    #{viewYn}               AS VIEW_YN,
+                    #{saveYn}               AS SAVE_YN,
+                    #{reqYn}                AS REQ_YN,
+                    #{crtrUuid}             AS CRTR_UUID,
+                    #{modrUuid}             AS MODR_UUID
+                FROM DUAL
+            ) S
+            ON (T.ADMIN_AUTH_MENU_MPP_UUID = S.ADMIN_AUTH_MENU_MPP_UUID)
+            WHEN MATCHED THEN
+                UPDATE SET
+                    VIEW_YN         = S.VIEW_YN,
+                    SAVE_YN         = S.SAVE_YN,
+                    REQ_YN          = S.REQ_YN,
+                    MODR_UUID       = S.MODR_UUID,
+                    MODI_DTTM       = SYSDATE
+            WHEN NOT MATCHED THEN
+                INSERT (
+                    ADMIN_AUTH_MENU_MPP_UUID,
+                    ADMIN_AUTH_UUID,
+                    MENU_UUID,
+                    VIEW_YN,
+                    SAVE_YN,
+                    REQ_YN,
+                    CRTR_UUID,
+                    CRTN_DTTM,
+                    MODR_UUID,
+                    MODI_DTTM
+                ) VALUES (
+                    FN_GET_UNIQUE_UUID,
+                    S.ADMIN_AUTH_UUID,
+                    S.MENU_UUID,
+                    S.VIEW_YN,
+                    S.SAVE_YN,
+                    S.REQ_YN,
+                    S.CRTR_UUID,
+                    SYSDATE,
+                    S.MODR_UUID,
+                    SYSDATE
+                )
+    </insert>
+
+</mapper>

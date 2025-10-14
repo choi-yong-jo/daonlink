@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ko"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{/publish/layouts/layout_one}"
+      layout:fragment="Content"
+      th:with="bodyClass='layout-one-body'"
+>
+<body>
+<!-- 테이블 -->
+<div class="custom-table">
+    <table>
+        <tbody>
+        <tr>
+            <th>
+                <label>공통</label>
+            </th>
+            <td>
+                <a th:href="@{/publish/component_button}">button Template</a>
+            </td>
+            <td>
+                <span>/templates/publish/component_button.html</span>
+            </td>
+        </tr>
+        <tr>
+            <th>
+                <label>공통</label>
+            </th>
+            <td>
+                <a th:href="@{/publish/component_input}">input Template</a>
+            </td>
+            <td>
+                <span>/templates/publish/component_input.html</span>
+            </td>
+        </tr>
+        <tr>
+            <th>
+                <label>공통</label>
+            </th>
+            <td>
+                <a th:href="@{/publish/Input_table}">table Template</a>
+            </td>
+            <td>
+                <span>/templates/publish/Input_table.html</span>
+            </td>
+        </tr>
+        <tr>
+            <th>
+                <label>공통</label>
+            </th>
+            <td>
+                <a th:href="@{/publish/privacy_consent}">개인정보 수집 동의</a>
+            </td>
+            <td>
+                <span>/templates/publish/privacy_consent.html</span>
+            </td>
+        </tr>
+        <tr>
+            <th>
+                <label>시스템관리</label>
+            </th>
+            <td>
+                <a th:href="@{/publish/commonCode}">공통코드관리</a>
+            </td>
+            <td>
+                <span>/templates/publish/commonCode.html</span>
+            </td>
+        </tr>
+        <tr>
+            <th>
+                <label>시스템관리</label>
+            </th>
+            <td>
+                <a th:href="@{/publish/menu}">메뉴관리</a>
+            </td>
+            <td>
+                <span>/templates/publish/menu.html</span>
+            </td>
+        </tr>
+        <tr>
+            <th>
+                <label>시스템관리</label>
+            </th>
+            <td>
+                <a th:href="@{/publish/adminAuth}">관리자권한관리</a>
+            </td>
+            <td>
+                <span>/templates/publish/adminAuth.html</span>
+            </td>
+        </tr>
+        <tr>
+            <th>
+                <label>기준정보관리</label>
+            </th>
+            <td>
+                <a th:href="@{/publish/company}">가맹점관리</a>
+            </td>
+            <td>
+                <span>/templates/publish/company.html</span>
+            </td>
+        </tr>
+        <tr>
+            <th>
+                <label>기준정보관리</label>
+            </th>
+            <td>
+                <a th:href="@{/publish/company_info}">가맹점관리(2)</a>
+            </td>
+            <td>
+                <span>/templates/publish/company_info.html</span>
+            </td>
+        </tr>
+        <tr>
+            <th>
+                <label>게시판관리</label>
+            </th>
+            <td>
+                <a th:href="@{/publish/notice}">공지사항</a>
+            </td>
+            <td>
+                <span>/templates/publish/notice.html</span>
+            </td>
+        </tr>
+        <tr>
+            <th>
+                <label>게시판관리</label>
+            </th>
+            <td>
+                <a th:href="@{/publish/faq_list}">FAQ 관리</a>
+            </td>
+            <td>
+                <span>/templates/publish/faq_list.html</span>
+            </td>
+        </tr>
+        <tr>
+            <th>
+                <label>게시판관리</label>
+            </th>
+            <td>
+                <a th:href="@{/publish/faq_detail}">FAQ 상세</a>
+            </td>
+            <td>
+                <span>/templates/publish/faq_detail.html</span>
+            </td>
+        </tr>
+        <tr>
+            <th>
+                <label>발송관리</label>
+            </th>
+            <td>
+                <a th:href="@{/publish/sms_send}">문자 발송</a>
+            </td>
+            <td>
+                <span>/templates/publish/sms_send.html</span>
+            </td>
+        </tr>
+        <tr>
+            <th>
+                <label>발송관리</label>
+            </th>
+            <td>
+                <a th:href="@{/publish/customer_search}">고객 검색</a>
+            </td>
+            <td>
+                <span>/templates/publish/customer_search.html</span>
+            </td>
+        </tr>
+        <tr>
+            <th>
+                <label>KYC인증</label>
+            </th>
+            <td>
+                <a th:href="@{/publish/kyc_input}">고객확인정보(KYC) 입력하기</a>
+            </td>
+            <td>
+                <span>/templates/publish/kyc_input.html</span>
+            </td>
+        </tr>
+        <tr>
+            <th>
+                <label>KYC인증</label>
+            </th>
+            <td>
+                <a th:href="@{/publish/kyc_certification}">사전 인증 정보</a>
+            </td>
+            <td>
+                <span>/templates/publish/kyc_certification.html</span>
+            </td>
+        </tr>
+        <tr>
+            <th>
+                <label>AML관리</label>
+            </th>
+            <td>
+                <a th:href="@{/publish/aml_detail_edit}">AML 현황 상세 수정(개인)</a>
+            </td>
+            <td>
+                <span>/templates/publish/aml_detail_edit.html</span>
+            </td>
+        </tr>
+        <tr>
+            <th>
+                <label>AML관리</label>
+            </th>
+            <td>
+                <a th:href="@{/publish/aml_detail_edit2}">AML 현황 상세 수정(개인사업자_대표자)</a>
+            </td>
+            <td>
+                <span>/templates/publish/aml_detail_edit2.html</span>
+            </td>
+        </tr>
+        <tr>
+            <th>
+                <label>AML관리</label>
+            </th>
+            <td>
+                <a th:href="@{/publish/kyc_customer_confirm_regist}">KYC인증_고객확인등록</a>
+            </td>
+            <td>
+                <span>/templates/publish/kyc_customer_confirm_regist.html</span>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

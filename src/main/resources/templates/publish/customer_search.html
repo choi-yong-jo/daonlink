@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ko"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{/publish/layouts/layout_default}"
+      layout:fragment="Content"
+      th:with="bodyClass='layout-one-body'"
+>
+
+<body>
+<!-- Page::고객 검색 팝업 -->
+
+<script type="text/javascript">
+    $(function () {
+        // 그리드 생성
+        $("#grid1").jqGrid({
+            colModel: [
+                { name: "type", label: "수신자 구분", width: 200 },
+                { name: "name", label: "수신자명", width: 100 },
+                { name: "tel", label: "휴대전화번호", width: 200 }
+            ],
+            data: [
+                { type: "가맹점(업체)", name: "홍길동", tel: "010-0000-0000" },
+                { type: "판매자",  name: "홍길동", tel: "010-0000-0000" }
+            ],
+            datatype: "local",
+            rownumbers: false, // 번호 사용 안 함
+        });
+    });
+</script>
+
+<main class="main-content">
+    <!-- 팝업 버튼 -->
+    <button data-popup-open="popupSample1" class="btn btn--primary">검색</button>
+    
+    <!-- 팝업 레이어 -->
+    <div class="popup-layer" id="popupSample1">
+        <div class="popup-overlay"></div>
+        <div class="popup-box">
+            <div class="popup-header">
+                <h2 class="popup-title">고객 검색</h2>
+            </div>
+            <div class="popup-body">
+                <div class="search-area mB20">
+                    <div class="search-area__content">
+                        <div class="label-box">
+                            <label for="">수신자 구분</label>
+                            <select name="" id="">
+                                <option value="">전체</option>
+                                <option value="">목록</option>
+                                <option value="">목록</option>
+                            </select>
+                        </div>
+                        <div class="label-box">
+                            <label for="">수신자명</label>
+                            <input type="text" name="" id="">
+                        </div>
+                        <div class="label-box">
+                            <label for="">휴대전화번호</label>
+                            <input type="text" name="" id="">
+                        </div>
+                    </div>
+                    <div class="mLAuto">
+                        <button class="btn btn--line">검색</button>
+                    </div>
+                </div>
+                
+                <div class="grid-container grid-maxH">
+                    <table id="grid1"></table>
+                </div>
+            </div>
+            <div class="popup-footer">
+                <div class="btn-group">
+                    <button type="button" class="btn btn--cancel popup-close">취소</button>
+                    <button type="button" class="btn btn--confirm">확인</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<!-- 팝업 스크립트 -->
+<script type="text/javaScript">
+    // 팝업 제어 함수
+    const openPopup = id => document.getElementById(id)?.classList.add('is-open');
+    const closePopup = el => el.closest('.popup-layer')?.classList.remove('is-open');
+    
+    // 열기
+    document.querySelectorAll('[data-popup-open]').forEach(btn => {
+      btn.addEventListener('click', e => {
+        openPopup(e.currentTarget.dataset.popupOpen);
+      });
+    });
+    
+    // 닫기 (버튼, 오버레이)
+    document.querySelectorAll('.popup-close, .popup-overlay').forEach(el => {
+      el.addEventListener('click', () => closePopup(el));
+    });
+</script>
+</body>
+
+</html>

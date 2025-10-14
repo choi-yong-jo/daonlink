@@ -3,19 +3,28 @@
 # main 함수에서 datasources 값 암호화 후 적용
 spring:
   multi-datasources:
+    oracle-bo:
+      driver-class-name: ENC(JQDy0u94h/3kj3/jTApGWjHSBXnWlzSVrXaQfNEVEXbnO4XtY36dWiHo9kQIgLflOfN07poZGkltaBzfH9eYgt0/GP4YdMhrNIDZzeHKyVw=)
+      jdbc-url: ENC(SwQQfpYy1SuTTmJct+HYcmkTaOAMPD8G6lDxZpqmoyfBUOE5ScG9liUBTUq/VED4xSCMWXYZ/vKWwnsgHbE4pQDftma3kJKuJlKF1t746u2Ih7sey6koTrpyeiHYfnR2)
+      username: ENC(i4UbXIv5hu0YNH3aa2psw9jz9qJq/eT1v08+Itlnb2FCGtl+1XuCrHAlXJJi9bxU)
+      password: ENC(foIdpHJDfKhdsisKT2aGKQYjeeXR6PIaGsxK1h7hVAaQr3ZS8RdZITD3xeHbFSLe)
     postgre-sql:
-      driver-class-name: ENC(QkNgGsZuZ3hbne5HKSDvdZZxEAC+I3iQMnAaCneU/Cp3lSMGKgGQF2qSt/TDLdWqEC8uZFRgsgIqOdJnNb2PlBb3kH9Ike2kk6DRWH7Se5c=)
-      jdbc-url: ENC(vsCvai9XMGioIDdy2k9ax3E2t6pqtAFDYgqVK9mLXEpky7FncFU08quFoxb9mfNVuDVZ5u8O7DvjJ/2t5/58cZXNx7KrlIYW27tVqSc4thejc/PK+y74EAvecnjPVmmG)
-      username: ENC(yyy9PX8GNZGE8Ae+vG4iFcFe2C21QcYC9q+nkrYziLKhsGfXc6G/yrezKTDjPbAT)
-      password: ENC(eP5S4dVq8gabOElosbuIMxy6YYZqh/35taon0afYf4Hwm7V0X2xbrlxsfRErKtzA)
+      driver-class-name: ENC(KNH/7aCPkCSnPzd99hSMF62K6Bo8BxFqmJYhNKfwmoCo6vkn62O0/8iI9+3qWDMQ/nwv+dBaj8fLTgIwwilR+IH1EiyzYgpjza4eMhy2CTw=)
+      jdbc-url: ENC(+paCoXwEqfr+8DGwWxGZk0p2rURUOJxFGxISXhruI+1tVQJiBb9FnCuwZqTtJFLAoSbO8fLpeliSLkwgXR5ce/suLfc6Qf0t9iu9MyT3B9qtgQ69rn9HsNKyY/HPuSef)
+      username: ENC(LjflCLLogJ7rnz8WDKYFxXrd/Q6QvB5NvhjtQtoSp0dvEINSA3kv1wxpZRkMjqzJ)
+      password: ENC(QiE9RLt8Pt08mT1Cz7IHfIZJJCdsYq2aBEQcp0oR/qq35tIqqSzAa0sBMwDspP7N)
+
 
 # 암복호화용
 encrypt:
   fix1: sldkfsld
   fix2: 0811824a
+  ivfix1: a5sd18qd
+  ivfix2: D102F8dS
 # JWT Token 생성 Key
 jwt:
   tokenKey: ^C9s8M7S6C#@!
+  systemCode : daon-link
 
 # 공통 상수
 const:

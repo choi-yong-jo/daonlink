@@ -2,82 +2,68 @@
 <html lang="ko"
       xmlns:th="http://www.thymeleaf.org"
       xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
-      layout:decorate="~{/layouts/layout_one}"
+      layout:decorate="~{/layouts/layout_login}"
       layout:fragment="Content">
+<head>
+    <!-- 로그인 CSS -->
+    <link th:href="@{/static/css/login.css}" rel="stylesheet" />
+</head>
 <body>
-<script>
-    $(document).ready(function () {
-        // 로그인 버튼 클릭 이벤트
-        $("#btn_login").click(function () {
-            let params = {
-            /*
-                sUserId: $("#loginId").val(),
-                sUserPw: $("#loginPw").val()
-            */
-                sUserId: "12314",
-                sUserPw: "1241241"
+    <script type="text/javascript">
+        //******************************************************************
+        //* 로그인 버튼 클릭 이벤트
+        //******************************************************************
+        function fnLoginProc() {
+            let $form   = $("#loginForm");
+            let url = "/api/common/login/loginProc";
+            let params  = {
+                loginId : $form.find("#sUserId").val(),
+                loginPw : $form.find("#sUserPw").val()
             };
+            let callbackFn  = function(result) {
+                do_utils.csLogDev("login callbackFn", result);
+                if( result.resultCode === "0000" )
+                {
+                    // localStorage 등록
+                    do_utils.setStorage(result.resultData);
 
-            $.ajax({
-                url: "/api/1.0.0/login/loginProc",
-                method: "POST",
-                data: JSON.stringify(params),
-                contentType: "application/json",
-                success: function (res) {
-                    if (res.resultCode === "0000") {
-                        if (res.data) {
-                            console.log("Access Token:", res.data.accessToken);
-                            localStorage.setItem("accessToken",res.data.accessToken);
-                            alert("로그인 성공!");
-                            // 로그인 후 대시보드 로딩
-                            $("body").load("/view/dashboard");
-                        }
-                    } else {
-                        alert("로그인 실패: " + res.resultMsg);
-                    }
-                },
-                error: function (xhr) {
-                    const err = xhr.responseJSON;
-                    alert(err?.detail || "서버 오류가 발생했습니다.");
+                    window.location.href = "/view/dashboard/dashboard";
                 }
-            });
-        });
-    });
-</script>
-<div id="layoutAuthentication">
-    <div id="layoutAuthentication_content">
-        <main>
-            <div class="container">
-                <div class="row justify-content-center">
-                    <div class="col-lg-5">
-                        <div class="card shadow-lg border-0 rounded-lg mt-5">
-                            <div class="card-header"><h3 class="text-center font-weight-light my-4">Login</h3></div>
-                            <div class="card-body">
-                                <form>
-                                    <div class="form-floating mb-3">
-                                        <input class="form-control" id="loginId" type="text" placeholder="" />
-                                        <label for="inputEmail">ID</label>
-                                    </div>
-                                    <div class="form-floating mb-3">
-                                        <input class="form-control" id="loginPw" type="password" placeholder="Password" />
-                                        <label for="inputPassword">Password</label>
-                                    </div>
+                else
+                {
+                    do_swal.alert(result.resultMsg);
+                }
+            }
 
-                                    <div class="d-flex align-items-center justify-content-between mt-4 mb-0">
-                                        <a class="small" href="password.html">Forgot Password?</a>
-                                        <button type="button" class="btn btn-primary" id="btn_login">Login</button>
-                                    </div>
-                                </form>
-                            </div>
-                            <div class="card-footer text-center py-3">
-                                <div class="small"><a href="register.html">Need an account? Sign up!</a></div>
-                            </div>
+            do_ajax.ajax(url , params , callbackFn, false);
+        }
+    </script>
+    
+    <section id="login-container">
+        <div class="login-content">
+            <div class="login-left">
+
+            </div><!-- 로그인 왼쪽 영역 -->
+
+            <div class="login-right">
+                <div class="login-right__inner">
+                    <h1 class="login-header">
+                        <strong>Backoffice</strong>
+                    </h1>
+                    <form id="loginForm" class="login-form">
+                        <div class="login-form__item mB20">
+                            <label for="sUserId">ID</label>
+                            <input id="sUserId" name="sUserId" type="text" placeholder="아이디를 입력하세요" />
                         </div>
-                    </div>
+                        <div class="login-form__item">
+                            <label for="sUserPw">Password</label>
+                            <input id="sUserPw" class="input-error" name="sUserPw" type="password" placeholder="비밀번호를 입력하세요" />
+                        </div>
+                        <button type="button" class="login-form__submit mTNo" id="btn_login" onclick="fnLoginProc();">Login</button>
+                    </form>
                 </div>
-            </div>
-        </main>
-    </div>
-</div>
+            </div><!-- 로그인 오른쪽 영역 -->
+        </div>
+    </section>
 </body>
 </html>

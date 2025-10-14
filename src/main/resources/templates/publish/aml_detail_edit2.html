@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="ko"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{/publish/layouts/layout_one}"
+      layout:fragment="Content"
+      th:with="bodyClass='layout-one-body'"
+>
+<!-- Page::AML 현황 상세 수정 (개인사업자_대표자) -->
+
+<body>
+<!-- 팝업 버튼 -->
+<button data-popup-open="popupSample1" class="btn btn--primary">추가</button>
+
+<!-- 팝업 레이어 -->
+<div class="popup-layer" id="popupSample1">
+    <div class="popup-overlay"></div>
+    <div class="popup-box popup-box--lg">
+        <div class="popup-header">
+            <h2 class="popup-title">AML 현황 상세</h2>
+        </div>
+        <div class="popup-body">
+            <!-- 타이틀 -->
+            <div class="content-header content-header--end">
+                <h3 class="sub-title">사업자 정보</h3>
+                <p class="sub-desc">※ 저장을 하지 않을 시 입력된 내용이 손실될 수 있습니다.</p>
+            </div>
+            
+            <!-- 사업자 정보 테이블 -->
+            <div class="custom-table mB40">
+                <table>
+                    <tbody>
+                    <tr class="cell-line">
+                        <th>
+                            <label>사업자 등록번호</label>
+                        </th>
+                        <td>
+                            <input type="text" name="" id="">
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>
+                            <label>사업자명(국문)</label>
+                        </th>
+                        <td>
+                            <input type="text" name="" id="">
+                        </td>
+                        <th>
+                            <label>사업자명(영문)</label>
+                        </th>
+                        <td>
+                            <input type="text" name="" id="">
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>
+                            <label>사업장 전화번호</label>
+                        </th>
+                        <td>
+                            <input type="text" name="" id="">
+                        </td>
+                        <th>
+                            <label>업종</label>
+                        </th>
+                        <td>
+                            <div class="input-group flex-nowrap">
+                                <select name="" id="">
+                                    <option value="">선택</option>
+                                    <option value="">목록</option>
+                                    <option value="">목록</option>
+                                </select>
+                                <input type="text" name="" id="" placeholder="(기타 기재)" class="flex-auto">
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>
+                            <label>사업장 <br>국내 소재 여부</label>
+                        </th>
+                        <td>
+                            <div class="input-group">
+                                <span class="custom-radio">
+                                    <input type="radio" name="radio" id="radio1">
+                                    <label for="radio1">국내</label>
+                                </span>
+                                    <span class="custom-radio">
+                                    <input type="radio" name="radio" id="radio2">
+                                    <label for="radio2">국외</label>
+                                </span>
+                            </div>
+                        </td>
+                        <th>
+                            <label>사업장 국가</label>
+                        </th>
+                        <td>
+                            <input type="text" name="" id="">
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>
+                            <label>사업장 주소</label>
+                        </th>
+                        <td>
+                            <div class="zipcode-search">
+                                <span class="zipcode">316152</span>
+                                <button class="btn btn--line">우편번호</button>
+                            </div>
+                        </td>
+                        <td colspan="2">
+                            <span>경기 성남시 분당구 판교역로 166 판교 아지트</span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>
+                            <label>사업장 상세 주소</label>
+                        </th>
+                        <td colspan="3">
+                            <span>000동 0000호</span>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <!-- 타이틀 -->
+            <div class="content-header content-header--end">
+                <h3 class="sub-title">대표자 정보</h3>
+            </div>
+            
+            <!-- 대표자 정보 테이블 -->
+            <div class="custom-table mB40">
+                <table>
+                    <tbody>
+                    <tr>
+                        <th>
+                            <label>대표자 성명(국문)</label>
+                        </th>
+                        <td>
+                            <input type="text" name="" id="">
+                        </td>
+                        <th>
+                            <label>대표자 성명(영문)</label>
+                        </th>
+                        <td>
+                            <div class="input-group flex-nowrap">
+                                <input type="text" name="" id="" placeholder="성" class="flex-auto">
+                                <input type="text" name="" id="" placeholder="이름" class="flex-auto">
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>
+                            <label>국적</label>
+                        </th>
+                        <td>
+                            <input type="text" name="" id="">
+                        </td>
+                        <th>
+                            <label>생년월일</label>
+                        </th>
+                        <td>
+                            <input type="date" name="" id="">
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>
+                            <label>성별</label>
+                        </th>
+                        <td>
+                            <div class="input-group">
+                                <span class="custom-radio">
+                                    <input type="radio" name="gender" id="gender_m">
+                                    <label for="gender_m">남자</label>
+                                </span>
+                                <span class="custom-radio">
+                                    <input type="radio" name="gender" id="gender_w">
+                                    <label for="gender_w">여자</label>
+                                </span>
+                            </div>
+                        </td>
+                        <th>
+                            <label>휴대전화번호</label>
+                        </th>
+                        <td>
+                            <div class="input-group flex-nowrap">
+                                <input type="text" name="" id="" class="flex-auto">
+                                <button class="btn btn--line">인증</button>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>
+                            <label>이메일</label>
+                        </th>
+                        <td colspan="3">
+                            <div class="input-group input-group--center">
+                                <input type="text" name="" id="email_id">
+                                <span>@</span>
+                                <input type="text" name="" id="email_domain">
+                                <select name="" id="">
+                                    <option value="">선택</option>
+                                    <option value="">목록</option>
+                                    <option value="">목록</option>
+                                </select>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>
+                            <label>주소</label>
+                        </th>
+                        <td>
+                            <div class="zipcode-search">
+                                <span class="zipcode">316152</span>
+                                <button class="btn btn--line">우편번호</button>
+                            </div>
+                        </td>
+                        <td colspan="2">
+                            <span>경기 성남시 분당구 판교역로 166 판교 아지트</span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>
+                            <label>상세 주소</label>
+                        </th>
+                        <td colspan="3">
+                            <span>000동 0000호</span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>
+                            <label>실제 소유자 여부</label>
+                        </th>
+                        <td colspan="3">
+                            <div class="input-group">
+                                <span class="custom-radio">
+                                    <input type="radio" name="radio2" id="radio3">
+                                    <label for="radio3">예</label>
+                                </span>
+                                <span class="custom-radio">
+                                    <input type="radio" name="radio2" id="radio4">
+                                    <label for="radio4">아니오 (거래 자금의 실제소유자가 아닌 경우 거래가 제한될 수 있습니다.)</label>
+                                </span>
+                            </div>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <!-- 타이틀 -->
+            <div class="content-header content-header--end">
+                <h3 class="sub-title">공동 대표자 정보</h3>
+            </div>
+            
+            <!-- 공동 대표자 정보 테이블 -->
+            <div class="custom-table mB40">
+                <table>
+                    <tbody>
+                    <tr>
+                        <th>
+                            <label>공동 대표자 여부</label>
+                        </th>
+                        <td colspan="3">
+                            <div class="input-group input-group--center">
+                                <span class="custom-radio">
+                                    <input type="radio" name="radio3" id="radio5">
+                                    <label for="radio5">예</label>
+                                </span>
+                                <span class="custom-radio">
+                                    <input type="radio" name="radio3" id="radio6">
+                                    <label for="radio6">아니오</label>
+                                </span>
+                            </div>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <!-- 테스트용 그리드 -->
+            <script type="text/javascript">
+                $(function () {
+                    $("#grid").jqGrid({
+                        colModel: [
+                            {
+                                name: "",
+                                label: "",
+                                width: 60,
+                                align: "center",
+                                classes: "fS0",
+                                formatter: function (cellValue, options, rowObject) {
+                                    const id = `test_ck-${options.rowId}`;
+                                    return `
+                                        <span class="custom-ck">
+                                            <input type="checkbox" id="${id}" ${cellValue ? "checked" : ""}/>
+                                            <label for="${id}"></label>
+                                        </span>
+                                    `;
+                                }
+                            },
+                            {
+                                name: "name",
+                                label: "성명",
+                                formatter: function (cellValue) {
+                                    return `<input type="text" value="${cellValue || ''}" />`;
+                                }
+                            },
+                            {
+                                name: "engName",
+                                label: "영문명",
+                                width: 450,
+                                formatter: function (cellValue, options, rowObject) {
+                                    return `
+                                        <div class="input-group flex-nowrap">
+                                            <input type="text" value="${rowObject.firstName || ''}" placeholder="이름" style="width:100px;" />
+                                            <input type="text" value="${rowObject.middleName || ''}" placeholder="중간이름" style="width:100px;" />
+                                            <input type="text" value="${rowObject.lastName || ''}" placeholder="성" style="width:100px;" />
+                                        </div>
+                                    `;
+                                }
+                            },
+                            {
+                                name: "birth_date",
+                                label: "생년월일",
+                                formatter: function (cellValue) {
+                                    return `<input type="date" value="${cellValue || ''}" />`;
+                                }
+                            },
+                            {
+                                name: "gender",
+                                label: "성별",
+                                formatter: function (cellValue, options) {
+                                    return `
+                                        <div class="input-group">
+                                            <span class="custom-radio">
+                                                <input type="radio" name="gender_${options.rowId}" id="gender_m_${options.rowId}">
+                                                <label for="gender_m_${options.rowId}">남자</label>
+                                            </span>
+                                            <span class="custom-radio">
+                                                <input type="radio" name="gender_${options.rowId}" id="gender_w_${options.rowId}">
+                                                <label for="gender_w_${options.rowId}">여자</label>
+                                            </span>
+                                        </div>
+                                    `;
+                                }
+                            },
+                            {
+                                name: "nationality",
+                                label: "국적",
+                                formatter: function (cellValue) {
+                                    return `<input type="text" value="${cellValue || ''}" />`;
+                                }
+                            }
+                        ],
+                        data: [
+                            {
+                                test_ck: false,
+                                name: "홍길동",
+                                firstName: "Gildong",
+                                middleName: "",
+                                lastName: "Hong",
+                                birth_date: "1990-01-01",
+                                gender: "M",
+                                nationality: "한국"
+                            }
+                        ],
+                        datatype: "local",
+                        rownumbers: false, // 번호 사용 안 함
+                    });
+                });
+            </script>
+            
+            <!-- 동적 생성 요청 -->
+            <div class="mB40">
+                <div class="btn-group mB20">
+                    <button class="btn">삭제</button>
+                    <button class="btn btn--primary">추가</button>
+                </div>
+                
+                <div class="grid-container grid-maxH grid-edit">
+                    <table id="grid"></table>
+                </div>
+            </div>
+            
+            <!-- 타이틀 -->
+            <div class="content-header content-header--end">
+                <h3 class="sub-title">계좌정보</h3>
+            </div>
+            
+            <!-- 계좌정보 테이블 -->
+            <div class="custom-table mB40">
+                <table>
+                    <tbody>
+                    <tr>
+                        <th>
+                            <label>계좌번호</label>
+                        </th>
+                        <td colspan="3">
+                            <ul class="data-list">
+                                <li class="data-list__item">
+                                    <div class="data-list__info">
+                                        <span>농협</span>
+                                        <span>311-0000-0000-00</span>
+                                        <span>홍길동</span>
+                                    </div>
+                                    <div class="data-list__btn">
+                                        <button class="btn btn--sm">삭제</button>
+                                    </div>
+                                </li>
+                            </ul>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <!-- 타이틀 -->
+            <div class="content-header content-header--end">
+                <h3 class="sub-title">거래정보</h3>
+            </div>
+            
+            <!-- 거래정보 테이블 -->
+            <div class="custom-table mB40">
+                <table>
+                    <tbody>
+                    <tr>
+                        <th>
+                            <label>거래 목적</label>
+                        </th>
+                        <td>
+                            <div class="input-group">
+                                <select name="" id="" class="flex-auto">
+                                    <option value="">선택</option>
+                                    <option value="">목록</option>
+                                    <option value="">목록</option>
+                                </select>
+                                <input type="text" name="" id="" placeholder="기타" class="flex-auto">
+                            </div>
+                        </td>
+                        <th>
+                            <label>자금 출처</label>
+                        </th>
+                        <td>
+                            <div class="input-group">
+                                <select name="" id="" class="flex-auto">
+                                    <option value="">선택</option>
+                                    <option value="">목록</option>
+                                    <option value="">목록</option>
+                                </select>
+                                <input type="text" name="" id="" placeholder="기타" class="flex-auto">
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>
+                            <label>실명번호</label>
+                        </th>
+                        <td>
+                            <input type="text" name="" id="">
+                        </td>
+                        <th>
+                            <label>신원 확인 방법</label>
+                        </th>
+                        <td>
+                            <select name="" id="">
+                                <option value="">선택</option>
+                                <option value="">목록</option>
+                                <option value="">목록</option>
+                            </select>
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>
+                            <label>실명 검증 유형</label>
+                        </th>
+                        <td>
+                            <select name="" id="">
+                                <option value="">선택</option>
+                                <option value="">목록</option>
+                                <option value="">목록</option>
+                            </select>
+                        </td>
+                        <th>
+                            <label>발급일자 <span class="label-sub">(주민등록증, 외국인등록증)</span></label>
+                        </th>
+                        <td>
+                            <input type="date" name="" id="">
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>
+                            <label>운전면허 번호 <span class="label-sub">(운전면허증)</span></label>
+                        </th>
+                        <td>
+                            <input type="text" name="" id="">
+                        </td>
+                        <th>
+                            <label>암호일련번호/일련번호 <span class="label-sub">(운전면허증, 외국인등록증)</span></label>
+                        </th>
+                        <td>
+                            <input type="text" name="" id="">
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <!-- 타이틀 -->
+            <div class="content-header content-header--end">
+                <h3 class="sub-title">첨부파일</h3>
+                <p class="sub-desc">
+                    *최근 3개월 이내 발급된 서류 필요. <br>
+                    *업로드 파일 형식: JPG, JPEG, PNG, PDF
+                </p>
+            </div>
+            
+            <!-- 첨부파일 테이블 -->
+            <div class="custom-table">
+                <table>
+                    <tbody>
+                    <tr>
+                        <th>
+                            <label>첨부파일</label>
+                        </th>
+                        <td colspan="3">
+                            <ul class="data-list">
+                                <li class="data-list__item">
+                                    <div class="data-list__info">
+                                        <span>실명확인증표.jpg</span>
+                                        <button class="btn btn--line btn--sm">미리보기</button>
+                                    </div>
+                                    <div class="data-list__btn">
+                                        <button class="btn btn--sm">삭제</button>
+                                    </div>
+                                </li>
+                                <li class="data-list__item">
+                                    <div class="data-list__info">
+                                        <span>사업자등록증.jpg</span>
+                                        <button class="btn btn--line btn--sm">미리보기</button>
+                                    </div>
+                                    <div class="data-list__btn">
+                                        <button class="btn btn--sm">삭제</button>
+                                    </div>
+                                </li>
+                            </ul>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <div class="popup-footer">
+            <div class="btn-group">
+                <button type="button" class="btn btn--cancel popup-close">취소</button>
+                <button type="button" class="btn btn--save">저장</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 팝업 스크립트 -->
+<script type="text/javaScript">
+    // 팝업 제어 함수
+    const openPopup = id => document.getElementById(id)?.classList.add('is-open');
+    const closePopup = el => el.closest('.popup-layer')?.classList.remove('is-open');
+    
+    // 열기
+    document.querySelectorAll('[data-popup-open]').forEach(btn => {
+      btn.addEventListener('click', e => {
+        openPopup(e.currentTarget.dataset.popupOpen);
+        
+        // jqGrid 리사이징
+        if (document.querySelector('.ui-jqgrid')) {
+          $(window).trigger('resize');
+        }
+      });
+    });
+    
+    // 닫기 (버튼, 오버레이)
+    document.querySelectorAll('.popup-close, .popup-overlay').forEach(el => {
+      el.addEventListener('click', () => closePopup(el));
+    });
+</script>
+</body>
+
+</html>

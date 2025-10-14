@@ -1,0 +1,3 @@
+"comm_cd_grp_uuid","comm_cd_grp_id","comm_cd_grp_nm","comm_cd_grp_desc","ref01","ref02","ref03","ref04","ref05","ref06","ref07","ref08","ref09","ref10","sort_seq","del_yn","crtr_uuid","crtn_dttm","modr_uuid","modi_dttm"
+"90e82c9d-677c-4b3a-b5d3-03f0bb8aab4d",ADMIN_STAT_CD,관리자상태코드,관리자상태코드,"","","","","","","","","","",1,N,"4522a6f1-88fa-432a-959f-63de4950b099",2025-08-19 11:03:41.847,"4522a6f1-88fa-432a-959f-63de4950b099",2025-08-19 11:03:41.847
+b236ddc5-b0f1-4475-ad2e-618e283b8f4b,EMAIL_REG_TYPE_CD,이메일등록구분코드,이메일등록구분코드,"","","","","","","","","","",1,N,"4522a6f1-88fa-432a-959f-63de4950b099",2025-08-19 11:05:26.121,"4522a6f1-88fa-432a-959f-63de4950b099",2025-08-19 11:05:26.121

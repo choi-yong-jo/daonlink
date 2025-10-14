@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.ssg.pjt.biz.jdbc.oracle.mapper.AmlCheckerMapper" >
+
+    <select id="selectAmlChecker" parameterType="com.daon.pjt.platform.api.dto.ReqAmlCheckerDTO">
+
+        /** com.ssg.pjt.biz.jdbc.oracle.mapper.AmlCheckerMapper.selectAmlChecker AML Checker API (KYC 대상 조회) */
+
+        SELECT  BNK_CD,
+                BNK_ACC_NO AS ACC_NO
+        FROM    AML_MERCHANT_ACC
+        WHERE   BNK_CD = #{bnkCd}
+
+    </select>
+
+</mapper>

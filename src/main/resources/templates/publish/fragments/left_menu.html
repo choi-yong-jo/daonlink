@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org" th:fragment="LeftFragment">
+<body>
+<!-- Sidebar 영역 -->
+<script type="text/javascript">
+    $(document).ready(function () {
+        // LNB 토글 이벤트
+        $('#sidebar-nav').on('click', '.dep1-a', function (e) {
+            const $this = $(this);
+            const $subMenu = $this.siblings('.dep2-ul');
+
+            if ($subMenu.length > 0) {
+                e.preventDefault();
+                $this.toggleClass('on');
+                $subMenu.stop().slideToggle(300);
+            }
+        });
+    });
+</script>
+
+<!-- 메뉴 Form -->
+<form id="menuPageForm" method="post">
+	<input type="hidden" id="menuUuid" name="menuUuid" value="">
+</form>
+
+<div id="sidebar-area">
+	<h1 class="sidebar-logo">
+		<a href="/publish/index">
+			<img src="/static/images/logo.svg" alt="로고">
+			<p class="sidebar-logo__text">
+                <strong>Publish Index 화면 이동</strong>
+				신세계 정산 시스템
+				<strong>Back office</strong>
+			</p>
+		</a>
+	</h1>
+	<nav id="sidebar-nav">
+		<ul class="dep1-ul">
+            <li class="dep1-li" id="">
+                <a class="dep1-a" href="/publish/dashboard/dashboard">
+                    <img src="" alt="" class="menu-ico">
+                    Dashboard
+                </a>
+            </li>
+			<li class="dep1-li" id="">
+				<a class="dep1-a" href="/publish/commons/component_button">
+					<img src="" alt="" class="menu-ico">
+					공통 HTML
+				</a>
+			</li>
+			<li class="dep1-li" id="">
+				<a class="dep1-a" href="/publish/commons/component_input">
+					<img src="" alt="" class="menu-ico">
+					공통 input
+				</a>
+			</li>
+        </ul>
+	</nav>
+</div>
+
+</body>
+</html>
