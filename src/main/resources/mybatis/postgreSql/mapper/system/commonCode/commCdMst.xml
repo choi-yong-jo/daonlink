@@ -27,7 +27,7 @@
                 , crtn_dttm             /* 생성일시 */
                 , modr_uuid             /* 변경자고유id */
                 , modi_dttm             /* 변경일시 */
-        FROM 	sample.comm_cd_mst
+        FROM 	comm_cd_mst
         WHERE 	1=1
         <if test=' srchCommCdGrpId != null and srchCommCdGrpId != "" '>
             AND comm_cd_grp_id = #{srchCommCdGrpId}
@@ -62,7 +62,7 @@
                 , crtn_dttm     /* 생성일시 */
                 , modr_uuid     /* 변경자고유id */
                 , modi_dttm     /* 변경일시 */
-        FROM sample.comm_cd_mst
+        FROM comm_cd_mst
         WHERE del_yn = 'N'
         <if test='srchCommCdGrpId != null and srchCommCdGrpId != ""'>
             AND UPPER(comm_cd_grp_id) LIKE UPPER('%' || #{srchCommCdGrpId} || '%')
@@ -79,7 +79,7 @@
 
         SELECT
             COUNT( comm_cd_grp_id ) AS cnt /* 공통코드그룹id */
-        FROM sample.comm_cd_mst
+        FROM comm_cd_mst
         WHERE UPPER(comm_cd_grp_id) = UPPER(#{srchCommCdGrpId})
         <if test=' srchCommCdGrpUuid != null and srchCommCdGrpUuid != "" '>
             AND     comm_cd_grp_uuid    != #{srchCommCdGrpUuid}
@@ -94,7 +94,7 @@
             select gen_random_uuid()
         </selectKey>
 
-        INSERT INTO sample.comm_cd_mst (
+        INSERT INTO comm_cd_mst (
         comm_cd_grp_uuid    /* 공통코드그룹고유ID */
         , comm_cd_grp_id    /* 공통코드그룹ID */
         , comm_cd_grp_nm    /* 공통코드그룹명 */
@@ -141,7 +141,7 @@
     <!-- 공통 코드 마스터 수정 처리    -->
     <update id="updateCommCdMst" parameterType="com.daon.pjt.biz.common.commonCode.dto.BizCommonCodeMstDTO">
         /** commCdMst.xml BizCommonCodeMstMapper.updateCommCdMst */
-        UPDATE sample.comm_cd_mst SET
+        UPDATE comm_cd_mst SET
             comm_cd_grp_id = #{commCdGrpId}   /* 공통코드그룹ID */
             , comm_cd_grp_nm = #{commCdGrpNm}    /* 공통코드그룹명 */
             , comm_cd_grp_desc = #{commCdGrpDesc}  /* 공통코드그룹설명 */
@@ -164,7 +164,7 @@
     <!-- 공통 코드 그룹 삭제 처리    -->
     <update id="removeOne" parameterType="com.daon.pjt.biz.common.commonCode.dto.BizCommonCodeMstDTO">
         /** commCdMst.xml BizCommonCodeMstMapper.removeOne */
-        UPDATE sample.comm_cd_mst SET
+        UPDATE comm_cd_mst SET
           del_yn = 'Y'
         , modr_uuid = #{registId}   /* 변경자고유ID */
         , modi_dttm = NOW()   /* 변경일시 */
@@ -175,7 +175,7 @@
     <!-- 공통 코드 그룹 삭제 처리    -->
     <delete id="deleteOne" parameterType="com.daon.pjt.biz.common.commonCode.dto.BizCommonCodeMstDTO">
         /** commCdMst.xml BizCommonCodeMstMapper.deleteOne */
-        DELETE FROM sample.comm_cd_mst
+        DELETE FROM comm_cd_mst
         WHERE comm_cd_grp_uuid = #{commCdGrpUuid}   /* 공통코드그룹고유ID */
 
     </delete>
