@@ -11,7 +11,7 @@
 <body>
     <script type="text/javascript">
         //******************************************************************
-        //* 로그인 버큰 클릭 이벤트
+        //* 로그인 버튼 클릭 이벤트
         //******************************************************************
         function fnLoginProc() {
             let $form   = $("#loginForm");
@@ -50,30 +50,9 @@
     <section id="login-container">
         <div class="login-content">
             <div class="login-left">
-                <div class="login-notice">
-                    <strong class="login-notice__title">공지사항</strong>
-                    <ul class="login-notice__list">
-                        <li class="login-notice__item" th:each="notice : ${noticeList}">
-                            <a href="javascript:void(0);" onclick="fnNoticeClickEvent();">
-                                <p class="login-notice__subject">
-                                    <b class="cate">[공지사항]</b>
-                                    <strong class="title" th:text="${notice.title}"></strong>
-                                    <span class="new">
-                                    <span class="new" th:if="${T(java.time.Duration).between(notice.instDttm, T(java.time.LocalDateTime).now()).toHours() < 24}">
-                                        <img src="/static/images/icon_new.svg" alt="New">
-                                    </span>
-                                </span>
-                                </p>
-                                <p class="login-notice__info">
-                                    <span class="name" th:text="${notice.instNm}"></span>
-                                    <span class="date" th:text="${T(java.time.format.DateTimeFormatter).ofPattern('yyyy-MM-dd').format(notice.instDttm)}"></span>
-                                </p>
-                            </a>
-                        </li>
-                    </ul>
-                </div>
+
             </div><!-- 로그인 왼쪽 영역 -->
-            
+
             <div class="login-right">
                 <div class="login-right__inner">
                     <h1 class="login-header">
@@ -88,17 +67,7 @@
                             <label for="sUserPw">Password</label>
                             <input id="sUserPw" class="input-error" name="sUserPw" type="password" placeholder="비밀번호를 입력하세요" />
                         </div>
-                        <p class="login-error">
-                            로그인 정보를 확인 해주세요 <br>
-                            분실 시 관리자에게 문의 해주세요
-                        </p>
                         <button type="button" class="login-form__submit mTNo" id="btn_login" onclick="fnLoginProc();">Login</button>
-                        <!--
-                        <div>
-                            <a class="small" href="password.html">Forgot Password?</a>
-                            <a href="register.html">Need an account? Sign up!</a>
-                        </div>
-                        -->
                     </form>
                 </div>
             </div><!-- 로그인 오른쪽 영역 -->
