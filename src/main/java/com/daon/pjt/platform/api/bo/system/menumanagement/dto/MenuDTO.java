@@ -1,8 +1,11 @@
 package com.daon.pjt.platform.api.bo.system.menumanagement.dto;
 
+import com.daon.pjt.biz.common.menu.dto.BizMenuDTO;
 import com.daon.pjt.core.extend.dto.CommonDTO;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.*;
+
+import java.util.List;
 
 /**
  * MenuDTO.java
@@ -57,5 +60,7 @@ public class MenuDTO extends CommonDTO {
     private String apprYn;             /* 결재가능여부(승인/반려) */
     @Schema(description = "출력가능여부", example = "")
     private String printYn;                /* 출력가능여부 */
+    @Schema(description = "메뉴 순번", example = "")
+    private int sortSeq;    /* 메뉴 순번 */
 
 }
