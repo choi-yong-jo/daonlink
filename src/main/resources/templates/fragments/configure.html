@@ -6,6 +6,8 @@
 >
 
 <head>
+    <link rel="icon" href="/static/images/favicon.ico">
+
     <!--Common Head-->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -22,21 +24,16 @@
     <script type="text/javaScript" src="/static/js/jquery-3.7.1.min.js" ></script>
     <script type="text/javaScript" src="/static/js/jquery-ui.min.js" ></script>
 
-    <!-- <script type="text/javaScript" th:src="@{/static/js/consts/do_const.js}" ></script> -->
     <script type="text/javaScript" th:src="@{/static/js/utils/common_utils.js}" ></script>
-    <!-- <script type="text/javaScript" th:src="@{/static/js/utils/prototype_utils.js}" ></script> -->
-    <!-- <script type="text/javaScript" th:src="@{/static/js/utils/datetime_utils.js}" ></script> -->
+    <script type="text/javaScript" th:src="@{/static/js/utils/datetime_utils.js}" ></script>
     <script type="text/javaScript" th:src="@{/static/js/utils/ajax_utils.js}" ></script>
     <script type="text/javaScript" th:src="@{/static/js/modules/do_closure.js}" ></script>
     <script type="text/javaScript" th:src="@{/static/js/utils/common_spinner.js}" ></script>
-    
-    <!-- <link th:href="@{/static/css/styles.css}" rel="stylesheet" /> -->
-    <!-- <script src="https://use.fontawesome.com/releases/v6.3.0/js/all.js" crossorigin="anonymous"></script> -->
+    <!--<script type="text/javaScript" th:src="@{/static/js/utils/common_valid.js}" ></script>-->
 
-    <!-- toastui-editor -->
-    <link rel="stylesheet" href="/static/css/editor/toastui-editor.min.css">
-    <script src="/static/js/editor/toastui-editor-all.min.js"></script>
-    <script src="/static/js/editor/ko-kr.js"></script>
+    <!-- CK EDITOR -->
+    <!--<script type="text/javascript" src="/static/js/ckeditor4/ckeditor.js"></script>-->
+    <!--<script type="text/javaScript" src="/static/js/utils/ckeditor_utils.js"></script>-->
 
     <!-- jqGrid JS -->
     <link rel="stylesheet" type="text/css" media="screen" href="/static/css/jqGrid/ui.jqgrid.css" />
@@ -61,14 +58,12 @@
     <link rel="stylesheet" type="text/css" media="screen" th:href="@{/static/css/select2.min.css}" />
     <script th:src="@{/static/js/select2.min.js}"></script>
 
-    <!-- <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.4/css/bootstrap.min.css">  -->
-    <!-- <link rel="stylesheet" type="text/css" media="screen" href="../../../css/trirand/ui.jqgrid-bootstrap.css" /> -->
+    <!-- bootstrap -->
     <script type="text/javaScript" th:src="@{/static/js/bootstrap.bundle.min.js}"></script>
 
     <!-- common style -->
-    <link rel="stylesheet" type="text/css" media="screen" th:href="@{/static/css/common_kys.css}" />
-    <link rel="stylesheet" type="text/css" media="screen" th:href="@{/static/css/login.css}" />
     <link rel="stylesheet" type="text/css" media="screen" th:href="@{/static/css/reset.css}" />
+    <link rel="stylesheet" type="text/css" media="screen" th:href="@{/static/css/common.css}" />
 </head>
 
 </html>

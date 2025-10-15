@@ -3,29 +3,22 @@
 <body>
 <!-- Sidebar 영역 -->
 <script type="text/javascript">
+	//******************************************************************
+	//* window.onload
+	//******************************************************************
 	$(document).ready(function () {
-		// lnb 메뉴 목록 조회
-		fn_getLnbMenuList();
-
-		// LNB 토글 이벤트
-		$('#sidebar-nav').on('click', '.dep1-a', function (e) {
-			const $this = $(this);
-			const $subMenu = $this.siblings('.dep2-ul');
-			if ($subMenu.length > 0) {
-				e.preventDefault();
-				$this.toggleClass('on');
-				$subMenu.stop().slideToggle(300);
-			}
-		});
+		fnMenuCall();
+		fnMenuToggle();
 	});
 
-	// LNB 메뉴 목록 조회
-	let fn_getLnbMenuList = function(){
-		let url = "/api/common/menu/mainMenuList";
-		let callBackFn = function(result){
-
-			// 현재 접속된 url 정보 가져옴
-			let presentPageUrl = location.pathname;
+	//******************************************************************
+	//* LNB 메뉴 호출
+	//******************************************************************
+	function fnMenuCall() {
+		let url			= "/api/common/menu/mainMenuList";
+		let params		= {};
+		let callbackFn	= function(result) {
+			let presentPageUrl = location.pathname;		// 현재 접속된 url 정보 가져옴
 
 			let rsMenuList = result.resultData.menuList;
 			rsMenuList.forEach(el => {
@@ -72,9 +65,9 @@
 					dep1Menu = `<li class="dep1-li" id="menu-${el.menuUuid}">`;
 					// 화면 변경시 메뉴 클릭 된 경우 화면 노출 처리
 					if( upperOnFlag ) {
-						dep1Menu +=`<a class="dep1-a on" th:href="#none;">`;
+						dep1Menu +=`<a class="dep1-a on" href="#none;">`;
 					}else{
-						dep1Menu +=`<a class="dep1-a" th:href="#none;">`;
+						dep1Menu +=`<a class="dep1-a" href="#none;">`;
 					}
 					dep1Menu +=`
                                     <img src="${el.menuIconImgPath}" alt="" class="menu-ico">
@@ -90,7 +83,7 @@
 				{
 					dep1Menu += `
                         <li class="dep1-li" id="menu-${el.menuUuid}">
-                            <a class="dep1-a" th:href="#none;">
+                            <a class="dep1-a" href="${el.menuUrl}">
                                 <img src="${el.menuIconImgPath}" alt="" class="menu-ico">
                                     ${el.menuNm}
                             </a>
@@ -101,17 +94,31 @@
 				$('#sidebar-nav > .dep1-ul').append(dep1Menu);
 
 			});
-
-
 		}
-		do_ajax.tokenAjax(url,null,callBackFn);
+
+		do_ajax.tokenAjax(url, params, callbackFn, false);
 	}
 
+	//******************************************************************
+	//* LNB 토글 이벤트
+	//******************************************************************
+	function fnMenuToggle() {
+		$('#sidebar-nav').on('click', '.dep1-a', function (e) {
+			const $this = $(this);
+			const $subMenu = $this.siblings('.dep2-ul');
+
+			if ($subMenu.length > 0) {
+				e.preventDefault();
+				$this.toggleClass('on');
+				$subMenu.stop().slideToggle(300);
+			}
+		});
+	}
 </script>
 
 <!-- 메뉴 Form -->
 <form id="menuPageForm" method="post">
-	<input type="hidden" id="menuUuid" name="menuUuid" value="">
+	<input type="hidden" id="menuUuid" name="menuUuid" th:value="${menuUuid}">
 </form>
 
 <div id="sidebar-area">
@@ -119,13 +126,13 @@
 		<a href="/">
 			<img src="/static/images/logo.svg" alt="로고">
 			<p class="sidebar-logo__text">
+				신세계 정산 시스템
 				<strong>Back office</strong>
 			</p>
 		</a>
 	</h1>
 	<nav id="sidebar-nav">
 		<ul class="dep1-ul">
-
 		</ul>
 	</nav>
 </div>
