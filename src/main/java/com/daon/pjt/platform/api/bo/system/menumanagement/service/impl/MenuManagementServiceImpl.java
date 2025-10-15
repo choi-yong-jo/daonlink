@@ -51,16 +51,15 @@ public class MenuManagementServiceImpl implements MenuManagementService {
                     .upperMenuUuid(rsDTO.getUpperMenuUuid() )
                     .upperMenuCd( rsDTO.getMenuUuid() )
                     .menuUrl( rsDTO.getMenuUrl() )
-                    .view_yn( rsDTO.getView_yn() )
-                    .srch_yn( rsDTO.getSrch_yn() )
-                    .save_yn( rsDTO.getSave_yn() )
-                    .appr_yn( rsDTO.getAppr_yn() )
-                    .print_yn( rsDTO.getPrint_yn() )
+                    .viewYn( rsDTO.getViewYn() )
+                    .srchYn( rsDTO.getSrchYn() )
+                    .saveYn( rsDTO.getSaveYn() )
+                    .apprYn( rsDTO.getApprYn() )
+                    .printYn( rsDTO.getPrintYn() )
                     .build();
 
             alMenuTreeList.add(cMenuDTO);
         }
-
 
         return ResMenuAllTreeDTO.builder()
                 .menuTreeList( alMenuTreeList )

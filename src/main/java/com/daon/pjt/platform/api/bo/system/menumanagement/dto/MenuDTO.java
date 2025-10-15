@@ -46,16 +46,16 @@ public class MenuDTO extends CommonDTO {
     @Schema(description = "상위메뉴코드", example = "")
     private String upperMenuCd;           /* 상위메뉴코드 */
     @Schema(description = "노출여부", example = "")
-    private String view_yn;             /* 노출여부 */
+    private String viewYn;             /* 노출여부 */
     @Schema(description = "조회가능여부", example = "")
-    private String srch_yn;             /* 조회가능여부 */
+    private String srchYn;             /* 조회가능여부 */
     @Schema(description = "저장가능여부", example = "")
-    private String save_yn;             /* 저장가능여부 */
+    private String saveYn;             /* 저장가능여부 */
     @Schema(description = "요청가능여부", example = "")
-    private String req_yn;              /* 요청가능여부 */
+    private String reqYn;              /* 요청가능여부 */
     @Schema(description = "결재가능여부(승인/반려)", example = "")
-    private String appr_yn;             /* 결재가능여부(승인/반려) */
+    private String apprYn;             /* 결재가능여부(승인/반려) */
     @Schema(description = "출력가능여부", example = "")
-    private String print_yn;                /* 출력가능여부 */
+    private String printYn;                /* 출력가능여부 */
 
 }
