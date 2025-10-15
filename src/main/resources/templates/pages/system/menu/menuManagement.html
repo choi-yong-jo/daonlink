@@ -30,11 +30,6 @@
                 menuNm  : $('#menu-search').val()
             };
             let callbackFn  = function(result) {
-
-                console.log("============================");
-                console.log(result);
-                console.log("============================");
-
                 const resultData = result.resultData.menuTreeList ?? [];
 
                 if (!Array.isArray(resultData)) {
