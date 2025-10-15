@@ -11,7 +11,6 @@
         //* window.onload
         //******************************************************************
         $(document).ready(function() {
-
             // 로그인 여부 체크
             fn_loginChecked();
 
@@ -19,8 +18,6 @@
                 $(this).toggleClass('on');
                 $('.my-menu__list').stop().fadeToggle(300);
             });
-
-
         });
 
         //******************************************************************
@@ -37,15 +34,6 @@
             }
             // header profile 사용자명 노출
             $(".my-menu__btn").text( userInfo.adminNm );
-
-            // 2025-08-05 삭제 - sessionstrage 로 변경
-            // let adminInfo   = do_utils.getLoginUserInfo();
-            //
-            // if(do_utils.isEmpty(adminInfo.adminUuid)) {
-            //     do_swal.alert("로그인 정보가 없습니다.", function() {
-            //         location.href = "/";
-            //     });
-            // }
         }
 
         //******************************************************************
@@ -121,9 +109,9 @@
                 <li class="my-menu__item">
                     <a href="#none;" class="on" onclick="fn_logout();">로그아웃</a>
                 </li>
-<!--                <li class="my-menu__item">-->
-<!--                    <a href="#none;">로그인 이력</a>-->
-<!--                </li>-->
+               <li class="my-menu__item">
+                    <a href="/view/dashboard/user/updateInfo">사용자 정보 수정</a>
+                </li>
             </ul>
         </div>
     </header>
