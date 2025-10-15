@@ -56,6 +56,7 @@ public class MenuManagementServiceImpl implements MenuManagementService {
                     .saveYn( rsDTO.getSaveYn() )
                     .apprYn( rsDTO.getApprYn() )
                     .printYn( rsDTO.getPrintYn() )
+                    .sortSeq( rsDTO.getSortSeq() )
                     .build();
 
             alMenuTreeList.add(cMenuDTO);
