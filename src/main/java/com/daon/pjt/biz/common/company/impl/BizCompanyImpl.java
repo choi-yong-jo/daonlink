@@ -52,23 +52,43 @@ public class BizCompanyImpl implements BizCompany {
         return cBizCompanyMstMapper.selectAll();
     }
 
+    /**
+     *
+     * @param pBizCompanyMstDTO
+     * @throws Exception
+     */
     @Override
-    public void executeSave(BizCompanyMstDTO dto) throws Exception {
-        
+    public void executeSave(BizCompanyMstDTO pBizCompanyMstDTO) throws Exception {
+    
     }
 
+    /**
+     *
+     * @param pBizCompanyMstDTO
+     * @throws Exception
+     */
     @Override
-    public void executeAdd(BizCompanyMstDTO dto) throws Exception {
+    public void executeAdd(BizCompanyMstDTO pBizCompanyMstDTO) throws Exception {
 
     }
 
+    /**
+     *
+     * @param pBizCompanyMstDTO
+     * @throws Exception
+     */
     @Override
-    public void executeModify(BizCompanyMstDTO dto) throws Exception {
+    public void executeModify(BizCompanyMstDTO pBizCompanyMstDTO) throws Exception {
 
     }
 
+    /**
+     *
+     * @param pBizCompanyMstDTO
+     * @throws Exception
+     */
     @Override
-    public void executeRemove(BizCompanyMstDTO dto) throws Exception {
+    public void executeRemove(BizCompanyMstDTO pBizCompanyMstDTO) throws Exception {
 
     }
 }

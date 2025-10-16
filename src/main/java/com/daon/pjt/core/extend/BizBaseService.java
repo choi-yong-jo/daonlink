@@ -10,8 +10,6 @@ public interface BizBaseService<T, S> {
 
     List<T> findAllList() throws Exception;
 
-    void executeSave(T dto) throws Exception;
-
     void executeAdd(T dto) throws Exception;
 
     void executeModify(T dto) throws Exception;
