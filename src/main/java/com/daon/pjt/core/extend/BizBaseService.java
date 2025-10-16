@@ -8,8 +8,6 @@ public interface BizBaseService<T, S> {
 
     List<T> findList(S dto);
 
-    List<T> findAllList();
-
     void executeAdd(T dto);
 
     void executeModify(T dto);
