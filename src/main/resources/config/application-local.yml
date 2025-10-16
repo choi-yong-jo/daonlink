@@ -38,3 +38,8 @@ const:
 file:
   upload: C:/ssgTest/fileUpload/
   download: /ssgTest/fileUpload/
+
+#주소검색
+juso:
+  domain    : "https://business.juso.go.kr"
+  confmKey  : "devU01TX0FVVEgyMDI1MTAxNjEwNTE0MDExNjMzNDE="
