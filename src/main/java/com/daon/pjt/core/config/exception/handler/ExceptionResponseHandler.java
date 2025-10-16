@@ -6,11 +6,9 @@ import com.daon.pjt.core.config.exception.BadRequestException;
 import com.daon.pjt.core.config.exception.LoginException;
 import com.daon.pjt.core.config.exception.ValidationCheckException;
 import com.daon.pjt.core.config.message.utils.LocaleMessageUtils;
-import com.daon.pjt.core.utils.RequestUtils;
 import com.daon.pjt.core.utils.StringUtils;
 import com.daon.pjt.core.utils.logs.LogUtils;
 import com.daon.pjt.platform.api.bo.common.login.dto.req.ReqLoginDTO;
-import jakarta.servlet.http.HttpServletRequest;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.core.annotation.Order;
@@ -41,79 +39,77 @@ public class ExceptionResponseHandler extends ResponseEntityExceptionHandler {
     private final BizLoginLog cBizLoginLog;
 
     /**
-    * BadRequestException api 응답 handler
-    * @param e
-    * @return
-    */
-    @ExceptionHandler( BadRequestException.class )
-    public ResponseEntity<Object> handleBadRequestException( BadRequestException e, WebRequest request )
-    {
-        log.error( "### BadRequestException" + e.getMsg() == null ? e.getMessage() : e.getMsg() );
+     * BadRequestException api 응답 handler
+     *
+     * @param e
+     * @return
+     */
+    @ExceptionHandler(BadRequestException.class)
+    public ResponseEntity<Object> handleBadRequestException(BadRequestException e, WebRequest request) {
+        log.error("### BadRequestException" + e.getMsg() == null ? e.getMessage() : e.getMsg());
         String sErrMsg = LocaleMessageUtils.getLocaleMessage(e.getCode(), null, request.getLocale());
 
-        if(StringUtils.isNull(sErrMsg))
-        {
+        if (StringUtils.isNull(sErrMsg)) {
             sErrMsg = e.getMsg() == null ? e.getMessage() : e.getMsg();
         }
 
-        return ApiResponse.response(HttpStatus.BAD_REQUEST, e.getCode(), sErrMsg, null );
+        return ApiResponse.response(HttpStatus.BAD_REQUEST, e.getCode(), sErrMsg, null);
     }
 
     /**
      * ValidationCheckException api 응답 handler
      * 필수값 체크시 없는 경우 요청 한다.
+     *
      * @param e
      * @return
      */
-    @ExceptionHandler( ValidationCheckException.class )
-    public ResponseEntity<Object> handleValidationCheckException( ValidationCheckException e, WebRequest request )
-    {
-        log.error( "### ValidationCheckException" + e.getMsg() == null ? e.getMessage() : e.getMsg() );
+    @ExceptionHandler(ValidationCheckException.class)
+    public ResponseEntity<Object> handleValidationCheckException(ValidationCheckException e, WebRequest request) {
+        log.error("### ValidationCheckException" + e.getMsg() == null ? e.getMessage() : e.getMsg());
         String sErrMsg = LocaleMessageUtils.getLocaleMessage(e.getCode(), null, request.getLocale());
-        if(StringUtils.isNull(sErrMsg))
-        {
+        if (StringUtils.isNull(sErrMsg)) {
             sErrMsg = e.getMsg() == null ? e.getMessage() : e.getMsg();
         }
-        return ApiResponse.response(HttpStatus.BAD_REQUEST, e.getCode(), sErrMsg, null );
+        return ApiResponse.response(HttpStatus.BAD_REQUEST, e.getCode(), sErrMsg, null);
     }
+
     /**
      * LoginException api 응답 handler
      * 필수값 체크시 없는 경우 요청 한다.
+     *
      * @param e
      * @return
      */
-    @ExceptionHandler( LoginException.class )
-    public ResponseEntity<Object> handleLoginException( LoginException e, WebRequest request )
-    {
-        log.error( "### LoginException" + e.getMsg() == null ? e.getMessage() : e.getMsg() );
+    @ExceptionHandler(LoginException.class)
+    public ResponseEntity<Object> handleLoginException(LoginException e, WebRequest request) {
+        log.error("### LoginException" + e.getMsg() == null ? e.getMessage() : e.getMsg());
         String sErrMsg = LocaleMessageUtils.getLocaleMessage(e.getCode(), null, request.getLocale());
-        if(StringUtils.isNull(sErrMsg))
-        {
+        if (StringUtils.isNull(sErrMsg)) {
             sErrMsg = e.getMsg() == null ? e.getMessage() : e.getMsg();
         }
 
-        if( e.getData() != null )
-        {
+        if (e.getData() != null) {
             try {
-                ReqLoginDTO cReqLoginDTO = ( ReqLoginDTO ) e.getData();
+                ReqLoginDTO cReqLoginDTO = (ReqLoginDTO) e.getData();
                 // 로그인 이력 관리 등록 처리
-                cBizLoginLog.saveLoginLog( cReqLoginDTO.getLoginId(), e.getCode(), sErrMsg, cReqLoginDTO.getClientIp(),  cReqLoginDTO.getUserAgent());
-            }catch (Exception ex){
-                log.error( "### LoginException : {}" , ex.getMessage() );
+                cBizLoginLog.saveLoginLog(cReqLoginDTO.getLoginId(), e.getCode(), sErrMsg, cReqLoginDTO.getClientIp(), cReqLoginDTO.getUserAgent());
+            } catch (Exception ex) {
+                log.error("### LoginException : {}", ex.getMessage());
             }
         }
 
-        return ApiResponse.response(HttpStatus.BAD_REQUEST, e.getCode(), sErrMsg, null );
+        return ApiResponse.response(HttpStatus.BAD_REQUEST, e.getCode(), sErrMsg, null);
     }
 
     /**
      * MethodArgumentNotValidException 응답 handler
-     * @Valid 에러 발생시 호출
+     *
      * @param ex
      * @param headers
      * @param status
      * @param request
      * @return
+     * @Valid 에러 발생시 호출
      */
     @Override
     protected ResponseEntity<Object> handleMethodArgumentNotValid(MethodArgumentNotValidException ex, HttpHeaders headers, HttpStatusCode status, WebRequest request) {
@@ -126,53 +122,70 @@ public class ExceptionResponseHandler extends ResponseEntityExceptionHandler {
         String[] arrErrMsg = Arrays.copyOfRange(arrErr, 1, arrErr.length);
         String sErrMsg = LocaleMessageUtils.getLocaleMessage(arrErr[0], arrErrMsg, request.getLocale());
 
-        return ApiResponse.response(HttpStatus.BAD_REQUEST, arrErr[0], sErrMsg, null );
+        return ApiResponse.response(HttpStatus.BAD_REQUEST, arrErr[0], sErrMsg, null);
     }
 
     /**
      * 404 에러 발생시 사용
-     * @param ex the exception to handle
+     *
+     * @param ex      the exception to handle
      * @param headers the headers to use for the response
-     * @param status the status code to use for the response
+     * @param status  the status code to use for the response
      * @param request the current request
      * @return
      */
     @Override
     protected ResponseEntity<Object> handleNoHandlerFoundException(NoHandlerFoundException ex, HttpHeaders headers, HttpStatusCode status, WebRequest request) {
-        String sOperation = LogUtils.getOperation(this.getClass(), "handleNoHandlerFoundException"  );
-        LogUtils.info( sOperation, "request", request );
-        return ApiResponse.response(HttpStatus.NOT_FOUND, "404", ex.getLocalizedMessage(), null );
+        String sOperation = LogUtils.getOperation(this.getClass(), "handleNoHandlerFoundException");
+        LogUtils.info(sOperation, "request", request);
+        return ApiResponse.response(HttpStatus.NOT_FOUND, "404", ex.getLocalizedMessage(), null);
     }
 
     /**
      * 405 에러 발생시 사용
-     * @param ex the exception to handle
+     *
+     * @param ex      the exception to handle
      * @param headers the headers to use for the response
-     * @param status the status code to use for the response
+     * @param status  the status code to use for the response
      * @param request the current request
      * @return
      */
     @Override
     protected ResponseEntity<Object> handleHttpRequestMethodNotSupported(HttpRequestMethodNotSupportedException ex, HttpHeaders headers, HttpStatusCode status, WebRequest request) {
-        String sOperation = LogUtils.getOperation(this.getClass(), "handleHttpRequestMethodNotSupported"  );
-        LogUtils.info( sOperation, "request", request );
-        return ApiResponse.response(HttpStatus.METHOD_NOT_ALLOWED, "405", ex.getLocalizedMessage(), null );
+        String sOperation = LogUtils.getOperation(this.getClass(), "handleHttpRequestMethodNotSupported");
+        LogUtils.info(sOperation, "request", request);
+        return ApiResponse.response(HttpStatus.METHOD_NOT_ALLOWED, "405", ex.getLocalizedMessage(), null);
     }
 
     /**
      *
-     * @param ex the exception to handle
+     * @param ex      the exception to handle
      * @param headers the headers to use for the response
-     * @param status the status code to use for the response
+     * @param status  the status code to use for the response
      * @param request the current request
      * @return
      */
     @Override
     protected ResponseEntity<Object> handleHttpMessageNotReadable(HttpMessageNotReadableException ex, HttpHeaders headers, HttpStatusCode status, WebRequest request) {
-        String sOperation = LogUtils.getOperation(this.getClass(), "handleHttpMessageNotReadable"  );
-        LogUtils.info( sOperation, "request", request );
-        LogUtils.info( sOperation, "HttpMessageNotReadableException", ex );
-        return ApiResponse.response(HttpStatus.BAD_REQUEST, "400", ex.getLocalizedMessage(), null );
+        String sOperation = LogUtils.getOperation(this.getClass(), "handleHttpMessageNotReadable");
+        LogUtils.info(sOperation, "request", request);
+        LogUtils.info(sOperation, "HttpMessageNotReadableException", ex);
+        return ApiResponse.response(HttpStatus.BAD_REQUEST, "400", ex.getLocalizedMessage(), null);
     }
 
+    /**
+     * 500 Error (Internal Server Error)
+     * 예상치 못한 모든 예외를 처리하는 핸들러
+     *
+     * @param ex      the exception to handle
+     * @param request the current request
+     * @return
+     */
+    @ExceptionHandler(Exception.class)
+    public ResponseEntity<Object> handleAllException(Exception ex, WebRequest request) {
+        String sOperation = LogUtils.getOperation(this.getClass(), "Exception");
+        LogUtils.error(sOperation, "request", request);
+        LogUtils.error(sOperation, "Exception", ex);
+        return ApiResponse.response(HttpStatus.INTERNAL_SERVER_ERROR, "500", ex.getLocalizedMessage(), null);
+    }
 }
