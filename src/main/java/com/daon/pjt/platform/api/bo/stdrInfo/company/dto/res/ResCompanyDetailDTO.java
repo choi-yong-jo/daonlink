@@ -1,8 +1,7 @@
 package com.daon.pjt.platform.api.bo.stdrInfo.company.dto.res;
 
-import com.daon.pjt.platform.api.bo.stdrInfo.company.dto.CompanyListDTO;
+import com.daon.pjt.platform.api.bo.stdrInfo.company.dto.CompanyDetailDTO;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
-import com.fasterxml.jackson.annotation.JsonProperty;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.*;
 
@@ -16,6 +15,6 @@ import lombok.*;
 public class ResCompanyDetailDTO {
 
     @Schema(description = "업체 상세 정보", example = "")
-    private CompanyListDTO companyDetail;
+    private CompanyDetailDTO companyDetail;
 
 }
