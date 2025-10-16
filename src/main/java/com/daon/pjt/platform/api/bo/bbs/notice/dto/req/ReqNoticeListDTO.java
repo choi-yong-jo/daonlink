@@ -40,11 +40,11 @@ public class ReqNoticeListDTO {
     @Schema(description = "노출구분", example = "")
     private String srchCtgryCd;
 
-    @Schema(description = "노출시작일자", example = "")
-    private String srchViewSttDt;
+    @Schema(description = "시작일자", example = "")
+    private String srchSttDt;
 
-    @Schema(description = "노출종료일자", example = "")
-    private String srchViewStpDt;
+    @Schema(description = "종료일자", example = "")
+    private String srchStpDt;
 
     @Schema(description = "작성자", example = "")
     private String srchCrtrNm;

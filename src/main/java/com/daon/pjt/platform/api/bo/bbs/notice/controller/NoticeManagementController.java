@@ -21,7 +21,7 @@ import org.springframework.web.bind.annotation.RestController;
  * NoticeManagementController.java
  * 게시판관리 > 공지사항 화면용 api Controller
  *
- * @author 황인휘
+ * @author 김예림
  * @since 2025-10-16
  * @version 1.0
  * @see
@@ -42,7 +42,7 @@ public class NoticeManagementController {
 
     /**
      * 게시판관리 > 공지사항 > 조회
-     * 업체 목록 조회
+     * 공지사항 목록 조회
      * @param cReqNoticeListDTO
      * @return
      * @throws Exception
@@ -55,7 +55,7 @@ public class NoticeManagementController {
 
     /**
      * 게시판관리 > 공지사항 > 등록/수정
-     * 업체 등록/수정 처리
+     * 공지사항 등록/수정 처리
      * @param cReqSaveNoticeDTO
      * @return
      * @throws Exception
@@ -68,13 +68,13 @@ public class NoticeManagementController {
 
     /**
      * 게시판관리 > 공지사항 > 상세 조회
-     * 업체 상세 조회
+     * 공지사항 상세 조회
      * @param cReqNoticeDetailDTO
      * @return
      * @throws Exception
      */
     @PostMapping(value = "/getNoticeDetail")
-    @Operation(summary = "공지사항 상세 조회", description = "공지사항 상세 조회")
+    @Operation(summary = "공지사항 상세 조회", description = "")
     public ResNoticeDetailDTO getNoticeDetail(@Valid @RequestBody ReqNoticeDetailDTO cReqNoticeDetailDTO) throws Exception {
         return new ResNoticeDetailDTO();
     }
@@ -86,7 +86,7 @@ public class NoticeManagementController {
      * @return
      * @throws Exception
      */
-    @Operation(summary = "관리자 권한 그룹 메뉴 매핑 저장 처리", description = "관리자 권한 그룹 메뉴 매핑 저장 처리")
+    @Operation(summary = "공지사항 삭제", description = "")
     @PostMapping(value = "/removeNotice")
     public ResRemoveNoticeDTO removeNotice(@Valid @RequestBody ReqRemoveNoticeDTO cReqRemoveNoticeDTO) throws Exception {
         return new ResRemoveNoticeDTO();
