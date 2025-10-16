@@ -15,5 +15,4 @@ import java.io.Serializable;
 public class CommonDTO implements Serializable {
 
     private String registId; /* 생성/변경자 ID */
-
 }

@@ -10,18 +10,14 @@
         FROM
             company_mst
         WHERE
-            1=1
-        <if test=' companyUuid != null and companyUuid !="" '>
+            del_yn = 'N'
+        <if test='companyUuid != null and companyUuid !=""'>
             AND company_uuid = #{companyUuid}
         </if>
-    </select>
-
-    <!-- 업체정보 전체 조회 -->
-    <select id="selectAll" resultType="com.daon.pjt.biz.common.company.dto.BizCompanyMstDTO">
-        /** company.xml BizCompanyMstMapper.selectAll */
-        SELECT
-            *
-        FROM company_mst
+        <if test='offset != null and offset !="" and limit != null and limit !=""'>
+            LIMIT
+                #{offset},#{limit}
+        </if>
     </select>
 
     <!-- 업체정보 등록  -->
@@ -50,22 +46,22 @@
             , modr_uuid
         ) VALUES (
             #{genUuid}
-            ,#{companyTypCd}
-            ,#{companyCd}
-            ,#{companyNm}
-            ,#{bizNum}
-            ,#{corpNum}
-            ,#{industryCd}
-            ,#{bizTypCd}
-            ,#{presidentNm}
-            ,#{mainCallNum}
-            ,#{companyZipCd}
-            ,#{companyAddr}
-            ,#{companyDtlAddr}
-            ,#{contractSttDt}
-            ,#{contractStpDt}
-            ,#{crtrUuid}
-            ,#{modrUuid}
+            , #{companyTypCd}
+            , #{companyCd}
+            , #{companyNm}
+            , #{bizNum}
+            , #{corpNum}
+            , #{industryCd}
+            , #{bizTypCd}
+            , #{presidentNm}
+            , #{mainCallNum}
+            , #{companyZipCd}
+            , #{companyAddr}
+            , #{companyDtlAddr}
+            , #{contractSttDt}
+            , #{contractStpDt}
+            , #{crtrUuid}
+            , #{modrUuid}
         )
     </insert>
 
@@ -74,19 +70,55 @@
         UPDATE
             company_mst
         SET
-            company_uuid = #{companyUuid}
-            , company_uuid = #{companyUuid}
+            modr_uuid = #{modrUuid}
+            , modi_dttm = NOW()
+        <if test='companyTypCd != null'>
+            , company_typ_cd = #{companyTypCd}
+        </if>
+        <if test='companyCd != null'>
+            , company_cd = #{companyCd}
+        </if>
+        <if test='companyNm != null'>
+            , company_nm = #{companyNm}
+        </if>
+        <if test='bizNum != null'>
+            , biz_num = #{bizNum}
+        </if>
+        <if test='corpNum != null'>
+            , corp_num = #{corpNum}
+        </if>
+        <if test='industryCd != null'>
+            , industry_cd = #{industryCd}
+        </if>
+        <if test='bizTypCd != null'>
+            , biz_typ_cd = #{bizTypCd}
+        </if>
+        <if test='presidentNm != null'>
+            , president_nm = #{presidentNm}
+        </if>
+        <if test='mainCallNum != null'>
+            , main_call_num = #{mainCallNum}
+        </if>
+        <if test='companyZipCd != null'>
+            , company_zip_cd = #{companyZipCd}
+        </if>
+        <if test='companyAddr != null'>
+            , company_addr = #{companyAddr}
+        </if>
+        <if test='companyDtlAddr != null'>
+            , company_dtl_addr = #{companyDtlAddr}
+        </if>
+        <if test='contractSttDt != null'>
+            , contract_stt_dt = #{contractSttDt}
+        </if>
+        <if test='contractStpDt != null'>
+            , contract_stp_dt = #{contractStpDt}
+        </if>
+        <if test='delYn != null'>
+            , del_yn = #{delYn}
+        </if>
         WHERE
             company_uuid = #{companyUuid}
-            AND company_uuid = #{companyUuid}
     </update>
 
-    <!-- 업체정보 삭제  -->
-    <update id="delete" parameterType="com.daon.pjt.biz.common.company.dto.BizCompanyMstDTO">
-        DELETE FROM
-            company_mst
-        WHERE
-            company_uuid = #{companyUuid}
-            AND company_uuid = #{companyUuid}
-    </update>
 </mapper>

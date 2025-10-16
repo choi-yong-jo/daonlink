@@ -27,7 +27,7 @@ public class BizCompanyImpl implements BizCompany {
     @Override
     public BizCompanyMstDTO findOne(String pCompanyUuid) {
         BizSrchCompanyMstDTO cBizSrchCompanyMstDTO = BizSrchCompanyMstDTO.builder()
-                .srchCompanyCd(pCompanyUuid)
+                .companyCd(pCompanyUuid)
                 .build();
         return cBizCompanyMstMapper.select(cBizSrchCompanyMstDTO).get(0);
     }
@@ -75,10 +75,16 @@ public class BizCompanyImpl implements BizCompany {
 
     /**
      *
-     * @param pBizCompanyMstDTO
+     * @param pCompanyUuid
      */
     @Override
-    public void executeRemove(BizCompanyMstDTO pBizCompanyMstDTO) {
-        cBizCompanyMstMapper.delete(pBizCompanyMstDTO);
+    public void executeRemove(String pCompanyUuid) {
+        BizCompanyMstDTO removeDTO = BizCompanyMstDTO.builder()
+                .companyUuid(pCompanyUuid)
+                .delYn("Y")
+                .build();
+
+        cBizCompanyMstMapper.update(removeDTO);
     }
+
 }
