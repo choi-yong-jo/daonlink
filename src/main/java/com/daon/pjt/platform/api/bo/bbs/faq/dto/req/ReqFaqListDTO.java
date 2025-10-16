@@ -1,4 +1,4 @@
-package com.daon.pjt.platform.api.bo.bbs.notice.dto.req;
+package com.daon.pjt.platform.api.bo.bbs.faq.dto.req;
 
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
@@ -6,8 +6,8 @@ import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.*;
 
 /**
- * ReqNoticeListDTO.java
- * 공지사항 조회 요청 DTO
+ * ReqFaqListDTO.java
+ * FAQ 조회 요청 DTO
  *
  * @author 김예림
  * @since 2025-10-16
@@ -29,22 +29,16 @@ import lombok.*;
 @AllArgsConstructor
 @RequiredArgsConstructor
 @JsonIgnoreProperties(ignoreUnknown = true)
-public class ReqNoticeListDTO {
+public class ReqFaqListDTO {
 
     @Schema(description = "제목", example = "")
     private String srchTitle;
 
-    @Schema(description = "공지구분", example = "")
-    private String srchBoardStatTypCd;
+    @Schema(description = "시작일자", example = "")
+    private String srchSttDt;
 
-    @Schema(description = "노출구분", example = "")
-    private String srchCtgryCd;
-
-    @Schema(description = "노출시작일자", example = "")
-    private String srchViewSttDt;
-
-    @Schema(description = "노출종료일자", example = "")
-    private String srchViewStpDt;
+    @Schema(description = "종료일자", example = "")
+    private String srchStpDt;
 
     @Schema(description = "작성자", example = "")
     private String srchCrtrNm;

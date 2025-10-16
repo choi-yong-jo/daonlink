@@ -1,4 +1,4 @@
-package com.daon.pjt.platform.api.bo.bbs.notice.dto.req;
+package com.daon.pjt.platform.api.bo.bbs.faq.dto.req;
 
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
@@ -6,8 +6,8 @@ import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.*;
 
 /**
- * ReqNoticeDetailDTO.java
- * 공지사항 상세 조회 요청 DTO
+ * ReqFaqDetailDTO.java
+ * FAQ 상세 조회 요청 DTO
  *
  * @author 김예림
  * @since 2025-10-16
@@ -29,7 +29,7 @@ import lombok.*;
 @AllArgsConstructor
 @RequiredArgsConstructor
 @JsonIgnoreProperties(ignoreUnknown = true)
-public class ReqNoticeDetailDTO {
+public class ReqFaqDetailDTO {
 
     @Schema(description = "게시판고유ID", example = "")
     private String srchBoardUuid;

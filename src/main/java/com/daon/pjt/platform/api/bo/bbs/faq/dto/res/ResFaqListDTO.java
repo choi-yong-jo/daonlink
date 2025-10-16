@@ -1,6 +1,7 @@
-package com.daon.pjt.platform.api.bo.bbs.notice.dto.res;
+package com.daon.pjt.platform.api.bo.bbs.faq.dto.res;
 
 
+import com.daon.pjt.platform.api.bo.bbs.faq.dto.FaqListDTO;
 import com.daon.pjt.platform.api.bo.bbs.notice.dto.NoticeListDTO;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import io.swagger.v3.oas.annotations.media.Schema;
@@ -9,8 +10,8 @@ import lombok.*;
 import java.util.List;
 
 /**
- * ResNoticeListDTO.java
- * 공지사항 요청 응답 DTO
+ * ResFaqListDTO.java
+ * FAQ 요청 응답 DTO
  *
  * @author 김예림
  * @since 2025-10-16
@@ -32,7 +33,7 @@ import java.util.List;
 @AllArgsConstructor
 @RequiredArgsConstructor
 @JsonIgnoreProperties(ignoreUnknown = true)
-public class ResNoticeListDTO {
+public class ResFaqListDTO {
 
     @Schema(description = "현재페이지", example = "1")
     private int currentPage;
@@ -43,6 +44,6 @@ public class ResNoticeListDTO {
     @Schema(description = "전체건수", example = "144")
     private int totalCount;
 
-    private List<NoticeListDTO> noticeList;
+    private List<FaqListDTO> faqList;
 
 }

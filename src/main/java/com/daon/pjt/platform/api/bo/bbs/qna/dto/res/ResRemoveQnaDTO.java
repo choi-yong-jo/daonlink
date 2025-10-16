@@ -1,4 +1,4 @@
-package com.daon.pjt.platform.api.bo.bbs.faq.dto.res;
+package com.daon.pjt.platform.api.bo.bbs.qna.dto.res;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonProperty;
@@ -8,8 +8,8 @@ import lombok.*;
 import java.io.Serializable;
 import java.util.List;
 /**
- * ReqRemoveFaqDTO.java
- * FAQ 삭제 요청 응답 DTO
+ * ReqRemoveQnaDTO.java
+ * Qna 삭제 요청 응답 DTO
  *
  * @author 김예림
  * @since 2025-10-16
@@ -31,10 +31,10 @@ import java.util.List;
 @AllArgsConstructor
 @RequiredArgsConstructor
 @JsonIgnoreProperties(ignoreUnknown = true)
-public class ResRemoveFaqDTO implements Serializable {
+public class ResRemoveQnaDTO implements Serializable {
 
-    @Schema(description = "FAQ 목록", example = "")
-    @JsonProperty(value = "FaqList")
-    private List<String> FaqList;
+    @Schema(description = "QNA 목록", example = "")
+    @JsonProperty(value = "QnaList")
+    private List<String> QnaList;
 
 }

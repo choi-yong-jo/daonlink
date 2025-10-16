@@ -1,7 +1,7 @@
-package com.daon.pjt.platform.api.bo.bbs.faq.dto.res;
+package com.daon.pjt.platform.api.bo.bbs.qna.dto.res;
 
 import com.daon.pjt.platform.api.bo.bbs.faq.dto.FaqDetailDTO;
-import com.daon.pjt.platform.api.bo.bbs.notice.dto.NoticeDetailDTO;
+import com.daon.pjt.platform.api.bo.bbs.qna.dto.QnaDetailDTO;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.*;
@@ -29,10 +29,10 @@ import lombok.*;
 @AllArgsConstructor
 @RequiredArgsConstructor
 @JsonIgnoreProperties(ignoreUnknown = true)
-public class ResFaqDetailDTO {
+public class ResQnaDetailDTO {
 
-    @Schema(description = "FAQ 상세 정보", example = "")
+    @Schema(description = "Qna 상세 정보", example = "")
     private
-    FaqDetailDTO faqDetail;
+    QnaDetailDTO qnaDetail;
 
 }

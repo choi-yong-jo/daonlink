@@ -1,4 +1,4 @@
-package com.daon.pjt.platform.api.bo.bbs.faq.dto.req;
+package com.daon.pjt.platform.api.bo.bbs.qna.dto.req;
 
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
@@ -6,8 +6,8 @@ import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.*;
 
 /**
- * ReqFaqListDTO.java
- * FAQ 조회 요청 DTO
+ * ReqQnaListDTO.java
+ * Qna 조회 요청 DTO
  *
  * @author 김예림
  * @since 2025-10-16
@@ -29,7 +29,7 @@ import lombok.*;
 @AllArgsConstructor
 @RequiredArgsConstructor
 @JsonIgnoreProperties(ignoreUnknown = true)
-public class ReqFaqListDTO {
+public class ReqQnaListDTO {
 
     @Schema(description = "제목", example = "")
     private String srchTitle;

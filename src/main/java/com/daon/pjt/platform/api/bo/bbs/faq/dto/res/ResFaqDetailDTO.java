@@ -1,12 +1,13 @@
-package com.daon.pjt.platform.api.bo.bbs.notice.dto.res;
+package com.daon.pjt.platform.api.bo.bbs.faq.dto.res;
 
+import com.daon.pjt.platform.api.bo.bbs.faq.dto.FaqDetailDTO;
 import com.daon.pjt.platform.api.bo.bbs.notice.dto.NoticeDetailDTO;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.*;
 /**
- * ResNoticeDetailDTO.java
- * 공지사항 상세 요청 응답 DTO
+ * ResFaqDetailDTO.java
+ * FAQ 상세 요청 응답 DTO
  *
  * @author 김예림
  * @since 2025-10-16
@@ -28,9 +29,10 @@ import lombok.*;
 @AllArgsConstructor
 @RequiredArgsConstructor
 @JsonIgnoreProperties(ignoreUnknown = true)
-public class ResNoticeDetailDTO {
+public class ResFaqDetailDTO {
 
-    @Schema(description = "공지사항 상세 정보", example = "")
-    private NoticeDetailDTO noticeDetail;
+    @Schema(description = "FAQ 상세 정보", example = "")
+    private
+    FaqDetailDTO faqDetail;
 
 }

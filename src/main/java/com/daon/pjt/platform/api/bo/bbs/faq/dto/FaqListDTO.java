@@ -1,4 +1,4 @@
-package com.daon.pjt.platform.api.bo.bbs.notice.dto;
+package com.daon.pjt.platform.api.bo.bbs.faq.dto;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import io.swagger.v3.oas.annotations.media.Schema;
@@ -13,20 +13,11 @@ import java.io.Serializable;
 @AllArgsConstructor
 @RequiredArgsConstructor
 @JsonIgnoreProperties(ignoreUnknown = true)
-@Schema(description = "공지사항 목록", example = "공지사항 목록")
-public class NoticeListDTO implements Serializable {
+@Schema(description = "FAQ 목록", example = "FAQ 목록")
+public class FaqListDTO implements Serializable {
 
     @Schema(description = "게시판 고유 ID", example = "")
     private String boardUuid;
-
-    @Schema(description = "구분", example = "")
-    private String boardStatTypCd;
-
-    @Schema(description = "시작일자", example = "")
-    private String viewSttDt;
-
-    @Schema(description = "종료일자", example = "")
-    private String viewStpDt;
 
     @Schema(description = "제목", example = "")
     private String title;

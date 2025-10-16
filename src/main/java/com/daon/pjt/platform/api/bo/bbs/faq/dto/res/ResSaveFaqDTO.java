@@ -1,4 +1,4 @@
-package com.daon.pjt.platform.api.bo.bbs.notice.dto.res;
+package com.daon.pjt.platform.api.bo.bbs.faq.dto.res;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import io.swagger.v3.oas.annotations.media.Schema;
@@ -7,8 +7,8 @@ import lombok.*;
 import java.io.Serializable;
 
 /**
- * ResNoticeSaveDTO.java
- * 공지사항 등록/수정 요청 응답 DTO
+ * ResFaqSaveDTO.java
+ * FAQ 등록/수정 요청 응답 DTO
  *
  * @author 김예림
  * @since 2025-10-16
@@ -31,7 +31,7 @@ import java.io.Serializable;
 @AllArgsConstructor
 @RequiredArgsConstructor
 @JsonIgnoreProperties(ignoreUnknown = true)
-public class ResSaveNoticeDTO implements Serializable {
+public class ResSaveFaqDTO implements Serializable {
 
     @Schema(description = "게시판고유ID", example = "")
     private String boardUuid;

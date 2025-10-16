@@ -13,6 +13,7 @@
     $(function () {
         // FAQ 관리 그리드 생성
         $("#grid").jqGrid({
+            colNames: ['', '제목', '작성자', '등록일'],
             colModel: [
                 {
                     name: "",
@@ -30,39 +31,55 @@
                         `;
                     }
                 },
-                { name: 'startDate', label: '시작일자', width: 100 },
-                { name: 'endDate', label: '종료일자', width: 100 },
-                { name: 'title', label: '제목', width: 300 },
+                { name: 'title', label: '질문', width: 300 },
                 { name: 'writer', label: '작성자', width: 100 },
-                { name: 'createdDate', label: '작성 일시', width: 150 }
+                { name: 'createdDate', label: '등록 일시', width: 150 }
             ],
             data: [
                 { noticeCk: true,  startDate: "2025-07-11", endDate: "2025-07-14", title: "제목 테스트", writer: "사용자", createdDate: "2025-07-11 13:00:00" },
                 { noticeCk: false, startDate: "2025-07-14", endDate: "2025-07-17", title: "제목 테스트", writer: "관리자", createdDate: "2025-07-14 13:00:00" }
             ],
             datatype: "local",
+            gridComplete: function () {
+                // 순번 설정 (연속 순번)
+                // do_utils.setGridRowNumbers('grid', 'seq', false);
+
+                // 선택 컬럼 인덱스 자동 추출 (name: 'select')
+                const colIndex = $("#grid").jqGrid("getGridParam", "colModel")
+                    .findIndex(col => col.name === "select");
+
+                // 컬럼 index 유효성 체크
+                if (colIndex >= 0) {
+                    let $th = $('#grid').closest('.ui-jqgrid').find('.ui-jqgrid-htable th').eq(colIndex);
+                    if ($th.find('#grid_selectAll').length === 0) {
+                        $th.html('<span class="custom-ck"><input type="checkbox" id="grid_selectAll"/><label for="grid_selectAll"></label></span>');
+                    }
+                }
+                // 전체선택 체크박스 클릭시 모든 행 체크/해제
+                $('#grid_selectAll').off('change').on('change', function () {
+                    const checked = $(this).is(':checked');
+                    $('#grid').find('tbody input.select-checkbox').prop('checked', checked);
+                });
+
+                // 개별 체크박스 변경시 헤더 전체선택 체크박스와 동기화
+                $('#grid').find('tbody').off('change', '.select-checkbox').on('change', '.select-checkbox', function () {
+                    const total = $('#grid').find('tbody input.select-checkbox').length;
+                    const checked = $('#grid').find('tbody input.select-checkbox:checked').length;
+                    $('#grid_selectAll').prop('checked', total > 0 && total === checked);
+                });
+            },
             onCellSelect: function (rowId, iCol, cellcontent, e) {	// 셀 클릭 이벤트
                 const target = $(e.target);
                 console.log("onCellSelect", rowId, iCol, cellcontent, e);
                 console.log("target", target);
                 // multiselect 체크박스 클릭 시 onCellSelect 이벤트를 무시
-                if ($(this).getGridParam("multiselect")) {
-                    if (target.is('input[type="checkbox"]')) {
-                        $(this).jqGrid('setSelection', rowId, true);
-                        return;
-                    }
+                if (target.hasClass('select-checkbox') || target.is('label')) {
+                    $(this).jqGrid('setSelection', rowId, true);
+                    return;
                 }
 
                 fnFaqPopupDetail(rowId, iCol); // 게시판 상세 조회
             },
-        });
-
-        // 검색 상세 토글
-        $('.search-detail-btn').on('click', function () {
-            const $btn = $(this);
-            const $box = $btn.siblings('.search-detail-box');
-
-            $box.toggleClass('on');
         });
     });
     //******************************************************************
@@ -171,16 +188,10 @@
 
                     <!-- 단독 사용 (width 100%) -->
                     <div class="label-box w100 mB20">
-                        <label for="title"><span class="label-required">*</span>제목</label>
+                        <label for="title"><span class="label-required">*</span>질문</label>
                         <input type="text" id="title" name="title" placeholder="제목" maxlength="50" required>
                     </div>
                     <div class="field-group mB20">
-                        <div class="label-box">
-                            <label><span class="label-required">*</span>공지구분</label>
-                            <select id="boardStatusTypCd" name="boardStatusTypCd" class="form-select w-auto">
-                                <option value="">선택</option>
-                            </select>
-                        </div>
                         <div class="label-box">
                             <label><span class="label-required">*</span>노출구분</label>
                             <select id="viewTypCd" name="viewTypCd" class="form-select w-auto">
@@ -194,21 +205,9 @@
                                 </span>
                         </div>
                     </div>
-                    <div class="field-group mB20">
-                        <div class="label-box">
-                            <label><span class="label-required">*</span>노출기간</label>
-                            <div class="custom-date">
-                                <input type="date" class=" form-control d-inline-block w-auto" name="sttDt"
-                                       id="sttDt" placeholder="시작일" required>
-                                <span class="mx-1">~</span>
-                                <input type="date" class=" form-control d-inline-block w-auto" name="stpDt"
-                                       id="stpDt" placeholder="종료일" required>
-                            </div>
-                        </div>
-                    </div>
                     <!-- 단독 사용 (width 100%) -->
                     <div class="label-box w100 mB20">
-                        <label for="cntntEditors" class="form-label"><span class="label-required">*</span>내용</label>
+                        <label for="cntntEditors" class="form-label"><span class="label-required">*</span>답변</label>
                         <textarea id="cntntEditors" name="cntntEditors"></textarea>
                     </div>
 

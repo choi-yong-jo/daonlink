@@ -6,7 +6,7 @@ import lombok.*;
 
 import java.io.Serializable;
 /**
- * ReqNoticeSaveDTO.java
+ * ReqSaveNoticeDTO.java
  * 공지사항 등록/수정 요청 DTO
  *
  * @author 김예림
