@@ -13,40 +13,35 @@ public interface BizCompanyMstMapper {
      *
      * @param pBizSrchCompanyMstDTO
      * @return
-     * @throws Exception
      */
-    List<BizCompanyMstDTO> select(BizSrchCompanyMstDTO pBizSrchCompanyMstDTO) throws Exception;
+    List<BizCompanyMstDTO> select(BizSrchCompanyMstDTO pBizSrchCompanyMstDTO);
 
     /**
      * 전체 SELECT
      *
      * @return
-     * @throws Exception
      */
-    List<BizCompanyMstDTO> selectAll() throws Exception;
+    List<BizCompanyMstDTO> selectAll();
 
     /**
      * INSERT
      *
      * @param pBizCompanyMstDTO
-     * @throws Exception
      */
-    void insert(BizCompanyMstDTO pBizCompanyMstDTO) throws Exception;
+    void insert(BizCompanyMstDTO pBizCompanyMstDTO);
 
     /**
      * UPDATE
      *
      * @param pBizCompanyMstDTO
-     * @throws Exception
      */
-    void update(BizCompanyMstDTO pBizCompanyMstDTO) throws Exception;
+    void update(BizCompanyMstDTO pBizCompanyMstDTO);
 
     /**
      * DELETE
      *
      * @param pBizCompanyMstDTO
-     * @throws Exception
      */
-    void delete(BizCompanyMstDTO pBizCompanyMstDTO) throws Exception;
+    void delete(BizCompanyMstDTO pBizCompanyMstDTO);
 
 }

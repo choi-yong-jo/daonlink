@@ -4,15 +4,15 @@ import java.util.List;
 
 public interface BizBaseService<T, S> {
 
-    T findOne(String uuid) throws Exception;
+    T findOne(String uuid);
 
-    List<T> findList(S dto) throws Exception;
+    List<T> findList(S dto);
 
-    List<T> findAllList() throws Exception;
+    List<T> findAllList();
 
-    void executeAdd(T dto) throws Exception;
+    void executeAdd(T dto);
 
-    void executeModify(T dto) throws Exception;
+    void executeModify(T dto);
 
-    void executeRemove(T dto) throws Exception;
+    void executeRemove(T dto);
 }
