@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="ko"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layouts/layout_default}"
+      layout:fragment="Content"
+>
+
+<header>
+
+    <script th:inline="javascript">
+        //******************************************************************
+        //* window.onload
+        //******************************************************************
+        $(document).ready(function () {
+            // 그리드 생성
+            fnGridLoad001();
+            fnGridLoad002();
+
+            fnSearchGridData(); // 업체목록 최초 조회
+        });
+
+        //******************************************************************
+        //* 업체 목록 그리드 생성
+        //******************************************************************
+        function fnGridLoad001() {
+            let $grid = $("#grid");
+
+            $grid.jqGrid({
+                datatype    : "local",
+                colNames    : ['업체구분', '업체코드', '업체명', '사업자번호', '계약기간', '이력'],
+                colModel    : [
+                    {name: 'companyTypNm', 	index: 'companyTypNm',  width: 100, 	sortable: false     },
+                    {name: 'companyCd', 	index: 'companyCd',  	width: 100, 	sortable: false     },
+                    {name: 'companyNm', 	index: 'companyNm',  	width: 100, 	sortable: false     },
+                    {name: 'bizNum', 	    index: 'bizNum',  	    width: 100, 	sortable: false     },
+                    {name: 'test005', 	    index: 'test005',   	width: 100, 	sortable: false,    ...fnCreateCntrctpd()   },
+                    {name: 'test006', 	    index: 'test006',  	    width: 100, 	sortable: false,    ...fnCreateLogBtn()     }
+                ]
+            });
+        }
+
+        //******************************************************************
+        //* 업체 목록 그리드 : 계약기간 커스텀
+        //******************************************************************
+        function fnCreateCntrctpd() {
+            return {
+                formatter : function(cellValue, options, rowObject) {
+                    const stt = rowObject.contractSttDt || '';
+                    const stp = rowObject.contractStpDt || '';
+                    if (stt && stp) return stt + '~' + stp;
+                    if (stt || stp) return stt + stp;
+                    return '';
+                }
+            };
+        }
+
+        //******************************************************************
+        //* 업체 목록 그리드 : 이력 조회 버튼 생성
+        //******************************************************************
+        function fnCreateLogBtn() {
+            return {
+                formatter : function(cellValue, options, rowObject) {
+                    let companyUuid = rowObject.companyUuid;
+                    return `<button class="btn btn--primary btnAdd" onClick="fnLoadCompanyHistory('${companyUuid}')">이력조회</button>`
+                }
+            };
+        }
+
+        //******************************************************************
+        //* 업체 목록 그리드 : 데이터 조회
+        //******************************************************************
+        function fnSearchGridData() {
+            let jqGridFn = (result) => {
+                let params = do_utils.fnCreateFormData("searchForm");
+
+                $("#grid").setGridParam({
+                    url: "/api/companyMng/getCompanyManageList"
+                    , postData : JSON.stringify(params)
+                    , ajaxGridOptions: {
+                        contentType: "application/json"
+                        , headers: {
+                            "Content-Type": "application/json"
+                            , 'Authorization': do_ACCESS_TOKEN.getBearerToken()
+                        }
+                    }
+                    , datatype: "json"
+                    , page: 1
+                }).trigger("reloadGrid");
+            }
+
+            do_ajax.tokenJqGridAjax(jqGridFn);
+        }
+
+        //******************************************************************
+        //* 이력 목록 그리드 생성
+        //******************************************************************
+        function fnGridLoad002() {
+            let $grid = $("#grid002");
+
+            $grid.jqGrid({
+                datatype    : "local",
+                colNames    : ['구분', '수정일', '수정자'],
+                colModel    : [
+                    {name: 'test001', 	index: 'test001',  	width: 100, 	sortable: false },
+                    {name: 'test002', 	index: 'test002',  	width: 100, 	sortable: false },
+                    {name: 'test003', 	index: 'test003',  	width: 100, 	sortable: false }
+                ]
+            });
+        }
+
+        //******************************************************************
+        //* 업체 팝업 호출
+        //******************************************************************
+        function fnOpenCompanyPopup() {
+            $('#companyPopup').addClass('is-open');
+        }
+
+        //******************************************************************
+        //* 업체 팝업 닫기
+        //******************************************************************
+        function closePopUp() {
+            $('#companyPopup').removeClass('is-open');
+        }
+        
+        //******************************************************************
+        //* 변경이력 팝업 호출
+        //******************************************************************
+        function fnLoadCompanyHistory(companyUuid) {
+            // Form 객체 초기화
+            $('#searchHisForm')[0].reset();
+
+            // 그리드의 모든 데이터를 비웁니다.
+            $('#grid002').jqGrid('clearGridData');
+
+            // 팝업 호출
+            $('#popupSample1').addClass('is-open');
+
+            // 데이터 조회
+            fnSrchHisGridData();
+        }
+
+        //******************************************************************
+        //* 업체 변경 이력 조회
+        //******************************************************************
+        function fnSrchHisGridData() {
+            let jqGridFn = (result) => {
+                let params = do_utils.fnCreateFormData("searchHisForm");
+
+                $("#grid").setGridParam({
+                    url: "/api/companyMng/getSrchHisGridData"
+                    , postData : JSON.stringify(params)
+                    , ajaxGridOptions: {
+                        contentType: "application/json"
+                        , headers: {
+                            "Content-Type": "application/json"
+                            , 'Authorization': do_ACCESS_TOKEN.getBearerToken()
+                        }
+                    }
+                    , datatype: "json"
+                    , page: 1
+                }).trigger("reloadGrid");
+            }
+
+            do_ajax.tokenJqGridAjax(jqGridFn);
+        }
+
+        //******************************************************************
+        //* 변경이력 팝업 닫기
+        //******************************************************************
+        function fnCloseHisPopUp() {
+            $('#popupSample1').removeClass('is-open');
+        }
+    </script>
+
+</header>
+<body>
+<main class="main-content">
+    <!-- 상단 검색 -->
+    <form id="searchForm" onsubmit="return false;">
+        <div class="search-area">
+            <div class="search-area__content">
+
+                <!-- 기본 조건 (가로 정렬) -->
+                <div class="label-box">
+                    <label for="searchCompanyName">업체명</label>
+                    <input type="text" id="searchCompanyName" name="searchCompanyName">
+                </div>
+                <div class="label-box">
+                    <label for="searchCompanyCd">업체코드</label>
+                    <input type="text" id="searchCompanyCd" name="searchCompanyCd">
+                </div>
+                <div class="label-box">
+                    <label for="searchBizNo">사업자 번호</label>
+                    <input type="text" id="searchBizNo" name="searchBizNo">
+                </div>
+            </div>
+
+            <!-- 검색 버튼 -->
+            <div class="btn-group mLAuto">
+                <button class="btn btn--line" onclick="fnSearchGridData()">검색</button>
+            </div>
+        </div>
+    </form>
+
+    <!-- 목록 상단 버튼 -->
+    <div class="content-header">
+        <h3 class="sub-title">업체 목록</h3>
+        <div class="btn-group mLAuto">
+            <button data-popup-open="companyPopup" class="btn btnAdd" onclick="fnOpenCompanyPopup()">추가</button>
+        </div>
+    </div>
+
+    <div class="grid-container grid-scroll" >
+        <div id="printCnt" class="mB10 align-right"></div>
+        <table id="grid"></table>
+        <div id="pager"></div>
+    </div>
+
+    <!-- 이력 확인 팝업 -->
+    <div class="popup-layer" id="popupSample1">
+        <div class="popup-overlay"></div>
+        <div class="popup-box popup-box--lg">
+            <div class="popup-header">
+                <h2 class="popup-title">변경 이력</h2>
+                <button class="popup-close flex-none"  onclick="fnCloseHisPopUp();">
+                    <img src="/static/images/icon_close.svg" alt="닫기">
+                </button>
+            </div>
+            <div class="popup-body">
+                <form id="searchHisForm" onsubmit="return false;">
+                    <div class="search-area mB20">
+                        <div class="search-area__content">
+                            <div class="label-box">
+                                <label for="searchHistoryStartDate">변경일자</label>
+                                <div class="custom-date">
+                                    <input type="date" name="searchHistoryStartDate" id="searchHistoryStartDate">
+                                    <span class="custom-date__dash">-</span>
+                                    <input type="date" name="searchHistoryEndDate" id="searchHistoryEndDate">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mLAuto">
+                            <button class="btn btn--line" onclick="fnSrchHisGridData()">검색</button>
+                        </div>
+                    </div>
+                </form>
+
+                <div class="grid-container grid-maxH">
+                    <div id="printCnt002" class="mB20 align-right"></div>
+                    <table id="grid002"></table>
+                    <div id="pager002"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 업체 상세 정보 팝업 -->
+    <div class="popup-layer" id="companyPopup">
+        <div class="popup-overlay"></div>
+        <div class="popup-box popup-box--lg">
+            <!-- ① 팝업 헤더 -->
+            <div class="popup-header">
+                <h2 class="popup-title mR20" id="modalTitle">업체 상세 정보</h2>
+                <button class="popup-close flex-none mLAuto"  onclick="closePopUp();">
+                    <img src="/static/images/icon_close.svg" alt="닫기">
+                </button>
+            </div>
+
+            <div class="popup-body">
+                <!-- 업체 정보 탭 -->
+                <div class="tab-content on" data-tab-content="companyTab">
+                    <form id="companyForm" onsubmit="return false;">
+                        <div class="custom-table">
+                            <table>
+                                <tbody>
+                                <tr>
+                                    <th>
+                                        <label for="formCompanyTypCd"><span class="label-required">*</span>업체구분</label>
+                                    </th>
+                                    <td colspan="3">
+                                        <select id="formCompanyTypCd" name="formCompanyTypCd"></select>
+                                        <input type="hidden" id="companyUuid" name="companyUuid"/>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th>
+                                        <label for="companyCd"><span class="label-required">*</span>업체 코드</label>
+                                    </th>
+                                    <td>
+                                        <input type="text" id="companyCd" name="companyCd"/>
+                                    </td>
+                                    <th>
+                                        <label for="companyNm"><span class="label-required">*</span>업체명</label>
+                                    </th>
+                                    <td>
+                                        <input type="text" id="companyNm" name="companyNm"/>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th>
+                                        <label for="corpCallNum"><span class="label-required">*</span>대표 전화번호</label>
+                                    </th>
+                                    <td colspan="3">
+                                        <input type="text" id="corpCallNum" name="corpCallNum"/>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th>
+                                        <label for="bizNo"><span class="label-required">*</span>사업자번호</label>
+                                    </th>
+                                    <td>
+                                        <input type="text" id="bizNo" name="bizNo"/>
+                                    </td>
+                                    <th>
+                                        <label for="corpBizNo">법인번호</label>
+                                    </th>
+                                    <td>
+                                        <input type="text" id="corpBizNo" name="corpBizNo"/>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th>
+                                        <label for="ceoKrNm"><span class="label-required">*</span>대표자명</label>
+                                    </th>
+                                    <td colspan="3">
+                                        <input type="text" id="ceoKrNm" name="ceoKrNm"/>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th>
+                                        <label>주소</label>
+                                    </th>
+                                    <td>
+                                        <div class="input-group">
+                                            <input type="text" id="repZipCd" name="repZipCd" class="flex-auto">
+                                            <button type="button" class="btn btn--line"
+                                                    onclick="fnOpenZipSearch('fnRepAddrCallBack');">
+                                            우편번호
+                                            </button>
+                                        </div>
+                                    </td>
+                                    <th>
+                                        <label for="repAddr">기본 주소</label>
+                                    </th>
+                                    <td>
+                                        <input type="text" id="repAddr" name="repAddr"/>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th>
+                                        <label for="dtlRepAddr">상세 주소</label>
+                                    </th>
+                                    <td colspan="3">
+                                        <input type="text" id="dtlRepAddr" name="dtlRepAddr"/>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th>
+                                        <label><span class="label-required">*</span>계약기간</label>
+                                    </th>
+                                    <td colspan="3">
+                                        <div class="custom-date">
+                                            <input type="date" id="contractSttDt" name="contractSttDt"/>
+                                            <span class="custom-date__dash">-</span>
+                                            <input type="date" id="contractStpDt" name="contractStpDt"/>
+                                        </div>
+                                    </td>
+                                </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="btn-group mT40">
+                            <button type="button" class="btn btn--cancel popup-close" onclick="closePopUp();">취소
+                            </button>
+                            <button type="button" class="btn btn--save" onclick="saveCompany();">저장</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+</body>
+</html>

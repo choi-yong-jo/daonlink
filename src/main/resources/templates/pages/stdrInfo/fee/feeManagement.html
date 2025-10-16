@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="ko"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layouts/layout_default}"
+      layout:fragment="Content"
+>
+
+<header>
+
+    <script th:inline="javascript">
+        //******************************************************************
+        //* window.onload
+        //******************************************************************
+        $(document).ready(function () {
+            // 그리드 생성
+            fnGridLoad001();
+            fnGridLoad002();
+            fnGridLoad003();
+        });
+
+        //******************************************************************
+        //* 업체 목록 그리드 생성
+        //******************************************************************
+        function fnGridLoad001() {
+            let $grid = $("#grid");
+
+            $grid.jqGrid({
+                datatype    : "local",
+                colNames    : ['업체구분', '업체코드', '업체명', '사업자번호'],
+                colModel    : [
+                    {name: 'test001', 	index: 'test001',  	width: 100, sortable: false },
+                    {name: 'test002', 	index: 'test002',  	width: 100, sortable: false },
+                    {name: 'test003', 	index: 'test003',  	width: 100, sortable: false },
+                    {name: 'test004', 	index: 'test004',  	width: 100, sortable: false }
+                ]
+            });
+        }
+
+        //******************************************************************
+        //* 수수료 목록 그리드 생성
+        //******************************************************************
+        function fnGridLoad002() {
+            let $grid = $("#grid002");
+
+            $grid.jqGrid({
+                datatype    : "local",
+                colNames    : ['결제수단구분', '결제수단', '수수료구분', '수수료금액구분', '수수료율(%)', '최저수수료(원)', '수수료 적용 시작일자', '수수료 적용 종료일자'],
+                colModel    : [
+                    {name: 'test001', 	index: 'test001',  	width: 100, sortable: false },
+                    {name: 'test002', 	index: 'test002',  	width: 100, sortable: false },
+                    {name: 'test003', 	index: 'test003',  	width: 100, sortable: false },
+                    {name: 'test004', 	index: 'test004',  	width: 100, sortable: false },
+                    {name: 'test005', 	index: 'test005',  	width: 100, sortable: false },
+                    {name: 'test006', 	index: 'test006',  	width: 100, sortable: false },
+                    {name: 'test007', 	index: 'test007',  	width: 100, sortable: false },
+                    {name: 'test008', 	index: 'test008',  	width: 100, sortable: false }
+                ]
+            });
+
+            // 그룹 헤더
+            $grid.jqGrid('setGroupHeaders', {
+                useColSpanStyle: true,
+                groupHeaders: [
+                    { startColumnName: 'test005', numberOfColumns: 2, titleText: '사용수수료' }
+                ]
+            });
+        }
+
+        //******************************************************************
+        //* 수수료 이력 목록 그리드 생성
+        //******************************************************************
+        function fnGridLoad003() {
+            let $grid = $("#grid003");
+
+            $grid.jqGrid({
+                datatype    : "local",
+                colNames    : ['결제수단구분', '결제수단', '수수료구분', '수수료금액구분', '수수료율(%)', '최저수수료(원)', '수수료 적용 시작일자', '수수료 적용 종료일자'],
+                colModel    : [
+                    {name: 'test001', 	index: 'test001',  	width: 100, sortable: false },
+                    {name: 'test002', 	index: 'test002',  	width: 100, sortable: false },
+                    {name: 'test003', 	index: 'test003',  	width: 100, sortable: false },
+                    {name: 'test004', 	index: 'test004',  	width: 100, sortable: false },
+                    {name: 'test005', 	index: 'test005',  	width: 100, sortable: false },
+                    {name: 'test006', 	index: 'test006',  	width: 100, sortable: false },
+                    {name: 'test007', 	index: 'test007',  	width: 100, sortable: false },
+                    {name: 'test008', 	index: 'test008',  	width: 100, sortable: false }
+                ]
+            });
+
+            // 그룹 헤더
+            $grid.jqGrid('setGroupHeaders', {
+                useColSpanStyle: true,
+                groupHeaders: [
+                    { startColumnName: 'test005', numberOfColumns: 2, titleText: '사용수수료' }
+                ]
+            });
+        }
+
+        //******************************************************************
+        //* 수수료 팝업 호출
+        //******************************************************************
+        function fnOpenFeePopup() {
+            $('#feePopup').addClass('is-open');
+        }
+
+        //******************************************************************
+        //* 수수료 팝업 닫기
+        //******************************************************************
+        function fnFeeClosePopUp() {
+            $('#feePopup').removeClass('is-open');
+        }
+
+        //******************************************************************
+        //* 수수료 이력 팝업 호출
+        //******************************************************************
+        function fnOpenFeeHistPopup() {
+            $('#feePopupHist').addClass('is-open');
+        }
+
+        //******************************************************************
+        //* 수수료 이력 팝업 닫기
+        //******************************************************************
+        function fnFeeCloseHistPopUp() {
+            $('#feePopupHist').removeClass('is-open');
+        }
+    </script>
+
+</header>
+<body>
+<main class="main-content">
+    <!-- 상단 검색 -->
+    <form id="searchForm" onsubmit="return false;">
+        <div class="search-area">
+            <div class="search-area__content">
+                <!-- 기본 조건 (가로 정렬) -->
+                <div class="label-box">
+                    <label for="searchCompanyName">업체명</label>
+                    <input type="text" id="searchCompanyName" name="searchCompanyName">
+                </div>
+            </div>
+
+            <!-- 검색 버튼 -->
+            <div class="btn-group mLAuto">
+                <button class="btn btn--line" onclick="searchGridData()">검색</button>
+            </div>
+        </div>
+    </form>
+
+    <div class="content-header">
+        <h3 class="sub-title">업체 목록</h3>
+    </div>
+
+    <div class="grid-container grid-scroll">
+        <div id="printCnt" class="mB10 align-right"></div>
+        <table id="grid"></table>
+        <div id="pager"></div>
+    </div>
+
+    <div class="content-header">
+        <h3 class="sub-title">수수료 목록</h3>
+        <div class="btn-group mLAuto">
+            <button data-popup-open="popupSample1" class="btn btnAdd" onclick="fnOpenFeeHistPopup()">이전적용내역</button>
+            <button data-popup-open="companyPopup" class="btn btnAdd" onclick="fnOpenFeePopup();">추가</button>
+        </div>
+    </div>
+
+    <div class="grid-container grid-scroll">
+        <div id="printCnt002" class="mB10 align-right"></div>
+        <table id="grid002"></table>
+        <div id="pager002"></div>
+    </div>
+</main>
+
+<!-- 이력 확인 팝업 -->
+<form id="searchFeeHisForm" onsubmit="return false;">
+    <div class="popup-layer" id="feePopupHist">
+        <div class="popup-overlay"></div>
+        <div class="popup-box popup-box--lg">
+            <div class="popup-header">
+                <h2 class="popup-title">변경 이력</h2>
+                <button class="popup-close flex-none"  onclick="fnFeeCloseHistPopUp();">
+                    <img src="/static/images/icon_close.svg" alt="닫기">
+                </button>
+            </div>
+            <div class="popup-body">
+                <div class="grid-container grid-maxH">
+                    <div id="printCnt003" class="mB20 align-right"></div>
+                    <table id="grid003"></table>
+                    <div id="pager003"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+
+<!-- 수수료 관리 팝업 -->
+<div class="popup-layer" id="feePopup">
+    <div class="popup-overlay"></div>
+    <div class="popup-box popup-box--lg">
+        <!-- ① 팝업 헤더 -->
+        <div class="popup-header">
+            <h2 class="popup-title mR20" id="modalTitle">수수료 상세 정보</h2>
+            <button class="popup-close flex-none mLAuto"  onclick="fnFeeClosePopUp();">
+                <img src="/static/images/icon_close.svg" alt="닫기">
+            </button>
+        </div>
+
+        <div class="popup-body">
+            <div class="tab-content on" data-tab-content="companyTab">
+                <form id="companyForm" onsubmit="return false;">
+                    <div class="custom-table">
+                        <table>
+                            <tbody>
+                            <tr>
+                                <th>
+                                    <label for="formCompanyTypCd"><span class="label-required">*</span>결제수단 구분</label>
+                                </th>
+                                <td>
+                                    <select id="formCompanyTypCd" name="formCompanyTypCd"></select>
+                                    <input type="hidden" id="companyUuid" name="companyUuid"/>
+                                </td>
+                                <th>
+                                    <label for="formBizTypCd"><span class="label-required">*</span>결제수단</label>
+                                </th>
+                                <td>
+                                    <select id="formBizTypCd" name="formBizTypCd"></select>
+                                </td>
+                            </tr>
+                            <tr>
+                                <th>
+                                    <label for="companyCd"><span class="label-required">*</span>수수료 구분</label>
+                                </th>
+                                <td>
+                                    <input type="text" id="companyCd" name="companyCd"/>
+                                </td>
+                                <th>
+                                    <label for="companyNm"><span class="label-required">*</span>수수료 금액 구분</label>
+                                </th>
+                                <td>
+                                    <input type="text" id="companyNm" name="companyNm"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <th>
+                                    <label for="corpCallNum">수수료율(%)</label>
+                                </th>
+                                <td>
+                                    <input type="text" id="corpCallNum" name="corpCallNum"/>
+                                </td>
+                                <th>
+                                    <label for="corpFaxNum">최저수수료(원)</label>
+                                </th>
+                                <td>
+                                    <input type="text" id="corpFaxNum" name="corpFaxNum"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <th>
+                                    <label for="contractSttDt"><span class="label-required">*</span>수수료적용일자</label>
+                                </th>
+                                <td colspan="3">
+                                    <div class="custom-date">
+                                        <input type="date" id="contractSttDt" name="contractSttDt"/>
+                                        <span class="custom-date__dash">-</span>
+                                        <input type="date" id="contractStpDt" name="contractStpDt"/>
+                                    </div>
+                                </td>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="btn-group mT40">
+                        <button type="button" class="btn btn--cancel popup-close" onclick="fnFeeClosePopUp();">취소
+                        </button>
+                        <button type="button" class="btn btn--save" onclick="saveCompany();">저장</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
