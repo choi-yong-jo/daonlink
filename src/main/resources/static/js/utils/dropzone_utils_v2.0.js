@@ -188,7 +188,6 @@ const MultiDropzoneManager = (function () {
 
                     // 각 파일의 업로드 결과 수집
                     dropzone.on("success", (file, response) => {
-
                         // 전체 dropzone의 serverUuid를 캐싱
                         if (response?.httpStatus === 200 && response.data?.data) {
                             serverUuid = response.data.data; // 서버 응답 UUID
@@ -316,11 +315,49 @@ const MultiDropzoneManager = (function () {
                 // 기존 버튼 제거 (기본 Dropzone의 delete 버튼 비활성화)
                 $previewElement.find(".dz-remove").remove();
 
-                // 새 "파일삭제" 버튼 생성
+                // 허용 확장자 배열 (소문자)
+                const previewableExtensions = ['jpg', 'jpeg', 'png', 'gif', 'pdf', 'txt'];
+
+                // 확장자 추출 (파일명에 . 이 여러개 있으면 마지막만)
+                const ext = file.viewFileNm.split('.').pop().toLowerCase();
+                const isPreviewable = previewableExtensions.includes(ext);
+
+                //******************************************************************
+                //* 새 "미리보기" 버튼 생성
+                //******************************************************************
+                if(isPreviewable) {
+                    const filePrevewButton = $(`<button type="button">미리보기</button>`);
+                    filePrevewButton.addClass("custom-preView-button");
+                    filePrevewButton.css({
+                        marginTop: "10px",
+                        display: "inline-block",
+                        cursor: "pointer",
+                        color: "#fff",
+                        backgroundColor: "#3a63de",
+                        border: "none",
+                        padding: "5px 10px",
+                        borderRadius: "3px"
+                    });
+
+                    // 클릭 이벤트 추가
+                    filePrevewButton.on("click", async () => {
+                        // 이벤트 버블링 방지 (상위 요소의 클릭 이벤트가 트리거되지 않음)
+                        event.stopPropagation();
+                        fnFilePrevew(file.combineUuid, file.fileUuid);
+                    });
+
+                    // 새 버튼을 프리뷰 요소에 추가
+                    $previewElement.append(filePrevewButton);
+                }
+
+                //******************************************************************
+                //* 새 "파일삭제" 버튼 생성
+                //******************************************************************
                 const deleteButton = $(`<button type="button">파일삭제</button>`);
-                deleteButton.addClass("custom-delete-button");
+                deleteButton.addClass("custom-delete-button btnDelete");
                 deleteButton.css({
                     marginTop: "10px",
+                    marginLeft: "10px",
                     display: "inline-block",
                     cursor: "pointer",
                     color: "#fff",
@@ -385,33 +422,54 @@ const MultiDropzoneManager = (function () {
      * @return {void} 값을 반환하지 않습니다. 부작용으로 파일 다운로드가 시작됩니다.
      */
     function downloadFile(combineUuid, fileUuid) {
-        let params  = {
+        do_swal.confirm("다운로드 하시겠습니까?", function(isConfirmed) {
+            if(isConfirmed) {
+                let params  = {
+                    srchCombineUuid: combineUuid,
+                    srchFileUuid   : fileUuid
+                };
+
+                // 폼 태그를 동적으로 생성
+                const $form = $('<form>', {
+                    id: 'fileDownload',
+                    method: 'POST',               // 파일 요청 방식
+                    action: '/file/download',     // 파일 다운로드 URL (서버 확인 필요)
+                    target: '_blank'              // 현재 창에서 요청 처리
+                });
+
+                // 전달받은 파라미터 객체를 hidden input 요소로 만들어 폼에 추가
+                $.each(params, function(key, value) {
+                    $('<input>', {
+                        type: 'hidden',
+                        name: key,      // 파라미터명
+                        value: value    // 파라미터 값
+                    }).appendTo($form);
+                });
+
+                // body에 폼을 추가한 뒤 제출하고, 제거 (제거 시 약간의 지연 추가)
+                $form.appendTo('body').submit();
+                setTimeout(() => {
+                    $form.remove();
+                }, 100);
+            }
+        });
+    }
+
+    /**
+     * 첨부파일 미리보기
+     */
+    function fnFilePrevew(combineUuid, fileUuid) {
+        // 쿼리스트링 조립
+        const params = new URLSearchParams({
             srchCombineUuid: combineUuid,
-            srchFileUuid   : fileUuid
-        };
+            srchFileUuid: fileUuid
+        }).toString();
 
-        // 폼 태그를 동적으로 생성
-        const $form = $('<form>', {
-            id: 'fileDownload',
-            method: 'POST',               // 파일 요청 방식
-            action: '/file/download',     // 파일 다운로드 URL (서버 확인 필요)
-            target: '_blank'              // 현재 창에서 요청 처리
-        });
+        // URL 조합
+        const url = '/file/filePrevew?' + params;
 
-        // 전달받은 파라미터 객체를 hidden input 요소로 만들어 폼에 추가
-        $.each(params, function(key, value) {
-            $('<input>', {
-                type: 'hidden',
-                name: key,      // 파라미터명
-                value: value    // 파라미터 값
-            }).appendTo($form);
-        });
-
-        // body에 폼을 추가한 뒤 제출하고, 제거 (제거 시 약간의 지연 추가)
-        $form.appendTo('body').submit();
-        setTimeout(() => {
-            $form.remove();
-        }, 100);
+        // 새 창 열기 (필요시 옵션 조정)
+        window.open(url, 'filePreview_' + Date.now(), 'width=900,height=700,scrollbars=yes,resizable=yes');
     }
 
     /**

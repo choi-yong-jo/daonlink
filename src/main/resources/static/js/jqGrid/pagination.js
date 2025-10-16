@@ -457,3 +457,23 @@ jqg.fnGridEditableDate = function() {
         }
     };
 }
+
+//******************************************************************
+// 그리드 공통 - 스킵이 필요한 그리드 이벤트 처리
+//******************************************************************
+jqg.isSkipEvent = function(rowId, e, element) {
+    // "검색결과가 없습니다." 클릭 무시
+    if (rowId === 'emptyMsg') {
+        return true;
+    }
+
+    // multiselect 체크박스 클릭 시 onCellSelect 이벤트를 무시
+    const target = $(e.target);
+    if ($(element).getGridParam("multiselect")) {
+        if (target.is('input[type="checkbox"]')) {
+            $(element).jqGrid('setSelection', rowId, true);
+            return true;
+        }
+    }
+    return false;
+}
