@@ -11,10 +11,10 @@
             company_mst
         WHERE
             del_yn = 'N'
-        <if test=' companyUuid != null and companyUuid !="" '>
+        <if test='companyUuid != null and companyUuid !=""'>
             AND company_uuid = #{companyUuid}
         </if>
-        <if test=' offset != null and offset !="" and limit != null and limit !="" '>
+        <if test='offset != null and offset !="" and limit != null and limit !=""'>
             LIMIT
                 #{offset},#{limit}
         </if>
@@ -70,35 +70,55 @@
         UPDATE
             company_mst
         SET
-            company_typ_cd = #{companyTypCd}
-            , company_cd = #{companyCd}
-            , company_nm = #{companyNm}
-            , biz_num = #{bizNum}
-            , corp_num = #{corpNum}
-            , industry_cd = #{industryCd}
-            , biz_typ_cd = #{bizTypCd}
-            , president_nm = #{presidentNm}
-            , main_call_num = #{mainCallNum}
-            , company_zip_cd = #{companyZipCd}
-            , company_addr = #{companyAddr}
-            , company_dtl_addr = #{companyDtlAddr}
-            , contract_stt_dt = #{contractSttDt}
-            , contract_stp_dt = #{contractStpDt}
-            , modr_uuid = #{modrUuid}
+            modr_uuid = #{modrUuid}
             , modi_dttm = NOW()
+        <if test='companyTypCd != null'>
+            , company_typ_cd = #{companyTypCd}
+        </if>
+        <if test='companyCd != null'>
+            , company_cd = #{companyCd}
+        </if>
+        <if test='companyNm != null'>
+            , company_nm = #{companyNm}
+        </if>
+        <if test='bizNum != null'>
+            , biz_num = #{bizNum}
+        </if>
+        <if test='corpNum != null'>
+            , corp_num = #{corpNum}
+        </if>
+        <if test='industryCd != null'>
+            , industry_cd = #{industryCd}
+        </if>
+        <if test='bizTypCd != null'>
+            , biz_typ_cd = #{bizTypCd}
+        </if>
+        <if test='presidentNm != null'>
+            , president_nm = #{presidentNm}
+        </if>
+        <if test='mainCallNum != null'>
+            , main_call_num = #{mainCallNum}
+        </if>
+        <if test='companyZipCd != null'>
+            , company_zip_cd = #{companyZipCd}
+        </if>
+        <if test='companyAddr != null'>
+            , company_addr = #{companyAddr}
+        </if>
+        <if test='companyDtlAddr != null'>
+            , company_dtl_addr = #{companyDtlAddr}
+        </if>
+        <if test='contractSttDt != null'>
+            , contract_stt_dt = #{contractSttDt}
+        </if>
+        <if test='contractStpDt != null'>
+            , contract_stp_dt = #{contractStpDt}
+        </if>
+        <if test='delYn != null'>
+            , del_yn = #{delYn}
+        </if>
         WHERE
             company_uuid = #{companyUuid}
     </update>
 
-    <!-- 업체정보 삭제  -->
-    <update id="delete" parameterType="com.daon.pjt.biz.common.company.dto.BizCompanyMstDTO">
-        UPDATE
-            company_mst
-        SET
-            del_yn = #{delYn}
-            , modr_uuid = #{modrUuid}
-            , modi_dttm = NOW()
-        WHERE
-            company_uuid = #{companyUuid}
-    </update>
 </mapper>

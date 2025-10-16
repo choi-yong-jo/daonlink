@@ -15,7 +15,6 @@ public interface BizCompanyMstMapper {
      * @return
      */
     List<BizCompanyMstDTO> select(BizSrchCompanyMstDTO pBizSrchCompanyMstDTO);
-    
 
     /**
      * INSERT
@@ -24,19 +23,11 @@ public interface BizCompanyMstMapper {
      */
     void insert(BizCompanyMstDTO pBizCompanyMstDTO);
 
-
     /**
      * UPDATE
      *
      * @param pBizCompanyMstDTO
      */
     void update(BizCompanyMstDTO pBizCompanyMstDTO);
-
-    /**
-     * DELETE
-     *
-     * @param pBizCompanyMstDTO
-     */
-    void delete(BizCompanyMstDTO pBizCompanyMstDTO);
 
 }
