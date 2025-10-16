@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ko"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layouts/layout_default}"
+      layout:fragment="Content"
+      th:with="bodyClass='layout-one-body'">
+<title>공지사항</title>
+<body>
+<!-- Page::공지사항 -->
+
+<script type="text/javascript">
+    $(function () {
+        // FAQ 관리 그리드 생성
+        $("#grid").jqGrid({
+            colModel: [
+                {
+                    name: "",
+                    label: "",
+                    width: 60,
+                    align: "center",
+                    classes: "fS0",
+                    formatter: function (cellValue, options, rowObject) {
+                        const id = `noticeCk-${options.rowId}`;
+                        return `
+                            <span class="custom-ck">
+                                <input type="checkbox" id="${id}" ${cellValue ? "checked" : ""}/>
+                                <label for="${id}"></label>
+                            </span>
+                        `;
+                    }
+                },
+                { name: 'startDate', label: '시작일자', width: 100 },
+                { name: 'endDate', label: '종료일자', width: 100 },
+                { name: 'title', label: '제목', width: 300 },
+                { name: 'writer', label: '작성자', width: 100 },
+                { name: 'createdDate', label: '작성 일시', width: 150 }
+            ],
+            data: [
+                { noticeCk: true,  startDate: "2025-07-11", endDate: "2025-07-14", title: "제목 테스트", writer: "사용자", createdDate: "2025-07-11 13:00:00" },
+                { noticeCk: false, startDate: "2025-07-14", endDate: "2025-07-17", title: "제목 테스트", writer: "관리자", createdDate: "2025-07-14 13:00:00" }
+            ],
+            datatype: "local",
+            onCellSelect: function (rowId, iCol, cellcontent, e) {	// 셀 클릭 이벤트
+                const target = $(e.target);
+                console.log("onCellSelect", rowId, iCol, cellcontent, e);
+                console.log("target", target);
+                // multiselect 체크박스 클릭 시 onCellSelect 이벤트를 무시
+                if ($(this).getGridParam("multiselect")) {
+                    if (target.is('input[type="checkbox"]')) {
+                        $(this).jqGrid('setSelection', rowId, true);
+                        return;
+                    }
+                }
+
+                fnFaqPopupDetail(rowId, iCol); // 게시판 상세 조회
+            },
+        });
+
+        // 검색 상세 토글
+        $('.search-detail-btn').on('click', function () {
+            const $btn = $(this);
+            const $box = $btn.siblings('.search-detail-box');
+
+            $box.toggleClass('on');
+        });
+    });
+    //******************************************************************
+    //* 게시판 상세 조회
+    //******************************************************************
+    function fnFaqPopupDetail(rowid, iCol) {
+        let $grid = $("#grid");
+
+        // colModel 가져오기
+        let colModel = $grid.jqGrid("getGridParam", "colModel");
+
+        // 클릭한 컬럼 name 가져오기
+        let colName = colModel[iCol].name;
+        /*if (colName !== "title") return; */// 제목부분이 아니면 상세창을 호출하지 않는다.>셀단위호출
+
+        // 1. 행의 모든 데이터 가져오기
+        let rowData = $grid.jqGrid('getRowData', rowid);
+
+        // 2. boardUuid 값 얻기
+        let boardUuid = rowData.boardUuid;
+        document.getElementById("faqPopup")?.classList.add('is-open');
+    }
+    //******************************************************************
+    //* 게시물 추가 팝업 호출
+    //******************************************************************
+    function fnBoardAdd() {
+        $('#faqPopupForm')[0].reset();
+        $('#boardUuid').val('');
+
+        /* cdEditor_utils.setData("cntntEditors", "");	// 에디터 내용 비우기*/
+
+        $('#modalsrchTitle').text('faq 등록');
+        document.getElementById("faqPopup")?.classList.add('is-open');
+    }
+    //******************************************************************
+    //* 팝업 취소버튼
+    //******************************************************************
+    function closeFaqPopup() {
+        console.log("closeFaqPopup");
+        $('#faqPopupForm')[0].reset();
+        $('#boardUuid').val('');
+        $('#combineUuid').val('');
+        //  cdEditor_utils.setData("cntntEditors", "");	// 에디터 내용 비우기
+
+        document.getElementById("faqPopup")?.classList.remove('is-open');
+    }
+</script>
+
+<main class="main-content">
+    <!-- 상단 검색 -->
+    <div class="search-area">
+        <div class="search-area__content">
+            <div>
+                <div class="label-box label-box--lg">
+                    <label for="subject">제목</label>
+                    <input id="subject" type="text">
+                </div>
+            </div>
+            <div class="search-area__content">
+                <div class="label-box">
+                    <label for="date_start">기간</label>
+                    <div class="custom-date">
+                        <input type="date" id="date_start" name="">
+                        <span class="custom-date__dash">-</span>
+                        <input type="date" name="">
+                    </div>
+                </div>
+                <div class="label-box">
+                    <label for="notice_writer">작성자</label>
+                    <input type="text" id="notice_writer" name="" placeholder="작성자 입력">
+                </div>
+            </div>
+        </div>
+
+        <div class="btn-group mLAuto">
+            <button class="btn btn--line">검색</button>
+        </div>
+    </div>
+
+    <!-- FAQ 관리 테이블 -->
+    <div class="btn-group mLAuto mT20 mB20">
+        <button class="btn">삭제</button>
+        <button class="btn btn--primary" id="btnAdd" onclick="fnBoardAdd();">추가</button>
+    </div>
+
+    <div class="grid-container">
+        <div id="printCnt" class="mB20 align-right"></div>
+        <table id="grid"></table>
+        <div id="pager"></div>
+    </div>
+    <!--팝업-->
+    <div class="popup-layer" id="faqPopup">
+
+
+        <div class="popup-overlay"></div>
+        <div class="popup-box">
+
+            <div class="popup-header">
+                <h2 class="popup-title" id="modalsrchTitle">FAQ 상세</h2>
+            </div>
+            <form id="faqPopupForm" onsubmit="return false;">
+                <div class="popup-body">
+                    <input type="hidden" id="atchmflCnncUuid" name="atchmflCnncUuid">
+                    <input type="hidden" id="boardUuid" name="boardUuid">
+                    <input type="hidden" id="combineUuid" name="combineUuid">
+
+                    <!-- 단독 사용 (width 100%) -->
+                    <div class="label-box w100 mB20">
+                        <label for="title"><span class="label-required">*</span>제목</label>
+                        <input type="text" id="title" name="title" placeholder="제목" maxlength="50" required>
+                    </div>
+                    <div class="field-group mB20">
+                        <div class="label-box">
+                            <label><span class="label-required">*</span>공지구분</label>
+                            <select id="boardStatusTypCd" name="boardStatusTypCd" class="form-select w-auto">
+                                <option value="">선택</option>
+                            </select>
+                        </div>
+                        <div class="label-box">
+                            <label><span class="label-required">*</span>노출구분</label>
+                            <select id="viewTypCd" name="viewTypCd" class="form-select w-auto">
+                                <option value="">선택</option>
+                            </select>
+                        </div>
+                        <div class="label-box">
+                                <span class="custom-ck" style="margin-top: 40px;">
+                                    <input type="checkbox" name="viewYn" id="viewYn" value="Y" checked>
+                                    <label for="viewYn">노출여부</label>
+                                </span>
+                        </div>
+                    </div>
+                    <div class="field-group mB20">
+                        <div class="label-box">
+                            <label><span class="label-required">*</span>노출기간</label>
+                            <div class="custom-date">
+                                <input type="date" class=" form-control d-inline-block w-auto" name="sttDt"
+                                       id="sttDt" placeholder="시작일" required>
+                                <span class="mx-1">~</span>
+                                <input type="date" class=" form-control d-inline-block w-auto" name="stpDt"
+                                       id="stpDt" placeholder="종료일" required>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- 단독 사용 (width 100%) -->
+                    <div class="label-box w100 mB20">
+                        <label for="cntntEditors" class="form-label"><span class="label-required">*</span>내용</label>
+                        <textarea id="cntntEditors" name="cntntEditors"></textarea>
+                    </div>
+
+                <!--    <div class="dropzone" id="dropzone"></div>-->
+                </div>
+            </form>
+            <div class="popup-footer">
+                <div class="btn-group">
+                    <button type="button" class="btn btn--cancel popup-close" id="popupFormCancel"
+                            onclick="closeFaqPopup();">취소
+                    </button>
+                    <button type="button" class="btn btn--save btnSave" onclick="fnFileUploadCheck();">저장</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+</body>
+</html>

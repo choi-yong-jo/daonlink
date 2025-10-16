@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="ko"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layouts/layout_default}"
+      layout:fragment="Content"
+      th:with="bodyClass='layout-one-body'">
+
+<title>QNA</title>
+<body>
+<!-- Page::공지사항 -->
+<script type="text/javascript">
+    $(function () {
+        // 공지사항 그리드 생성
+        $("#grid").jqGrid({
+            colNames: ['', '구분', '시작일자', '종료일자', '제목', '작성자', '등록일'],
+            colModel: [
+                {
+                    name: 'select',
+                    label: "",
+                    width: 60,
+                    align: "center",
+                    classes: "fS0",
+                    formatter: function (cellValue, options, rowObject) {
+                        const id = `noticeCk-${options.rowId}`;
+                        return `
+                            <span class="custom-ck">
+                                <input type="checkbox" class="select-checkbox" id="${id}" ${cellValue ? "checked" : ""}/>
+                                <label for="${id}"></label>
+                            </span>
+                        `;
+                    }
+                },
+                { name: 'category', label: '구분', width: 80 },
+                { name: 'startDate', label: '시작일자', width: 100 },
+                { name: 'endDate', label: '종료일자', width: 100 },
+                { name: 'title', label: '제목', width: 300 },
+                { name: 'writer', label: '작성자', width: 100 },
+                { name: 'createdDate', label: '등록일', width: 150 }
+            ],
+            data: [
+                { noticeCk: true,  category: "일반", startDate: "2025-07-11", endDate: "2025-07-14", title: "제목 테스트", writer: "사용자", createdDate: "2025-07-11 13:00:00" },
+                { noticeCk: false, category: "일반", startDate: "2025-07-14", endDate: "2025-07-17", title: "제목 테스트", writer: "관리자", createdDate: "2025-07-14 13:00:00" }
+            ],
+            datatype: "local",
+            gridComplete: function () {
+                // 순번 설정 (연속 순번)
+                // do_utils.setGridRowNumbers('grid', 'seq', false);
+
+                // 선택 컬럼 인덱스 자동 추출 (name: 'select')
+                const colIndex = $("#grid").jqGrid("getGridParam", "colModel")
+                    .findIndex(col => col.name === "select");
+
+                // 컬럼 index 유효성 체크
+                if (colIndex >= 0) {
+                    let $th = $('#grid').closest('.ui-jqgrid').find('.ui-jqgrid-htable th').eq(colIndex);
+                    if ($th.find('#grid_selectAll').length === 0) {
+                        $th.html('<span class="custom-ck"><input type="checkbox" id="grid_selectAll"/><label for="grid_selectAll"></label></span>');
+                    }
+                }
+                // 전체선택 체크박스 클릭시 모든 행 체크/해제
+                $('#grid_selectAll').off('change').on('change', function () {
+                    const checked = $(this).is(':checked');
+                    $('#grid').find('tbody input.select-checkbox').prop('checked', checked);
+                });
+
+                // 개별 체크박스 변경시 헤더 전체선택 체크박스와 동기화
+                $('#grid').find('tbody').off('change', '.select-checkbox').on('change', '.select-checkbox', function () {
+                    const total = $('#grid').find('tbody input.select-checkbox').length;
+                    const checked = $('#grid').find('tbody input.select-checkbox:checked').length;
+                    $('#grid_selectAll').prop('checked', total > 0 && total === checked);
+                });
+            },
+            onCellSelect: function (rowId, iCol, cellcontent, e) {	// 셀 클릭 이벤트
+                const target = $(e.target);
+                console.log("onCellSelect", rowId, iCol, cellcontent, e);
+                console.log("target", target);
+                // multiselect 체크박스 클릭 시 onCellSelect 이벤트를 무시
+                if (target.hasClass('select-checkbox') || target.is('label')) {
+                    $(this).jqGrid('setSelection', rowId, true);
+                    return;
+                }
+
+                fnQnaPopupDetail(rowId, iCol); // 게시판 상세 조회
+            },
+        });
+    });
+    //******************************************************************
+    //* 게시판 상세 조회
+    //******************************************************************
+    function fnQnaPopupDetail(rowid, iCol) {
+        let $grid = $("#grid");
+
+        // colModel 가져오기
+        let colModel = $grid.jqGrid("getGridParam", "colModel");
+
+        // 클릭한 컬럼 name 가져오기
+        let colName = colModel[iCol].name;
+       /* if (colName !== "title") return;*/ // 제목부분이 아니면 상세창을 호출하지 않는다.
+
+        // 1. 행의 모든 데이터 가져오기
+        let rowData = $grid.jqGrid('getRowData', rowid);
+
+        // 2. boardUuid 값 얻기
+        let boardUuid = rowData.boardUuid;
+        document.getElementById("qnaReadPopup")?.classList.add('is-open');
+    }
+    //******************************************************************
+    //* 게시물 추가 팝업 호출
+    //******************************************************************
+    function fnBoardAdd() {
+        $('#qnaAddPopupForm')[0].reset();
+        $('#boardUuid').val('');
+
+
+        $('#modalsrchTitle').text('qna 등록');
+        document.getElementById("qnaAddPopup")?.classList.add('is-open');
+    }
+    //******************************************************************
+    //* 팝업 취소버튼
+    //******************************************************************
+    function closeQnaPopup() {
+        console.log("closeQnaReadPopup");
+        $('#qnaReadPopupForm')[0].reset();
+        $('#boardUuid').val('');
+        $('#combineUuid').val('');
+        //  cdEditor_utils.setData("cntntEditors", "");	// 에디터 내용 비우기
+
+        document.getElementById("qnaReadPopup")?.classList.remove('is-open');
+    }
+    function closeAddQnaPopup() {
+        console.log("closeQnaReadPopup");
+        $('#qnaAddPopupForm')[0].reset();
+        $('#boardUuid').val('');
+        $('#combineUuid').val('');
+        //  cdEditor_utils.setData("cntntEditors", "");	// 에디터 내용 비우기
+
+        document.getElementById("qnaAddPopup")?.classList.remove('is-open');
+    }
+
+</script>
+
+<main class="main-content">
+    <!-- 상단 검색 -->
+    <div class="search-area">
+        <div class="search-area__content">
+            <div class="label-box">
+                <label for="date_start">기간</label>
+                <div class="custom-date">
+                    <input type="date" id="date_start" name="">
+                    <span class="custom-date__dash">-</span>
+                    <input type="date" name="">
+                </div>
+            </div>
+
+            <div class="label-box">
+                <label for="notice_category">공지구분</label>
+                <select id="notice_category">
+                    <option value="">전체</option>
+                    <option value="">목록</option>
+                    <option value="">목록</option>
+                    <option value="">목록</option>
+                </select>
+            </div>
+
+            <div class="label-box">
+                <label for="notice_search">제목</label>
+                <input type="text" id="notice_search" name="" placeholder="검색어 입력">
+            </div>
+
+            <div class="label-box">
+                <label for="notice_writer">작성자</label>
+                <input type="text" id="notice_writer" name="" placeholder="작성자 입력">
+            </div>
+        </div>
+
+        <div class="btn-group mLAuto">
+            <button class="btn btn--line">초기화</button>
+            <button class="btn btn--line">검색</button>
+        </div>
+    </div>
+
+    <!-- 공지사항 목록 -->
+    <div class="content-header">
+        <h3 class="sub-title">Q&A 목록</h3>
+        <div class="btn-group mLAuto">
+            <button class="btn">삭제</button>
+            <button class="btn btn--primary" id="btnAdd" onclick="fnBoardAdd();">추가</button>
+        </div>
+    </div>
+
+    <div class="grid-container">
+        <div id="printCnt" class="mB20 align-right"></div>
+        <table id="grid"></table>
+        <div id="pager"></div>
+    </div>
+
+
+    <!--조회 팝업-->
+    <div class="popup-layer" id="qnaReadPopup">
+
+
+        <div class="popup-overlay"></div>
+        <div class="popup-box">
+
+            <div class="popup-header">
+                <h2 class="popup-title" id="modalsrchTitle">Q&A 상세</h2>
+            </div>
+            <form id="qnaReadPopupForm" onsubmit="return false;">
+                <div class="popup-body">
+                    <input type="hidden" id="atchmflCnncUuid" name="atchmflCnncUuid">
+                    <input type="hidden" id="boardUuid" name="boardUuid">
+                    <input type="hidden" id="combineUuid" name="combineUuid">
+
+                    <!-- 단독 사용 (width 100%) -->
+                    <div class="label-box w100 mB20">
+                        <label for="title"><!--<span class="label-required">*</span>-->제목</label>
+                        <span id="title" class="border-radius-sm">임시제목</span>
+                    </div>
+                    <!-- 단독 사용 (width 100%) -->
+                    <div class="label-box w100 mB20">
+                        <label for="readContent" class="form-label"><span class="label-required">*</span>내용</label>
+                        <textarea id="readContent" name="readContent" readonly></textarea>
+                    </div>
+                    <div class="label-box w100 mB20">
+                        <label for="cntntEditors" class="form-label"><span class="label-required">*</span>답변</label>
+                        <textarea id="cntntEditors" name="cntntEditors"></textarea>
+                    </div>
+
+                   <!--첨부파일제외 <div class="dropzone" id="dropzone"></div>-->
+                </div>
+            </form>
+
+            <div class="popup-footer">
+                <div class="btn-group">
+                    <button type="button" class="btn btn--cancel popup-close" id="popupFormCancel"
+                            onclick="closeQnaPopup();">취소
+                    </button>
+                    <button type="button" class="btn btn--save btnSave" onclick="fnFileUploadCheck();">저장</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!--추가 팝업-->
+    <div class="popup-layer" id="qnaAddPopup">
+
+
+        <div class="popup-overlay"></div>
+        <div class="popup-box">
+
+            <div class="popup-header">
+                <h2 class="popup-title" id="addModalsrchTitle">Q&A 상세</h2>
+            </div>
+            <form id="qnaAddPopupForm" onsubmit="return false;">
+                <div class="popup-body">
+                    <input type="hidden" id="addAtchmflCnncUuid" name="atchmflCnncUuid">
+                    <input type="hidden" id="addBoardUuid" name="boardUuid">
+                    <input type="hidden" id="addCombineUuid" name="combineUuid">
+
+                    <!-- 단독 사용 (width 100%) -->
+                    <div class="label-box w100 mB20">
+                        <label for="title"><span class="label-required">*</span>제목</label>
+                        <input type="text" id="addTitle" name="title" placeholder="제목" maxlength="50" required>
+                    </div>
+                    <!-- 단독 사용 (width 100%) -->
+                    <div class="label-box w100 mB20">
+                        <label for="cntntEditors" class="form-label"><span class="label-required">*</span>내용</label>
+                        <textarea id="addCntntEditors" name="cntntEditors"></textarea>
+                    </div>
+
+                    <!--첨부파일제외 <div class="dropzone" id="dropzone"></div>-->
+                </div>
+            </form>
+            <div class="popup-footer">
+                <div class="btn-group">
+                    <button type="button" class="btn btn--cancel popup-close" id="addPopupFormCancel"
+                            onclick="closeAddQnaPopup();">취소
+                    </button>
+                    <button type="button" class="btn btn--save btnSave" onclick="fnAddFileUploadCheck();">저장</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</main>
+
+</body>
+</html>

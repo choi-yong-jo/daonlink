@@ -29,10 +29,10 @@
                 datatype    : "local",
                 colNames    : ['업체구분', '업체코드', '업체명', '사업자번호'],
                 colModel    : [
-                    {name: 'test001', 	index: 'test001',  	width: 100, sortable: false },
-                    {name: 'test002', 	index: 'test002',  	width: 100, sortable: false },
-                    {name: 'test003', 	index: 'test003',  	width: 100, sortable: false },
-                    {name: 'test004', 	index: 'test004',  	width: 100, sortable: false }
+                    {name: 'companyTypNm', 	index: 'companyTypNm',  width: 100, sortable: false },
+                    {name: 'companyCd', 	index: 'companyCd',  	width: 100, sortable: false },
+                    {name: 'companyNm', 	index: 'companyNm',  	width: 100, sortable: false },
+                    {name: 'bizNum', 	    index: 'bizNum',  	    width: 100, sortable: false }
                 ]
             });
         }
@@ -47,14 +47,14 @@
                 datatype    : "local",
                 colNames    : ['결제수단구분', '결제수단', '수수료구분', '수수료금액구분', '수수료율(%)', '최저수수료(원)', '수수료 적용 시작일자', '수수료 적용 종료일자'],
                 colModel    : [
-                    {name: 'test001', 	index: 'test001',  	width: 100, sortable: false },
-                    {name: 'test002', 	index: 'test002',  	width: 100, sortable: false },
-                    {name: 'test003', 	index: 'test003',  	width: 100, sortable: false },
-                    {name: 'test004', 	index: 'test004',  	width: 100, sortable: false },
-                    {name: 'test005', 	index: 'test005',  	width: 100, sortable: false },
-                    {name: 'test006', 	index: 'test006',  	width: 100, sortable: false },
-                    {name: 'test007', 	index: 'test007',  	width: 100, sortable: false },
-                    {name: 'test008', 	index: 'test008',  	width: 100, sortable: false }
+                    {name: 'payMethodTypNm', 	index: 'payMethodTypNm',  	width: 100, sortable: false },
+                    {name: 'payMethodNm', 	    index: 'payMethodNm',  	    width: 100, sortable: false },
+                    {name: 'feeTypNm', 	        index: 'feeTypNm',  	    width: 100, sortable: false },
+                    {name: 'feeAmtTypNm', 	    index: 'feeAmtTypNm',  	    width: 100, sortable: false },
+                    {name: 'feeVal', 	        index: 'feeVal',  	        width: 100, sortable: false },
+                    {name: 'feeMinAmt', 	    index: 'feeMinAmt',  	    width: 100, sortable: false },
+                    {name: 'feeSttDt', 	        index: 'feeSttDt',  	    width: 100, sortable: false },
+                    {name: 'feeStpDt', 	        index: 'feeStpDt',  	    width: 100, sortable: false }
                 ]
             });
 
@@ -77,14 +77,14 @@
                 datatype    : "local",
                 colNames    : ['결제수단구분', '결제수단', '수수료구분', '수수료금액구분', '수수료율(%)', '최저수수료(원)', '수수료 적용 시작일자', '수수료 적용 종료일자'],
                 colModel    : [
-                    {name: 'test001', 	index: 'test001',  	width: 100, sortable: false },
-                    {name: 'test002', 	index: 'test002',  	width: 100, sortable: false },
-                    {name: 'test003', 	index: 'test003',  	width: 100, sortable: false },
-                    {name: 'test004', 	index: 'test004',  	width: 100, sortable: false },
-                    {name: 'test005', 	index: 'test005',  	width: 100, sortable: false },
-                    {name: 'test006', 	index: 'test006',  	width: 100, sortable: false },
-                    {name: 'test007', 	index: 'test007',  	width: 100, sortable: false },
-                    {name: 'test008', 	index: 'test008',  	width: 100, sortable: false }
+                    {name: 'payMethodTypNm', 	index: 'payMethodTypNm',  	width: 100, sortable: false },
+                    {name: 'payMethodNm', 	    index: 'payMethodNm',  	    width: 100, sortable: false },
+                    {name: 'feeTypNm', 	        index: 'feeTypNm',  	    width: 100, sortable: false },
+                    {name: 'feeAmtTypNm', 	    index: 'feeAmtTypNm',  	    width: 100, sortable: false },
+                    {name: 'feeVal', 	        index: 'feeVal',  	        width: 100, sortable: false },
+                    {name: 'feeMinAmt', 	    index: 'feeMinAmt',  	    width: 100, sortable: false },
+                    {name: 'feeSttDt', 	        index: 'feeSttDt',  	    width: 100, sortable: false },
+                    {name: 'feeStpDt', 	        index: 'feeStpDt',  	    width: 100, sortable: false }
                 ]
             });
 
@@ -124,6 +124,31 @@
         function fnFeeCloseHistPopUp() {
             $('#feePopupHist').removeClass('is-open');
         }
+
+        //******************************************************************
+        //* 업체목록 조회
+        //******************************************************************
+        function fnSearchGrid001Data() {
+            let jqGridFn = (result) => {
+                let params = do_utils.fnCreateFormData("searchForm");
+
+                $("#grid").setGridParam({
+                    url: "/api/companyMng/getCompanyManageList"
+                    , postData : JSON.stringify(params)
+                    , ajaxGridOptions: {
+                        contentType: "application/json"
+                        , headers: {
+                            "Content-Type": "application/json"
+                            , 'Authorization': do_ACCESS_TOKEN.getBearerToken()
+                        }
+                    }
+                    , datatype: "json"
+                    , page: 1
+                }).trigger("reloadGrid");
+            }
+
+            do_ajax.tokenJqGridAjax(jqGridFn);
+        }
     </script>
 
 </header>
@@ -142,7 +167,7 @@
 
             <!-- 검색 버튼 -->
             <div class="btn-group mLAuto">
-                <button class="btn btn--line" onclick="searchGridData()">검색</button>
+                <button class="btn btn--line" onclick="fnSearchGrid001Data()">검색</button>
             </div>
         </div>
     </form>

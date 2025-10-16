@@ -324,7 +324,44 @@
             // IE에서 opener관련 오류가 발생하는 경우, 부모창에서 지정한 이름으로 opener를 재정의
             if (do_utils.isEmpty(opener)) opener = window.open("", "jusoPopup");
 
-            opener.fnJusoCallBack(rtRoadFullAddr, rtAddrPart1, rtAddrDetail, rtAddrPart2, rtEngAddr, rtJibunAddr, rtZipNo, rtAdmCd, rtRnMgtSn, rtBdMgtSn, rtDetBdNmList, rtBdNm, rtBdKdcd, rtSiNm, rtSggNm, rtEmdNm, rtLiNm, rtRn, rtUdrtYn, rtBuldMnnm, rtBuldSlno, rtMtYn, rtLnbrMnnm, rtLnbrSlno, rtEmdNo);
+            let returnObj	= {};
+            returnObj.rtRoadFullAddr = rtRoadFullAddr;
+            returnObj.rtAddrPart1 = rtAddrPart1;
+            returnObj.rtAddrPart2 = rtAddrPart2;
+            returnObj.rtEngAddr = rtEngAddr;
+            returnObj.rtJibunAddr = rtJibunAddr;
+            returnObj.rtAddrDetail = rtAddrDetail;
+            returnObj.rtZipNo = rtZipNo;
+            returnObj.rtAdmCd = rtAdmCd;
+            returnObj.rtRnMgtSn = rtRnMgtSn;
+            returnObj.rtBdMgtSn = rtBdMgtSn;
+            returnObj.rtDetBdNmList = rtDetBdNmList;
+            returnObj.rtBdNm = rtBdNm;
+            returnObj.rtBdKdcd = rtBdKdcd;
+            returnObj.rtSiNm = rtSiNm;
+            returnObj.rtSggNm = rtSggNm;
+            returnObj.rtEmdNm = rtEmdNm;
+            returnObj.rtLiNm = rtLiNm;
+            returnObj.rtRn = rtRn;
+            returnObj.rtUdrtYn = rtUdrtYn;
+            returnObj.rtBuldMnnm = rtBuldMnnm;
+            returnObj.rtBuldSlno = rtBuldSlno;
+            returnObj.rtMtYn = rtMtYn;
+            returnObj.rtLnbrMnnm = rtLnbrMnnm;
+            returnObj.rtLnbrSlno = rtLnbrSlno;
+            returnObj.rtEmdNo = rtEmdNo;
+
+            //return returnObj;
+
+            // 부모 창의 콜백 함수 존재 여부 확인
+            if (window.opener && window.opener[window.callbackFunctionName]) {
+                // 동적으로 부모 창 콜백 함수 호출
+                window.opener[window.callbackFunctionName](returnObj);
+            } else {
+                alert("부모 창의 콜백 함수가 없습니다.");
+            }
+
+            //opener.fnJusoCallBack(rtRoadFullAddr, rtAddrPart1, rtAddrDetail, rtAddrPart2, rtEngAddr, rtJibunAddr, rtZipNo, rtAdmCd, rtRnMgtSn, rtBdMgtSn, rtDetBdNmList, rtBdNm, rtBdKdcd, rtSiNm, rtSggNm, rtEmdNm, rtLiNm, rtRn, rtUdrtYn, rtBuldMnnm, rtBuldSlno, rtMtYn, rtLnbrMnnm, rtLnbrSlno, rtEmdNo);
             window.open("about:blank", "_self").close();
 
         }
