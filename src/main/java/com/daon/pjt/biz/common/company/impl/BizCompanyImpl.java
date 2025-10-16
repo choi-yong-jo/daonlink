@@ -17,74 +17,74 @@ import java.util.List;
 @RequiredArgsConstructor
 public class BizCompanyImpl implements BizCompany {
 
-    private final BizCompanyMstMapper cBizCompanyMstMapper;
+    private final BizCompanyMstMapper bizCompanyMstMapper;
 
     /**
      *
-     * @param pCompanyUuid : 업체고유id
+     * @param companyUuid : 업체고유id
      * @return
      */
     @Override
-    public BizCompanyMstDTO findOne(String pCompanyUuid) {
-        BizSrchCompanyMstDTO cBizSrchCompanyMstDTO = BizSrchCompanyMstDTO.builder()
-                .companyCd(pCompanyUuid)
+    public BizCompanyMstDTO findOne(String companyUuid) {
+        BizSrchCompanyMstDTO bizSrchCompanyMstDTO = BizSrchCompanyMstDTO.builder()
+                .companyCd(companyUuid)
                 .build();
-        return cBizCompanyMstMapper.select(cBizSrchCompanyMstDTO).get(0);
+        return bizCompanyMstMapper.select(bizSrchCompanyMstDTO).get(0);
     }
 
     /**
      *
-     * @param pBizSrchCompanyMstDTO
+     * @param bizSrchCompanyMstDTO
      * @return
      */
     @Override
-    public List<BizCompanyMstDTO> findList(BizSrchCompanyMstDTO pBizSrchCompanyMstDTO) {
-        return cBizCompanyMstMapper.select(pBizSrchCompanyMstDTO);
+    public List<BizCompanyMstDTO> findList(BizSrchCompanyMstDTO bizSrchCompanyMstDTO) {
+        return bizCompanyMstMapper.select(bizSrchCompanyMstDTO);
     }
 
     /**
      *
-     * @param pBizCompanyMstDTO
+     * @param bizCompanyMstDTO
      */
     @Override
-    public void executeSave(BizCompanyMstDTO pBizCompanyMstDTO) {
-        if (StringUtils.isNull(pBizCompanyMstDTO.getCompanyUuid())) {
-            this.executeAdd(pBizCompanyMstDTO);
+    public void executeSave(BizCompanyMstDTO bizCompanyMstDTO) {
+        if (StringUtils.isNull(bizCompanyMstDTO.getCompanyUuid())) {
+            this.executeAdd(bizCompanyMstDTO);
         } else {
-            this.executeModify(pBizCompanyMstDTO);
+            this.executeModify(bizCompanyMstDTO);
         }
     }
 
     /**
      *
-     * @param pBizCompanyMstDTO
+     * @param bizCompanyMstDTO
      */
     @Override
-    public void executeAdd(BizCompanyMstDTO pBizCompanyMstDTO) {
-        cBizCompanyMstMapper.insert(pBizCompanyMstDTO);
+    public void executeAdd(BizCompanyMstDTO bizCompanyMstDTO) {
+        bizCompanyMstMapper.insert(bizCompanyMstDTO);
     }
 
     /**
      *
-     * @param pBizCompanyMstDTO
+     * @param bizCompanyMstDTO
      */
     @Override
-    public void executeModify(BizCompanyMstDTO pBizCompanyMstDTO) {
-        cBizCompanyMstMapper.update(pBizCompanyMstDTO);
+    public void executeModify(BizCompanyMstDTO bizCompanyMstDTO) {
+        bizCompanyMstMapper.update(bizCompanyMstDTO);
     }
 
     /**
      *
-     * @param pCompanyUuid
+     * @param companyUuid
      */
     @Override
-    public void executeRemove(String pCompanyUuid) {
+    public void executeRemove(String companyUuid) {
         BizCompanyMstDTO removeDTO = BizCompanyMstDTO.builder()
-                .companyUuid(pCompanyUuid)
+                .companyUuid(companyUuid)
                 .delYn("Y")
                 .build();
 
-        cBizCompanyMstMapper.update(removeDTO);
+        bizCompanyMstMapper.update(removeDTO);
     }
 
 }

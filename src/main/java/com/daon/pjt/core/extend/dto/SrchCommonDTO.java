@@ -2,17 +2,17 @@ package com.daon.pjt.core.extend.dto;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;
-import lombok.EqualsAndHashCode;
 import lombok.NoArgsConstructor;
+import lombok.experimental.SuperBuilder;
 
 /**
  * [공통] DTO
  */
 @Data
+@SuperBuilder
 @AllArgsConstructor
 @NoArgsConstructor
-@EqualsAndHashCode(callSuper = true)
-public class SrchCommonDTO extends CommonDTO {
+public class SrchCommonDTO {
     private Integer offset; /* page */
     private Integer limit;  /* page */
 }

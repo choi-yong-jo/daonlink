@@ -1,0 +1,101 @@
+package com.daon.pjt.platform.api.bo.stdrInfo.company.service.impl;
+
+import com.daon.pjt.biz.common.company.BizCompany;
+import com.daon.pjt.biz.common.company.dto.BizCompanyMstDTO;
+import com.daon.pjt.biz.common.company.dto.BizSrchCompanyMstDTO;
+import com.daon.pjt.core.utils.ConvertUtils;
+import com.daon.pjt.platform.api.bo.stdrInfo.company.dto.CompanyDetailDTO;
+import com.daon.pjt.platform.api.bo.stdrInfo.company.dto.CompanyListDTO;
+import com.daon.pjt.platform.api.bo.stdrInfo.company.dto.req.ReqCompanyDetailDTO;
+import com.daon.pjt.platform.api.bo.stdrInfo.company.dto.req.ReqCompanyListDTO;
+import com.daon.pjt.platform.api.bo.stdrInfo.company.dto.req.ReqSaveCompanyDTO;
+import com.daon.pjt.platform.api.bo.stdrInfo.company.dto.res.ResCompanyDetailDTO;
+import com.daon.pjt.platform.api.bo.stdrInfo.company.dto.res.ResCompanyListDTO;
+import com.daon.pjt.platform.api.bo.stdrInfo.company.dto.res.ResCompanySaveDTO;
+import com.daon.pjt.platform.api.bo.stdrInfo.company.service.CompanyService;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.stereotype.Service;
+
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * AdminServiceImpl.java
+ * 시스템 관리 > 관리자 관리 Service
+ *
+ * @author 김윤섭
+ * @version 1.0
+ * @see <pre>
+ * << 개정이력(Modification Information) >>
+ *
+ *   수정일      수정자           수정내용
+ *  -------    -------------    ----------------------
+ *   2025-07-14	김윤섭				최초 작성 - Sample 코드
+ * </pre>
+ * @since 2025-07-14
+ */
+@Slf4j
+@Service
+@RequiredArgsConstructor
+public class CompanyServiceImpl implements CompanyService {
+
+    private final BizCompany bizCompany;
+
+    @Override
+    public ResCompanyListDTO getCompanyManageList(ReqCompanyListDTO reqCompanyListDTO) throws Exception {
+        BizSrchCompanyMstDTO bizSrchCompanyMstDTO = BizSrchCompanyMstDTO.builder()
+                .companyNm(reqCompanyListDTO.getSrchCompanyNm())
+                .companyCd(reqCompanyListDTO.getSrchCompanyCd())
+                .bizNum(reqCompanyListDTO.getSrchBizNum())
+                .offset(reqCompanyListDTO.getOffset())
+                .limit(reqCompanyListDTO.getLimit())
+                .build();
+
+        //목록 조회
+        List<BizCompanyMstDTO> rsBizList = bizCompany.findList(bizSrchCompanyMstDTO);
+
+        List<CompanyListDTO> rsCompanyList = new ArrayList<>();
+        for (BizCompanyMstDTO rsBiz : rsBizList) {
+            CompanyListDTO companyListDTO = (CompanyListDTO) ConvertUtils.dataObjectToDataObject(rsBiz, CompanyListDTO.class);
+            rsCompanyList.add(companyListDTO);
+        }
+
+        return ResCompanyListDTO.builder()
+                .totalCount(0)
+                .companyList(rsCompanyList)
+                .build();
+    }
+
+    @Override
+    public ResCompanySaveDTO saveCompanyMng(ReqSaveCompanyDTO reqSaveCompanyDTO) throws Exception {
+        return null;
+    }
+
+    @Override
+    public ResCompanyDetailDTO getCompanyDetail(ReqCompanyDetailDTO reqCompanyDetailDTO) throws Exception {
+
+        //목록 조회
+        BizCompanyMstDTO rsBiz = bizCompany.findOne(reqCompanyDetailDTO.getSrchCompanyUuid());
+
+        CompanyDetailDTO companyDetailDTO = CompanyDetailDTO.builder()
+                .companyUuid(rsBiz.getCompanyUuid())
+                .companyTypCd(rsBiz.getCompanyTypCd())
+                .companyCd(rsBiz.getCompanyCd())
+                .companyNm(rsBiz.getCompanyNm())
+                .mainCallNum(rsBiz.getMainCallNum())
+                .bizNum(rsBiz.getBizNum())
+                .corpNum(rsBiz.getCorpNum())
+                .presidentNm(rsBiz.getPresidentNm())
+                .companyZipCd(rsBiz.getCompanyZipCd())
+                .companyAddr(rsBiz.getCompanyAddr())
+                .companyDtlAddr(rsBiz.getCompanyDtlAddr())
+                .contractSttDt(rsBiz.getContractSttDt())
+                .contractStpDt(rsBiz.getContractStpDt())
+                .build();
+
+        return ResCompanyDetailDTO.builder()
+                .companyDetail(companyDetailDTO)
+                .build();
+    }
+}
