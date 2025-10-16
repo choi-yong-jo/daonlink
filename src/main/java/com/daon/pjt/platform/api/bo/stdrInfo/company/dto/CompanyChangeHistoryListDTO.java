@@ -19,10 +19,13 @@ public class CompanyChangeHistoryListDTO implements Serializable {
     @Schema(description = "변경 이력 고유ID", example = "company-uuid-001")
     private String changeHistoryUuid ;
 
+    @Schema(description = "변경구분", example = "")
+    private String changeType;
+
     @Schema(description = "수정자", example = "")
-    private String crtrNm ;
+    private String crtrNm;
 
     @Schema(description = "변경일자", example = "")
-    private String crtnDttm ;
+    private String crtnDttm;
 
 }
