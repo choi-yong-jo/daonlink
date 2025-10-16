@@ -5,6 +5,7 @@ import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import lombok.*;
 
 import java.io.Serializable;
+import java.time.LocalDateTime;
 
 @Setter
 @Getter
@@ -29,10 +30,11 @@ public class BizCompanyMstDTO extends CommonDTO implements Serializable {
     private String companyDtlAddr;            //업체상세주소
     private String contractSttDt;            //계약시작일자
     private String contractStpDt;            //계약종료일자
-    private String delYn;            //삭제여부
-    private String crtrUuid;            //생성자고유id
-    private String crtnDttm;            //생성일시
-    private String modrUuid;            //변경자고유id
-    private String modiDttm;            //변경일시
+
+    private String delYn;
+    private String crtrUuid;
+    private LocalDateTime crtnDttm;
+    private String modrUuid;
+    private LocalDateTime modiDttm;
 
 }

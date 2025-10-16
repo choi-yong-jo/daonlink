@@ -15,13 +15,7 @@ public interface BizCompanyMstMapper {
      * @return
      */
     List<BizCompanyMstDTO> select(BizSrchCompanyMstDTO pBizSrchCompanyMstDTO);
-
-    /**
-     * 전체 SELECT
-     *
-     * @return
-     */
-    List<BizCompanyMstDTO> selectAll();
+    
 
     /**
      * INSERT
@@ -29,6 +23,7 @@ public interface BizCompanyMstMapper {
      * @param pBizCompanyMstDTO
      */
     void insert(BizCompanyMstDTO pBizCompanyMstDTO);
+
 
     /**
      * UPDATE

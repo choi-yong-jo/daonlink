@@ -44,15 +44,6 @@ public class BizCompanyImpl implements BizCompany {
 
     /**
      *
-     * @return
-     */
-    @Override
-    public List<BizCompanyMstDTO> findAllList() {
-        return cBizCompanyMstMapper.selectAll();
-    }
-
-    /**
-     *
      * @param pBizCompanyMstDTO
      */
     @Override
