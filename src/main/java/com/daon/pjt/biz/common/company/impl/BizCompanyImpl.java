@@ -51,4 +51,24 @@ public class BizCompanyImpl implements BizCompany {
     public List<BizCompanyMstDTO> findAllList() throws Exception {
         return cBizCompanyMstMapper.selectAll();
     }
+
+    @Override
+    public void executeSave(BizCompanyMstDTO dto) throws Exception {
+        
+    }
+
+    @Override
+    public void executeAdd(BizCompanyMstDTO dto) throws Exception {
+
+    }
+
+    @Override
+    public void executeModify(BizCompanyMstDTO dto) throws Exception {
+
+    }
+
+    @Override
+    public void executeRemove(BizCompanyMstDTO dto) throws Exception {
+
+    }
 }

@@ -4,7 +4,7 @@ import java.util.List;
 
 public interface BizBaseService<T, S> {
 
-    T findOne(S dto) throws Exception;
+    T findOne(String uuid) throws Exception;
 
     List<T> findList(S dto) throws Exception;
 
