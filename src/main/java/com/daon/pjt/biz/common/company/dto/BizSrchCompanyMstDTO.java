@@ -1,20 +1,20 @@
 package com.daon.pjt.biz.common.company.dto;
 
-import com.daon.pjt.core.extend.dto.CommonDTO;
+import com.daon.pjt.core.extend.dto.SrchCommonDTO;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
-import lombok.*;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+import lombok.EqualsAndHashCode;
 
-import java.io.Serializable;
-
-@Setter
-@Getter
+@Data
 @Builder
 @AllArgsConstructor
-@RequiredArgsConstructor
-@ToString
+@EqualsAndHashCode(callSuper = true)
 @JsonIgnoreProperties(ignoreUnknown = true)
-public class BizSrchCompanyMstDTO extends CommonDTO implements Serializable {
-    private String srchCompanyNm;   //업체명
-    private String srchCompanyCd;            //업체코드
-    private String srchBizNum;            //사업자번호
+public class BizSrchCompanyMstDTO extends SrchCommonDTO {
+    private String companyNm;   //업체명
+    private String companyCd;   //업체코드
+    private String bizNum;      //사업자번호
+
 }

@@ -27,7 +27,7 @@ public class BizCompanyImpl implements BizCompany {
     @Override
     public BizCompanyMstDTO findOne(String pCompanyUuid) {
         BizSrchCompanyMstDTO cBizSrchCompanyMstDTO = BizSrchCompanyMstDTO.builder()
-                .srchCompanyCd(pCompanyUuid)
+                .companyCd(pCompanyUuid)
                 .build();
         return cBizCompanyMstMapper.select(cBizSrchCompanyMstDTO).get(0);
     }
