@@ -13,6 +13,8 @@
         //* window.onload
         //******************************************************************
         $(document).ready(function () {
+            do_utils.createCommCdCombo("companyTypCd", "COMPANY_TYP_CD", "선택"); // 업체상세정보(팝업) : 업체구분
+
             // 그리드 생성
             fnGridLoad001();
             fnGridLoad002();
@@ -59,21 +61,21 @@
                 let $form = $("#companyForm");
                 $form[0].reset();   // 폼객체 초기화
 
-                let adminDetail = result.resultData.adminDetail;
+                let companyDetail = result.resultData.companyDetail;
 
-                $form.find("#companyUuid").val(adminDetail.companyUuid);        // 업체고유ID
-                $form.find("#companyTypCd").val(adminDetail.companyTypCd);      // 업체구분
-                $form.find("#companyCd").val(adminDetail.companyCd);            // 업체코드
-                $form.find("#companyNm").val(adminDetail.companyNm);            // 업체명
-                $form.find("#mainCallNum").val(adminDetail.mainCallNum);        // 대표 전화번호
-                $form.find("#bizNum").val(adminDetail.bizNum);                  // 사업자번호
-                $form.find("#corpNum").val(adminDetail.corpNum);                // 법인번호
-                $form.find("#presidentNm").val(adminDetail.presidentNm);        // 대표자명
-                $form.find("#companyZipCd").val(adminDetail.companyZipCd);      // 우편번호
-                $form.find("#companyAddr").val(adminDetail.companyAddr);        // 기본주소
-                $form.find("#companyDtlAddr").val(adminDetail.companyDtlAddr);  // 상세주소
-                $form.find("#contractSttDt").val(adminDetail.contractSttDt);    // 계약기간 시작일자
-                $form.find("#contractStpDt").val(adminDetail.contractStpDt);    // 계약기간 종료일자
+                $form.find("#companyUuid").val(companyDetail.companyUuid);        // 업체고유ID
+                $form.find("#companyTypCd").val(companyDetail.companyTypCd);      // 업체구분
+                $form.find("#companyCd").val(companyDetail.companyCd);            // 업체코드
+                $form.find("#companyNm").val(companyDetail.companyNm);            // 업체명
+                $form.find("#mainCallNum").val(companyDetail.mainCallNum);        // 대표 전화번호
+                $form.find("#bizNum").val(companyDetail.bizNum);                  // 사업자번호
+                $form.find("#corpNum").val(companyDetail.corpNum);                // 법인번호
+                $form.find("#presidentNm").val(companyDetail.presidentNm);        // 대표자명
+                $form.find("#companyZipCd").val(companyDetail.companyZipCd);      // 우편번호
+                $form.find("#companyAddr").val(companyDetail.companyAddr);        // 기본주소
+                $form.find("#companyDtlAddr").val(companyDetail.companyDtlAddr);  // 상세주소
+                $form.find("#contractSttDt").val(companyDetail.contractSttDt);    // 계약기간 시작일자
+                $form.find("#contractStpDt").val(companyDetail.contractStpDt);    // 계약기간 종료일자
             }
 
             do_ajax.tokenAjax(url, params, callBackFn);
@@ -197,7 +199,7 @@
             let jqGridFn = (result) => {
                 let params = do_utils.fnCreateFormData("searchHisForm");
 
-                $("#grid").setGridParam({
+                $("#grid002").setGridParam({
                     url: "/api/companyMng/getCompanyUpdateHistoryList"
                     , postData : JSON.stringify(params)
                     , ajaxGridOptions: {
