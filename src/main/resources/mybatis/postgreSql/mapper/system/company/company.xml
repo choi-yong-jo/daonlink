@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.daon.pjt.biz.common.company.mapper.BizCompanyMstMapper" >
+    <!-- 업체정보 조회 -->
+    <select id="select" parameterType="com.daon.pjt.biz.common.company.dto.BizSrchCompanyMstDTO" resultType="com.daon.pjt.biz.common.company.dto.BizCompanyMstDTO">
+        /** company.xml BizCompanyMstMapper.select */
+        select
+            *
+        from company_mst
+        where 1=1
+        <if test=' srchCompanyUuid != null and srchCompanyUuid !="" ' >
+            and     am.admin_nm = #{srchCompanyUuid}
+        </if>
+    </select>
+
+    <!-- 업체정보 전체 조회 -->
+    <select id="selectAll" resultType="com.daon.pjt.biz.common.company.dto.BizCompanyMstDTO">
+        /** company.xml BizCompanyMstMapper.selectAll */
+        select
+            *
+        from company_mst
+    </select>
+
+    <!-- 업체정보 등록  -->
+    <insert id="insert" parameterType="com.daon.pjt.biz.common.company.dto.BizCompanyMstDTO" >
+        /** company.xml BizCompanyMstMapper.insert */
+        <selectKey order="BEFORE" resultType="string" keyProperty="genUuid"  >
+            select gen_random_uuid()
+        </selectKey>
+        insert into company_mst (
+            company_uuid
+            , company_typ_cd
+            , company_cd
+            , company_nm
+            , biz_num
+            , corp_num
+            , industry_cd
+            , biz_typ_cd
+            , president_nm
+            , main_call_num
+            , company_zip_cd
+            , company_addr
+            , company_dtl_addr
+            , contract_stt_dt
+            , contract_stp_dt
+            , crtr_uuid
+            , modr_uuid
+        ) values (
+            #{genUuid}
+            ,#{companyTypCd}
+            ,#{companyCd}
+            ,#{companyNm}
+            ,#{bizNum}
+            ,#{corpNum}
+            ,#{industryCd}
+            ,#{bizTypCd}
+            ,#{presidentNm}
+            ,#{mainCallNum}
+            ,#{companyZipCd}
+            ,#{companyAddr}
+            ,#{companyDtlAddr}
+            ,#{contractSttDt}
+            ,#{contractStpDt}
+            ,#{registId}
+            ,#{registId}
+        )
+    </insert>
+
+</mapper>
