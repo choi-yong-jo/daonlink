@@ -40,6 +40,7 @@
                     {name: 'bizNum', 	    index: 'bizNum',  	    width: 100, sortable: false },
                     {name: 'companyUuid', 	index: 'companyUuid',  	hidden: true, 	}
                 ],
+                jsonReader  : {root: "resultData.companyList"},
                 // 행 클릭 이벤트
                 onSelectRow: function(rowId, status, eventObject) {
                     fnSearchGrid002Data(); // 수수료 조회
@@ -67,6 +68,7 @@
                     {name: 'feeStpDt', 	        index: 'feeStpDt',  	    width: 100,     sortable: false },
                     {name: 'feeUuid', 	        index: 'feeUuid',  	        hidden: true    }
                 ],
+                jsonReader  : {root: "resultData.feeList"},
                 // 그리드 더블클릭 이벤트
                 ondblClickRow: function(rowid, iRow, iCol, e) {
                     fnFeeDetail(rowid);   // 상세 팝업 호출
@@ -100,7 +102,8 @@
                     {name: 'feeMinAmt', 	    index: 'feeMinAmt',  	    width: 100, sortable: false },
                     {name: 'feeSttDt', 	        index: 'feeSttDt',  	    width: 100, sortable: false },
                     {name: 'feeStpDt', 	        index: 'feeStpDt',  	    width: 100, sortable: false }
-                ]
+                ],
+                jsonReader  : {root: "resultData.feeHistoryList"},
             });
 
             // 그룹 헤더
