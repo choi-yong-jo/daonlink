@@ -1212,6 +1212,27 @@ textarea {
   display: block;
 }
 
+.qnaSpan{
+    font-size: 13px;
+    min-height: 90px;
+    padding: 10px 20px;
+    border: 1px solid #D7D7D7;
+    background-color: var(--color-white);
+    border-radius: var(--border-radius-ex-sm);
+    box-shadow: var(--box-shadow);
+    transition: border 0.2s;
+}
+
+.qnaSpanTitle{
+    font-size: 13px;
+    height: 38px;
+    padding: 10px 20px;
+    border: 1px solid #D7D7D7;
+    background-color: var(--color-white);
+    border-radius: var(--border-radius-ex-sm);
+    box-shadow: var(--box-shadow);
+    transition: border 0.2s;
+}
 /* ====================================
    레이아웃 CSS
 ==================================== */
