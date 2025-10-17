@@ -23,7 +23,7 @@
             company_mst cm
         <include refid="sqlSelectListCondition"/>
         ORDER BY cm.company_nm
-        <if test='offset != null and offset !="" and limit != null and limit !=""'>
+        <if test='offset != null and limit != null'>
             LIMIT #{limit}
             OFFSET #{offset}
         </if>
@@ -164,7 +164,7 @@
             company_his ch
         <include refid="sqlSelectHisListCondition"/>
         ORDER BY ch.modi_dttm desc
-        <if test='offset != null and offset !="" and limit != null and limit !=""'>
+        <if test='offset != null and limit != null'>
             LIMIT #{limit}
             OFFSET #{offset}
         </if>
