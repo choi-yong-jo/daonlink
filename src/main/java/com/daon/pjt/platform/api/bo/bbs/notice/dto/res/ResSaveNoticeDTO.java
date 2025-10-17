@@ -2,7 +2,10 @@ package com.daon.pjt.platform.api.bo.bbs.notice.dto.res;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import io.swagger.v3.oas.annotations.media.Schema;
-import lombok.*;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+import lombok.NoArgsConstructor;
 
 import java.io.Serializable;
 
@@ -24,12 +27,10 @@ import java.io.Serializable;
  * </pre>
  */
 
-@Setter
-@Getter
-@ToString
+@Data
 @Builder
+@NoArgsConstructor
 @AllArgsConstructor
-@RequiredArgsConstructor
 @JsonIgnoreProperties(ignoreUnknown = true)
 public class ResSaveNoticeDTO implements Serializable {
 

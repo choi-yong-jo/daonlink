@@ -6,7 +6,7 @@ import lombok.NoArgsConstructor;
 import lombok.experimental.SuperBuilder;
 
 /**
- * [공통] DTO
+ * [검색 공통] DTO
  */
 @Data
 @SuperBuilder

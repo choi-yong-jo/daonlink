@@ -2,16 +2,15 @@ package com.daon.pjt.platform.api.bo.bbs.notice.dto;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import io.swagger.v3.oas.annotations.media.Schema;
-import lombok.*;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
 
 import java.io.Serializable;
 
-@Setter
-@Getter
-@ToString
+@Data
 @Builder
 @AllArgsConstructor
-@RequiredArgsConstructor
 @JsonIgnoreProperties(ignoreUnknown = true)
 @Schema(description = "공지사항 상세", example = "공지사항 상세")
 public class NoticeDetailDTO implements Serializable {
