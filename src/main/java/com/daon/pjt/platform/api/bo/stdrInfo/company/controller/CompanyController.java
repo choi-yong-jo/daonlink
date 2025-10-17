@@ -8,6 +8,7 @@ import com.daon.pjt.platform.api.bo.stdrInfo.company.dto.res.ResCompanyChangeHis
 import com.daon.pjt.platform.api.bo.stdrInfo.company.dto.res.ResCompanyDetailDTO;
 import com.daon.pjt.platform.api.bo.stdrInfo.company.dto.res.ResCompanyListDTO;
 import com.daon.pjt.platform.api.bo.stdrInfo.company.dto.res.ResCompanySaveDTO;
+import com.daon.pjt.platform.api.bo.stdrInfo.company.service.CompanyService;
 import io.swagger.v3.oas.annotations.Operation;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -38,6 +39,8 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping(value = "/api/companyMng")
 public class CompanyController {
 
+    private final CompanyService companyService;
+
     /**
      * 기준정보 관리 > 업체 관리 > 조회
      * 업체 목록 조회
@@ -49,7 +52,7 @@ public class CompanyController {
     @PostMapping(value = "/getCompanyManageList")
     @Operation(summary = "업체 목록 조회", description = "")
     public ResCompanyListDTO getCompanyManageList(@Valid @RequestBody ReqCompanyListDTO reqCompanyListDTO) throws Exception {
-        return new ResCompanyListDTO();
+        return companyService.getCompanyManageList(reqCompanyListDTO);
     }
 
     /**
@@ -77,7 +80,7 @@ public class CompanyController {
     @PostMapping(value = "/getCompanyDetail")
     @Operation(summary = "업체 상세 조회", description = "업체 상세 조회")
     public ResCompanyDetailDTO getCompanyDetail(@Valid @RequestBody ReqCompanyDetailDTO reqCompanyDetailDTO) throws Exception {
-        return new ResCompanyDetailDTO();
+        return companyService.getCompanyDetail(reqCompanyDetailDTO);
     }
 
     /**

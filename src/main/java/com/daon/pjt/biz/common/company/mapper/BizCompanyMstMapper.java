@@ -11,23 +11,31 @@ public interface BizCompanyMstMapper {
     /**
      * SELECT
      *
-     * @param pBizSrchCompanyMstDTO
+     * @param bizSrchCompanyMstDTO
      * @return
      */
-    List<BizCompanyMstDTO> select(BizSrchCompanyMstDTO pBizSrchCompanyMstDTO);
+    List<BizCompanyMstDTO> select(BizSrchCompanyMstDTO bizSrchCompanyMstDTO);
+
+    /**
+     * SELECT
+     *
+     * @param bizSrchCompanyMstDTO
+     * @return
+     */
+    Integer count(BizSrchCompanyMstDTO bizSrchCompanyMstDTO);
 
     /**
      * INSERT
      *
-     * @param pBizCompanyMstDTO
+     * @param bizCompanyMstDTO
      */
-    void insert(BizCompanyMstDTO pBizCompanyMstDTO);
+    void insert(BizCompanyMstDTO bizCompanyMstDTO);
 
     /**
      * UPDATE
      *
-     * @param pBizCompanyMstDTO
+     * @param bizCompanyMstDTO
      */
-    void update(BizCompanyMstDTO pBizCompanyMstDTO);
+    void update(BizCompanyMstDTO bizCompanyMstDTO);
 
 }

@@ -54,6 +54,8 @@ public class CompanyServiceImpl implements CompanyService {
 
         //목록 조회
         List<BizCompanyMstDTO> rsBizList = bizCompany.findList(bizSrchCompanyMstDTO);
+        //목록 조회
+        Integer rsCnt = bizCompany.count(bizSrchCompanyMstDTO);
 
         List<CompanyListDTO> rsCompanyList = new ArrayList<>();
         for (BizCompanyMstDTO rsBiz : rsBizList) {
@@ -62,7 +64,7 @@ public class CompanyServiceImpl implements CompanyService {
         }
 
         return ResCompanyListDTO.builder()
-                .totalCount(0)
+                .totalCount(rsCnt)
                 .companyList(rsCompanyList)
                 .build();
     }

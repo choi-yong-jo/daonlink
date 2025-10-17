@@ -13,6 +13,7 @@ import lombok.experimental.SuperBuilder;
 @EqualsAndHashCode(callSuper = true)
 @JsonIgnoreProperties(ignoreUnknown = true)
 public class BizSrchCompanyMstDTO extends SrchCommonDTO {
+    private String companyUuid;   //업체고유id
     private String companyNm;   //업체명
     private String companyCd;   //업체코드
     private String bizNum;      //사업자번호

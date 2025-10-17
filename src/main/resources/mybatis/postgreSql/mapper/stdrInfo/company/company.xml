@@ -7,6 +7,19 @@
         /** company.xml BizCompanyMstMapper.select */
         SELECT
             *
+        <include refid="sqlSelectContent"/>
+        <if test='offset != null and offset !="" and limit != null and limit !=""'>
+            LIMIT #{limit}
+            OFFSET #{offset}
+        </if>
+    </select>
+    <select id="count" parameterType="com.daon.pjt.biz.common.company.dto.BizSrchCompanyMstDTO" resultType="java.lang.Integer">
+        /** company.xml BizCompanyMstMapper.count */
+        SELECT
+            COUNT(1)
+        <include refid="sqlSelectContent"/>
+    </select>
+    <sql id="sqlSelectContent">
         FROM
             company_mst
         WHERE
@@ -14,11 +27,16 @@
         <if test='companyUuid != null and companyUuid !=""'>
             AND company_uuid = #{companyUuid}
         </if>
-        <if test='offset != null and offset !="" and limit != null and limit !=""'>
-            LIMIT
-                #{offset},#{limit}
+        <if test='companyCd != null and companyCd !=""'>
+            AND company_cd like concat('%',#{companyCd},'%')
         </if>
-    </select>
+        <if test='companyNm != null and companyNm !=""'>
+            AND company_nm like concat('%',#{companyNm},'%')
+        </if>
+        <if test='bizNum != null and bizNum !=""'>
+            AND biz_num like concat('%',#{bizNum},'%')
+        </if>
+    </sql>
 
     <!-- 업체정보 등록  -->
     <insert id="insert" parameterType="com.daon.pjt.biz.common.company.dto.BizCompanyMstDTO">

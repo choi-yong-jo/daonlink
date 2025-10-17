@@ -27,7 +27,7 @@ public class BizCompanyImpl implements BizCompany {
     @Override
     public BizCompanyMstDTO findOne(String companyUuid) {
         BizSrchCompanyMstDTO bizSrchCompanyMstDTO = BizSrchCompanyMstDTO.builder()
-                .companyCd(companyUuid)
+                .companyUuid(companyUuid)
                 .build();
         return bizCompanyMstMapper.select(bizSrchCompanyMstDTO).get(0);
     }
@@ -40,6 +40,16 @@ public class BizCompanyImpl implements BizCompany {
     @Override
     public List<BizCompanyMstDTO> findList(BizSrchCompanyMstDTO bizSrchCompanyMstDTO) {
         return bizCompanyMstMapper.select(bizSrchCompanyMstDTO);
+    }
+
+    /**
+     *
+     * @param bizSrchCompanyMstDTO
+     * @return
+     */
+    @Override
+    public Integer count(BizSrchCompanyMstDTO bizSrchCompanyMstDTO) {
+        return bizCompanyMstMapper.count(bizSrchCompanyMstDTO);
     }
 
     /**
