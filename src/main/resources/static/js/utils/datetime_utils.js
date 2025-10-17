@@ -187,5 +187,36 @@ let do_date = {
     getParseDate : ( dateTime )=>
     {
         return do_DATE_TIME.getParseDate( dateTime );
+    },
+
+    /**
+     * yyyymmdd 또는 yyyyddmm 형식 문자열을 yyyy-mm-dd로 변환하는 함수
+     * (예: 20251015 → 2025-10-15)
+     *
+     * @param {string} value - 치환할 날짜 문자열(숫자 8자리)
+     * @returns {string} yyyy-mm-dd 형태로 변환된 문자열, 아니면 원본 반환
+     */
+    formatDate8to10 : (value) => {
+        // 8자리 숫자 문자열만 변환
+        if(/^\d{8}$/.test(value)) {
+            return value.replace(/(\d{4})(\d{2})(\d{2})/, '$1-$2-$3');
+        }
+        return value;
+    },
+
+    /**
+     * ISO 형식 문자열("yyyy-MM-ddTHH:mm:ss" 또는 "yyyy-MM-ddTHH:mm:ss.SSSSS")을
+     * "yyyy-MM-dd HH:mm:ss"로 변환하는 함수.
+     * (ex: 2025-10-17T16:57:04.58795 → 2025-10-17 16:57:04)
+     *
+     * @param {string} value - 치환할 문자열
+     * @returns {string} 변환된 문자열 (매칭 안되면 원본 반환)
+     */
+    formatIsoToDateTime : (value) => {
+        // 예: 2025-10-17T16:57:04.58795 혹은 2025-10-17T16:57:04
+        return value.replace(
+            /^(\d{4}-\d{2}-\d{2})[T ](\d{2}:\d{2}:\d{2})(\.\d+)?$/,
+            '$1 $2'
+        );
     }
 }
