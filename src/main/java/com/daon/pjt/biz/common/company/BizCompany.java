@@ -1,21 +1,31 @@
 package com.daon.pjt.biz.common.company;
 
+import com.daon.pjt.biz.common.company.dto.BizCompanyHisDTO;
 import com.daon.pjt.biz.common.company.dto.BizCompanyMstDTO;
+import com.daon.pjt.biz.common.company.dto.BizSrchCompanyHisDTO;
 import com.daon.pjt.biz.common.company.dto.BizSrchCompanyMstDTO;
 
 import java.util.List;
 
 public interface BizCompany {
-    
-    BizCompanyMstDTO findOne(String pCompanyUuid);
 
-    List<BizCompanyMstDTO> findList(BizSrchCompanyMstDTO pBizSrchCompanyMstDTO);
+    BizCompanyMstDTO findOne(String companyUuid);
 
-    void executeSave(BizCompanyMstDTO pBizCompanyMstDTO);
+    List<BizCompanyMstDTO> findList(BizSrchCompanyMstDTO bizSrchCompanyMstDTO);
 
-    void executeAdd(BizCompanyMstDTO pBizCompanyMstDTO);
+    Integer count(BizSrchCompanyMstDTO bizSrchCompanyMstDTO);
 
-    void executeModify(BizCompanyMstDTO pBizCompanyMstDTO);
+    void executeSave(BizCompanyMstDTO bizCompanyMstDTO);
 
-    void executeRemove(String pCompanyUuid);
+    void executeAdd(BizCompanyMstDTO bizCompanyMstDTO);
+
+    void executeModify(BizCompanyMstDTO bizCompanyMstDTO);
+
+    void executeRemove(String companyUuid);
+
+    List<BizCompanyHisDTO> findHisList(BizSrchCompanyHisDTO bizSrchCompanyHisDTO);
+
+    Integer countHis(BizSrchCompanyHisDTO bizSrchCompanyHisDTO);
+
+    void executeAddHis(BizCompanyHisDTO bizCompanyHisDTO);
 }

@@ -37,6 +37,6 @@ public class ResFeeListDTO {
     @Schema(description = "전체건수", example = "144")
     private int totalCount;
 
-    private List<FeeListDTO> companyList;
+    private List<FeeListDTO> feeList;
 
 }

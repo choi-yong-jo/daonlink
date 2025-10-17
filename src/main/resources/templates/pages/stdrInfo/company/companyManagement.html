@@ -40,6 +40,7 @@
                     {name: 'test006', 	    index: 'test006',  	    width: 100, 	sortable: false,    ...fnCreateLogBtn()     },
                     {name: 'companyUuid', 	index: 'companyUuid',  	hidden: true, 	}
                 ],
+                jsonReader  : {root: "resultData.companyList"},
                 // 그리드 더블클릭 이벤트
                 ondblClickRow: function(rowid, iRow, iCol, e) {
                     fnCompanyDetail(rowid);   // 상세 팝업 호출
@@ -143,12 +144,13 @@
 
             $grid.jqGrid({
                 datatype    : "local",
-                colNames    : ['구분', '수정일', '수정자'],
+                colNames    : ['구분', '수정자', '수정일'],
                 colModel    : [
-                    {name: 'changeType', 	index: 'changeType',  	width: 100, 	sortable: false },
-                    {name: 'crtrNm', 	    index: 'crtrNm',  	    width: 100, 	sortable: false },
-                    {name: 'crtnDttm', 	    index: 'crtnDttm',  	width: 100, 	sortable: false }
-                ]
+                    {name: 'changeTypNm', 	index: 'changeTypNm',  	width: 100, 	sortable: false },
+                    {name: 'modrNm', 	    index: 'modrNm',  	    width: 100, 	sortable: false },
+                    {name: 'modiDttm', 	    index: 'modiDttm',  	width: 100, 	sortable: false }
+                ],
+                jsonReader  : {root: "resultData.companyChangeHistoryList"},
             });
         }
 
@@ -186,7 +188,7 @@
             $('#popupSample1').addClass('is-open');
 
             // 업체고유ID를 검색용 UUID에 매칭
-            $("#searchHisForm").find("#srhcCompanyUuid").val(companyUuid);
+            $("#searchHisForm").find("#srchCompanyUuid").val(companyUuid);
 
             // 데이터 조회
             fnSrchHisGridData();
@@ -255,6 +257,9 @@
         //* 업체 등록 및 수정
         //******************************************************************
         function fnSaveCompany() {
+            // 필수값 검증
+            if (!valid.requiredChecked("companyForm")) return;
+
             let url = "/api/companyMng/saveCompanyMng";
             let params = do_utils.fnCreateFormData("companyForm");
             let callBackFn = ( result ) => {
@@ -324,7 +329,7 @@
             </div>
             <div class="popup-body">
                 <form id="searchHisForm" onsubmit="return false;">
-                    <input type="hidden" id="srhcCompanyUuid" name="srhcCompanyUuid"/>
+                    <input type="hidden" id="srchCompanyUuid" name="srchCompanyUuid"/>
 
                     <div class="search-area mB20">
                         <div class="search-area__content">
@@ -377,7 +382,7 @@
                                         <label for="companyTypCd"><span class="label-required">*</span>업체구분</label>
                                     </th>
                                     <td colspan="3">
-                                        <select id="companyTypCd" name="companyTypCd"></select>
+                                        <select id="companyTypCd" name="companyTypCd" required></select>
                                     </td>
                                 </tr>
                                 <tr>
@@ -385,21 +390,27 @@
                                         <label for="companyCd"><span class="label-required">*</span>업체 코드</label>
                                     </th>
                                     <td>
-                                        <input type="text" id="companyCd" name="companyCd"/>
+                                        <input type="text" id="companyCd" name="companyCd" required/>
                                     </td>
                                     <th>
                                         <label for="companyNm"><span class="label-required">*</span>업체명</label>
                                     </th>
                                     <td>
-                                        <input type="text" id="companyNm" name="companyNm"/>
+                                        <input type="text" id="companyNm" name="companyNm" required/>
                                     </td>
                                 </tr>
                                 <tr>
                                     <th>
                                         <label for="mainCallNum"><span class="label-required">*</span>대표 전화번호</label>
                                     </th>
-                                    <td colspan="3">
-                                        <input type="text" id="mainCallNum" name="mainCallNum"/>
+                                    <td>
+                                        <input type="text" id="mainCallNum" name="mainCallNum" required/>
+                                    </td>
+                                    <th>
+                                        <label for="presidentNm"><span class="label-required">*</span>대표자명</label>
+                                    </th>
+                                    <td>
+                                        <input type="text" id="presidentNm" name="presidentNm" required/>
                                     </td>
                                 </tr>
                                 <tr>
@@ -407,21 +418,13 @@
                                         <label for="bizNum"><span class="label-required">*</span>사업자번호</label>
                                     </th>
                                     <td>
-                                        <input type="text" id="bizNum" name="bizNum"/>
+                                        <input type="text" id="bizNum" name="bizNum" required/>
                                     </td>
                                     <th>
                                         <label for="corpNum">법인번호</label>
                                     </th>
                                     <td>
                                         <input type="text" id="corpNum" name="corpNum"/>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <th>
-                                        <label for="presidentNm"><span class="label-required">*</span>대표자명</label>
-                                    </th>
-                                    <td colspan="3">
-                                        <input type="text" id="presidentNm" name="presidentNm"/>
                                     </td>
                                 </tr>
                                 <tr>
@@ -457,9 +460,9 @@
                                     </th>
                                     <td colspan="3">
                                         <div class="custom-date">
-                                            <input type="date" id="contractSttDt" name="contractSttDt"/>
+                                            <input type="date" id="contractSttDt" name="contractSttDt" required/>
                                             <span class="custom-date__dash">-</span>
-                                            <input type="date" id="contractStpDt" name="contractStpDt"/>
+                                            <input type="date" id="contractStpDt" name="contractStpDt" required/>
                                         </div>
                                     </td>
                                 </tr>

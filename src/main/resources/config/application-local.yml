@@ -36,8 +36,8 @@ const:
 
 # 첨부파일 경로
 file:
-  upload: C:/ssgTest/fileUpload/
-  download: /ssgTest/fileUpload/
+  upload: C:/daonFileTest/fileUpload/
+  download: /daonFileTest/fileUpload/
 
 #주소검색
 juso:

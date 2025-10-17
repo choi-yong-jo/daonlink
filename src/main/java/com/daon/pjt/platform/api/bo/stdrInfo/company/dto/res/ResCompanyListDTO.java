@@ -31,9 +31,9 @@ import java.util.List;
 @RequiredArgsConstructor
 @JsonIgnoreProperties(ignoreUnknown = true)
 public class ResCompanyListDTO {
-    
+
     @Schema(description = "전체건수", example = "144")
-    private int totalCount;
+    private Integer totalCount;
 
     private List<CompanyListDTO> companyList;
 

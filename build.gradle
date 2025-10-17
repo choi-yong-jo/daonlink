@@ -82,6 +82,9 @@ dependencies {
     implementation 'com.google.code.findbugs:jsr305:3.0.2'
     implementation 'com.oracle.database.jdbc:ojdbc17:23.6.0.24.10'
 
+    implementation 'com.fasterxml.jackson.core:jackson-databind'
+    implementation 'com.fasterxml.jackson.datatype:jackson-datatype-jsr310'
+
     // jqGrid 및 관련 라이브러리
     implementation 'org.webjars:jqgrid:4.7.0'    // 안정적인 버전
 //    implementation 'org.webjars:jquery:3.7.1'
