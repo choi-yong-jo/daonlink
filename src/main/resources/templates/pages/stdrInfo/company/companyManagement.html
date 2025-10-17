@@ -52,7 +52,7 @@
         //* 업체 상세 조회
         //******************************************************************
         function fnCompanyDetail(rowid) {
-            let rowData = $("#grid").jqGrid('getRowData', rowid).companyUuid;
+            let rowData = $("#grid").jqGrid('getRowData', rowid);
 
             let url = "/api/companyMng/getCompanyDetail";
             let params = {
@@ -75,8 +75,8 @@
                 $form.find("#companyZipCd").val(companyDetail.companyZipCd);      // 우편번호
                 $form.find("#companyAddr").val(companyDetail.companyAddr);        // 기본주소
                 $form.find("#companyDtlAddr").val(companyDetail.companyDtlAddr);  // 상세주소
-                $form.find("#contractSttDt").val(companyDetail.contractSttDt);    // 계약기간 시작일자
-                $form.find("#contractStpDt").val(companyDetail.contractStpDt);    // 계약기간 종료일자
+                $form.find("#contractSttDt").val(do_date.formatDate8to10(companyDetail.contractSttDt));    // 계약기간 시작일자
+                $form.find("#contractStpDt").val(do_date.formatDate8to10(companyDetail.contractStpDt));    // 계약기간 종료일자
             }
 
             do_ajax.tokenAjax(url, params, callBackFn);
@@ -90,8 +90,8 @@
         function fnCreateCntrctpd() {
             return {
                 formatter : function(cellValue, options, rowObject) {
-                    const stt = rowObject.contractSttDt || '';
-                    const stp = rowObject.contractStpDt || '';
+                    const stt = do_date.formatDate8to10(rowObject.contractSttDt) || '';
+                    const stp = do_date.formatDate8to10(rowObject.contractStpDt) || '';
                     if (stt && stp) return stt + '~' + stp;
                     if (stt || stp) return stt + stp;
                     return '';
@@ -148,10 +148,21 @@
                 colModel    : [
                     {name: 'changeTypNm', 	index: 'changeTypNm',  	width: 100, 	sortable: false },
                     {name: 'modrNm', 	    index: 'modrNm',  	    width: 100, 	sortable: false },
-                    {name: 'modiDttm', 	    index: 'modiDttm',  	width: 100, 	sortable: false }
+                    {name: 'modiDttm', 	    index: 'modiDttm',  	width: 100, 	sortable: false,    ...fnGrid002ModiDttm() }
                 ],
                 jsonReader  : {root: "resultData.companyChangeHistoryList"},
             });
+        }
+
+        //******************************************************************
+        //* 이력 목록 : 수정일 ISO 형식 문자열을 가공
+        //******************************************************************
+        function fnGrid002ModiDttm() {
+            return {
+                formatter : function(cellValue, options, rowObject) {
+                    return do_date.formatIsoToDateTime(cellValue);
+                }
+            };
         }
 
         //******************************************************************
@@ -283,16 +294,16 @@
 
                 <!-- 기본 조건 (가로 정렬) -->
                 <div class="label-box">
-                    <label for="searchCompanyName">업체명</label>
-                    <input type="text" id="searchCompanyName" name="searchCompanyName">
+                    <label for="srchCompanyNm">업체명</label>
+                    <input type="text" id="srchCompanyNm" name="srchCompanyNm">
                 </div>
                 <div class="label-box">
-                    <label for="searchCompanyCd">업체코드</label>
-                    <input type="text" id="searchCompanyCd" name="searchCompanyCd">
+                    <label for="srchCompanyCd">업체코드</label>
+                    <input type="text" id="srchCompanyCd" name="srchCompanyCd">
                 </div>
                 <div class="label-box">
-                    <label for="searchBizNo">사업자 번호</label>
-                    <input type="text" id="searchBizNo" name="searchBizNo">
+                    <label for="srchBizNum">사업자 번호</label>
+                    <input type="text" id="srchBizNum" name="srchBizNum">
                 </div>
             </div>
 
@@ -334,11 +345,11 @@
                     <div class="search-area mB20">
                         <div class="search-area__content">
                             <div class="label-box">
-                                <label for="searchHistoryStartDate">변경일자</label>
+                                <label for="srchHistoryStartDate">변경일자</label>
                                 <div class="custom-date">
-                                    <input type="date" name="searchHistoryStartDate" id="searchHistoryStartDate">
+                                    <input type="date" name="srchHistoryStartDate" id="srchHistoryStartDate">
                                     <span class="custom-date__dash">-</span>
-                                    <input type="date" name="searchHistoryEndDate" id="searchHistoryEndDate">
+                                    <input type="date" name="srchHistoryEndDate" id="srchHistoryEndDate">
                                 </div>
                             </div>
                         </div>
