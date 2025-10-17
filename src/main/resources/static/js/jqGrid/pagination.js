@@ -49,7 +49,7 @@ $.jgrid.defaults = $.extend($.jgrid.defaults, {
         let pagerId     = gridId.replace("grid", "pager");
 
         // 검색 결과가 없는 경우 한 줄 메시지 추가
-        if (data.data && data.data.rows.length === 0) {
+        if($(this).jqGrid("getGridParam", "records") === 0) {
             let emptyRow = '<tr id="emptyMsg" class="ui-widget-content jqgrow ui-row-ltr">' +
                 '<td colspan="100%" style="text-align: center;">검색 결과가 없습니다.</td>' +
                 '</tr>';
