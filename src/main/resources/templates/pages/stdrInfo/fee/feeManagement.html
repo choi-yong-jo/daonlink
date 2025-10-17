@@ -134,10 +134,10 @@
             let rowData = $grid.jqGrid('getRowData', selectedRowId);
 
             let $form = $("#feeForm");
-            $form.find("#companyUuid").val(rowData.companyUuid);
-
             $form[0].reset();   // 수수료 폼객체 초기화
             $('#feePopup').addClass('is-open');
+
+            $form.find("#companyUuid").val(rowData.companyUuid);
 
             let today = new Date();
             today.setDate(today.getDate() + 1); // 내일 날짜로 세팅

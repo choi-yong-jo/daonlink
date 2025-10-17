@@ -138,6 +138,8 @@ public class CompanyServiceImpl implements CompanyService {
     public ResCompanyChangeHistoryListDTO getCompanyUpdateHistoryList(ReqCompanyChangeHistoryDTO reqCompanyChangeHistoryDTO) {
         BizSrchCompanyHisDTO bizSrchCompanyHisDTO = BizSrchCompanyHisDTO.builder()
                 .companyUuid(reqCompanyChangeHistoryDTO.getSrchCompanyUuid())
+                .sttDt(reqCompanyChangeHistoryDTO.getSrchHistoryStartDate())
+                .stpDt(reqCompanyChangeHistoryDTO.getSrchHistoryEndDate())
                 .offset(reqCompanyChangeHistoryDTO.getOffset())
                 .limit(reqCompanyChangeHistoryDTO.getLimit())
                 .build();

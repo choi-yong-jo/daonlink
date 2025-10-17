@@ -22,6 +22,7 @@ public class CompanyChangeHistoryListDTO implements Serializable {
 
     @Schema(description = "변경구분", example = "")
     private String changeTypCd;
+
     @Schema(description = "변경구분", example = "")
     private String changeTypNm;
 

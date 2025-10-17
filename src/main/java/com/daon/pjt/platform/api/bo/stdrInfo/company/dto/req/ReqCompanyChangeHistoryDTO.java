@@ -32,6 +32,12 @@ public class ReqCompanyChangeHistoryDTO {
     @Schema(description = "업체고유ID", example = "")
     private String srchCompanyUuid;
 
+    @Schema(description = "변경 시작일자", example = "")
+    private String srchHistoryStartDate;
+
+    @Schema(description = "변경 종료일자", example = "")
+    private String srchHistoryEndDate;
+
     @Schema(description = "출력시작행번호", example = "")
     private Integer offset;
 
