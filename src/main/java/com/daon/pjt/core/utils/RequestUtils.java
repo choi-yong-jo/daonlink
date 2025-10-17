@@ -13,34 +13,36 @@ import java.net.UnknownHostException;
 
 /**
  * HttpServletRequest 관련 Utils
+ *
  * @Date 2025-07-31
  */
 public class RequestUtils {
 
     /**
      * client Ip 주소 가져오기
+     *
      * @param request
      * @return
      * @throws UnknownHostException
      */
     public static String getClientIp(HttpServletRequest request) throws UnknownHostException {
         String ip = request.getHeader("x-forwarded-for");
-        if ( isClientIp( ip ) ) {
+        if (isClientIp(ip)) {
             ip = request.getHeader("Proxy-Client-IP");
         }
-        if (isClientIp( ip )) {
+        if (isClientIp(ip)) {
             ip = request.getHeader("WL-Proxy-Client-IP");
         }
-        if (isClientIp( ip )) {
+        if (isClientIp(ip)) {
             ip = request.getHeader("HTTP_CLIENT_IP");
         }
-        if (isClientIp( ip )) {
+        if (isClientIp(ip)) {
             ip = request.getHeader("HTTP_X_FORWARDED_FOR");
         }
-        if (isClientIp( ip )) {
+        if (isClientIp(ip)) {
             ip = request.getRemoteAddr();
         }
-        if ( isLocalClientIp( ip ) ) {
+        if (isLocalClientIp(ip)) {
             ip = InetAddress.getLocalHost().getHostAddress();
         }
         return ip;
@@ -48,6 +50,7 @@ public class RequestUtils {
 
     /**
      * HttpHeader User-Agent 값 가져오기
+     *
      * @param request
      * @return
      */
@@ -57,6 +60,7 @@ public class RequestUtils {
 
     /**
      * 클라이언트 접속 브라우져 정보 가져오기
+     *
      * @param request
      * @return
      */
@@ -64,16 +68,15 @@ public class RequestUtils {
         String sUserAgent = getUserAgent(request);
         String sBrowser = "";
         if (sUserAgent != null) {
-            if( sUserAgent.contains("MSIE") || sUserAgent.contains("Trident"))
-            {
+            if (sUserAgent.contains("MSIE") || sUserAgent.contains("Trident")) {
                 sBrowser = BROWSER_TYPE.IE;
-            } else if( sUserAgent.contains("Firefox") ){
+            } else if (sUserAgent.contains("Firefox")) {
                 sBrowser = BROWSER_TYPE.FIRE_FOX;
-            } else if( sUserAgent.contains("Chrome") ){
+            } else if (sUserAgent.contains("Chrome")) {
                 sBrowser = BROWSER_TYPE.CHROME;
-            } else if( sUserAgent.contains("Safari") ){
+            } else if (sUserAgent.contains("Safari")) {
                 sBrowser = BROWSER_TYPE.SAFARI;
-            } else if( sUserAgent.contains("Opera") ){
+            } else if (sUserAgent.contains("Opera")) {
                 sBrowser = BROWSER_TYPE.OPERA;
             }
         }
@@ -82,14 +85,17 @@ public class RequestUtils {
 
     /**
      * ip 값 존재 여부
+     *
      * @param ip
      * @return true/false
      */
     public static boolean isClientIp(String ip) {
         return StringUtils.isNull(ip) || "unknown".equalsIgnoreCase(ip);
     }
+
     /**
      * local ip 값 존재 여부
+     *
      * @param ip
      * @return true/false
      */
@@ -100,31 +106,32 @@ public class RequestUtils {
 
     /**
      * HttpServletRequest Header 정보 및 Token Payload 정보 취득 셋팅
-     * 
+     *
      * @param request
      * @return
      * @throws Exception
      */
-    public static ApiHeaderDTO setRequestHeaderData( HttpServletRequest request) throws Exception {
+    public static ApiHeaderDTO setRequestHeaderData(HttpServletRequest request) throws Exception {
         BizJwtToken cBizJwtToken = new BizJwtTokenImpl();
-        BizJwtTokenDTO cBizJwtTokenDTO = cBizJwtToken.getRefreshTokenHeader( request );
+        BizJwtTokenDTO cBizJwtTokenDTO = cBizJwtToken.getRefreshTokenHeader(request);
 
-        String sUserAgent = RequestUtils.getUserAgent( request );
-        String sClientIp = RequestUtils.getClientIp( request );
+        String sUserAgent = RequestUtils.getUserAgent(request);
+        String sClientIp = RequestUtils.getClientIp(request);
 
         String sAuthorization = request.getHeader(SecurityConst.AUTHORIZATION);
-        String sToken = JwtUtils.reserveToken( request );
+        String sToken = JwtUtils.reserveToken(request);
 
         return ApiHeaderDTO.builder()
-                .hdrAccessToken( sAuthorization )
-                .hdrClientIp( sClientIp )
-                .hdrUserAgent( sUserAgent )
-                .hdrAccessToken( sToken )
-                .hdrAdminUuid( cBizJwtTokenDTO.getAdminUuid() )
-                .hdrAdminLoginId( cBizJwtTokenDTO.getAdminLoginId() )
-                .hdrAdminNm( cBizJwtTokenDTO.getAdminNm() )
+                .hdrAccessToken(sAuthorization)
+                .hdrClientIp(sClientIp)
+                .hdrUserAgent(sUserAgent)
+                .hdrAccessToken(sToken)
+                .hdrAdminUuid(cBizJwtTokenDTO.getAdminUuid())
+                .hdrAdminLoginId(cBizJwtTokenDTO.getAdminLoginId())
+                .hdrAdminNm(cBizJwtTokenDTO.getAdminNm())
                 .build();
     }
+
     /**
      * HttpServletRequest Header 정보 및 Token Payload 정보
      *
@@ -132,7 +139,20 @@ public class RequestUtils {
      * @return
      * @throws Exception
      */
-    public static ApiHeaderDTO getRequestHeaderData( HttpServletRequest request) throws Exception {
-        return (ApiHeaderDTO) request.getAttribute( "apiHeaderDTO" );
+    public static ApiHeaderDTO getRequestHeaderData(HttpServletRequest request) throws Exception {
+        return (ApiHeaderDTO) request.getAttribute("apiHeaderDTO");
+    }
+
+    /**
+     * 현재 로그인 된 사용자 UUID 조회
+     * - HttpServletRequest Header 정보 및 Token Payload 정보에서 추출
+     *
+     * @param request
+     * @return
+     * @throws Exception
+     */
+    public static String getHeaderAdminUuid(HttpServletRequest request) throws Exception {
+        return getRequestHeaderData(request)
+                .getHdrAdminUuid();
     }
 }
