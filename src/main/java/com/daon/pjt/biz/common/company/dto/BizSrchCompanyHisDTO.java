@@ -14,5 +14,7 @@ import lombok.experimental.SuperBuilder;
 @JsonIgnoreProperties(ignoreUnknown = true)
 public class BizSrchCompanyHisDTO extends SrchCommonDTO {
     private String companyUuid;   //업체고유id
+    private String sttDt;   //조회시작일자
+    private String stpDt;   //조회종료일자
 
 }

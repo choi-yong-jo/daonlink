@@ -180,6 +180,13 @@
     <sql id="sqlSelectHisListCondition">
         WHERE
             ch.company_uuid = #{companyUuid}
+        <if test='sttDt != null and sttDt !=""'>
+            AND modi_dttm <![CDATA[>=]]> concat(replace(#{sttDt},'-',''),' 000000')::TIMESTAMP
+        </if>
+        <if test='stpDt != null and stpDt !=""'>
+            AND modi_dttm <![CDATA[<=]]> concat(replace(#{stpDt},'-',''),' 235959')::TIMESTAMP
+        </if>
+
     </sql>
     <!-- 업체정보 변경이력 등록  -->
     <insert id="insertHis" parameterType="com.daon.pjt.biz.common.company.dto.BizCompanyHisDTO">
