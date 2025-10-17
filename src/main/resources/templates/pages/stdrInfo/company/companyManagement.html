@@ -256,6 +256,9 @@
         //* 업체 등록 및 수정
         //******************************************************************
         function fnSaveCompany() {
+            // 필수값 검증
+            if (!valid.requiredChecked("companyForm")) return;
+
             let url = "/api/companyMng/saveCompanyMng";
             let params = do_utils.fnCreateFormData("companyForm");
             let callBackFn = ( result ) => {
@@ -378,7 +381,7 @@
                                         <label for="companyTypCd"><span class="label-required">*</span>업체구분</label>
                                     </th>
                                     <td colspan="3">
-                                        <select id="companyTypCd" name="companyTypCd"></select>
+                                        <select id="companyTypCd" name="companyTypCd" required></select>
                                     </td>
                                 </tr>
                                 <tr>
@@ -386,13 +389,13 @@
                                         <label for="companyCd"><span class="label-required">*</span>업체 코드</label>
                                     </th>
                                     <td>
-                                        <input type="text" id="companyCd" name="companyCd"/>
+                                        <input type="text" id="companyCd" name="companyCd" required/>
                                     </td>
                                     <th>
                                         <label for="companyNm"><span class="label-required">*</span>업체명</label>
                                     </th>
                                     <td>
-                                        <input type="text" id="companyNm" name="companyNm"/>
+                                        <input type="text" id="companyNm" name="companyNm" required/>
                                     </td>
                                 </tr>
                                 <tr>
@@ -400,13 +403,13 @@
                                         <label for="mainCallNum"><span class="label-required">*</span>대표 전화번호</label>
                                     </th>
                                     <td>
-                                        <input type="text" id="mainCallNum" name="mainCallNum"/>
+                                        <input type="text" id="mainCallNum" name="mainCallNum" required/>
                                     </td>
                                     <th>
                                         <label for="presidentNm"><span class="label-required">*</span>대표자명</label>
                                     </th>
                                     <td>
-                                        <input type="text" id="presidentNm" name="presidentNm"/>
+                                        <input type="text" id="presidentNm" name="presidentNm" required/>
                                     </td>
                                 </tr>
                                 <tr>
@@ -414,7 +417,7 @@
                                         <label for="bizNum"><span class="label-required">*</span>사업자번호</label>
                                     </th>
                                     <td>
-                                        <input type="text" id="bizNum" name="bizNum"/>
+                                        <input type="text" id="bizNum" name="bizNum" required/>
                                     </td>
                                     <th>
                                         <label for="corpNum">법인번호</label>
@@ -456,9 +459,9 @@
                                     </th>
                                     <td colspan="3">
                                         <div class="custom-date">
-                                            <input type="date" id="contractSttDt" name="contractSttDt"/>
+                                            <input type="date" id="contractSttDt" name="contractSttDt" required/>
                                             <span class="custom-date__dash">-</span>
-                                            <input type="date" id="contractStpDt" name="contractStpDt"/>
+                                            <input type="date" id="contractStpDt" name="contractStpDt" required/>
                                         </div>
                                     </td>
                                 </tr>
