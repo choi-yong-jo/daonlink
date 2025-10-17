@@ -34,4 +34,10 @@ public class ReqCompanyChangeHistoryDTO {
     @Schema(description = "업체고유ID", example = "")
     private String srhcCompanyUuid;
 
+    @Schema(description = "출력시작행번호", example = "")
+    private Integer offset;
+
+    @Schema(description = "출력행수", example = "")
+    private Integer limit;
+
 }

@@ -38,7 +38,10 @@ public class ReqCompanyListDTO {
     @Schema(description = "사업자번호", example = "")
     private String srchBizNum;
 
+    @Schema(description = "출력시작행번호", example = "")
     private Integer offset;
-    
+
+    @Schema(description = "출력행수", example = "")
     private Integer limit;
+
 }
