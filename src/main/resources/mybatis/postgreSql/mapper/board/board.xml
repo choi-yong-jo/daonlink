@@ -37,14 +37,14 @@
                 ELSE 'N'
                 END AS new_yn                                 /* 신규여부 */
         <include refid="sqlSelectBoard"/>
-        <if test="offset != null and offset != '' and limit != null and limit != ''">
-            <!-- TODO ORDER BY에서 조건문 제거 -->
-            ORDER BY
-                CASE
-                    WHEN board_stat_typ_cd = '9999' THEN 1
-                    ELSE 2
-                    END
-                , crtn_dttm desc
+        <!-- TODO ORDER BY에서 조건문 제거 -->
+        ORDER BY
+            CASE
+                WHEN board_stat_typ_cd = '9999' THEN 1
+                ELSE 2
+                END
+            , crtn_dttm desc
+        <if test="offset != null and limit != null">
             LIMIT #{limit}
             OFFSET #{offset}
         </if>
