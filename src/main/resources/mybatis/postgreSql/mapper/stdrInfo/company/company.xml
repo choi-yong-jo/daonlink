@@ -22,11 +22,11 @@
         FROM
             company_mst cm
         <include refid="sqlSelectListCondition"/>
+        ORDER BY cm.company_nm
         <if test='offset != null and offset !="" and limit != null and limit !=""'>
             LIMIT #{limit}
             OFFSET #{offset}
         </if>
-        ORDER BY cm.company_nm
     </select>
     <select id="count" parameterType="com.daon.pjt.biz.common.company.dto.BizSrchCompanyMstDTO" resultType="java.lang.Integer">
         /** company.xml BizCompanyMstMapper.count */
@@ -163,11 +163,11 @@
         FROM
             company_his ch
         <include refid="sqlSelectHisListCondition"/>
+        ORDER BY ch.modi_dttm desc
         <if test='offset != null and offset !="" and limit != null and limit !=""'>
             LIMIT #{limit}
             OFFSET #{offset}
         </if>
-        ORDER BY ch.modi_dttm desc
     </select>
     <select id="countHis" parameterType="com.daon.pjt.biz.common.company.dto.BizSrchCompanyHisDTO" resultType="java.lang.Integer">
         /** company.xml BizCompanyMstMapper.countHis */

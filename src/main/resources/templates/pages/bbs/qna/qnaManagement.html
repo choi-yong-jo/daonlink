@@ -7,11 +7,23 @@
       th:with="bodyClass='layout-one-body'">
 
 <title>QNA</title>
-<body>
-<!-- Page::공지사항 -->
+
 <script type="text/javascript">
-    $(function () {
-        // 공지사항 그리드 생성
+    //******************************************************************
+    //* window.onload
+    //******************************************************************
+    $(document).ready(function () {
+
+        fnGridInit(); // 그리드 생성
+
+        fnSearch(); // 최초 조회
+    });
+
+    //******************************************************************
+    //* Q&A 목록 그리드 생성
+    //******************************************************************
+    function fnGridInit(){
+        // Q&A 그리드 생성
         $("#grid").jqGrid({
             colNames: ['', '제목', '작성자', '등록일'],
             colModel: [
@@ -32,12 +44,8 @@
                     }
                 },
                 { name: 'title', label: '제목', width: 300 },
-                { name: 'writer', label: '작성자', width: 100 },
-                { name: 'createdDate', label: '등록일', width: 150 }
-            ],
-            data: [
-                { noticeCk: true,  category: "일반", startDate: "2025-07-11", endDate: "2025-07-14", title: "제목 테스트", writer: "사용자", createdDate: "2025-07-11 13:00:00" },
-                { noticeCk: false, category: "일반", startDate: "2025-07-14", endDate: "2025-07-17", title: "제목 테스트", writer: "관리자", createdDate: "2025-07-14 13:00:00" }
+                { name: 'crtrNm', label: '작성자', width: 100 },
+                { name: 'crtnDttm', label: '등록일', width: 150 }
             ],
             datatype: "local",
             gridComplete: function () {
@@ -73,34 +81,101 @@
                 console.log("onCellSelect", rowId, iCol, cellcontent, e);
                 console.log("target", target);
                 // multiselect 체크박스 클릭 시 onCellSelect 이벤트를 무시
-                if (target.hasClass('select-checkbox') || target.is('label')) {
+                if (iCol===0||target.hasClass('select-checkbox') || target.is('label')) {
                     $(this).jqGrid('setSelection', rowId, true);
                     return;
                 }
 
-                fnQnaPopupDetail(rowId, iCol); // 게시판 상세 조회
+                fnQnaPopupDetail(rowId); // 게시판 상세 조회
             },
         });
-    });
+    }
+    //******************************************************************
+    //* 게시판 조회
+    //******************************************************************
+    function  fnSearch(){
+        let jqGridFn = (result)=>{
+
+            let params = do_utils.fnCreateFormData("searchForm");
+
+            $("#grid").setGridParam({
+                url: "/api/qnaMng/getQnaManageList"
+                , postData : JSON.stringify(params)
+                , ajaxGridOptions: {
+                    contentType: "application/json"
+                    , headers: {
+                        "Content-Type": "application/json"
+                        , 'Authorization': do_ACCESS_TOKEN.getBearerToken()
+                    }
+                }
+                , datatype: "json"
+                , page: 1
+            }).trigger("reloadGrid");
+        }
+
+        do_ajax.tokenJqGridAjax( jqGridFn );
+
+        //전체 체크 초기화
+        $('#grid_selectAll').prop('checked', false);
+
+    }
     //******************************************************************
     //* 게시판 상세 조회
     //******************************************************************
-    function fnQnaPopupDetail(rowid, iCol) {
-        let $grid = $("#grid");
+    function fnQnaPopupDetail(rowid) {
+        let rowData = $("#grid").jqGrid('getRowData', rowid);
 
-        // colModel 가져오기
-        let colModel = $grid.jqGrid("getGridParam", "colModel");
+        let url = "/api/qnaMng/getFaqDetail";
+        let params = {
+            srchFaqUuid: rowData.boardUuid
+        };
 
-        // 클릭한 컬럼 name 가져오기
-        let colName = colModel[iCol].name;
-       /* if (colName !== "title") return;*/ // 제목부분이 아니면 상세창을 호출하지 않는다.
+        let callBackFn = ( result ) => {
+            let $form = $("#qnaReadPopupForm");
+            $form[0].reset();   // 폼객체 초기화
 
-        // 1. 행의 모든 데이터 가져오기
-        let rowData = $grid.jqGrid('getRowData', rowid);
+            let qnaDetail = result.resultData.qnaDetail;
 
-        // 2. boardUuid 값 얻기
-        let boardUuid = rowData.boardUuid;
+            $form.find("#boardUuid").val(qnaDetail.boardUuid);   // 게시판 고유 ID
+            $form.find("#title").val(qnaDetail.title);   // 제목
+            $form.find("#cntnt").val(qnaDetail.cntnt);   // 내용
+            $form.find("#replyCntnt").val(qnaDetail.replyCntnt);   //답글 내용
+            $form.find("#oriReply").val(qnaDetail.replyCntnt);   //답글 내용
+        }
+
+        do_ajax.tokenAjax(url, params, callBackFn);
+
         document.getElementById("qnaReadPopup")?.classList.add('is-open');
+    }
+    //******************************************************************
+    //* 게시글 삭제 버튼
+    //******************************************************************
+    function fnBoardDel() {
+        let qnaList =[];
+        $('#grid').find('input.select-checkbox:checked').each(function () {
+            qnaList.push({boardUuid: $(this).val()});
+        });
+        console.log(qnaList)
+
+        if (qnaList.length === 0) {
+            do_swal.alert("삭제할 Q&A를 선택해주세요.");
+            return false;
+        }
+
+        do_swal.confirm("선택된" + qnaList.length + "건을 삭제 하시겠습니까?", function (isConfirmed) {
+            if (isConfirmed) {
+                let url = "/api/qnaMng/removeQna";
+                let params = {qnaList: qnaList};
+                let callbackFn = function (result) {
+                    if (result.httpStatus === 200) {
+                        do_swal.alert("삭제 되었습니다.", function () {
+                            fnSearch();
+                        });
+                    }
+                }
+                do_ajax.ajax(url, params, callbackFn, false);
+            }
+        });
     }
     //******************************************************************
     //* 게시물 추가 팝업 호출
@@ -108,6 +183,7 @@
     function fnBoardAdd() {
         $('#qnaAddPopupForm')[0].reset();
         $('#boardUuid').val('');
+        $('#oriReply').val('');
 
         document.getElementById("qnaAddPopup")?.classList.add('is-open');
     }
@@ -118,45 +194,89 @@
         console.log("closeQnaReadPopup");
         $('#qnaReadPopupForm')[0].reset();
         $('#boardUuid').val('');
-        $('#combineUuid').val('');
+        $('#oriReply').val('');
         //  cdEditor_utils.setData("cntntEditors", "");	// 에디터 내용 비우기
 
         document.getElementById("qnaReadPopup")?.classList.remove('is-open');
     }
     function closeAddQnaPopup() {
-        console.log("closeQnaReadPopup");
+        console.log("qnaAddPopupForm");
         $('#qnaAddPopupForm')[0].reset();
         $('#boardUuid').val('');
-        $('#combineUuid').val('');
+        $('#oriReply').val('');
         //  cdEditor_utils.setData("cntntEditors", "");	// 에디터 내용 비우기
 
         document.getElementById("qnaAddPopup")?.classList.remove('is-open');
     }
+    //******************************************************************
+    //* 팝업 저장 버튼
+    //******************************************************************
+    function fnSaveQna() {
+
+        if (!valid.requiredChecked("qnaAddPopupForm")) return;
+
+        let url = "/api/qnaMng/saveQnaMng";
+        let params = do_utils.fnCreateFormData("qnaAddPopupForm");
+        let callBackFn = ( result ) => {
+            do_swal.alert( result.resultMsg , function() {
+                closeQnaPopup();     // 팝업닫기
+                fnSearch(); // 목록 조회
+            });
+        };
+
+        do_ajax.tokenAjax(url, params, callBackFn);
+    }
+    //******************************************************************
+    //* 팝업 답글 저장 버튼
+    //******************************************************************
+    function fnSaveReply() {
+
+        const oriReply =document.getElementById("oriReply").value();
+        const Reply =document.getElementById("replyCntnt").value();
+        if(oriReply && oriReply === Reply){
+            do_swal.alert("변경된 내용이 없습니다.");
+            return false;
+        }
+
+        if (!valid.requiredChecked("qnaReadPopupForm")) return;
+
+        let url = "/api/qnaMng/saveQnaReplyMng";
+        let params = do_utils.fnCreateFormData("qnaReadPopupForm");
+        let callBackFn = ( result ) => {
+            do_swal.alert( result.resultMsg , function() {
+                closeAddQnaPopup();     // 팝업닫기
+                fnSearch(); // 목록 조회
+            });
+        };
+
+        do_ajax.tokenAjax(url, params, callBackFn);
+    }
 
 </script>
-
+<body>
 <main class="main-content">
+    <form id="searchForm" class="search-form border-bottom pb-3 mb-3" onsubmit="return false;">
     <!-- 상단 검색 -->
     <div class="search-area">
         <div class="search-area__content">
             <div>
                 <div class="label-box label-box--lg">
-                    <label for="subject">제목</label>
-                    <input id="subject" type="text">
+                    <label for="srchTitle">제목</label>
+                    <input id="srchTitle" name="srchTitle" type="text">
                 </div>
             </div>
             <div class="search-area__content">
                 <div class="label-box">
-                    <label for="date_start">기간</label>
+                    <label for="srchSttDt">기간</label>
                     <div class="custom-date">
-                        <input type="date" id="date_start" name="">
+                        <input type="date" id="srchSttDt" name="srchSttDt">
                         <span class="custom-date__dash">-</span>
-                        <input type="date" name="">
+                        <input type="date" id="srchStpDt" name="srchStpDt">
                     </div>
                 </div>
                 <div class="label-box">
-                    <label for="notice_writer">작성자</label>
-                    <input type="text" id="notice_writer" name="" placeholder="작성자 입력">
+                    <label for="srchCrtrNm">작성자</label>
+                    <input type="text" id="srchCrtrNm" name="srchCrtrNm" placeholder="작성자 입력">
                 </div>
             </div>
         </div>
@@ -165,11 +285,14 @@
             <button class="btn btn--line">검색</button>
         </div>
     </div>
+    </form>
 
-    <!-- 공지사항 목록 -->
-    <div class="btn-group mLAuto mT20 mB20">
-        <button class="btn">삭제</button>
-        <button class="btn btn--primary" id="btnAdd" onclick="fnBoardAdd();">추가</button>
+    <div class="content-header">
+        <h3 class="sub-title">Q&A 목록</h3>
+        <div class="btn-group mLAuto mT20 mB20">
+            <button class="btn" id="btnDel" onclick="fnBoardDel();">삭제</button>
+            <button class="btn btn--primary" id="btnAdd" onclick="fnBoardAdd();">추가</button>
+        </div>
     </div>
 
     <div class="grid-container">
@@ -191,23 +314,22 @@
             </div>
             <form id="qnaReadPopupForm" onsubmit="return false;">
                 <div class="popup-body">
-                    <input type="hidden" id="atchmflCnncUuid" name="atchmflCnncUuid">
                     <input type="hidden" id="boardUuid" name="boardUuid">
-                    <input type="hidden" id="combineUuid" name="combineUuid">
+                    <input type="hidden" id="oriReply">
 
                     <!-- 단독 사용 (width 100%) -->
                     <div class="label-box w100 mB20">
                         <label for="title"><!--<span class="label-required">*</span>-->제목</label>
-                        <span id="title" class="border-radius-sm">임시제목</span>
+                        <span id="title" class="qnaSpanTitle"></span>
                     </div>
                     <!-- 단독 사용 (width 100%) -->
                     <div class="label-box w100 mB20">
-                        <label for="readContent" class="form-label"><span class="label-required">*</span>내용</label>
-                        <textarea id="readContent" name="readContent" readonly></textarea>
+                        <label for="readContent" class="form-label">내용</label>
+                        <span id="readContent" class="qnaSpan"></span>
                     </div>
                     <div class="label-box w100 mB20">
-                        <label for="cntntEditors" class="form-label"><span class="label-required">*</span>답변</label>
-                        <textarea id="cntntEditors" name="cntntEditors"></textarea>
+                        <label for="replyCntnt" class="form-label"><span class="label-required">*</span>답변</label>
+                        <textarea id="replyCntnt" name="replyCntnt"></textarea>
                     </div>
 
                    <!--첨부파일제외 <div class="dropzone" id="dropzone"></div>-->
@@ -219,7 +341,7 @@
                     <button type="button" class="btn btn--cancel popup-close" id="popupFormCancel"
                             onclick="closeQnaPopup();">취소
                     </button>
-                    <button type="button" class="btn btn--save btnSave" onclick="fnFileUploadCheck();">저장</button>
+                    <button type="button" class="btn btn--save btnSave" onclick="fnSaveReply();">저장</button>
                 </div>
             </div>
         </div>
@@ -237,9 +359,7 @@
             </div>
             <form id="qnaAddPopupForm" onsubmit="return false;">
                 <div class="popup-body">
-                    <input type="hidden" id="addAtchmflCnncUuid" name="atchmflCnncUuid">
                     <input type="hidden" id="addBoardUuid" name="boardUuid">
-                    <input type="hidden" id="addCombineUuid" name="combineUuid">
 
                     <!-- 단독 사용 (width 100%) -->
                     <div class="label-box w100 mB20">
@@ -248,8 +368,8 @@
                     </div>
                     <!-- 단독 사용 (width 100%) -->
                     <div class="label-box w100 mB20">
-                        <label for="cntntEditors" class="form-label"><span class="label-required">*</span>내용</label>
-                        <textarea id="addCntntEditors" name="cntntEditors"></textarea>
+                        <label for="addCntnt" class="form-label"><span class="label-required">*</span>내용</label>
+                        <textarea id="addCntnt" name="cntnt"></textarea>
                     </div>
 
                     <!--첨부파일제외 <div class="dropzone" id="dropzone"></div>-->
@@ -260,7 +380,7 @@
                     <button type="button" class="btn btn--cancel popup-close" id="addPopupFormCancel"
                             onclick="closeAddQnaPopup();">취소
                     </button>
-                    <button type="button" class="btn btn--save btnSave" onclick="fnAddFileUploadCheck();">저장</button>
+                    <button type="button" class="btn btn--save btnSave" onclick="fnSaveQna();">저장</button>
                 </div>
             </div>
         </div>
