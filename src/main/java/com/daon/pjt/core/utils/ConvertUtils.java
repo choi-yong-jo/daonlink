@@ -397,6 +397,7 @@ public class ConvertUtils {
 
         try {
             ObjectMapper cObjectMapper = new ObjectMapper();
+            cObjectMapper.registerModule(new JavaTimeModule());
             return cObjectMapper.readValue(pJsonStr, cls);
         } catch (Exception e) {
             throw new RuntimeException(e);

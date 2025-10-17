@@ -1,7 +1,9 @@
 package com.daon.pjt.biz.common.company.impl;
 
 import com.daon.pjt.biz.common.company.BizCompany;
+import com.daon.pjt.biz.common.company.dto.BizCompanyHisDTO;
 import com.daon.pjt.biz.common.company.dto.BizCompanyMstDTO;
+import com.daon.pjt.biz.common.company.dto.BizSrchCompanyHisDTO;
 import com.daon.pjt.biz.common.company.dto.BizSrchCompanyMstDTO;
 import com.daon.pjt.biz.common.company.mapper.BizCompanyMstMapper;
 import com.daon.pjt.core.utils.StringUtils;
@@ -29,7 +31,7 @@ public class BizCompanyImpl implements BizCompany {
         BizSrchCompanyMstDTO bizSrchCompanyMstDTO = BizSrchCompanyMstDTO.builder()
                 .companyUuid(companyUuid)
                 .build();
-        return bizCompanyMstMapper.select(bizSrchCompanyMstDTO).get(0);
+        return bizCompanyMstMapper.selectOne(bizSrchCompanyMstDTO);
     }
 
     /**
@@ -39,7 +41,7 @@ public class BizCompanyImpl implements BizCompany {
      */
     @Override
     public List<BizCompanyMstDTO> findList(BizSrchCompanyMstDTO bizSrchCompanyMstDTO) {
-        return bizCompanyMstMapper.select(bizSrchCompanyMstDTO);
+        return bizCompanyMstMapper.selectList(bizSrchCompanyMstDTO);
     }
 
     /**
@@ -59,9 +61,27 @@ public class BizCompanyImpl implements BizCompany {
     @Override
     public void executeSave(BizCompanyMstDTO bizCompanyMstDTO) {
         if (StringUtils.isNull(bizCompanyMstDTO.getCompanyUuid())) {
+            //등록
             this.executeAdd(bizCompanyMstDTO);
+
+            BizCompanyHisDTO bizCompanyHisDTO = BizCompanyHisDTO.builder()
+                    .companyUuid(bizCompanyMstDTO.getCompanyUuid())
+                    .changeTypCd("C")
+                    .build();
+            this.executeAddHis(bizCompanyHisDTO);
         } else {
-            this.executeModify(bizCompanyMstDTO);
+            if (this.findOne(bizCompanyMstDTO.getCompanyUuid()) != null) {
+                //수정
+                this.executeModify(bizCompanyMstDTO);
+
+                BizCompanyHisDTO bizCompanyHisDTO = BizCompanyHisDTO.builder()
+                        .companyUuid(bizCompanyMstDTO.getCompanyUuid())
+                        .changeTypCd("U")
+                        .build();
+                this.executeAddHis(bizCompanyHisDTO);
+            } else {
+                throw new RuntimeException("[ERROR] 존재하지 않는 UUID");
+            }
         }
     }
 
@@ -95,6 +115,21 @@ public class BizCompanyImpl implements BizCompany {
                 .build();
 
         bizCompanyMstMapper.update(removeDTO);
+    }
+
+    @Override
+    public List<BizCompanyHisDTO> findHisList(BizSrchCompanyHisDTO bizSrchCompanyHisDTO) {
+        return bizCompanyMstMapper.selectHisList(bizSrchCompanyHisDTO);
+    }
+
+    @Override
+    public Integer countHis(BizSrchCompanyHisDTO bizSrchCompanyHisDTO) {
+        return bizCompanyMstMapper.countHis(bizSrchCompanyHisDTO);
+    }
+
+    @Override
+    public void executeAddHis(BizCompanyHisDTO bizCompanyHisDTO) {
+        bizCompanyMstMapper.insertHis(bizCompanyHisDTO);
     }
 
 }

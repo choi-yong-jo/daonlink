@@ -1,5 +1,7 @@
 package com.daon.pjt.platform.api.bo.stdrInfo.company.controller;
 
+import com.daon.pjt.core.config.api.dto.ApiHeaderDTO;
+import com.daon.pjt.core.utils.RequestUtils;
 import com.daon.pjt.platform.api.bo.stdrInfo.company.dto.req.ReqCompanyChangeHistoryDTO;
 import com.daon.pjt.platform.api.bo.stdrInfo.company.dto.req.ReqCompanyDetailDTO;
 import com.daon.pjt.platform.api.bo.stdrInfo.company.dto.req.ReqCompanyListDTO;
@@ -10,6 +12,7 @@ import com.daon.pjt.platform.api.bo.stdrInfo.company.dto.res.ResCompanyListDTO;
 import com.daon.pjt.platform.api.bo.stdrInfo.company.dto.res.ResCompanySaveDTO;
 import com.daon.pjt.platform.api.bo.stdrInfo.company.service.CompanyService;
 import io.swagger.v3.oas.annotations.Operation;
+import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -65,8 +68,10 @@ public class CompanyController {
      */
     @Operation(summary = "업체정보 등록 및 수정", description = "")
     @PostMapping(value = "/saveCompanyMng")
-    public ResCompanySaveDTO saveCompanyMng(@Valid @RequestBody ReqSaveCompanyDTO reqSaveCompanyDTO) throws Exception {
-        return new ResCompanySaveDTO();
+    public ResCompanySaveDTO saveCompanyMng(HttpServletRequest request, @Valid @RequestBody ReqSaveCompanyDTO reqSaveCompanyDTO) throws Exception {
+        ApiHeaderDTO apiHeaderDTO = RequestUtils.getRequestHeaderData(request);
+
+        return companyService.saveCompanyMng(apiHeaderDTO.getHdrAdminUuid(), reqSaveCompanyDTO);
     }
 
     /**
@@ -94,7 +99,7 @@ public class CompanyController {
     @PostMapping(value = "/getCompanyUpdateHistoryList")
     @Operation(summary = "업체 변경 이력 목록 조회", description = "")
     public ResCompanyChangeHistoryListDTO getCompanyUpdateHistoryList(@Valid @RequestBody ReqCompanyChangeHistoryDTO reqCompanyChangeHistoryDTO) throws Exception {
-        return new ResCompanyChangeHistoryListDTO();
+        return companyService.getCompanyUpdateHistoryList(reqCompanyChangeHistoryDTO);
     }
 
 }

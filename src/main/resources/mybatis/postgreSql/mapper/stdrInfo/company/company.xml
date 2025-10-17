@@ -3,45 +3,60 @@
 
 <mapper namespace="com.daon.pjt.biz.common.company.mapper.BizCompanyMstMapper">
     <!-- 업체정보 조회 -->
-    <select id="select" parameterType="com.daon.pjt.biz.common.company.dto.BizSrchCompanyMstDTO" resultType="com.daon.pjt.biz.common.company.dto.BizCompanyMstDTO">
-        /** company.xml BizCompanyMstMapper.select */
+    <select id="selectOne" parameterType="com.daon.pjt.biz.common.company.dto.BizSrchCompanyMstDTO" resultType="com.daon.pjt.biz.common.company.dto.BizCompanyMstDTO">
+        /** company.xml BizCompanyMstMapper.selectOne */
         SELECT
-            *
-        <include refid="sqlSelectContent"/>
+            cm.*
+            , fn_get_code_name('COMPANY_TYP_CD',cm.company_typ_cd) as company_typ_nm
+        FROM
+            company_mst cm
+        WHERE
+            company_uuid = #{companyUuid}
+        LIMIT 1
+    </select>
+    <select id="selectList" parameterType="com.daon.pjt.biz.common.company.dto.BizSrchCompanyMstDTO" resultType="com.daon.pjt.biz.common.company.dto.BizCompanyMstDTO">
+        /** company.xml BizCompanyMstMapper.selectList */
+        SELECT
+            cm.*
+            , fn_get_code_name('COMPANY_TYP_CD',cm.company_typ_cd) as company_typ_nm
+        FROM
+            company_mst cm
+        <include refid="sqlSelectListCondition"/>
         <if test='offset != null and offset !="" and limit != null and limit !=""'>
             LIMIT #{limit}
             OFFSET #{offset}
         </if>
+        ORDER BY cm.company_nm
     </select>
     <select id="count" parameterType="com.daon.pjt.biz.common.company.dto.BizSrchCompanyMstDTO" resultType="java.lang.Integer">
         /** company.xml BizCompanyMstMapper.count */
         SELECT
             COUNT(1)
-        <include refid="sqlSelectContent"/>
-    </select>
-    <sql id="sqlSelectContent">
         FROM
-            company_mst
+            company_mst cm
+        <include refid="sqlSelectListCondition"/>
+    </select>
+    <sql id="sqlSelectListCondition">
         WHERE
-            del_yn = 'N'
+            cm.del_yn = 'N'
         <if test='companyUuid != null and companyUuid !=""'>
-            AND company_uuid = #{companyUuid}
+            AND cm.company_uuid = #{companyUuid}
         </if>
         <if test='companyCd != null and companyCd !=""'>
-            AND company_cd like concat('%',#{companyCd},'%')
+            AND cm.company_cd like concat('%',#{companyCd},'%')
         </if>
         <if test='companyNm != null and companyNm !=""'>
-            AND company_nm like concat('%',#{companyNm},'%')
+            AND cm.company_nm like concat('%',#{companyNm},'%')
         </if>
         <if test='bizNum != null and bizNum !=""'>
-            AND biz_num like concat('%',#{bizNum},'%')
+            AND cm.biz_num like concat('%',#{bizNum},'%')
         </if>
     </sql>
 
     <!-- 업체정보 등록  -->
     <insert id="insert" parameterType="com.daon.pjt.biz.common.company.dto.BizCompanyMstDTO">
         /** company.xml BizCompanyMstMapper.insert */
-        <selectKey order="BEFORE" resultType="string" keyProperty="genUuid">
+        <selectKey order="BEFORE" resultType="string" keyProperty="companyUuid">
             SELECT gen_random_uuid()
         </selectKey>
         INSERT INTO company_mst (
@@ -63,7 +78,7 @@
             , crtr_uuid
             , modr_uuid
         ) VALUES (
-            #{genUuid}
+            #{companyUuid}
             , #{companyTypCd}
             , #{companyCd}
             , #{companyNm}
@@ -139,4 +154,89 @@
             company_uuid = #{companyUuid}
     </update>
 
+    <select id="selectHisList" parameterType="com.daon.pjt.biz.common.company.dto.BizSrchCompanyHisDTO" resultType="com.daon.pjt.biz.common.company.dto.BizCompanyHisDTO">
+        /** company.xml BizCompanyMstMapper.selectHisList */
+        SELECT
+            ch.*
+            , fn_get_code_name('CHANGE_TYP_CD',ch.change_typ_cd) as change_typ_nm
+            , fn_get_admin_name(ch.modr_uuid) as modr_nm
+        FROM
+            company_his ch
+        <include refid="sqlSelectHisListCondition"/>
+        <if test='offset != null and offset !="" and limit != null and limit !=""'>
+            LIMIT #{limit}
+            OFFSET #{offset}
+        </if>
+        ORDER BY ch.modi_dttm desc
+    </select>
+    <select id="countHis" parameterType="com.daon.pjt.biz.common.company.dto.BizSrchCompanyHisDTO" resultType="java.lang.Integer">
+        /** company.xml BizCompanyMstMapper.countHis */
+        SELECT
+            COUNT(1)
+        FROM
+            company_his ch
+        <include refid="sqlSelectHisListCondition"/>
+    </select>
+    <sql id="sqlSelectHisListCondition">
+        WHERE
+            ch.company_uuid = #{companyUuid}
+    </sql>
+    <!-- 업체정보 변경이력 등록  -->
+    <insert id="insertHis" parameterType="com.daon.pjt.biz.common.company.dto.BizCompanyHisDTO">
+        /** company.xml BizCompanyMstMapper.insertHis */
+        <selectKey order="BEFORE" resultType="string" keyProperty="companyHisUuid">
+            SELECT gen_random_uuid()
+        </selectKey>
+        INSERT INTO company_his (
+            company_his_uuid
+            , change_typ_cd
+            , company_uuid
+            , company_typ_cd
+            , company_cd
+            , company_nm
+            , biz_num
+            , corp_num
+            , industry_cd
+            , biz_typ_cd
+            , president_nm
+            , main_call_num
+            , company_zip_cd
+            , company_addr
+            , company_dtl_addr
+            , contract_stt_dt
+            , contract_stp_dt
+            , del_yn
+            , crtr_uuid
+            , crtn_dttm
+            , modr_uuid
+            , modi_dttm
+        )
+        SELECT
+            #{companyHisUuid}
+            , #{changeTypCd}
+            , company_uuid
+            , company_typ_cd
+            , company_cd
+            , company_nm
+            , biz_num
+            , corp_num
+            , industry_cd
+            , biz_typ_cd
+            , president_nm
+            , main_call_num
+            , company_zip_cd
+            , company_addr
+            , company_dtl_addr
+            , contract_stt_dt
+            , contract_stp_dt
+            , del_yn
+            , crtr_uuid
+            , crtn_dttm
+            , modr_uuid
+            , modi_dttm
+        FROM
+            company_mst
+        WHERE
+            company_uuid = #{companyUuid}
+    </insert>
 </mapper>
