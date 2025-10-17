@@ -11,7 +11,7 @@
         //* window.onload
         //******************************************************************
         $(document).ready(function () {
-            do_utils.createCommCdCombo("emailRegTypeCd", "EMAIL_ADDR_CD", "선택", `[[${adminDetail.getEmailRegTypeCd()}]]`);   // 에미일 주소 selectbox
+            do_utils.createCommCdCombo("emailRegTypeCd", "EMAIL_REG_TYPE_CD", "선택");   // 에미일 주소 selectbox
         });
 
         //******************************************************************
@@ -110,14 +110,14 @@
     <main class="main-content">
         <div class="custom-table mB20">
             <form id="userInfoForm" onsubmit="return false;">
-                <input type="hidden" name="adminUuid" id="adminUuid" th:value="${adminDetail.getAdminUuid()}">
-                <input type="hidden" name="adminLoginId" id="adminLoginId" th:value="${adminDetail.getAdminLoginId()}">
-                <input type="hidden" name="adminAuthGrpUuid" id="adminAuthGrpUuid" th:value="${adminDetail.getAdminAuthGrpUuid()}">
-                <input type="hidden" name="adminAuthUuid" id="adminAuthUuid" th:value="${adminDetail.getAdminAuthUuid()}">
-                <input type="hidden" name="fullEmailAddr" id="fullEmailAddr" th:value="${adminDetail.getFullEmailAddr()}">
-                <input type="hidden" name="adminStatCd" id="adminStatCd" th:value="${adminDetail.getAdminStatCd()}">
-                <input type="hidden" name="faAuthYn" id="faAuthYn" th:value="${adminDetail.getFaAuthYn()}">
-                <input type="hidden" name="faAuthTypeCd" id="faAuthTypeCd" th:value="${adminDetail.getFaAuthTypeCd()}">
+                <input type="hidden" name="adminUuid" id="adminUuid">
+                <input type="hidden" name="adminLoginId" id="adminLoginId">
+                <input type="hidden" name="adminAuthGrpUuid" id="adminAuthGrpUuid">
+                <input type="hidden" name="adminAuthUuid" id="adminAuthUuid">
+                <input type="hidden" name="fullEmailAddr" id="fullEmailAddr">
+                <input type="hidden" name="adminStatCd" id="adminStatCd">
+                <input type="hidden" name="faAuthYn" id="faAuthYn">
+                <input type="hidden" name="faAuthTypeCd" id="faAuthTypeCd">
 
                 <table>
                     <tbody>
@@ -127,14 +127,14 @@
                         </th>
                         <td>
                             <div class="input-group flex-nowrap">
-                                <input type="text" name="adminNm" id="adminNm" th:value="${adminDetail.getAdminNm()}" required>
+                                <input type="text" name="adminNm" id="adminNm" required>
                             </div>
                         </td>
                         <th>
                             <label for="empNo">사원번호</label>
                         </th>
                         <td>
-                            <input type="text" name="empNo" id="empNo" th:value="${adminDetail.getEmpNo()}">
+                            <input type="text" name="empNo" id="empNo">
                         </td>
                     </tr>
                     <tr>
@@ -142,7 +142,7 @@
                             <label>로그인ID</label>
                         </th>
                         <td>
-                            [[${adminDetail.getAdminLoginId()}]]
+
                         </td>
                         <th>
                             <label>비밀번호</label>
@@ -156,7 +156,7 @@
                             <label for="mobileNo"><span class="label-required">*</span>휴대전화번호</label>
                         </th>
                         <td colspan="3">
-                            <input type="text" name="mobileNo" id="mobileNo" th:value="${adminDetail.getMobileNo()}" placeholder="010-0000-0000" required>
+                            <input type="text" name="mobileNo" id="mobileNo" placeholder="010-0000-0000" required>
                         </td>
                     </tr>
                     <tr>
@@ -165,8 +165,8 @@
                         </th>
                         <td colspan="3">
                             <div class="input-group">
-                                <input type="text" name="emailId" id="emailId" placeholder="이메일 아이디" th:value="${adminDetail.getEmailId()}" required>@
-                                <input type="text" name="emailAddrCd" id="emailAddrCd" placeholder="이메일 주소" th:value="${adminDetail.getEmailAddrCd()}" required>
+                                <input type="text" name="emailId" id="emailId" placeholder="이메일 아이디" required>@
+                                <input type="text" name="emailAddrCd" id="emailAddrCd" placeholder="이메일 주소" required>
                                 <select id="emailRegTypeCd" name="emailRegTypeCd" class="form-select w-auto" onchange="fnEmailAddrCdChg(this);"></select>
                             </div>
                         </td>
@@ -176,13 +176,13 @@
                             <label for="positionNm">직책</label>
                         </th>
                         <td>
-                            <input type="text" name="positionNm" id="positionNm" th:value="${adminDetail.getPositionNm()}">
+                            <input type="text" name="positionNm" id="positionNm">
                         </td>
                         <th>
                             <label for="assignPartNm">소속부서</label>
                         </th>
                         <td>
-                            <input type="text" name="assignPartNm" id="assignPartNm" th:value="${adminDetail.getAssignPartNm()}">
+                            <input type="text" name="assignPartNm" id="assignPartNm">
                         </td>
                     </tr>
                     <tr>
@@ -190,13 +190,13 @@
                             <label>관리자권한그룹</label>
                         </th>
                         <td>
-                            [[${adminDetail.getAdminAuthGrpNm()}]]
+
                         </td>
                         <th>
                             <label>관리자권한</label>
                         </th>
                         <td>
-                            [[${adminDetail.getAdminAuthNm()}]]
+
                         </td>
                     </tr>
                     </tbody>
@@ -216,7 +216,7 @@
             <div class="popup-header">
                 <h2 class="popup-title">비밀번호 변경</h2>
                 <button class="popup-close flex-none">
-                    <img src="/static/images/icon_close.svg" alt="닫기" onclick="fnPwChangeLayerClose();">
+                    <img src="/images/icon_close.svg" alt="닫기" onclick="fnPwChangeLayerClose();">
                 </button>
             </div>
             <div class="popup-body">
