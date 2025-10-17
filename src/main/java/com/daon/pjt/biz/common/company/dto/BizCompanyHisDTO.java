@@ -39,6 +39,7 @@ public class BizCompanyHisDTO extends CommonDTO implements Serializable {
     private String crtrUuid;
     private LocalDateTime crtnDttm;
     private String modrUuid;
+    private String modrNm;
     private LocalDateTime modiDttm;
 
 }
