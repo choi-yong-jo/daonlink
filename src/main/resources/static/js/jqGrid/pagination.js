@@ -283,14 +283,29 @@ jqg.goPage = function (gridId, pageNo, rowNum) {
     let $grid = $("#" + gridId);
     let offset = (pageNo - 1) * rowNum;               // 시작 인덱스
 
+    // 기존 postData 읽기
+    let oldPostData = $grid.getGridParam("postData");
+
+    // postData가 JSON 문자열일 경우 파싱 (jqGrid 설정에 따라 실제 object인 경우도 있음)
+    if (typeof oldPostData === "string") {
+        try {
+            oldPostData = JSON.parse(oldPostData);
+        } catch(e) {
+            oldPostData = {};
+        }
+    }
+
+    // 합쳐서 새로 세팅
+    const newPostData = Object.assign({}, oldPostData, {
+        offset: offset,
+        limit: rowNum
+    });
+
     // 서버에 offset, limit 전달을 위해 postData에 설정
     $grid.setGridParam({
         page: pageNo,
         rowNum: rowNum,
-        postData: {
-            offset: offset,
-            limit: rowNum
-        }
+        postData: JSON.stringify(newPostData)
     }).trigger("reloadGrid");
 }
 
