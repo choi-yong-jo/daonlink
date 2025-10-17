@@ -91,8 +91,8 @@
             , #{companyZipCd}
             , #{companyAddr}
             , #{companyDtlAddr}
-            , #{contractSttDt}
-            , #{contractStpDt}
+            , replace(#{contractSttDt}, '-', '')
+            , replace(#{contractStpDt}, '-', '')
             , #{crtrUuid}
             , #{modrUuid}
         )
@@ -142,10 +142,10 @@
             , company_dtl_addr = #{companyDtlAddr}
         </if>
         <if test='contractSttDt != null'>
-            , contract_stt_dt = #{contractSttDt}
+            , contract_stt_dt = replace(#{contractSttDt}, '-', '')
         </if>
         <if test='contractStpDt != null'>
-            , contract_stp_dt = #{contractStpDt}
+            , contract_stp_dt = replace(#{contractStpDt}, '-', '')
         </if>
         <if test='delYn != null'>
             , del_yn = #{delYn}

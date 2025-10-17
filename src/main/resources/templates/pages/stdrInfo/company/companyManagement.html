@@ -144,12 +144,13 @@
 
             $grid.jqGrid({
                 datatype    : "local",
-                colNames    : ['구분', '수정일', '수정자'],
+                colNames    : ['구분', '수정자', '수정일'],
                 colModel    : [
-                    {name: 'changeType', 	index: 'changeType',  	width: 100, 	sortable: false },
-                    {name: 'crtrNm', 	    index: 'crtrNm',  	    width: 100, 	sortable: false },
-                    {name: 'crtnDttm', 	    index: 'crtnDttm',  	width: 100, 	sortable: false }
-                ]
+                    {name: 'changeTypNm', 	index: 'changeTypNm',  	width: 100, 	sortable: false },
+                    {name: 'modrNm', 	    index: 'modrNm',  	    width: 100, 	sortable: false },
+                    {name: 'modiDttm', 	    index: 'modiDttm',  	width: 100, 	sortable: false }
+                ],
+                jsonReader  : {root: "resultData.companyChangeHistoryList"},
             });
         }
 
@@ -187,7 +188,7 @@
             $('#popupSample1').addClass('is-open');
 
             // 업체고유ID를 검색용 UUID에 매칭
-            $("#searchHisForm").find("#srhcCompanyUuid").val(companyUuid);
+            $("#searchHisForm").find("#srchCompanyUuid").val(companyUuid);
 
             // 데이터 조회
             fnSrchHisGridData();
@@ -328,7 +329,7 @@
             </div>
             <div class="popup-body">
                 <form id="searchHisForm" onsubmit="return false;">
-                    <input type="hidden" id="srhcCompanyUuid" name="srhcCompanyUuid"/>
+                    <input type="hidden" id="srchCompanyUuid" name="srchCompanyUuid"/>
 
                     <div class="search-area mB20">
                         <div class="search-area__content">
