@@ -17,6 +17,7 @@ import java.time.LocalDateTime;
 public class BizCompanyMstDTO extends CommonDTO implements Serializable {
     private String companyUuid;         //업체고유id
     private String companyTypCd;            //업체구분코드
+    private String companyTypNm;            //업체구분코드명
     private String companyCd;            //업체코드
     private String companyNm;            //업체명
     private String bizNum;            //사업자번호

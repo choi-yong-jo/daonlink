@@ -1,5 +1,7 @@
 package com.daon.pjt.platform.api.bo.stdrInfo.company.controller;
 
+import com.daon.pjt.core.config.api.dto.ApiHeaderDTO;
+import com.daon.pjt.core.utils.RequestUtils;
 import com.daon.pjt.platform.api.bo.stdrInfo.company.dto.req.ReqCompanyChangeHistoryDTO;
 import com.daon.pjt.platform.api.bo.stdrInfo.company.dto.req.ReqCompanyDetailDTO;
 import com.daon.pjt.platform.api.bo.stdrInfo.company.dto.req.ReqCompanyListDTO;
@@ -8,7 +10,9 @@ import com.daon.pjt.platform.api.bo.stdrInfo.company.dto.res.ResCompanyChangeHis
 import com.daon.pjt.platform.api.bo.stdrInfo.company.dto.res.ResCompanyDetailDTO;
 import com.daon.pjt.platform.api.bo.stdrInfo.company.dto.res.ResCompanyListDTO;
 import com.daon.pjt.platform.api.bo.stdrInfo.company.dto.res.ResCompanySaveDTO;
+import com.daon.pjt.platform.api.bo.stdrInfo.company.service.CompanyService;
 import io.swagger.v3.oas.annotations.Operation;
+import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -38,6 +42,8 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping(value = "/api/companyMng")
 public class CompanyController {
 
+    private final CompanyService companyService;
+
     /**
      * 기준정보 관리 > 업체 관리 > 조회
      * 업체 목록 조회
@@ -49,7 +55,7 @@ public class CompanyController {
     @PostMapping(value = "/getCompanyManageList")
     @Operation(summary = "업체 목록 조회", description = "")
     public ResCompanyListDTO getCompanyManageList(@Valid @RequestBody ReqCompanyListDTO reqCompanyListDTO) throws Exception {
-        return new ResCompanyListDTO();
+        return companyService.getCompanyManageList(reqCompanyListDTO);
     }
 
     /**
@@ -62,8 +68,10 @@ public class CompanyController {
      */
     @Operation(summary = "업체정보 등록 및 수정", description = "")
     @PostMapping(value = "/saveCompanyMng")
-    public ResCompanySaveDTO saveCompanyMng(@Valid @RequestBody ReqSaveCompanyDTO reqSaveCompanyDTO) throws Exception {
-        return new ResCompanySaveDTO();
+    public ResCompanySaveDTO saveCompanyMng(HttpServletRequest request, @Valid @RequestBody ReqSaveCompanyDTO reqSaveCompanyDTO) throws Exception {
+        ApiHeaderDTO apiHeaderDTO = RequestUtils.getRequestHeaderData(request);
+
+        return companyService.saveCompanyMng(apiHeaderDTO.getHdrAdminUuid(), reqSaveCompanyDTO);
     }
 
     /**
@@ -77,7 +85,7 @@ public class CompanyController {
     @PostMapping(value = "/getCompanyDetail")
     @Operation(summary = "업체 상세 조회", description = "업체 상세 조회")
     public ResCompanyDetailDTO getCompanyDetail(@Valid @RequestBody ReqCompanyDetailDTO reqCompanyDetailDTO) throws Exception {
-        return new ResCompanyDetailDTO();
+        return companyService.getCompanyDetail(reqCompanyDetailDTO);
     }
 
     /**
@@ -91,7 +99,7 @@ public class CompanyController {
     @PostMapping(value = "/getCompanyUpdateHistoryList")
     @Operation(summary = "업체 변경 이력 목록 조회", description = "")
     public ResCompanyChangeHistoryListDTO getCompanyUpdateHistoryList(@Valid @RequestBody ReqCompanyChangeHistoryDTO reqCompanyChangeHistoryDTO) throws Exception {
-        return new ResCompanyChangeHistoryListDTO();
+        return companyService.getCompanyUpdateHistoryList(reqCompanyChangeHistoryDTO);
     }
 
 }

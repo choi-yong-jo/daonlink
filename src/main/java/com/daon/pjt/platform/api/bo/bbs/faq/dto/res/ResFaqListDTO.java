@@ -35,12 +35,6 @@ import java.util.List;
 @JsonIgnoreProperties(ignoreUnknown = true)
 public class ResFaqListDTO {
 
-    @Schema(description = "현재페이지", example = "1")
-    private int currentPage;
-
-    @Schema(description = "페이지사이즈", example = "10")
-    private int pageSize;
-
     @Schema(description = "전체건수", example = "144")
     private int totalCount;
 
