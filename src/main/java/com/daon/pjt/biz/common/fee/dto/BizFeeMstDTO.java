@@ -33,6 +33,8 @@ public class BizFeeMstDTO extends CommonDTO implements Serializable {
     private String feeStpDt;        //수수료종료일자
     private String apprStatCd;      //결재상태코드
 
+    private String feeStatCd; //적용상태코드 I:적용중,S:적용예정
+    
     private String delYn;
     private String crtrUuid;
     private LocalDateTime crtnDttm;

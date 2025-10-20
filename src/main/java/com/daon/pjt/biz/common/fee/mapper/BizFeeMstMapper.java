@@ -17,12 +17,20 @@ public interface BizFeeMstMapper {
     BizFeeMstDTO selectOne(BizSrchFeeMstDTO bizSrchFeeMstDTO);
 
     /**
-     * SELECT 단건
+     * SELECT
      *
      * @param bizSrchFeeMstDTO
      * @return
      */
     List<BizFeeMstDTO> selectList(BizSrchFeeMstDTO bizSrchFeeMstDTO);
+
+    /**
+     * 타입별 상태조회
+     *
+     * @param bizFeeMstDTO
+     * @return
+     */
+    List<BizFeeMstDTO> selectStatListByTypCd(BizFeeMstDTO bizFeeMstDTO);
 
     /**
      * SELECT
