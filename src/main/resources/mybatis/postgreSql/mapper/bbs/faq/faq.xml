@@ -117,7 +117,7 @@
     </select>
 
     <!-- FAQ 등록 -->
-    <insert id="insert" parameterType="com.daon.pjt.biz.common.bbs.faq.dto.BizSrchFaqDTO">
+    <insert id="insert" parameterType="com.daon.pjt.biz.common.bbs.faq.dto.BizFaqDTO">
         <selectKey order="BEFORE" resultType="string" keyProperty="faqUuid">
             SELECT gen_random_uuid()
         </selectKey>
