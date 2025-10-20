@@ -3,6 +3,7 @@ package com.daon.pjt.platform.api.bo.bbs.faq.dto.req;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import io.swagger.v3.oas.annotations.media.Schema;
+import jakarta.validation.constraints.NotEmpty;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -34,6 +35,7 @@ import java.util.List;
 @JsonIgnoreProperties(ignoreUnknown = true)
 public class ReqRemoveFaqDTO implements Serializable {
 
+    @NotEmpty(message = "E9100,FAQ고유ID")
     @Schema(description = "FAQ고유ID목록", example = "")
     @JsonProperty(value = "faqUuidList")
     private List<String> faqUuidList;

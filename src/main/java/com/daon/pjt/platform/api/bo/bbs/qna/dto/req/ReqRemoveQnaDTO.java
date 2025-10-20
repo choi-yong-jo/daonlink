@@ -3,6 +3,7 @@ package com.daon.pjt.platform.api.bo.bbs.qna.dto.req;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import io.swagger.v3.oas.annotations.media.Schema;
+import jakarta.validation.constraints.NotEmpty;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -34,7 +35,8 @@ import java.util.List;
 @JsonIgnoreProperties(ignoreUnknown = true)
 public class ReqRemoveQnaDTO implements Serializable {
 
-    @Schema(description = "QNA 목록", example = "")
+    @NotEmpty(message = "E9100,QNA고유ID")
+    @Schema(description = "QNA고유ID목록")
     @JsonProperty(value = "qnaUuidList")
     private List<String> qnaUuidList;
 }
