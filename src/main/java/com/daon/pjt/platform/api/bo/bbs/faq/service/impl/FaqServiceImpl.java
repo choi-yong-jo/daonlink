@@ -60,6 +60,8 @@ public class FaqServiceImpl implements FaqService {
                 .srchStpDt(reqFaqListDTO.getSrchStpDt())
                 .question(reqFaqListDTO.getSrchQuestion())
                 .crtrNm(reqFaqListDTO.getSrchCrtrNm())
+                .offset(reqFaqListDTO.getOffset())
+                .limit(reqFaqListDTO.getLimit())
                 .build();
 
         List<FaqDTO> faqDTOs = bizFaq.findList(bizSrchFaqDTO).stream()
