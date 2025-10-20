@@ -1,4 +1,4 @@
-package com.daon.pjt.biz.common.board.dto;
+package com.daon.pjt.biz.common.bbs.board.dto;
 
 import com.daon.pjt.core.extend.dto.CommonDTO;
 import io.swagger.v3.oas.annotations.media.Schema;

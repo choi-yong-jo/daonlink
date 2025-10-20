@@ -1,7 +1,7 @@
-package com.daon.pjt.biz.common.board;
+package com.daon.pjt.biz.common.bbs.board;
 
-import com.daon.pjt.biz.common.board.dto.BizBoardDTO;
-import com.daon.pjt.biz.common.board.dto.BizSrchBoardDTO;
+import com.daon.pjt.biz.common.bbs.board.dto.BizBoardDTO;
+import com.daon.pjt.biz.common.bbs.board.dto.BizSrchBoardDTO;
 
 import java.util.List;
 

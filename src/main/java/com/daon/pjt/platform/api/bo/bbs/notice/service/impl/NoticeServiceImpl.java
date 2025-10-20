@@ -1,8 +1,8 @@
 package com.daon.pjt.platform.api.bo.bbs.notice.service.impl;
 
-import com.daon.pjt.biz.common.board.BizBoard;
-import com.daon.pjt.biz.common.board.dto.BizBoardDTO;
-import com.daon.pjt.biz.common.board.dto.BizSrchBoardDTO;
+import com.daon.pjt.biz.common.bbs.board.BizBoard;
+import com.daon.pjt.biz.common.bbs.board.dto.BizBoardDTO;
+import com.daon.pjt.biz.common.bbs.board.dto.BizSrchBoardDTO;
 import com.daon.pjt.platform.api.bo.bbs.notice.dto.NoticeDTO;
 import com.daon.pjt.platform.api.bo.bbs.notice.dto.NoticeDetailDTO;
 import com.daon.pjt.platform.api.bo.bbs.notice.dto.req.ReqNoticeDetailDTO;
