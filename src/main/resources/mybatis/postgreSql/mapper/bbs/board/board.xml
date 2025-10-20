@@ -149,7 +149,7 @@
     </select>
 
     <!-- 게시글 등록 -->
-    <insert id="insert" parameterType="com.daon.pjt.biz.common.bbs.board.dto.BizSrchBoardDTO">
+    <insert id="insert" parameterType="com.daon.pjt.biz.common.bbs.board.dto.BizBoardDTO">
         <selectKey order="BEFORE" resultType="string" keyProperty="boardUuid">
             SELECT gen_random_uuid()
         </selectKey>
