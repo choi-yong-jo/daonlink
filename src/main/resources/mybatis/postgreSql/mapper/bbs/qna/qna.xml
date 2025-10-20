@@ -29,7 +29,7 @@
             , fn_get_admin_name(question_crtr_uuid) AS question_crtr_nm     /* 질문작성자명 */
             , to_char(question_crtn_dttm, 'YYYY-MM-DD') AS question_crtn_dt /* 질문작성일자 */
             , fn_get_admin_name(answer_crtr_uuid) AS answer_crtr_nm         /* 답변작성자명 */
-            , to_char(answer_crtr_dttm, 'YYYY-MM-DD') AS answer_crtr_dt     /* 답변작성일자 */
+            , to_char(answer_crtn_dttm, 'YYYY-MM-DD') AS answer_crtr_dt     /* 답변작성일자 */
             , fn_get_admin_name(crtr_uuid) AS crtr_nm       /* 생성자명 */
             , to_char(crtn_dttm, 'YYYY-MM-DD') AS crtn_dt   /* 생성일자 */
             , fn_get_admin_name(modr_uuid) AS modr_nm       /* 변경자명 */
@@ -110,7 +110,7 @@
             , fn_get_admin_name(question_crtr_uuid) AS question_crtr_nm     /* 질문작성자명 */
             , to_char(question_crtn_dttm, 'YYYY-MM-DD') AS question_crtn_dt /* 질문작성일자 */
             , fn_get_admin_name(answer_crtr_uuid) AS answer_crtr_nm         /* 답변작성자명 */
-            , to_char(answer_crtr_dttm, 'YYYY-MM-DD') AS answer_crtr_dt     /* 답변작성일자 */
+            , to_char(answer_crtn_dttm, 'YYYY-MM-DD') AS answer_crtr_dt     /* 답변작성일자 */
             , fn_get_admin_name(crtr_uuid) AS crtr_nm       /* 생성자명 */
             , to_char(crtn_dttm, 'YYYY-MM-DD') AS crtn_dt   /* 생성일자 */
             , fn_get_admin_name(modr_uuid) AS modr_nm       /* 변경자명 */

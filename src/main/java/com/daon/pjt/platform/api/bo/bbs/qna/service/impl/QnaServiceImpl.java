@@ -31,7 +31,7 @@ import java.util.Optional;
  * @since 2025-10-20
  */
 @Slf4j
-@Service(value = "BackofficeFaqServiceImpl")
+@Service(value = "BackofficeQnaServiceImpl")
 @RequiredArgsConstructor
 public class QnaServiceImpl implements QnaService {
 
@@ -109,6 +109,7 @@ public class QnaServiceImpl implements QnaService {
     public ResSaveQnaDTO saveQnaMng(ReqSaveQnaDTO reqSaveQnaDTO, String modrUuid) {
         BizQnaDTO bizQnaDTO = BizQnaDTO.builder()
                 .qnaUuid(reqSaveQnaDTO.getQnaUuid())
+                .viewYn("Y")
                 .title(reqSaveQnaDTO.getTitle())
                 .question(reqSaveQnaDTO.getQuestion())
                 .questionCrtrUuid(modrUuid)

@@ -59,20 +59,20 @@ public class QnaManagementController {
      * @param reqQnaDetailDTO
      * @return
      */
-    @PostMapping(value = "/getFaqDetail")
+    @PostMapping(value = "/getQnaDetail")
     @Operation(summary = "Qna 상세 조회")
     public ResQnaDetailDTO getQnaDetail(@Valid @RequestBody ReqQnaDetailDTO reqQnaDetailDTO) {
         return qnaService.getQnaDetail(reqQnaDetailDTO);
     }
 
     /**
-     * 게시판관리 > Q&A > 질문 등록
+     * 게시판관리 > Q&A > 질문 저장
      * Q&A 등록 처리
      *
      * @param reqSaveQnaDTO
      * @return
      */
-    @Operation(summary = "Qna 등록")
+    @Operation(summary = "Qna 저장")
     @PostMapping(value = "/saveQnaMng")
     public ResSaveQnaDTO saveQnaMng(@Valid @RequestBody ReqSaveQnaDTO reqSaveQnaDTO,
                                     HttpServletRequest request) throws Exception {
@@ -80,13 +80,13 @@ public class QnaManagementController {
     }
 
     /**
-     * 게시판관리 > Q&A > 답변 등록
+     * 게시판관리 > Q&A > 답변 저장
      * Q&A 답글 등록 처리
      *
      * @param reqSaveQnaAnswerDTO
      * @return
      */
-    @Operation(summary = "Qna 등록")
+    @Operation(summary = "Qna 저장")
     @PostMapping(value = "/saveQnaAnswerMng")
     public ResSaveQnaAnswerDTO saveQnaAnswerMng(@Valid @RequestBody ReqSaveQnaAnswerDTO reqSaveQnaAnswerDTO,
                                                 HttpServletRequest request) throws Exception {
