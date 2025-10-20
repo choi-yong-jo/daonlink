@@ -105,8 +105,7 @@ public class NoticeServiceImpl implements NoticeService {
                 .viewSttDt(bizBoardDTO.getViewSttDt())
                 .viewStpDt(bizBoardDTO.getViewStpDt())
                 .cntnt(bizBoardDTO.getCntnt())
-                .atchmflCnncUuid(bizBoardDTO.getAtchmflCnncUuid()) //TODO 첨부파일 컴포넌트 개발 완료 후 필요 파라미터 세팅 수정
-                .combineUuid(null) //TODO 첨부파일 컴포넌트 개발 완료 후 필요 파라미터 세팅 수정
+                .atchmflCnncUuid(bizBoardDTO.getAtchmflCnncUuid())
                 .build();
 
         return ResNoticeDetailDTO.builder()
@@ -134,7 +133,6 @@ public class NoticeServiceImpl implements NoticeService {
                 .title(reqSaveNoticeDTO.getTitle())
                 .cntnt(reqSaveNoticeDTO.getCntnt())
                 .atchmflCnncUuid(reqSaveNoticeDTO.getAtchmflCnncUuid())
-                .combineUuid(reqSaveNoticeDTO.getCombineUuid())
                 .modrUuid(modrUuid)
                 .crtrUuid(modrUuid)
                 .build();

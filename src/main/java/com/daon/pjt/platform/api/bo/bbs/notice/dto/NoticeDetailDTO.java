@@ -42,7 +42,4 @@ public class NoticeDetailDTO implements Serializable {
     @Schema(description = "첨부파일 연결 고유UUID", example = "file-uuid-123")
     private String atchmflCnncUuid;
 
-    @Schema(description = "첨부파일 Uuid", example = "combined-file-uuid-123")
-    private String combineUuid;
-
 }
