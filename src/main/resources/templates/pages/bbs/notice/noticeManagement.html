@@ -13,14 +13,22 @@
     //* window.onload
     //******************************************************************
     $(document).ready(function () {
-        fnGridInit(); // 그리드 생성
-        fnSearch(); // 최초 조회
+        fnGridInit();   // 그리드 생성
+        createEditor(); // 에디터 생성
+        fnSearch();     // 최초 조회
     });
 
     const boardStat = {
         '0000': '일반',
         '9999': '긴급',
     };
+
+    //******************************************************************
+    //* 에디터 생성
+    //******************************************************************
+    function createEditor() {
+        cdEditor_utils.create("cntntEditors");
+    }
 
     //******************************************************************
     //* 공지사항 목록 그리드 생성
@@ -156,7 +164,9 @@
             $form.find("#viewYn").val(noticeDetail.viewYn);   // 노출여부
             $form.find("#viewSttDt").val(noticeDetail.viewSttDt);   // 노출시작일자
             $form.find("#viewStpDt").val(noticeDetail.viewStpDt);   // 노출종류일자
-            $form.find("#cntnt").val(noticeDetail.cntnt);   // 내용
+
+            // 내용 세팅
+            cdEditor_utils.setData("cntntEditors", noticeDetail.cntnt);
         }
 
         do_ajax.tokenAjax(url, params, callBackFn);
@@ -232,7 +242,7 @@
         $('#boardUuid').val('');
         $('#atchmflCnncUuid').val('');
 
-        //  cdEditor_utils.setData("cntntEditors", "");	// 에디터 내용 비우기
+        cdEditor_utils.setData("cntntEditors", "");	// 에디터 내용 비우기
 
         document.getElementById("noticePopup")?.classList.remove('is-open');
     }
@@ -252,6 +262,7 @@
             return false;
         }
 
+        /*
         // 드랍존에서 신규 등록할 파일이 있는지 확인
         let isUploadFile = MultiDropzoneManager.hasQueuedFiles("dropzone");
 
@@ -282,6 +293,9 @@
         } else {
             fnNoticePopupFormSubmit();   // 데이터 저장
         }
+        */
+
+        fnNoticePopupFormSubmit();   // 데이터 저장
     }
 
     //******************************************************************
@@ -290,6 +304,10 @@
     function fnNoticePopupFormSubmit() {
         let url = "/api/noticeMng/saveNoticeMng";
         let params = do_utils.fnCreateFormData("noticePopupForm");
+
+        // 에디터 내용 삽입
+        params.cntnt = cdEditor_utils.getData("cntntEditors");
+
         let callBackFn = ( result ) => {
             do_swal.alert( result.resultMsg , function() {
                 $('#searchForm')[0].reset();
@@ -438,7 +456,7 @@
                                         <label><span class="label-required">*</span>내용</label>
                                     </th>
                                     <td colspan="3">
-                                        <textarea id="cntnt" name="cntnt"></textarea>
+                                        <textarea id="cntntEditors" name="cntntEditors"></textarea>
                                     </td>
                                 </tr>
                                 </tbody>
