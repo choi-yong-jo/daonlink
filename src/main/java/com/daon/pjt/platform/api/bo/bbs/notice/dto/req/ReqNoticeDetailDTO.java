@@ -3,7 +3,11 @@ package com.daon.pjt.platform.api.bo.bbs.notice.dto.req;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import io.swagger.v3.oas.annotations.media.Schema;
-import lombok.*;
+import jakarta.validation.constraints.NotBlank;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+import lombok.NoArgsConstructor;
 
 /**
  * ReqNoticeDetailDTO.java
@@ -22,15 +26,14 @@ import lombok.*;
  *   2025-10-16	김예림			최초 작성
  * </pre>
  */
-@Setter
-@Getter
-@ToString
+@Data
 @Builder
+@NoArgsConstructor
 @AllArgsConstructor
-@RequiredArgsConstructor
 @JsonIgnoreProperties(ignoreUnknown = true)
 public class ReqNoticeDetailDTO {
 
+    @NotBlank(message = "E9100,게시판고유ID")
     @Schema(description = "게시판고유ID", example = "")
     private String srchBoardUuid;
 

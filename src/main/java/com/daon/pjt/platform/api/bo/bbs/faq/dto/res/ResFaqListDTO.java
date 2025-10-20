@@ -2,7 +2,6 @@ package com.daon.pjt.platform.api.bo.bbs.faq.dto.res;
 
 
 import com.daon.pjt.platform.api.bo.bbs.faq.dto.FaqListDTO;
-import com.daon.pjt.platform.api.bo.bbs.notice.dto.NoticeListDTO;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.*;

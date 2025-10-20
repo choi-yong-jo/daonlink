@@ -1,0 +1,232 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.daon.pjt.biz.common.bbs.board.mapper.BizBoardMapper">
+
+    <!-- 게시글 다건 조회 (페이징) -->
+    <select id="selectList"
+            parameterType="com.daon.pjt.biz.common.bbs.board.dto.BizSrchBoardDTO"
+            resultType="com.daon.pjt.biz.common.bbs.board.dto.BizBoardDTO">
+        /*+ board.xml BizBoardMapper.selectList */
+        SELECT
+            <!-- 테이블 컬럼 -->
+            board_uuid                                        /* 게시판고유id */
+            , board_ctgry_cd                                  /* 카테고리코드(00:공지사항) */
+            , board_stat_typ_cd                               /* 게시물상태분류구분코드 */
+            , view_yn                                         /* 노출여부 */
+            , to_char(to_date(view_stt_dt, 'YYYYMMDD'), 'YYYY-MM-DD') AS view_stt_dt    /* 노출시작일자 */
+            , view_stt_tm                                     /* 노출시작시간 */
+            , to_char(to_date(view_stp_dt, 'YYYYMMDD'), 'YYYY-MM-DD') AS view_stp_dt    /* 노출종료일자 */
+            , view_stp_tm                                     /* 노출종료시간 */
+            , title                                           /* 제목 */
+            , cntnt                                           /* 내용 */
+            , atchmfl_cnnc_uuid                               /* 첨부파일연결고유ID */
+            , del_yn                                          /* 삭제여부 */
+            , crtr_uuid                                       /* 생성자고유ID */
+            , crtn_dttm                                       /* 생성일시 */
+            , modr_uuid                                       /* 변경자고유ID */
+            , modi_dttm                                       /* 변경일시 */
+            <!-- 추가 -->
+            , fn_get_code_name('BOARD_STAT_TYP_CD', board_stat_typ_cd) AS board_stat_typ_cd_nm  /* 게시물상태분류구분코드명 */
+            , fn_get_admin_name(crtr_uuid) AS crtr_nm         /* 생성자명 */
+            , to_char(crtn_dttm, 'YYYY-MM-DD') AS crtn_dt     /* 생성일자 */
+            , fn_get_admin_name(modr_uuid) AS modr_nm         /* 변경자명 */
+            , to_char(modi_dttm, 'YYYY-MM-DD') AS modi_dt     /* 변경일자 */
+            , CASE
+                WHEN modi_dttm >= CURRENT_DATE - INTERVAL '1 day' THEN 'Y'
+                ELSE 'N'
+                END AS new_yn                                 /* 신규여부 */
+        <include refid="sqlSelectBoard"/>
+        <!-- TODO ORDER BY에서 조건문 제거 -->
+        ORDER BY
+            CASE
+                WHEN board_stat_typ_cd = '9999' THEN 1
+                ELSE 2
+                END
+            , crtn_dttm desc
+        <if test="offset != null and limit != null">
+            LIMIT #{limit}
+            OFFSET #{offset}
+        </if>
+    </select>
+
+    <!-- 게시글 건수 조회 -->
+    <select id="count" resultType="integer">
+        /*+ board.xml BizBoardMapper.count */
+        SELECT
+            count(1)
+        <include refid="sqlSelectBoard"/>
+    </select>
+
+    <!-- 게시글 조회 (include) -->
+    <sql id="sqlSelectBoard">
+        FROM
+            board
+        WHERE
+            del_yn = 'N'
+        <if test="boardUuid != null and boardUuid != ''">
+            AND board_uuid = #{boardUuid}
+        </if>
+        <if test="boardCtgryCd != null and boardCtgryCd != ''">
+            AND board_ctgry_cd = #{boardCtgryCd}
+        </if>
+        <if test="boardStatTypCd != null and boardStatTypCd != ''">
+            AND board_stat_typ_cd = #{boardStatTypCd}
+        </if>
+        <if test="viewYn != null and viewYn != ''">
+            AND view_yn = #{viewYn}
+        </if>
+        <if test="srchSttDt != null and srchSttDt != ''">
+<!--            AND crtn_dttm BETWEEN coalesce(nullif(#{srchSttDt}, ''), '19990101') AND coalesce(nullif(#{srchStpDt}, ''), '99991231')-->
+            <![CDATA[
+            AND crtn_dttm >=
+                CASE WHEN #{srchSttDt} = '' THEN '1900-01-01'::timestamp
+                     ELSE #{srchSttDt}::date::timestamp END
+            AND crtn_dttm <
+                CASE WHEN #{srchStpDt} = '' THEN '9999-12-31'::timestamp
+                     ELSE (#{srchStpDt}::date + INTERVAL '1 day')::timestamp END
+            ]]>
+        </if>
+        <if test="title != null and title != ''">
+            AND title LIKE concat('%', #{title}, '%')
+        </if>
+        <if test="crtrNm != null and crtrNm != ''">
+            AND fn_get_admin_name(crtr_uuid) LIKE concat('%', #{crtrNm}, '%')
+        </if>
+    </sql>
+
+    <!-- 게시글 단건 조회 -->
+    <select id="selectOne"
+            parameterType="com.daon.pjt.biz.common.bbs.board.dto.BizSrchBoardDTO"
+            resultType="com.daon.pjt.biz.common.bbs.board.dto.BizBoardDTO">
+        /*+ board.xml BizBoardMapper.selectOne */
+        SELECT
+            <!-- 테이블 컬럼 -->
+            board_uuid                                        /* 게시판고유id */
+            , board_ctgry_cd                                  /* 카테고리코드(00:공지사항) */
+            , board_stat_typ_cd                               /* 게시물상태분류구분코드 */
+            , view_yn                                         /* 노출여부 */
+            , to_char(to_date(view_stt_dt, 'YYYYMMDD'), 'YYYY-MM-DD') AS view_stt_dt    /* 노출시작일자 */
+            , view_stt_tm                                     /* 노출시작시간 */
+            , to_char(to_date(view_stp_dt, 'YYYYMMDD'), 'YYYY-MM-DD') AS view_stp_dt    /* 노출종료일자 */
+            , view_stp_tm                                     /* 노출종료시간 */
+            , title                                           /* 제목 */
+            , cntnt                                           /* 내용 */
+            , atchmfl_cnnc_uuid                               /* 첨부파일연결고유ID */
+            , del_yn                                          /* 삭제여부 */
+            , crtr_uuid                                       /* 생성자고유ID */
+            , crtn_dttm                                       /* 생성일시 */
+            , modr_uuid                                       /* 변경자고유ID */
+            , modi_dttm                                       /* 변경일시 */
+            <!-- 추가 -->
+            , fn_get_code_name('BOARD_STAT_TYP_CD', board_stat_typ_cd) AS board_stat_typ_cd_nm  /* 게시물상태분류구분코드명 */
+            , fn_get_admin_name(crtr_uuid) AS crtr_nm         /* 생성자명 */
+            , to_char(crtn_dttm, 'YYYY-MM-DD') AS crtn_dt     /* 생성일자 */
+            , fn_get_admin_name(modr_uuid) AS modr_nm         /* 변경자명 */
+            , to_char(modi_dttm, 'YYYY-MM-DD') AS modi_dt     /* 변경일자 */
+            <![CDATA[
+            , CASE
+                WHEN modi_dttm >= CURRENT_DATE - INTERVAL '1 day' THEN 'Y'
+                ELSE 'N'
+                END AS new_yn                                 /* 신규여부 */
+            ]]>
+        FROM
+            board
+        WHERE
+            del_yn = 'N'
+            AND board_uuid = #{boardUuid}
+    </select>
+
+    <!-- 게시글 건수 조회 by Uuid -->
+    <select id="countByUuid" resultType="integer">
+        /*+ board.xml BizBoardMapper.countByUuid */
+        SELECT
+            count(1)
+        FROM
+            board
+        WHERE
+            board_uuid = #{boardUuid}
+    </select>
+
+    <!-- 게시글 등록 -->
+    <insert id="insert" parameterType="com.daon.pjt.biz.common.bbs.board.dto.BizSrchBoardDTO">
+        <selectKey order="BEFORE" resultType="string" keyProperty="boardUuid">
+            SELECT gen_random_uuid()
+        </selectKey>
+        /*+ board.xml BizBoardMapper.insert */
+        INSERT INTO board (
+            board_uuid
+            , board_ctgry_cd
+            , board_stat_typ_cd
+            , view_yn
+            , view_stt_dt
+            , view_stt_tm
+            , view_stp_dt
+            , view_stp_tm
+            , title
+            , cntnt
+            , atchmfl_cnnc_uuid
+            , crtr_uuid
+            , modr_uuid
+        ) VALUES (
+            #{boardUuid}
+            , #{boardCtgryCd}
+            , #{boardStatTypCd}
+            , #{viewYn}
+            , #{viewSttDt}
+            , #{viewSttTm}
+            , #{viewStpDt}
+            , #{viewStpTm}
+            , #{title}
+            , #{cntnt}
+            , #{atchmflCnncUuid}
+            , #{crtrUuid}
+            , #{modrUuid}
+        )
+    </insert>
+
+    <!-- 게시글 수정 -->
+    <update id="update" parameterType="com.daon.pjt.biz.common.bbs.board.dto.BizBoardDTO">
+        /*+ board.xml BizBoardMapper.update */
+        UPDATE
+            board
+        SET
+            modr_uuid = #{modrUuid}
+            , modi_dttm = now()
+        <if test='boardCtgryCd != null'>
+            , board_ctgry_cd = #{boardCtgryCd}
+        </if>
+        <if test='boardStatTypCd != null'>
+            , board_stat_typ_cd = #{boardStatTypCd}
+        </if>
+        <if test='viewYn != null'>
+            , view_yn = #{viewYn}
+        </if>
+        <if test='viewSttDt != null'>
+            , view_stt_dt = #{viewSttDt}
+        </if>
+        <if test='viewSttTm != null'>
+            , view_stt_tm = #{viewSttTm}
+        </if>
+        <if test='viewStpDt != null'>
+            , view_stp_dt = #{viewStpDt}
+        </if>
+        <if test='viewStpTm != null'>
+            , view_stp_tm = #{viewStpTm}
+        </if>
+        <if test='title != null'>
+            , title = #{title}
+        </if>
+        <if test='cntnt != null'>
+            , cntnt = #{cntnt}
+        </if>
+        <if test='atchmflCnncUuid != null'>
+            , atchmfl_cnnc_uuid = #{atchmflCnncUuid}
+        </if>
+        <if test='delYn != null'>
+            , del_yn = #{delYn}
+        </if>
+        WHERE
+            board_uuid = #{boardUuid}
+    </update>
+</mapper>
