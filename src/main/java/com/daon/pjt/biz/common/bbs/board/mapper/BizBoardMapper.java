@@ -1,7 +1,7 @@
-package com.daon.pjt.biz.common.board.mapper;
+package com.daon.pjt.biz.common.bbs.board.mapper;
 
-import com.daon.pjt.biz.common.board.dto.BizBoardDTO;
-import com.daon.pjt.biz.common.board.dto.BizSrchBoardDTO;
+import com.daon.pjt.biz.common.bbs.board.dto.BizBoardDTO;
+import com.daon.pjt.biz.common.bbs.board.dto.BizSrchBoardDTO;
 import org.apache.ibatis.annotations.Mapper;
 
 import java.util.List;

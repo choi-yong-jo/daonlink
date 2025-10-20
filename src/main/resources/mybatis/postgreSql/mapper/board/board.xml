@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
 
-<mapper namespace="com.daon.pjt.biz.common.board.mapper.BizBoardMapper">
+<mapper namespace="com.daon.pjt.biz.common.bbs.board.mapper.BizBoardMapper">
 
     <!-- 게시글 다건 조회 (페이징) -->
     <select id="selectList"
-            parameterType="com.daon.pjt.biz.common.board.dto.BizSrchBoardDTO"
-            resultType="com.daon.pjt.biz.common.board.dto.BizBoardDTO">
+            parameterType="com.daon.pjt.biz.common.bbs.board.dto.BizSrchBoardDTO"
+            resultType="com.daon.pjt.biz.common.bbs.board.dto.BizBoardDTO">
         /*+ board.xml BizBoardMapper.selectList */
         SELECT
             <!-- 테이블 컬럼 -->
@@ -97,8 +97,8 @@
 
     <!-- 게시글 단건 조회 -->
     <select id="selectOne"
-            parameterType="com.daon.pjt.biz.common.board.dto.BizSrchBoardDTO"
-            resultType="com.daon.pjt.biz.common.board.dto.BizBoardDTO">
+            parameterType="com.daon.pjt.biz.common.bbs.board.dto.BizSrchBoardDTO"
+            resultType="com.daon.pjt.biz.common.bbs.board.dto.BizBoardDTO">
         /*+ board.xml BizBoardMapper.selectOne */
         SELECT
             <!-- 테이블 컬럼 -->
@@ -149,7 +149,7 @@
     </select>
 
     <!-- 게시글 등록 -->
-    <insert id="insert" parameterType="com.daon.pjt.biz.common.board.dto.BizSrchBoardDTO">
+    <insert id="insert" parameterType="com.daon.pjt.biz.common.bbs.board.dto.BizSrchBoardDTO">
         <selectKey order="BEFORE" resultType="string" keyProperty="boardUuid">
             SELECT gen_random_uuid()
         </selectKey>
@@ -186,7 +186,7 @@
     </insert>
 
     <!-- 게시글 수정 -->
-    <update id="update" parameterType="com.daon.pjt.biz.common.board.dto.BizBoardDTO">
+    <update id="update" parameterType="com.daon.pjt.biz.common.bbs.board.dto.BizBoardDTO">
         /*+ board.xml BizBoardMapper.update */
         UPDATE
             board

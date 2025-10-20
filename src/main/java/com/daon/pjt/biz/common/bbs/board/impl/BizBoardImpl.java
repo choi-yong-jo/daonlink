@@ -1,9 +1,9 @@
-package com.daon.pjt.biz.common.board.impl;
+package com.daon.pjt.biz.common.bbs.board.impl;
 
-import com.daon.pjt.biz.common.board.BizBoard;
-import com.daon.pjt.biz.common.board.dto.BizBoardDTO;
-import com.daon.pjt.biz.common.board.dto.BizSrchBoardDTO;
-import com.daon.pjt.biz.common.board.mapper.BizBoardMapper;
+import com.daon.pjt.biz.common.bbs.board.BizBoard;
+import com.daon.pjt.biz.common.bbs.board.dto.BizBoardDTO;
+import com.daon.pjt.biz.common.bbs.board.dto.BizSrchBoardDTO;
+import com.daon.pjt.biz.common.bbs.board.mapper.BizBoardMapper;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
