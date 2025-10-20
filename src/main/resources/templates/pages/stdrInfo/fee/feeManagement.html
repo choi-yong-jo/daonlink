@@ -102,20 +102,30 @@
                 datatype    : "local",
                 colNames    : ['결제수단구분', '결제수단', '수수료구분', '수수료금액구분', '수수료율(%)', '최저수수료(원)', '수수료 적용 시작일자', '수수료 적용 종료일자'],
                 colModel    : [
-                    {name: 'payMethodTypNm', 	index: 'payMethodTypNm',  	width: 100, sortable: false },
-                    {name: 'payMethodNm', 	    index: 'payMethodNm',  	    width: 100, sortable: false },
-                    {name: 'feeTypNm', 	        index: 'feeTypNm',  	    width: 100, sortable: false },
-                    {name: 'feeAmtTypNm', 	    index: 'feeAmtTypNm',  	    width: 100, sortable: false },
-                    {name: 'feeVal', 	        index: 'feeVal',  	        width: 100, sortable: false },
-                    {name: 'feeMinAmt', 	    index: 'feeMinAmt',  	    width: 100, sortable: false },
-                    {name: 'feeSttDt', 	        index: 'feeSttDt',  	    width: 100, sortable: false },
-                    {name: 'feeStpDt', 	        index: 'feeStpDt',  	    width: 100, sortable: false }
+                    {name: 'payMethodTypNm', 	index: 'payMethodTypNm',    align:'center', width: 100, sortable: false },
+                    {name: 'payMethodNm', 	    index: 'payMethodNm',       align:'center', width: 100, sortable: false },
+                    {name: 'feeTypNm', 	        index: 'feeTypNm',          align:'center', width: 100, sortable: false },
+                    {name: 'feeAmtTypNm', 	    index: 'feeAmtTypNm',       align:'center', width: 100, sortable: false },
+                    {name: 'feeVal', 	        index: 'feeVal',            align:'right',  width: 100, sortable: false },
+                    {name: 'feeMinAmt', 	    index: 'feeMinAmt',         align:'right',  width: 100, sortable: false },
+                    {name: 'feeSttDt', 	        index: 'feeSttDt',          align:'center', width: 100, sortable: false,    ...fnDataCustom() },
+                    {name: 'feeStpDt', 	        index: 'feeStpDt',          align:'center', width: 100, sortable: false,    ...fnDataCustom() }
                 ],
                 jsonReader  : {
                     root: "resultData.feeHistoryList",
                     records: "resultData.totalCount"
                 },
             });
+
+            function fnDataCustom() {
+                return {
+                    formatter : function(cellValue, options, rowObject) {
+                        const stt = do_date.formatDate8to10(cellValue) || '';
+                        if (stt) return stt;
+                        return '';
+                    }
+                };
+            }
 
             // 그룹 헤더
             $grid.jqGrid('setGroupHeaders', {
@@ -188,7 +198,7 @@
             $('#feePopupHist').addClass('is-open');
 
             let jqGridFn = (result) => {
-                $("#grid").setGridParam({
+                $("#grid003").setGridParam({
                     url: "/api/feeMng/getFeeHistoryList"
                     , postData : JSON.stringify({srchCompanyUuid : gridRowData.companyUuid})
                     , ajaxGridOptions: {
