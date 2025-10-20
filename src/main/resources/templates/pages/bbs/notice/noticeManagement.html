@@ -13,9 +13,7 @@
     //* window.onload
     //******************************************************************
     $(document).ready(function () {
-
         fnGridInit(); // 그리드 생성
-
         fnSearch(); // 최초 조회
     });
 
@@ -23,6 +21,7 @@
         '0000': '일반',
         '9999': '긴급',
     };
+
     //******************************************************************
     //* 공지사항 목록 그리드 생성
     //******************************************************************
@@ -88,20 +87,13 @@
                     $('#grid_selectAll').prop('checked', total > 0 && total === checked);
                 });
             },
-            onCellSelect: function (rowId, iCol, cellcontent, e) {	// 셀 클릭 이벤트
-                const target = $(e.target);
-                console.log("onCellSelect", rowId, iCol, cellcontent, e);
-                console.log("target", target);
-                // 체크박스 클릭 시 onCellSelect 이벤트를 무시
-                if (iCol===0||target.hasClass('select-checkbox') || target.is('label')) {
-                    $(this).jqGrid('setSelection', rowId, true);
-                    return;
-                }
-
-                fnNoticePopupDetail(rowId); // 게시판 상세 조회
-            },
+            // 그리드 더블클릭 이벤트
+            ondblClickRow: function(rowid, iRow, iCol, e) {
+                fnNoticePopupDetail(rowid); // 게시판 상세 조회
+            }
         });
     }
+
     //******************************************************************
     //* 게시판 조회
     //******************************************************************
@@ -129,8 +121,8 @@
 
         //전체 체크 초기화
         $('#grid_selectAll').prop('checked', false);
-
     }
+
     //******************************************************************
     //* 게시판 상세 조회
     //******************************************************************
@@ -150,7 +142,6 @@
 
             $form.find("#atchmflCnncUuid").val(noticeDetail.atchmflCnncUuid);   // 첨부파일 연결 고유UUID
             $form.find("#boardUuid").val(noticeDetail.boardUuid);   // 게시판 고유 ID
-            $form.find("#combineUuid").val(noticeDetail.combineUuid);   //첨부파일 Uuid
             $form.find("#title").val(noticeDetail.title);   // 제목
             $form.find("#boardStatTypCd").val(noticeDetail.boardStatTypCd); // 공지구분
             $form.find("#boardCtgryCd").val(noticeDetail.boardCtgryCd);  // 게시판정보
@@ -164,6 +155,7 @@
 
         document.getElementById("noticePopup")?.classList.add('is-open');
     }
+
     //******************************************************************
     //* 게시글 삭제 버튼
     //******************************************************************
@@ -197,6 +189,7 @@
 
         });
     }
+
     //******************************************************************
     //* 게시물 추가 팝업 호출
     //******************************************************************
@@ -204,11 +197,12 @@
         $('#noticePopupForm')[0].reset();
         $('#boardUuid').val('');
 
-       // fnCreateDropzone();	// 첨부파일 드래그앤 드랍존 생성
+        //fnCreateDropzone();	// 첨부파일 드래그앤 드랍존 생성
 
         $('#modalsrchTitle').text('공지사항 등록');
         document.getElementById("noticePopup")?.classList.add('is-open');
     }
+
     //******************************************************************
     //* 첨부파일 드래그앤 드랍존 생성
     //******************************************************************
@@ -216,10 +210,11 @@
         MultiDropzoneManager.initDropzone("dropzone", {
             maxFiles: 5
         }, {}, {
-            combineUuid: $("#noticePopupForm").find("#combineUuid").val(),
+            atchmflCnncUuid: $("#noticePopupForm").find("#atchmflCnncUuid").val(),
             reset: true
         });
     }
+
     //******************************************************************
     //* 팝업 취소버튼
     //******************************************************************
@@ -227,19 +222,55 @@
         console.log("closeNoticePopup");
         $('#noticePopupForm')[0].reset();
         $('#boardUuid').val('');
-        $('#combineUuid').val('');
+        $('#atchmflCnncUuid').val('');
 
         //  cdEditor_utils.setData("cntntEditors", "");	// 에디터 내용 비우기
 
         document.getElementById("noticePopup")?.classList.remove('is-open');
     }
+
     //******************************************************************
-    //* 팝업 저장 버튼
+    //* 팝업 "저장" 버튼 클릭 이벤트
     //******************************************************************
     function fnSaveNotice() {
-
         if (!valid.requiredChecked("noticePopupForm")) return;
 
+        // 드랍존에서 신규 등록할 파일이 있는지 확인
+        let isUploadFile = MultiDropzoneManager.hasQueuedFiles("dropzone");
+
+        if (isUploadFile) {
+            MultiDropzoneManager.uploadAll((results) => {
+                let $noticePopupForm = $("#noticePopupForm");
+
+                // 실패 확인 한건 이라고 실패면 alert창 띄우기.
+                const failed = results.some(r => r.files.some(r2 => r2.status !== "success"));
+
+                if (failed) {
+                    do_swal.alert("파일 업로드에 실패한 파일이 있습니다. 다시 시도해 주세요.");
+                    fnCreateDropzone();	// 첨부파일 드래그앤 드랍존 생성
+                    return; // 실패 시 이후 로직 처리 중단
+                }
+
+                // 각 Dropzone에서 반환된 파일 목록 및 UUID 정보 처리
+                let formattedResults = MultiDropzoneManager.formatDropzoneResults(results);
+                console.log("가공된 결과:", formattedResults);
+
+                // 원하는 작업 수행
+                if (formattedResults.length > 0) {
+                    $noticePopupForm.find('#atchmflCnncUuid').val(formattedResults[0].dropzone);
+                }
+
+                fnNoticePopupFormSubmit();   // 데이터 저장
+            });
+        } else {
+            fnNoticePopupFormSubmit();   // 데이터 저장
+        }
+    }
+
+    //******************************************************************
+    //* 공지사항 데이터 저장
+    //******************************************************************
+    function fnNoticePopupFormSubmit() {
         let url = "/api/noticeMng/saveNoticeMng";
         let params = do_utils.fnCreateFormData("noticePopupForm");
         let callBackFn = ( result ) => {
@@ -252,7 +283,6 @@
 
         do_ajax.tokenAjax(url, params, callBackFn);
     }
-
 </script>
 <body>
 <main class="main-content">
@@ -321,59 +351,85 @@
 
             <div class="popup-header">
                 <h2 class="popup-title" id="modalsrchTitle">공지사항 상세</h2>
+                <button class="popup-close flex-none mLAuto"  onclick="closeNoticePopup();">
+                    <img src="/static/images/icon_close.svg" alt="닫기">
+                </button>
             </div>
             <form id="noticePopupForm" onsubmit="return false;">
-                <div class="popup-body">
-                    <input type="hidden" id="atchmflCnncUuid" name="atchmflCnncUuid">
-                    <input type="hidden" id="boardUuid" name="boardUuid">
-                    <input type="hidden" id="combineUuid" name="combineUuid">
+                <input type="hidden" id="atchmflCnncUuid" name="atchmflCnncUuid">
+                <input type="hidden" id="boardUuid" name="boardUuid">
 
-                    <!-- 단독 사용 (width 100%) -->
-                    <div class="label-box w100 mB20">
-                        <label for="title"><span class="label-required">*</span>제목</label>
-                        <input type="text" id="title" name="title" placeholder="제목" maxlength="50" required>
-                    </div>
-                    <div class="field-group mB20">
-                        <div class="label-box">
-                            <label><span class="label-required">*</span>공지구분</label>
-                            <select id="boardStatTypCd" name="boardStatTypCd" class="form-select w-auto">
-                                <option value="">선택</option>
-                                <option value="0000">일반</option>
-                                <option value="9999">긴급</option>
-                            </select>
+                <div class="popup-body">
+                    <div class="tab-content on" data-tab-content="companyTab">
+                        <div class="custom-table">
+                            <table>
+                                <tbody>
+                                <tr>
+                                    <th>
+                                        <label for="title"><span class="label-required">*</span>제목</label>
+                                    </th>
+                                    <td colspan="3">
+                                        <input type="text" id="title" name="title" placeholder="제목" maxlength="50" required>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th>
+                                        <label for="boardStatTypCd"><span class="label-required">*</span>공지구분</label>
+                                    </th>
+                                    <td>
+                                        <select id="boardStatTypCd" name="boardStatTypCd" class="form-select w-auto">
+                                            <option value="">선택</option>
+                                            <option value="0000">일반</option>
+                                            <option value="9999">긴급</option>
+                                        </select>
+                                    </td>
+                                    <th>
+                                        <label for="boardCtgryCd"><span class="label-required">*</span>노출구분</label>
+                                    </th>
+                                    <td>
+                                        <select id="boardCtgryCd" name="boardCtgryCd" class="form-select w-auto">
+                                            <option value="">선택</option>
+                                            <option value="00">공지사항</option>
+                                        </select>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th>
+                                        <label>노출여부</label>
+                                    </th>
+                                    <td colspan="3">
+                                        <span class="custom-ck" style="margin-top: 40px;">
+                                            <input type="checkbox" name="viewYn" id="viewYn" value="Y" checked>
+                                            <label for="viewYn">노출여부</label>
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th>
+                                        <label><span class="label-required">*</span>노출기간</label>
+                                    </th>
+                                    <td colspan="3">
+                                        <div class="custom-date">
+                                            <input type="date" id="viewSttDt" name="viewSttDt" required/>
+                                            <span class="custom-date__dash">-</span>
+                                            <input type="date" id="viewStpDt" name="viewStpDt" required/>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th>
+                                        <label><span class="label-required">*</span>내용</label>
+                                    </th>
+                                    <td colspan="3">
+                                        <textarea id="cntnt" name="cntnt"></textarea>
+                                    </td>
+                                </tr>
+                                </tbody>
+                            </table>
                         </div>
-                        <div class="label-box">
-                            <label><span class="label-required">*</span>노출구분</label>
-                            <select id="boardCtgryCd" name="boardCtgryCd" class="form-select w-auto">
-                                <option value="">선택</option>
-                                <option value="00">공지사항</option>
-                            </select>
-                        </div>
-                        <div class="label-box">
-                                <span class="custom-ck" style="margin-top: 40px;">
-                                    <input type="checkbox" name="viewYn" id="viewYn" value="Y" checked>
-                                    <label for="viewYn">노출여부</label>
-                                </span>
-                        </div>
                     </div>
-                    <div class="field-group mB20">
-                        <div class="label-box">
-                            <label><span class="label-required">*</span>노출기간</label>
-                            <div class="custom-date">
-                                <input type="date" class=" form-control d-inline-block w-auto" name="viewSttDt"
-                                       id="viewSttDt" placeholder="시작일" required>
-                                <span class="mx-1">~</span>
-                                <input type="date" class=" form-control d-inline-block w-auto" name="viewStpDt"
-                                       id="viewStpDt" placeholder="종료일" required>
-                            </div>
-                        </div>
-                    </div>
-                    <!-- 단독 사용 (width 100%) -->
-                    <div class="label-box w100 mB20">
-                        <label for="cntnt" class="form-label"><span class="label-required">*</span>내용</label>
-                        <textarea id="cntnt" name="cntnt"></textarea>
-                    </div>
-                <!--    <div class="dropzone" id="dropzone"></div>-->
+
+                    <!-- <div class="dropzone" id="dropzone"></div> -->
                 </div>
             </form>
             <div class="popup-footer">
