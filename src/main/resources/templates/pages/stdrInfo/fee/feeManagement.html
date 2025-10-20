@@ -190,9 +190,7 @@
             let jqGridFn = (result) => {
                 $("#grid").setGridParam({
                     url: "/api/feeMng/getFeeHistoryList"
-                    , postData : {
-                        srchCompanyUuid : gridRowData.companyUuid
-                    }
+                    , postData : JSON.stringify({srchCompanyUuid : gridRowData.companyUuid})
                     , ajaxGridOptions: {
                         contentType: "application/json"
                         , headers: {
@@ -253,9 +251,7 @@
             let jqGridFn = (result) => {
                 $("#grid002").setGridParam({
                     url: "/api/feeMng/getFeeManageList"
-                    , postData : {
-                        srchCompanyUuid : companyUuid
-                    }
+                    , postData : JSON.stringify({srchCompanyUuid : companyUuid})
                     , ajaxGridOptions: {
                         contentType: "application/json"
                         , headers: {
@@ -298,9 +294,7 @@
             let grid002RowData = $grid002.jqGrid('getRowData', rowid);
 
             let url = "/api/feeMng/getFeeDetail";
-            let params = {
-                srchFeeUuid: grid002RowData.feeUuid
-            };
+            let params = JSON.stringify({srchFeeUuid: grid002RowData.feeUuid});
             let callBackFn = ( result ) => {
                 let $form = $("#feeForm");
                 $form[0].reset();   // 폼객체 초기화
