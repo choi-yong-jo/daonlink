@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.daon.pjt.biz.common.fee.mapper.BizFeeMstMapper">
+    <!-- 수수료 조회 -->
+    <select id="selectOne" parameterType="com.daon.pjt.biz.common.fee.dto.BizSrchFeeMstDTO" resultType="com.daon.pjt.biz.common.fee.dto.BizFeeMstDTO">
+        /** feeMst.xml BizFeeMstMapper.selectOne */
+        SELECT
+            fm.*
+            , fn_get_code_name('FEE_TYP_CD',fm.fee_typ_cd) as fee_typ_nm
+            , fn_get_code_name('PAY_METHOD_TYP_CD',fm.pay_method_typ_cd) as pay_method_typ_nm
+            , fn_get_code_name('PAY_METHOD_CD',fm.pay_method_cd) as pay_method_nm
+            , fn_get_code_name('FEE_AMT_TYP_CD',fm.fee_amt_typ_cd) as fee_amt_typ_nm
+            , fn_get_code_name('APPR_STAT_CD',fm.appr_stat_cd) as appr_stat_nm
+        FROM
+            fee_mst fm
+        WHERE
+            fee_uuid = #{feeUuid}
+        LIMIT 1
+    </select>
+    <select id="selectList" parameterType="com.daon.pjt.biz.common.fee.dto.BizSrchFeeMstDTO" resultType="com.daon.pjt.biz.common.fee.dto.BizFeeMstDTO">
+        /** feeMst.xml BizFeeMstMapper.selectList */
+        SELECT
+            fm.*
+            , fn_get_code_name('FEE_TYP_CD',fm.fee_typ_cd) as fee_typ_nm
+            , fn_get_code_name('PAY_METHOD_TYP_CD',fm.pay_method_typ_cd) as pay_method_typ_nm
+            , fn_get_code_name('PAY_METHOD_CD',fm.pay_method_cd) as pay_method_nm
+            , fn_get_code_name('FEE_AMT_TYP_CD',fm.fee_amt_typ_cd) as fee_amt_typ_nm
+            , fn_get_code_name('APPR_STAT_CD',fm.appr_stat_cd) as appr_stat_nm
+        FROM
+            fee_mst fm
+        <include refid="sqlSelectListCondition"/>
+        ORDER BY fm.fee_grp_cd,fm.fee_seq desc
+        <if test='offset != null and limit != null'>
+            LIMIT #{limit}
+            OFFSET #{offset}
+        </if>
+    </select>
+    <select id="count" parameterType="com.daon.pjt.biz.common.fee.dto.BizSrchFeeMstDTO" resultType="java.lang.Integer">
+        /** feeMst.xml BizFeeMstMapper.count */
+        SELECT
+            COUNT(1)
+        FROM
+            fee_mst fm
+        <include refid="sqlSelectListCondition"/>
+    </select>
+    <sql id="sqlSelectListCondition">
+        WHERE
+            fm.company_uuid = #{companyUuid}
+            AND fm.del_yn = 'N'
+    </sql>
+
+    <!-- 수수료정보 등록  -->
+    <insert id="insert" parameterType="com.daon.pjt.biz.common.fee.dto.BizFeeMstDTO">
+        /** feeMst.xml BizFeeMstMapper.insert */
+        <selectKey order="BEFORE" resultType="string" keyProperty="feeUuid">
+            SELECT gen_random_uuid()
+        </selectKey>
+        INSERT INTO fee_mst (
+            fee_uuid
+            ,company_uuid
+            ,fee_seq
+            ,fee_grp_cd
+            ,fee_typ_cd
+            ,pay_method_typ_cd
+            ,pay_method_cd
+            ,fee_amt_typ_cd
+            ,fee_min_amt
+            ,fee_val
+            ,fee_stt_dt
+            ,fee_stp_dt
+            ,appr_stat_cd
+            ,crtr_uuid
+            ,modr_uuid
+        ) VALUES (
+             #{feeUuid}
+            ,#{companyUuid}
+            ,#{feeSeq}
+            ,#{feeGrpCd}
+            ,#{feeTypCd}
+            ,#{payMethodTypCd}
+            ,#{payMethodCd}
+            ,#{feeAmtTypCd}
+            ,#{feeMinAmt}
+            ,#{feeVal}
+            ,replace(#{feeSttDt}, '-', '')
+            ,replace(#{feeStpDt}, '-', '')
+            ,#{apprStatCd}
+            ,#{crtrUuid}
+            ,#{modrUuid}
+        )
+    </insert>
+
+    <!-- 수수료정보 수정  -->
+    <update id="update" parameterType="com.daon.pjt.biz.common.fee.dto.BizFeeMstDTO">
+        /** feeMst.xml BizFeeMstMapper.update */
+        UPDATE
+            fee_mst
+        SET
+            modr_uuid = #{modrUuid}
+            , modi_dttm = NOW()
+        <if test='companyUuid != null'>
+            , company_uuid = #{companyUuid}
+        </if>
+        <if test='feeSeq != null'>
+            , fee_seq = #{feeSeq}
+        </if>
+        <if test='feeGrpCd != null'>
+            , fee_grp_cd = #{feeGrpCd}
+        </if>
+        <if test='feeTypCd != null'>
+            , fee_typ_cd = #{feeTypCd}
+        </if>
+        <if test='payMethodTypCd != null'>
+            , pay_method_typ_cd = #{payMethodTypCd}
+        </if>
+        <if test='payMethodCd != null'>
+            , pay_method_cd = #{payMethodCd}
+        </if>
+        <if test='feeAmtTypCd != null'>
+            , fee_amt_typ_cd = #{feeAmtTypCd}
+        </if>
+        <if test='feeMinAmt != null'>
+            , fee_min_amt = #{feeMinAmt}
+        </if>
+        <if test='feeVal != null'>
+            , fee_val = #{feeVal}
+        </if>
+        <if test='feeSttDt != null'>
+            , fee_stt_dt = replace(#{feeSttDt}, '-', '')
+        </if>
+        <if test='feeStpDt != null'>
+            , fee_stp_dt = replace(#{feeStpDt}, '-', '')
+        </if>
+        <if test='apprStatCd != null'>
+            , appr_stat_cd = #{apprStatCd}
+        </if>
+        <if test='delYn != null'>
+            , del_yn = #{delYn}
+        </if>
+        WHERE
+            fee_uuid = #{feeUuid}
+    </update>
+
+</mapper>
