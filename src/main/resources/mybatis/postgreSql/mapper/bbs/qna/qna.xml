@@ -1,0 +1,194 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.daon.pjt.biz.common.bbs.qna.mapper.BizQnaMapper">
+
+    <!-- QNA 다건 조회 (페이징) -->
+    <select id="selectList"
+            parameterType="com.daon.pjt.biz.common.bbs.qna.dto.BizSrchQnaDTO"
+            resultType="com.daon.pjt.biz.common.bbs.qna.dto.BizQnaDTO">
+        /*+ qna.xml BizQnaMapper.selectList */
+        SELECT
+            <!-- 테이블 컬럼 -->
+            qna_uuid                                        /* QNA고유ID */
+            , qna_ctgry_cd                                  /* QNA카테고리코드 */
+            , view_yn                                       /* 노출여부 */
+            , title                                         /* 제목 */
+            , question                                      /* 질문 */
+            , question_crtr_uuid                            /* 질문작성자고유ID */
+            , question_crtn_dttm                            /* 질문작성일시 */
+            , answer                                        /* 답변 */
+            , answer_crtr_uuid                              /* 답변작성자고유ID */
+            , answer_crtn_dttm                              /* 답변작성일시 */
+            , del_yn                                        /* 삭제여부 */
+            , crtr_uuid                                     /* 생성자고유ID */
+            , crtn_dttm                                     /* 생성일시 */
+            , modr_uuid                                     /* 변경자고유ID */
+            , modi_dttm                                     /* 변경일시 */
+            <!-- 추가 -->
+            , fn_get_admin_name(question_crtr_uuid) AS question_crtr_nm     /* 질문작성자명 */
+            , to_char(question_crtn_dttm, 'YYYY-MM-DD') AS question_crtn_dt /* 질문작성일자 */
+            , fn_get_admin_name(answer_crtr_uuid) AS answer_crtr_nm         /* 답변작성자명 */
+            , to_char(answer_crtr_dttm, 'YYYY-MM-DD') AS answer_crtr_dt     /* 답변작성일자 */
+            , fn_get_admin_name(crtr_uuid) AS crtr_nm       /* 생성자명 */
+            , to_char(crtn_dttm, 'YYYY-MM-DD') AS crtn_dt   /* 생성일자 */
+            , fn_get_admin_name(modr_uuid) AS modr_nm       /* 변경자명 */
+            , to_char(modi_dttm, 'YYYY-MM-DD') AS modi_dt   /* 변경일자 */
+        <include refid="sqlSelectQna"/>
+        ORDER BY
+            crtn_dttm DESC
+        <if test="offset != null and limit != null">
+            LIMIT #{limit}
+            OFFSET #{offset}
+        </if>
+    </select>
+
+    <!-- QNA 건수 조회 -->
+    <select id="count" resultType="integer">
+        /*+ qna.xml BizQnaMapper.count */
+        SELECT
+            count(1)
+        <include refid="sqlSelectQna"/>
+    </select>
+
+    <!-- QNA 조회 (include) -->
+    <sql id="sqlSelectQna">
+        FROM
+            qna
+        WHERE
+            del_yn = 'N'
+        <if test="qnaUuid != null and qnaUuid != ''">
+            AND qna_uuid = #{qnaUuid}
+        </if>
+        <if test="qnaCtgryCd != null and qnaCtgryCd != ''">
+            AND qna_ctgry_cd = #{qnaCtgryCd}
+        </if>
+        <if test="viewYn != null and viewYn != ''">
+            AND view_yn = #{viewYn}
+        </if>
+        <if test="srchSttDt != null and srchSttDt != ''">
+            <![CDATA[
+            AND crtn_dttm >=
+                CASE WHEN #{srchSttDt} = '' THEN '1900-01-01'::timestamp
+                     ELSE #{srchSttDt}::date::timestamp END
+            AND crtn_dttm <
+                CASE WHEN #{srchStpDt} = '' THEN '9999-12-31'::timestamp
+                     ELSE (#{srchStpDt}::date + INTERVAL '1 day')::timestamp END
+            ]]>
+        </if>
+        <if test="title != null and title != ''">
+            AND title LIKE concat('%', #{title}, '%')
+        </if>
+        <if test="crtrNm != null and crtrNm != ''">
+            AND fn_get_admin_name(crtr_uuid) LIKE concat('%', #{crtrNm}, '%')
+        </if>
+    </sql>
+
+    <!-- QNA 단건 조회 -->
+    <select id="selectOne"
+            parameterType="com.daon.pjt.biz.common.bbs.qna.dto.BizSrchQnaDTO"
+            resultType="com.daon.pjt.biz.common.bbs.qna.dto.BizQnaDTO">
+        /*+ qna.xml BizQnaMapper.selectOne */
+        SELECT
+            <!-- 테이블 컬럼 -->
+            qna_uuid                                        /* QNA고유ID */
+            , qna_ctgry_cd                                  /* QNA카테고리코드 */
+            , view_yn                                       /* 노출여부 */
+            , title                                         /* 제목 */
+            , question                                      /* 질문 */
+            , question_crtr_uuid                            /* 질문작성자고유ID */
+            , question_crtn_dttm                            /* 질문작성일시 */
+            , answer                                        /* 답변 */
+            , answer_crtr_uuid                              /* 답변작성자고유ID */
+            , answer_crtn_dttm                              /* 답변작성일시 */
+            , del_yn                                        /* 삭제여부 */
+            , crtr_uuid                                     /* 생성자고유ID */
+            , crtn_dttm                                     /* 생성일시 */
+            , modr_uuid                                     /* 변경자고유ID */
+            , modi_dttm                                     /* 변경일시 */
+            <!-- 추가 -->
+            , fn_get_admin_name(question_crtr_uuid) AS question_crtr_nm     /* 질문작성자명 */
+            , to_char(question_crtn_dttm, 'YYYY-MM-DD') AS question_crtn_dt /* 질문작성일자 */
+            , fn_get_admin_name(answer_crtr_uuid) AS answer_crtr_nm         /* 답변작성자명 */
+            , to_char(answer_crtr_dttm, 'YYYY-MM-DD') AS answer_crtr_dt     /* 답변작성일자 */
+            , fn_get_admin_name(crtr_uuid) AS crtr_nm       /* 생성자명 */
+            , to_char(crtn_dttm, 'YYYY-MM-DD') AS crtn_dt   /* 생성일자 */
+            , fn_get_admin_name(modr_uuid) AS modr_nm       /* 변경자명 */
+            , to_char(modi_dttm, 'YYYY-MM-DD') AS modi_dt   /* 변경일자 */
+        FROM
+            qna
+        WHERE
+            del_yn = 'N'
+            AND qna_uuid = #{qnaUuid}
+    </select>
+
+    <!-- QNA 건수 조회 by Uuid -->
+    <select id="countByUuid" resultType="integer">
+        /*+ qna.xml BizQnaMapper.countByUuid */
+        SELECT
+            count(1)
+        FROM
+            qna
+        WHERE
+            qna_uuid = #{qnaUuid}
+    </select>
+
+    <!-- QNA 등록 -->
+    <insert id="insert" parameterType="com.daon.pjt.biz.common.bbs.qna.dto.BizQnaDTO">
+        <selectKey order="BEFORE" resultType="string" keyProperty="qnaUuid">
+            SELECT gen_random_uuid()
+        </selectKey>
+        /*+ qna.xml BizQnaMapper.insert */
+        INSERT INTO qna (
+            qna_uuid
+            , qna_ctgry_cd
+            , view_yn
+            , title
+            , question
+            , question_crtr_uuid
+            , crtr_uuid
+            , modr_uuid
+        ) VALUES (
+            #{qnaUuid}
+            , #{qnaCtgryCd}
+            , #{viewYn}
+            , #{title}
+            , #{question}
+            , #{questionCrtrUuid}
+            , #{crtrUuid}
+            , #{modrUuid}
+        )
+    </insert>
+
+    <!-- QNA 수정 -->
+    <update id="update" parameterType="com.daon.pjt.biz.common.bbs.qna.dto.BizQnaDTO">
+        /*+ qna.xml BizQnaMapper.update */
+        UPDATE
+            qna
+        SET
+            modr_uuid = #{modrUuid}
+            , modi_dttm = now()
+        <if test='qnaCtgryCd != null'>
+            , qna_ctgry_cd = #{qnaCtgryCd}
+        </if>
+        <if test='viewYn != null'>
+            , view_yn = #{viewYn}
+        </if>
+        <if test='title != null'>
+            , title = #{title}
+        </if>
+        <if test='question != null'>
+            , question = #{question}
+        </if>
+        <if test='answer != null'>
+            , answer = #{answer}
+            , answer_crtr_uuid = #{answerCrtrUuid}
+            , answer_crtn_dttm = now()
+        </if>
+        <if test='delYn != null'>
+            , del_yn = #{delYn}
+        </if>
+        WHERE
+            qna_uuid = #{qnaUuid}
+    </update>
+</mapper>

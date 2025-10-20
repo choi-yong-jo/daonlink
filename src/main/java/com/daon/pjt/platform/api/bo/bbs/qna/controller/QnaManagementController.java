@@ -1,16 +1,10 @@
 package com.daon.pjt.platform.api.bo.bbs.qna.controller;
 
-import com.daon.pjt.platform.api.bo.bbs.faq.dto.req.ReqFaqDetailDTO;
-import com.daon.pjt.platform.api.bo.bbs.faq.dto.req.ReqFaqListDTO;
-import com.daon.pjt.platform.api.bo.bbs.faq.dto.req.ReqRemoveFaqDTO;
-import com.daon.pjt.platform.api.bo.bbs.faq.dto.req.ReqSaveFaqDTO;
-import com.daon.pjt.platform.api.bo.bbs.faq.dto.res.ResFaqDetailDTO;
-import com.daon.pjt.platform.api.bo.bbs.faq.dto.res.ResFaqListDTO;
-import com.daon.pjt.platform.api.bo.bbs.faq.dto.res.ResRemoveFaqDTO;
-import com.daon.pjt.platform.api.bo.bbs.faq.dto.res.ResSaveFaqDTO;
 import com.daon.pjt.platform.api.bo.bbs.qna.dto.req.*;
 import com.daon.pjt.platform.api.bo.bbs.qna.dto.res.*;
+import com.daon.pjt.platform.api.bo.bbs.qna.service.QnaService;
 import io.swagger.v3.oas.annotations.Operation;
+import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -19,22 +13,23 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import static com.daon.pjt.core.utils.RequestUtils.getHeaderAdminUuid;
+
 /**
  * QnaManagementController.java
  * 게시판관리 > Q&A 화면용 api Controller
  *
  * @author 김예림
- * @since 2025-10-16
  * @version 1.0
- * @see
- *
- * <pre>
+ * @see <pre>
  * << 개정이력(Modification Information) >>
  *
  *   수정일      수정자           수정내용
  *  -------    -------------    ----------------------
  *   2025-10-16	김예림			최초 작성 - Sample 코드
+ *   2025-10-20	강석원			비즈니스 로직 추가
  * </pre>
+ * @since 2025-10-16
  */
 @Slf4j
 @RequiredArgsConstructor
@@ -42,69 +37,74 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping(value = "/api/qnaMng")
 public class QnaManagementController {
 
+    private final QnaService qnaService;
+
     /**
      * 게시판관리 > Q&A > 조회
      * Q&A 목록 조회
-     * @param cReqQnaListDTO
+     *
+     * @param reqQnaListDTO
      * @return
-     * @throws Exception
      */
     @PostMapping(value = "/getQnaManageList")
-    @Operation(summary = "Qna 조회", description = "")
-    public ResQnaListDTO getQnaManageList(@Valid @RequestBody ReqQnaListDTO cReqQnaListDTO) throws Exception {
-        return new ResQnaListDTO();
-    }
-
-    /**
-     * 게시판관리 > Q&A > 등록
-     * Q&A 등록 처리
-     * @param cReqSaveQnaDTO
-     * @return
-     * @throws Exception
-     */
-    @Operation(summary = "Qna 등록", description = "")
-    @PostMapping(value = "/saveQnaMng")
-    public ResSaveQnaDTO saveQnaMng(@Valid @RequestBody ReqSaveQnaDTO cReqSaveQnaDTO) throws Exception {
-        return new ResSaveQnaDTO();
-    }
-
-    /**
-     * 게시판관리 > Q&A > 답글등록
-     * Q&A 답글 등록 처리
-     * @param cReqSaveQnaReplyDTO
-     * @return
-     * @throws Exception
-     */
-    @Operation(summary = "Qna 등록", description = "")
-    @PostMapping(value = "/saveQnaReplyMng")
-    public ResSaveQnaReplyDTO saveQnaReplyMng(@Valid @RequestBody ReqSaveQnaReplyDTO cReqSaveQnaReplyDTO) throws Exception {
-        return new ResSaveQnaReplyDTO();
+    @Operation(summary = "Qna 조회")
+    public ResQnaListDTO getQnaManageList(@Valid @RequestBody ReqQnaListDTO reqQnaListDTO) {
+        return qnaService.getQnaManageList(reqQnaListDTO);
     }
 
     /**
      * 게시판관리 > Q&A > 상세 조회
      * Q&A 상세 조회
-     * @param cReqQnaDetailDTO
+     *
+     * @param reqQnaDetailDTO
      * @return
-     * @throws Exception
      */
     @PostMapping(value = "/getFaqDetail")
-    @Operation(summary = "Qna 상세 조회", description = "")
-    public ResQnaDetailDTO getQnaDetail(@Valid @RequestBody ReqQnaDetailDTO cReqQnaDetailDTO) throws Exception {
-        return new ResQnaDetailDTO();
+    @Operation(summary = "Qna 상세 조회")
+    public ResQnaDetailDTO getQnaDetail(@Valid @RequestBody ReqQnaDetailDTO reqQnaDetailDTO) {
+        return qnaService.getQnaDetail(reqQnaDetailDTO);
+    }
+
+    /**
+     * 게시판관리 > Q&A > 질문 등록
+     * Q&A 등록 처리
+     *
+     * @param reqSaveQnaDTO
+     * @return
+     */
+    @Operation(summary = "Qna 등록")
+    @PostMapping(value = "/saveQnaMng")
+    public ResSaveQnaDTO saveQnaMng(@Valid @RequestBody ReqSaveQnaDTO reqSaveQnaDTO,
+                                    HttpServletRequest request) throws Exception {
+        return qnaService.saveQnaMng(reqSaveQnaDTO, getHeaderAdminUuid(request));
+    }
+
+    /**
+     * 게시판관리 > Q&A > 답변 등록
+     * Q&A 답글 등록 처리
+     *
+     * @param reqSaveQnaAnswerDTO
+     * @return
+     */
+    @Operation(summary = "Qna 등록")
+    @PostMapping(value = "/saveQnaAnswerMng")
+    public ResSaveQnaAnswerDTO saveQnaAnswerMng(@Valid @RequestBody ReqSaveQnaAnswerDTO reqSaveQnaAnswerDTO,
+                                                HttpServletRequest request) throws Exception {
+        return qnaService.saveQnaAnswerMng(reqSaveQnaAnswerDTO, getHeaderAdminUuid(request));
     }
 
     /**
      * 게시판관리 > Q&A > 삭제
      * Q&A 삭제 처리
-     * @param cReqRemoveQnaDTO
+     *
+     * @param reqRemoveQnaDTO
      * @return
-     * @throws Exception
      */
-    @Operation(summary = "Qna 삭제", description = "")
+    @Operation(summary = "Qna 삭제")
     @PostMapping(value = "/removeQna")
-    public ResRemoveQnaDTO removeQna(@Valid @RequestBody ReqRemoveQnaDTO cReqRemoveQnaDTO) throws Exception {
-        return new ResRemoveQnaDTO();
+    public ResRemoveQnaDTO removeQna(@Valid @RequestBody ReqRemoveQnaDTO reqRemoveQnaDTO,
+                                     HttpServletRequest request) throws Exception {
+        return qnaService.removeQna(reqRemoveQnaDTO, getHeaderAdminUuid(request));
     }
 
 }

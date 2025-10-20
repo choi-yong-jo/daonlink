@@ -1,10 +1,12 @@
 package com.daon.pjt.platform.api.bo.bbs.qna.dto.res;
 
 
-import com.daon.pjt.platform.api.bo.bbs.qna.dto.QnaListDTO;
+import com.daon.pjt.platform.api.bo.bbs.qna.dto.QnaDTO;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import io.swagger.v3.oas.annotations.media.Schema;
-import lombok.*;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
 
 import java.util.List;
 
@@ -20,21 +22,19 @@ import java.util.List;
  *   수정일      수정자           수정내용
  *  -------    -------------    ----------------------
  *   2025-10-16	김예림		    최초 작성
+ *   2025-10-20	강석원			비즈니스 로직에 따른 수정
  * </pre>
  * @since 2025-10-16
  */
-@Setter
-@Getter
-@ToString
+@Data
 @Builder
 @AllArgsConstructor
-@RequiredArgsConstructor
 @JsonIgnoreProperties(ignoreUnknown = true)
 public class ResQnaListDTO {
 
     @Schema(description = "전체건수", example = "144")
     private int totalCount;
 
-    private List<QnaListDTO> qnaList;
+    private List<QnaDTO> qnaList;
 
 }
