@@ -14,7 +14,7 @@ import lombok.experimental.SuperBuilder;
 @NoArgsConstructor
 @AllArgsConstructor
 @EqualsAndHashCode(callSuper = true)
-@Schema(description = "게시판 DTO")
+@Schema(description = "게시판 검색 DTO")
 public class BizSrchBoardDTO extends SrchCommonDTO {
 
     private String boardUuid;       //게시판고유ID

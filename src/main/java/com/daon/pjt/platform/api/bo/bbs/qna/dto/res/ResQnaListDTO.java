@@ -1,7 +1,6 @@
 package com.daon.pjt.platform.api.bo.bbs.qna.dto.res;
 
 
-import com.daon.pjt.platform.api.bo.bbs.faq.dto.FaqListDTO;
 import com.daon.pjt.platform.api.bo.bbs.qna.dto.QnaListDTO;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import io.swagger.v3.oas.annotations.media.Schema;
@@ -14,17 +13,15 @@ import java.util.List;
  * Qna 요청 응답 DTO
  *
  * @author 김예림
- * @since 2025-10-16
  * @version 1.0
- * @see
- *
- * <pre>
+ * @see <pre>
  * << 개정이력(Modification Information) >>
  *
  *   수정일      수정자           수정내용
  *  -------    -------------    ----------------------
  *   2025-10-16	김예림		    최초 작성
  * </pre>
+ * @since 2025-10-16
  */
 @Setter
 @Getter
