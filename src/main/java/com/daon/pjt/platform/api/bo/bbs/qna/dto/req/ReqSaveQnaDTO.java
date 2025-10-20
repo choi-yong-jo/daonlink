@@ -2,6 +2,7 @@ package com.daon.pjt.platform.api.bo.bbs.qna.dto.req;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import io.swagger.v3.oas.annotations.media.Schema;
+import jakarta.validation.constraints.NotBlank;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -35,9 +36,11 @@ public class ReqSaveQnaDTO implements Serializable {
     @Schema(description = "QNA고유ID", example = "")
     private String qnaUuid;
 
+    @NotBlank(message = "E9100,제목")
     @Schema(description = "제목", example = "")
     private String title;
 
+    @NotBlank(message = "E9100,질문")
     @Schema(description = "질문", example = "")
     private String question;
 }

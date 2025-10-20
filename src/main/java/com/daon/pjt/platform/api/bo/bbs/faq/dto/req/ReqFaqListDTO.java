@@ -31,7 +31,7 @@ import lombok.NoArgsConstructor;
 @JsonIgnoreProperties(ignoreUnknown = true)
 public class ReqFaqListDTO {
     
-    @Schema(description = "노출구분", example = "")
+    @Schema(description = "FAQ카테고리코드", example = "")
     private String faqCtgryCd;
 
     @Schema(description = "질문", example = "")

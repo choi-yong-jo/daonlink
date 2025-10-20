@@ -3,6 +3,7 @@ package com.daon.pjt.platform.api.bo.bbs.faq.dto.req;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import io.swagger.v3.oas.annotations.media.Schema;
+import jakarta.validation.constraints.NotBlank;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -31,6 +32,7 @@ import lombok.NoArgsConstructor;
 @JsonIgnoreProperties(ignoreUnknown = true)
 public class ReqFaqDetailDTO {
 
+    @NotBlank(message = "E9100,FAQ고유ID")
     @Schema(description = "FAQ고유ID", example = "")
     private String srchFaqUuid;
 }
