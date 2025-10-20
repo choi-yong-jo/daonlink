@@ -98,6 +98,14 @@
     //* 게시판 조회
     //******************************************************************
     function  fnSearch(){
+        const srchSttDt = document.getElementById("srchSttDt");
+        const srchStpDt = document.getElementById("srchStpDt");
+
+        if(srchSttDt.value > srchStpDt.value){
+            do_swal.alert("시작일이 종료일보다 큽니다.");
+            srchSttDt.focus();
+            return false;
+        }
         let jqGridFn = (result)=>{
 
             let params = do_utils.fnCreateFormData("searchForm");
@@ -234,6 +242,15 @@
     //******************************************************************
     function fnSaveNotice() {
         if (!valid.requiredChecked("noticePopupForm")) return;
+
+        const viewSttDt = document.getElementById("viewSttDt");
+        const viewStpDt = document.getElementById("viewStpDt");
+
+        if(viewSttDt.value > viewStpDt.value){
+            do_swal.alert("시작일이 종료일보다 큽니다.");
+            viewSttDt.focus();
+            return false;
+        }
 
         // 드랍존에서 신규 등록할 파일이 있는지 확인
         let isUploadFile = MultiDropzoneManager.hasQueuedFiles("dropzone");
