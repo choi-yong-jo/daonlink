@@ -61,7 +61,7 @@
 
             $grid.jqGrid({
                 datatype    : "local",
-                colNames    : ['결제수단구분', '결제수단', '수수료구분', '수수료금액구분', '수수료율(%)', '최저수수료(원)', '수수료 적용 시작일자', '수수료 적용 종료일자', ''],
+                colNames    : ['결제수단구분', '결제수단', '수수료구분', '수수료금액구분', '수수료율(%)', '최저수수료(원)', '수수료 적용 시작일자', '수수료 적용 종료일자', '', ''],
                 colModel    : [
                     {name: 'payMethodTypNm', 	index: 'payMethodTypNm',    align:'center', width: 100, sortable: false },
                     {name: 'payMethodNm', 	    index: 'payMethodNm',       align:'center', width: 100, sortable: false },
@@ -71,6 +71,7 @@
                     {name: 'feeMinAmt', 	    index: 'feeMinAmt',         align:'right',  width: 100, sortable: false,    formatter: 'currency', formatoptions: {decimalPlaces: 0, thousandsSeparator: ',', decimalSeparator: '.'}   },
                     {name: 'feeSttDt', 	        index: 'feeSttDt',          align:'center', width: 100, sortable: false,    ...fnDataCustom() },
                     {name: 'feeStpDt', 	        index: 'feeStpDt',          align:'center', width: 100, sortable: false,    ...fnDataCustom() },
+                    {name: 'companyUuid', 	    index: 'companyUuid',  	    hidden: true    },
                     {name: 'feeUuid', 	        index: 'feeUuid',  	        hidden: true    }
                 ],
                 jsonReader  : {
@@ -106,7 +107,7 @@
                     {name: 'payMethodNm', 	    index: 'payMethodNm',       align:'center', width: 100, sortable: false },
                     {name: 'feeTypNm', 	        index: 'feeTypNm',          align:'center', width: 100, sortable: false },
                     {name: 'feeAmtTypNm', 	    index: 'feeAmtTypNm',       align:'center', width: 100, sortable: false },
-                    {name: 'feeVal', 	        index: 'feeVal',            align:'right',  width: 100, sortable: false },
+                    {name: 'feeVal', 	        index: 'feeVal',            align:'right',  width: 100, sortable: false,    formatter: 'currency', formatoptions: {decimalPlaces: 6, thousandsSeparator: ',', decimalSeparator: '.'} },
                     {name: 'feeMinAmt', 	    index: 'feeMinAmt',         align:'right',  width: 100, sortable: false,    formatter: 'currency', formatoptions: {decimalPlaces: 0, thousandsSeparator: ',', decimalSeparator: '.'}   },
                     {name: 'feeSttDt', 	        index: 'feeSttDt',          align:'center', width: 100, sortable: false,    ...fnDataCustom() },
                     {name: 'feeStpDt', 	        index: 'feeStpDt',          align:'center', width: 100, sortable: false,    ...fnDataCustom() }
@@ -161,16 +162,24 @@
 
             $form.find("#companyUuid").val(rowData.companyUuid);
 
+            let nextDayStr = fnNextDay();
+            $form.find("#feeSttDt").attr("min", nextDayStr);
+            $form.find("#feeSttDt").val(nextDayStr);
+            $form.find("#feeStpDt").val("9999-12-31");
+
+            do_utils.setFormReadonly($form, false);
+        }
+
+        //******************************************************************
+        //* 오늘 기준 다음날짜를 가져온다.
+        //******************************************************************
+        function fnNextDay() {
             let today = new Date();
             today.setDate(today.getDate() + 1); // 내일 날짜로 세팅
             let yyyy = today.getFullYear();
             let mm = String(today.getMonth() + 1).padStart(2, '0');
             let dd = String(today.getDate()).padStart(2, '0');
-            let nextDayStr = yyyy + '-' + mm + '-' + dd;
-
-            $form.find("#feeSttDt").attr("min", nextDayStr);
-            $form.find("#feeSttDt").val(nextDayStr);
-            $form.find("#feeStpDt").val("9999-12-31");
+            return yyyy + '-' + mm + '-' + dd;
         }
 
         //******************************************************************
@@ -332,6 +341,9 @@
                 $form.find("#feeStpDt").val(do_date.formatDate8to10(feeDetail.feeStpDt));   // 수수료적용 종료일자
 
                 fnFeeUpdateCheck();
+
+                let nextDayStr = fnNextDay();
+                $form.find("#feeSttDt").attr("min", nextDayStr);
             }
 
             do_ajax.tokenAjax(url, params, callBackFn);
@@ -360,6 +372,11 @@
             // 적용예정: 오늘 < 시작일
             else if (todayStr < feeSttDt) {
                 do_utils.setFormReadonly($form, false);
+
+                // KEY 3가지의 경우는 수정 불가능하게 한다.
+                $form.find("#payMethodTypCd").prop("disabled", true);
+                $form.find("#payMethodCd").prop("disabled", true);
+                $form.find("#feeTypCd").prop("disabled", true);
             }
             // 과거 내역 등
             else {
