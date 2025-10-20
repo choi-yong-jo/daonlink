@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.daon.pjt.biz.common.company.mapper.BizCompanyHisMapper">
+    <select id="selectList" parameterType="com.daon.pjt.biz.common.company.dto.BizSrchCompanyHisDTO" resultType="com.daon.pjt.biz.common.company.dto.BizCompanyHisDTO">
+        /** companyHis.xml BizCompanyHisMapper.selectList */
+        SELECT
+            ch.*
+            , fn_get_code_name('CHANGE_TYP_CD',ch.change_typ_cd) as change_typ_nm
+            , fn_get_admin_name(ch.modr_uuid) as modr_nm
+        FROM
+            company_his ch
+        <include refid="sqlSelectListCondition"/>
+        ORDER BY ch.modi_dttm desc
+        <if test='offset != null and limit != null'>
+            LIMIT #{limit}
+            OFFSET #{offset}
+        </if>
+    </select>
+    <select id="count" parameterType="com.daon.pjt.biz.common.company.dto.BizSrchCompanyHisDTO" resultType="java.lang.Integer">
+        /** companyHis.xml BizCompanyHisMapper.count */
+        SELECT
+            COUNT(1)
+        FROM
+            company_his ch
+        <include refid="sqlSelectListCondition"/>
+    </select>
+    <sql id="sqlSelectListCondition">
+        WHERE
+            ch.company_uuid = #{companyUuid}
+        <if test='sttDt != null and sttDt !=""'>
+            AND modi_dttm <![CDATA[>=]]> concat(replace(#{sttDt},'-',''),' 000000')::TIMESTAMP
+        </if>
+        <if test='stpDt != null and stpDt !=""'>
+            AND modi_dttm <![CDATA[<=]]> concat(replace(#{stpDt},'-',''),' 235959')::TIMESTAMP
+        </if>
+
+    </sql>
+    <!-- 업체정보 변경이력 등록  -->
+    <insert id="insert" parameterType="com.daon.pjt.biz.common.company.dto.BizCompanyHisDTO">
+        /** companyHis.xml BizCompanyHisMapper.insert */
+        <selectKey order="BEFORE" resultType="string" keyProperty="companyHisUuid">
+            SELECT gen_random_uuid()
+        </selectKey>
+        INSERT INTO company_his (
+            company_his_uuid
+            , change_typ_cd
+            , company_uuid
+            , company_typ_cd
+            , company_cd
+            , company_nm
+            , biz_num
+            , corp_num
+            , industry_cd
+            , biz_typ_cd
+            , president_nm
+            , main_call_num
+            , company_zip_cd
+            , company_addr
+            , company_dtl_addr
+            , contract_stt_dt
+            , contract_stp_dt
+            , del_yn
+            , crtr_uuid
+            , crtn_dttm
+            , modr_uuid
+            , modi_dttm
+        )
+        SELECT
+            #{companyHisUuid}
+            , #{changeTypCd}
+            , company_uuid
+            , company_typ_cd
+            , company_cd
+            , company_nm
+            , biz_num
+            , corp_num
+            , industry_cd
+            , biz_typ_cd
+            , president_nm
+            , main_call_num
+            , company_zip_cd
+            , company_addr
+            , company_dtl_addr
+            , contract_stt_dt
+            , contract_stp_dt
+            , del_yn
+            , crtr_uuid
+            , crtn_dttm
+            , modr_uuid
+            , modi_dttm
+        FROM
+            company_mst
+        WHERE
+            company_uuid = #{companyUuid}
+    </insert>
+</mapper>

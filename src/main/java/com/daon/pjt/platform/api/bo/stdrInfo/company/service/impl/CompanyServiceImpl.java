@@ -6,8 +6,8 @@ import com.daon.pjt.biz.common.company.dto.BizCompanyMstDTO;
 import com.daon.pjt.biz.common.company.dto.BizSrchCompanyHisDTO;
 import com.daon.pjt.biz.common.company.dto.BizSrchCompanyMstDTO;
 import com.daon.pjt.core.utils.ConvertUtils;
-import com.daon.pjt.platform.api.bo.stdrInfo.company.dto.CompanyChangeHistoryListDTO;
 import com.daon.pjt.platform.api.bo.stdrInfo.company.dto.CompanyDetailDTO;
+import com.daon.pjt.platform.api.bo.stdrInfo.company.dto.CompanyHistoryListDTO;
 import com.daon.pjt.platform.api.bo.stdrInfo.company.dto.CompanyListDTO;
 import com.daon.pjt.platform.api.bo.stdrInfo.company.dto.req.ReqCompanyChangeHistoryDTO;
 import com.daon.pjt.platform.api.bo.stdrInfo.company.dto.req.ReqCompanyDetailDTO;
@@ -26,19 +26,19 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * AdminServiceImpl.java
+ * CompanyServiceImpl.java
  * 시스템 관리 > 관리자 관리 Service
  *
- * @author 김윤섭
+ * @author 전현태
  * @version 1.0
  * @see <pre>
  * << 개정이력(Modification Information) >>
  *
  *   수정일      수정자           수정내용
  *  -------    -------------    ----------------------
- *   2025-07-14	김윤섭				최초 작성 - Sample 코드
+ *   2025-10-16	전현태				최초 작성
  * </pre>
- * @since 2025-07-14
+ * @since 2025-10-16
  */
 @Slf4j
 @Service
@@ -149,9 +149,9 @@ public class CompanyServiceImpl implements CompanyService {
         //목록건수 조회
         Integer rsCnt = bizCompany.countHis(bizSrchCompanyHisDTO);
 
-        List<CompanyChangeHistoryListDTO> rsCompanyHistoryList = new ArrayList<>();
+        List<CompanyHistoryListDTO> rsCompanyHistoryList = new ArrayList<>();
         for (BizCompanyHisDTO rsBiz : rsBizList) {
-            CompanyChangeHistoryListDTO companyHistoryListDTO = (CompanyChangeHistoryListDTO) ConvertUtils.dataObjectToDataObject(rsBiz, CompanyChangeHistoryListDTO.class);
+            CompanyHistoryListDTO companyHistoryListDTO = (CompanyHistoryListDTO) ConvertUtils.dataObjectToDataObject(rsBiz, CompanyHistoryListDTO.class);
             rsCompanyHistoryList.add(companyHistoryListDTO);
         }
         return ResCompanyChangeHistoryListDTO.builder()

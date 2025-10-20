@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.daon.pjt.biz.common.fee.mapper.BizFeeHisMapper">
+    <select id="selectList" parameterType="com.daon.pjt.biz.common.fee.dto.BizSrchFeeHisDTO" resultType="com.daon.pjt.biz.common.fee.dto.BizFeeHisDTO">
+        /** feeHis.xml BizFeeHisMapper.selectList */
+        SELECT
+            fh.*
+            , fn_get_code_name('CHANGE_TYP_CD',fh.change_typ_cd) as change_typ_nm
+            , fn_get_admin_name(fh.modr_uuid) as modr_nm
+        FROM
+            fee_his fh
+        <include refid="sqlSelectListCondition"/>
+        ORDER BY fh.modi_dttm desc
+        <if test='offset != null and limit != null'>
+            LIMIT #{limit}
+            OFFSET #{offset}
+        </if>
+    </select>
+    <select id="count" parameterType="com.daon.pjt.biz.common.fee.dto.BizSrchFeeHisDTO" resultType="java.lang.Integer">
+        /** feeHis.xml BizFeeHisMapper.count */
+        SELECT
+            COUNT(1)
+        FROM
+            fee_his fh
+        <include refid="sqlSelectListCondition"/>
+    </select>
+    <sql id="sqlSelectListCondition">
+        WHERE
+            fh.company_uuid = #{companyUuid}
+        <if test='sttDt != null and sttDt !=""'>
+            AND modi_dttm <![CDATA[>=]]> concat(replace(#{sttDt},'-',''),' 000000')::TIMESTAMP
+        </if>
+        <if test='stpDt != null and stpDt !=""'>
+            AND modi_dttm <![CDATA[<=]]> concat(replace(#{stpDt},'-',''),' 235959')::TIMESTAMP
+        </if>
+
+    </sql>
+    <!-- 변경이력 등록  -->
+    <insert id="insert" parameterType="com.daon.pjt.biz.common.company.dto.BizCompanyHisDTO">
+        /** feeHis.xml BizFeeHisMapper.insert */
+        <selectKey order="BEFORE" resultType="string" keyProperty="feeHisUuid">
+            SELECT gen_random_uuid()
+        </selectKey>
+        INSERT INTO fee_his (
+            fee_his_uuid
+            , change_typ_cd
+            , fee_uuid
+            , company_uuid
+            , fee_seq
+            , fee_grp_cd
+            , fee_typ_cd
+            , pay_method_typ_cd
+            , pay_method_cd
+            , fee_amt_typ_cd
+            , fee_min_amt
+            , fee_val
+            , fee_stt_dt
+            , fee_stp_dt
+            , appr_stat_cd
+            , del_yn
+            , crtr_uuid
+            , crtn_dttm
+            , modr_uuid
+            , modi_dttm
+        )
+        SELECT
+            #{feeHisUuid}
+            , #{changeTypCd}
+            , fee_uuid
+            , company_uuid
+            , fee_seq
+            , fee_grp_cd
+            , fee_typ_cd
+            , pay_method_typ_cd
+            , pay_method_cd
+            , fee_amt_typ_cd
+            , fee_min_amt
+            , fee_val
+            , fee_stt_dt
+            , fee_stp_dt
+            , appr_stat_cd
+            , del_yn
+            , crtr_uuid
+            , crtn_dttm
+            , modr_uuid
+            , modi_dttm
+        FROM
+            fee_mst
+        WHERE
+            fee_uuid = #{feeUuid}
+    </insert>
+</mapper>
