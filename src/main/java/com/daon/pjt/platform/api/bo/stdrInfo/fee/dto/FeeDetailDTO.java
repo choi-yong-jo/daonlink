@@ -16,6 +16,9 @@ import java.io.Serializable;
 @Schema(description = "수수료 상세", example = "")
 public class FeeDetailDTO implements Serializable {
 
+    @Schema(description = "업체고유id", example = "fee-uuid-001")
+    private String companyUuid;
+
     @Schema(description = "수수료고유ID", example = "fee-uuid-001")
     private String feeUuid;
 
