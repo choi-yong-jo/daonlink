@@ -3,6 +3,7 @@ package com.daon.pjt.platform.api.bo.bbs.notice.service.impl;
 import com.daon.pjt.biz.common.bbs.board.BizBoard;
 import com.daon.pjt.biz.common.bbs.board.dto.BizBoardDTO;
 import com.daon.pjt.biz.common.bbs.board.dto.BizSrchBoardDTO;
+import com.daon.pjt.core.config.exception.BadRequestException;
 import com.daon.pjt.platform.api.bo.bbs.notice.dto.NoticeDTO;
 import com.daon.pjt.platform.api.bo.bbs.notice.dto.NoticeDetailDTO;
 import com.daon.pjt.platform.api.bo.bbs.notice.dto.req.ReqNoticeDetailDTO;
@@ -19,6 +20,8 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+
+import static java.util.Optional.ofNullable;
 
 /**
  * 게시판
@@ -90,7 +93,8 @@ public class NoticeServiceImpl implements NoticeService {
      */
     @Override
     public ResNoticeDetailDTO getNoticeDetail(ReqNoticeDetailDTO reqNoticeDetailDTO) {
-        BizBoardDTO bizBoardDTO = bizBoard.findOne(reqNoticeDetailDTO.getSrchBoardUuid());
+        BizBoardDTO bizBoardDTO = ofNullable(bizBoard.findOne(reqNoticeDetailDTO.getSrchBoardUuid()))
+                .orElseThrow(() -> new BadRequestException("존재하지 않는 공지사항입니다. boardUuid=" + reqNoticeDetailDTO.getSrchBoardUuid()));
 
         NoticeDetailDTO noticeDetailDTO = NoticeDetailDTO.builder()
                 .boardUuid(bizBoardDTO.getBoardUuid())

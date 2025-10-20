@@ -43,7 +43,7 @@
                 WHEN board_stat_typ_cd = '9999' THEN 1
                 ELSE 2
                 END
-            , crtn_dttm desc
+            , crtn_dttm DESC
         <if test="offset != null and limit != null">
             LIMIT #{limit}
             OFFSET #{offset}
