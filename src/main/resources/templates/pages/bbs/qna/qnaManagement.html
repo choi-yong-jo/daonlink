@@ -48,6 +48,10 @@
                 { name: 'crtnDttm', label: '등록일', width: 150 }
             ],
             datatype: "local",
+            jsonReader  : {
+                root: "resultData.qnaList",
+                records: "resultData.totalCount"
+            },
             gridComplete: function () {
                 // 순번 설정 (연속 순번)
                 // do_utils.setGridRowNumbers('grid', 'seq', false);
@@ -169,11 +173,12 @@
                 let callbackFn = function (result) {
                     if (result.httpStatus === 200) {
                         do_swal.alert("삭제 되었습니다.", function () {
+                            $('#searchForm')[0].reset();
                             fnSearch();
                         });
                     }
                 }
-                do_ajax.ajax(url, params, callbackFn, false);
+                do_ajax.tokenAjax(url, params, callbackFn);
             }
         });
     }
@@ -219,6 +224,7 @@
         let params = do_utils.fnCreateFormData("qnaAddPopupForm");
         let callBackFn = ( result ) => {
             do_swal.alert( result.resultMsg , function() {
+                $('#searchForm')[0].reset();
                 closeQnaPopup();     // 팝업닫기
                 fnSearch(); // 목록 조회
             });
@@ -244,6 +250,7 @@
         let params = do_utils.fnCreateFormData("qnaReadPopupForm");
         let callBackFn = ( result ) => {
             do_swal.alert( result.resultMsg , function() {
+                $('#searchForm')[0].reset();
                 closeAddQnaPopup();     // 팝업닫기
                 fnSearch(); // 목록 조회
             });
