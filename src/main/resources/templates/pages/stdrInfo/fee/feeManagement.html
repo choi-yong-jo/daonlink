@@ -42,7 +42,10 @@
                     {name: 'bizNum', 	    index: 'bizNum',  	    width: 100, sortable: false },
                     {name: 'companyUuid', 	index: 'companyUuid',  	hidden: true, 	}
                 ],
-                jsonReader  : {root: "resultData.companyList"},
+                jsonReader  : {
+                    root: "resultData.companyList",
+                    records: "resultData.totalCount"
+                },
                 // 행 클릭 이벤트
                 onSelectRow: function(rowId, status, eventObject) {
                     fnSearchGrid002Data(); // 수수료 조회
@@ -70,7 +73,10 @@
                     {name: 'feeStpDt', 	        index: 'feeStpDt',  	    width: 100,     sortable: false },
                     {name: 'feeUuid', 	        index: 'feeUuid',  	        hidden: true    }
                 ],
-                jsonReader  : {root: "resultData.feeList"},
+                jsonReader  : {
+                    root: "resultData.feeList",
+                    records: "resultData.totalCount"
+                },
                 // 그리드 더블클릭 이벤트
                 ondblClickRow: function(rowid, iRow, iCol, e) {
                     fnFeeDetail(rowid);   // 상세 팝업 호출
@@ -105,7 +111,10 @@
                     {name: 'feeSttDt', 	        index: 'feeSttDt',  	    width: 100, sortable: false },
                     {name: 'feeStpDt', 	        index: 'feeStpDt',  	    width: 100, sortable: false }
                 ],
-                jsonReader  : {root: "resultData.feeHistoryList"},
+                jsonReader  : {
+                    root: "resultData.feeHistoryList",
+                    records: "resultData.totalCount"
+                },
             });
 
             // 그룹 헤더
@@ -166,19 +175,22 @@
             // 그리드의 모든 데이터를 비웁니다.
             $("#grid002").jqGrid("clearGridData");
 
-            // 팝업 호출
-            $('#feePopupHist').addClass('is-open');
-
             let $grid = $("#grid");
             let gridRowId = $grid.jqGrid('getGridParam', 'selrow');
             let gridRowData = $grid.jqGrid('getRowData', gridRowId);
 
+            if(do_utils.isEmpty(gridRowData.companyUuid)) {
+                do_swal.alert("선택된 업체가 없습니다.");
+                return;
+            }
+
+            // 팝업 호출
+            $('#feePopupHist').addClass('is-open');
+
             let jqGridFn = (result) => {
                 $("#grid").setGridParam({
                     url: "/api/feeMng/getFeeHistoryList"
-                    , postData : {
-                        srchCompanyUuid : gridRowData.companyUuid
-                    }
+                    , postData : JSON.stringify({srchCompanyUuid : gridRowData.companyUuid})
                     , ajaxGridOptions: {
                         contentType: "application/json"
                         , headers: {
@@ -239,9 +251,7 @@
             let jqGridFn = (result) => {
                 $("#grid002").setGridParam({
                     url: "/api/feeMng/getFeeManageList"
-                    , postData : {
-                        srchCompanyUuid : companyUuid
-                    }
+                    , postData : JSON.stringify({srchCompanyUuid : companyUuid})
                     , ajaxGridOptions: {
                         contentType: "application/json"
                         , headers: {
@@ -284,9 +294,7 @@
             let grid002RowData = $grid002.jqGrid('getRowData', rowid);
 
             let url = "/api/feeMng/getFeeDetail";
-            let params = {
-                srchFeeUuid: grid002RowData.feeUuid
-            };
+            let params = JSON.stringify({srchFeeUuid: grid002RowData.feeUuid});
             let callBackFn = ( result ) => {
                 let $form = $("#feeForm");
                 $form[0].reset();   // 폼객체 초기화
@@ -356,8 +364,8 @@
             <div class="search-area__content">
                 <!-- 기본 조건 (가로 정렬) -->
                 <div class="label-box">
-                    <label for="searchCompanyName">업체명</label>
-                    <input type="text" id="searchCompanyName" name="searchCompanyName">
+                    <label for="srchCompanyNm">업체명</label>
+                    <input type="text" id="srchCompanyNm" name="srchCompanyNm">
                 </div>
             </div>
 
@@ -372,11 +380,12 @@
         <h3 class="sub-title">업체 목록</h3>
     </div>
 
+
+    <div id="printCnt" class="mB10 align-right"></div>
     <div class="grid-container grid-scroll">
-        <div id="printCnt" class="mB10 align-right"></div>
         <table id="grid"></table>
-        <div id="pager"></div>
     </div>
+    <div id="pager"></div>
 
     <div class="content-header">
         <h3 class="sub-title">수수료 목록</h3>
@@ -386,11 +395,11 @@
         </div>
     </div>
 
+    <div id="printCnt002" class="mB10 align-right"></div>
     <div class="grid-container grid-scroll">
-        <div id="printCnt002" class="mB10 align-right"></div>
         <table id="grid002"></table>
-        <div id="pager002"></div>
     </div>
+    <div id="pager002"></div>
 </main>
 
 <!-- 이력 확인 팝업 -->
@@ -405,11 +414,11 @@
                 </button>
             </div>
             <div class="popup-body">
+                <div id="printCnt003" class="mB20 align-right"></div>
                 <div class="grid-container grid-maxH">
-                    <div id="printCnt003" class="mB20 align-right"></div>
                     <table id="grid003"></table>
-                    <div id="pager003"></div>
                 </div>
+                <div id="pager003"></div>
             </div>
         </div>
     </div>
