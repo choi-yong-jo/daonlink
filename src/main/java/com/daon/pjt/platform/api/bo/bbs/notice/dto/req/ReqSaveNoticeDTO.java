@@ -69,7 +69,4 @@ public class ReqSaveNoticeDTO implements Serializable {
 
     @Schema(description = "첨부파일연결고유ID", example = "file-uuid-123")
     private String atchmflCnncUuid;
-
-    @Schema(description = "첨부파일Uuid", example = "combined-file-uuid-123")
-    private String combineUuid;
 }

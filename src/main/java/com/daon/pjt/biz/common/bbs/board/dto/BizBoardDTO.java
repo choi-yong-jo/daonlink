@@ -26,8 +26,7 @@ public class BizBoardDTO extends CommonDTO {
     private String viewStpTm;           //노출종료시간
     private String title;               //제목
     private String cntnt;               //내용
-    private String atchmflCnncUuid;     //첨부파일연결고유ID //TODO 첨부파일 컴포넌트 개발 완료 후 필요 파라미터 세팅 수정
-    private String combineUuid;         //첨부파일연결고유ID //TODO 첨부파일 컴포넌트 개발 완료 후 필요 파라미터 세팅 수정
+    private String atchmflCnncUuid;     //첨부파일연결고유ID
     private String delYn;               //삭제여부
     private String crtrUuid;            //생성자고유ID
     private LocalDateTime crtnDttm;     //생성일시
