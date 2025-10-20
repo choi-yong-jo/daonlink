@@ -1,8 +1,6 @@
 package com.daon.pjt.biz.common.company.mapper;
 
-import com.daon.pjt.biz.common.company.dto.BizCompanyHisDTO;
 import com.daon.pjt.biz.common.company.dto.BizCompanyMstDTO;
-import com.daon.pjt.biz.common.company.dto.BizSrchCompanyHisDTO;
 import com.daon.pjt.biz.common.company.dto.BizSrchCompanyMstDTO;
 import org.apache.ibatis.annotations.Mapper;
 
@@ -48,9 +46,4 @@ public interface BizCompanyMstMapper {
      */
     void update(BizCompanyMstDTO bizCompanyMstDTO);
 
-    List<BizCompanyHisDTO> selectHisList(BizSrchCompanyHisDTO bizSrchCompanyHisDTO);
-
-    Integer countHis(BizSrchCompanyHisDTO bizSrchCompanyHisDTO);
-
-    void insertHis(BizCompanyHisDTO bizCompanyHisDTO);
 }

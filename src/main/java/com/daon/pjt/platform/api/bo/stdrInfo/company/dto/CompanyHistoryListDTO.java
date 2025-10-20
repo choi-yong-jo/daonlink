@@ -15,7 +15,7 @@ import java.time.LocalDateTime;
 @RequiredArgsConstructor
 @JsonIgnoreProperties(ignoreUnknown = true)
 @Schema(description = "변경 이력 목록", example = "")
-public class CompanyChangeHistoryListDTO implements Serializable {
+public class CompanyHistoryListDTO implements Serializable {
 
     @Schema(description = "이력 고유ID", example = "company-uuid-001")
     private String companyHisUuid;

@@ -17,7 +17,7 @@ import java.time.LocalDateTime;
 public class BizFeeMstDTO extends CommonDTO implements Serializable {
     private String feeUuid;         //수수료고유id
     private String companyUuid;     //업체고유id
-    private String feeSeq;          //수수료순번
+    private Integer feeSeq;          //수수료순번
     private String feeGrpCd;        //수수료그룹코드
     private String feeTypCd;        //수수료구분코드
     private String feeTypNm;        //수수료구분코드명
@@ -27,8 +27,8 @@ public class BizFeeMstDTO extends CommonDTO implements Serializable {
     private String payMethodNm;     //결제수단코드명
     private String feeAmtTypCd;     //수수료금액구분코드
     private String feeAmtTypNm;     //수수료금액구분코드명
-    private String feeMinAmt;       //최저수수료금액
-    private String feeVal;          //수수료값(율/금액)
+    private Long feeMinAmt;       //최저수수료금액
+    private Double feeVal;          //수수료값(율/금액)
     private String feeSttDt;        //수수료시작일자
     private String feeStpDt;        //수수료종료일자
     private String apprStatCd;      //결재상태코드

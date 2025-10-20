@@ -2,6 +2,7 @@ package com.daon.pjt.platform.api.bo.stdrInfo.fee.dto.req;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import io.swagger.v3.oas.annotations.media.Schema;
+import jakarta.validation.constraints.NotBlank;
 import lombok.*;
 
 import java.io.Serializable;
@@ -18,6 +19,7 @@ public class ReqSaveFeeDTO implements Serializable {
     @Schema(description = "수수료 고유ID", example = "fee-uuid-001")
     private String feeUuid;
 
+    @NotBlank(message = "E9100,업체 고유ID")
     @Schema(description = "업체 고유ID", example = "company-uuid-001")
     private String companyUuid;
 
@@ -45,6 +47,7 @@ public class ReqSaveFeeDTO implements Serializable {
     @Schema(description = "수수료 값", example = "2.5")
     private Double feeVal;
 
+    @NotBlank(message = "E9100,수수료 시작일자")
     @Schema(description = "수수료 시작일자", example = "2024-01-01")
     private String feeSttDt;
 

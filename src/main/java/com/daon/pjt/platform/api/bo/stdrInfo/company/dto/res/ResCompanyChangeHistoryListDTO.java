@@ -1,7 +1,7 @@
 package com.daon.pjt.platform.api.bo.stdrInfo.company.dto.res;
 
 
-import com.daon.pjt.platform.api.bo.stdrInfo.company.dto.CompanyChangeHistoryListDTO;
+import com.daon.pjt.platform.api.bo.stdrInfo.company.dto.CompanyHistoryListDTO;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.*;
@@ -35,6 +35,6 @@ public class ResCompanyChangeHistoryListDTO {
     @Schema(description = "전체건수", example = "144")
     private Integer totalCount;
 
-    private List<CompanyChangeHistoryListDTO> companyChangeHistoryList;
+    private List<CompanyHistoryListDTO> companyChangeHistoryList;
 
 }

@@ -5,6 +5,7 @@ import com.daon.pjt.biz.common.company.dto.BizCompanyHisDTO;
 import com.daon.pjt.biz.common.company.dto.BizCompanyMstDTO;
 import com.daon.pjt.biz.common.company.dto.BizSrchCompanyHisDTO;
 import com.daon.pjt.biz.common.company.dto.BizSrchCompanyMstDTO;
+import com.daon.pjt.biz.common.company.mapper.BizCompanyHisMapper;
 import com.daon.pjt.biz.common.company.mapper.BizCompanyMstMapper;
 import com.daon.pjt.core.utils.StringUtils;
 import lombok.RequiredArgsConstructor;
@@ -20,6 +21,7 @@ import java.util.List;
 public class BizCompanyImpl implements BizCompany {
 
     private final BizCompanyMstMapper bizCompanyMstMapper;
+    private final BizCompanyHisMapper bizCompanyHisMapper;
 
     /**
      *
@@ -119,17 +121,17 @@ public class BizCompanyImpl implements BizCompany {
 
     @Override
     public List<BizCompanyHisDTO> findHisList(BizSrchCompanyHisDTO bizSrchCompanyHisDTO) {
-        return bizCompanyMstMapper.selectHisList(bizSrchCompanyHisDTO);
+        return bizCompanyHisMapper.selectList(bizSrchCompanyHisDTO);
     }
 
     @Override
     public Integer countHis(BizSrchCompanyHisDTO bizSrchCompanyHisDTO) {
-        return bizCompanyMstMapper.countHis(bizSrchCompanyHisDTO);
+        return bizCompanyHisMapper.count(bizSrchCompanyHisDTO);
     }
 
     @Override
     public void executeAddHis(BizCompanyHisDTO bizCompanyHisDTO) {
-        bizCompanyMstMapper.insertHis(bizCompanyHisDTO);
+        bizCompanyHisMapper.insert(bizCompanyHisDTO);
     }
 
 }
