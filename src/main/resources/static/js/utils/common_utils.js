@@ -511,4 +511,26 @@ let do_utils = {
         let userInfo = sessionStorage.getItem("USER_INFO");
         return JSON.parse( userInfo );
     }
+
+    /**
+     * 폼 내 모든 입력요소(입력, 선택 등) disable/enable 처리
+     * @param {jQuery} $form - jQuery 객체 또는 form selector (예: $("#feeForm"))
+     * @param {Boolean} flag - true=disable, false=enable
+     */
+    , setFormDisabled($form, flag) {
+        $form.find("input, select, textarea, button").prop("disabled", flag);
+    }
+
+    /**
+     * 폼 내 텍스트 입력요소 readonly 처리 (radio/checkbox는 disabled로 처리)
+     * @param {jQuery} $form
+     * @param {Boolean} flag - true=readonly, false=해제
+     */
+    , setFormReadonly($form, flag) {
+        $form.find("input[type='text'], input[type='number'], input[type='date'], input[type='email'], textarea").prop("readonly", flag);
+
+        // select, radio, checkbox 등은 disabled로 처리
+        $form.find("select, input[type='radio'], input[type='checkbox'], button").prop("disabled", flag);
+    }
+
 }

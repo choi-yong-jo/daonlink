@@ -63,14 +63,14 @@
                 datatype    : "local",
                 colNames    : ['결제수단구분', '결제수단', '수수료구분', '수수료금액구분', '수수료율(%)', '최저수수료(원)', '수수료 적용 시작일자', '수수료 적용 종료일자', ''],
                 colModel    : [
-                    {name: 'payMethodTypNm', 	index: 'payMethodTypNm',  	width: 100,     sortable: false },
-                    {name: 'payMethodNm', 	    index: 'payMethodNm',  	    width: 100,     sortable: false },
-                    {name: 'feeTypNm', 	        index: 'feeTypNm',  	    width: 100,     sortable: false },
-                    {name: 'feeAmtTypNm', 	    index: 'feeAmtTypNm',  	    width: 100,     sortable: false },
-                    {name: 'feeVal', 	        index: 'feeVal',  	        width: 100,     sortable: false },
-                    {name: 'feeMinAmt', 	    index: 'feeMinAmt',  	    width: 100,     sortable: false },
-                    {name: 'feeSttDt', 	        index: 'feeSttDt',  	    width: 100,     sortable: false },
-                    {name: 'feeStpDt', 	        index: 'feeStpDt',  	    width: 100,     sortable: false },
+                    {name: 'payMethodTypNm', 	index: 'payMethodTypNm',    align:'center', width: 100, sortable: false },
+                    {name: 'payMethodNm', 	    index: 'payMethodNm',       align:'center', width: 100, sortable: false },
+                    {name: 'feeTypNm', 	        index: 'feeTypNm',          align:'center', width: 100, sortable: false },
+                    {name: 'feeAmtTypNm', 	    index: 'feeAmtTypNm',       align:'center', width: 100, sortable: false },
+                    {name: 'feeVal', 	        index: 'feeVal',            align:'right',  width: 100, sortable: false,    formatter: 'currency', formatoptions: {decimalPlaces: 6, thousandsSeparator: ',', decimalSeparator: '.'} },
+                    {name: 'feeMinAmt', 	    index: 'feeMinAmt',         align:'right',  width: 100, sortable: false,    formatter: 'currency', formatoptions: {decimalPlaces: 0, thousandsSeparator: ',', decimalSeparator: '.'}   },
+                    {name: 'feeSttDt', 	        index: 'feeSttDt',          align:'center', width: 100, sortable: false,    ...fnDataCustom() },
+                    {name: 'feeStpDt', 	        index: 'feeStpDt',          align:'center', width: 100, sortable: false,    ...fnDataCustom() },
                     {name: 'feeUuid', 	        index: 'feeUuid',  	        hidden: true    }
                 ],
                 jsonReader  : {
@@ -107,7 +107,7 @@
                     {name: 'feeTypNm', 	        index: 'feeTypNm',          align:'center', width: 100, sortable: false },
                     {name: 'feeAmtTypNm', 	    index: 'feeAmtTypNm',       align:'center', width: 100, sortable: false },
                     {name: 'feeVal', 	        index: 'feeVal',            align:'right',  width: 100, sortable: false },
-                    {name: 'feeMinAmt', 	    index: 'feeMinAmt',         align:'right',  width: 100, sortable: false },
+                    {name: 'feeMinAmt', 	    index: 'feeMinAmt',         align:'right',  width: 100, sortable: false,    formatter: 'currency', formatoptions: {decimalPlaces: 0, thousandsSeparator: ',', decimalSeparator: '.'}   },
                     {name: 'feeSttDt', 	        index: 'feeSttDt',          align:'center', width: 100, sortable: false,    ...fnDataCustom() },
                     {name: 'feeStpDt', 	        index: 'feeStpDt',          align:'center', width: 100, sortable: false,    ...fnDataCustom() }
                 ],
@@ -117,16 +117,6 @@
                 },
             });
 
-            function fnDataCustom() {
-                return {
-                    formatter : function(cellValue, options, rowObject) {
-                        const stt = do_date.formatDate8to10(cellValue) || '';
-                        if (stt) return stt;
-                        return '';
-                    }
-                };
-            }
-
             // 그룹 헤더
             $grid.jqGrid('setGroupHeaders', {
                 useColSpanStyle: true,
@@ -134,6 +124,19 @@
                     { startColumnName: 'feeVal', numberOfColumns: 2, titleText: '사용수수료' }
                 ]
             });
+        }
+
+        //******************************************************************
+        //* 날짜 커스텀 (20251020 -> 2025-10-20)
+        //******************************************************************
+        function fnDataCustom() {
+            return {
+                formatter : function(cellValue, options, rowObject) {
+                    const stt = do_date.formatDate8to10(cellValue) || '';
+                    if (stt) return stt;
+                    return '';
+                }
+            };
         }
 
         //******************************************************************
@@ -183,7 +186,7 @@
         //******************************************************************
         function fnOpenFeeHistPopup() {
             // 그리드의 모든 데이터를 비웁니다.
-            $("#grid002").jqGrid("clearGridData");
+            $("#grid003").jqGrid("clearGridData");
 
             let $grid = $("#grid");
             let gridRowId = $grid.jqGrid('getGridParam', 'selrow');
@@ -304,8 +307,11 @@
             let grid002RowData = $grid002.jqGrid('getRowData', rowid);
 
             let url = "/api/feeMng/getFeeDetail";
-            let params = JSON.stringify({srchFeeUuid: grid002RowData.feeUuid});
+            let params = {srchFeeUuid: grid002RowData.feeUuid};
             let callBackFn = ( result ) => {
+                // 팝업 호출
+                $('#feePopup').addClass('is-open');
+
                 let $form = $("#feeForm");
                 $form[0].reset();   // 폼객체 초기화
 
@@ -322,11 +328,44 @@
 
                 $form.find("#feeVal").val(feeDetail.feeVal);                    // 수수료율(%)
                 $form.find("#feeMinAmt").val(feeDetail.feeMinAmt);              // 최저수수료(원)
-                $form.find("#feeSttDt").val(feeDetail.feeSttDt);                // 수수료적용 시작일자
-                $form.find("#feeStpDt").val(feeDetail.feeStpDt);                // 수수료적용 종료일자
+                $form.find("#feeSttDt").val(do_date.formatDate8to10(feeDetail.feeSttDt));   // 수수료적용 시작일자
+                $form.find("#feeStpDt").val(do_date.formatDate8to10(feeDetail.feeStpDt));   // 수수료적용 종료일자
+
+                fnFeeUpdateCheck();
             }
 
             do_ajax.tokenAjax(url, params, callBackFn);
+        }
+
+        //******************************************************************
+        //* 수수료가 적용중이면 수정 불가능하게 막는다.
+        //******************************************************************
+        function fnFeeUpdateCheck() {
+            let $form = $("#feeForm");
+            let feeSttDt = do_date.formatDate8to10($form.find("#feeSttDt").val());
+            let feeStpDt = do_date.formatDate8to10($form.find("#feeStpDt").val());
+
+            // 오늘 날짜 구하기
+            const today = new Date();
+            const yyyy = today.getFullYear();
+            const mm = String(today.getMonth() + 1).padStart(2, '0');
+            const dd = String(today.getDate()).padStart(2, '0');
+            const todayStr = `${yyyy}-${mm}-${dd}`;
+
+            // 적용중: 시작일 <= 오늘 <= 종료일
+            if (feeSttDt <= todayStr && todayStr <= feeStpDt) {
+                do_utils.setFormReadonly($form, true);
+                $("#feeCancelBtn").prop("disabled", false);
+            }
+            // 적용예정: 오늘 < 시작일
+            else if (todayStr < feeSttDt) {
+                do_utils.setFormReadonly($form, false);
+            }
+            // 과거 내역 등
+            else {
+                do_utils.setFormReadonly($form, true);
+                $("#feeCancelBtn").prop("disabled", false);
+            }
         }
 
         //******************************************************************
@@ -512,7 +551,7 @@
                         </table>
                     </div>
                     <div class="btn-group mT40">
-                        <button type="button" class="btn btn--cancel popup-close" onclick="fnFeeClosePopUp();">취소
+                        <button type="button" class="btn btn--cancel popup-close" id="feeCancelBtn" onclick="fnFeeClosePopUp();">취소
                         </button>
                         <button type="button" class="btn btn--save" onclick="fnSaveFee();">저장</button>
                     </div>
