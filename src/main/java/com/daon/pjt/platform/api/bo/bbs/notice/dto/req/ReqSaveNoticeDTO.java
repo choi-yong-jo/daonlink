@@ -1,5 +1,6 @@
 package com.daon.pjt.platform.api.bo.bbs.notice.dto.req;
 
+import com.daon.pjt.core.config.xss.XssExclude;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.NotBlank;
@@ -62,6 +63,7 @@ public class ReqSaveNoticeDTO implements Serializable {
     @Schema(description = "제목")
     private String title;
 
+    @XssExclude
     @NotBlank(message = "E9100,내용")
     @Size(max = 4000)
     @Schema(description = "내용")
