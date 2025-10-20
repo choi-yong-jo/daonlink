@@ -2,7 +2,11 @@ package com.daon.pjt.platform.api.bo.bbs.qna.dto.req;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import io.swagger.v3.oas.annotations.media.Schema;
-import lombok.*;
+import jakarta.validation.constraints.NotBlank;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+import lombok.NoArgsConstructor;
 
 import java.io.Serializable;
 
@@ -11,30 +15,28 @@ import java.io.Serializable;
  * Qna 답글 등록 요청 DTO
  *
  * @author 김예림
- * @since 2025-10-16
  * @version 1.0
- * @see
- *
- * <pre>
+ * @see <pre>
  * << 개정이력(Modification Information) >>
  *
  *   수정일      수정자           수정내용
  *  -------    -------------    ----------------------
  *   2025-10-16	김예림			최초 작성
+ *   2025-10-20	강석원			비즈니스 로직에 따른 수정
  * </pre>
+ * @since 2025-10-16
  */
-@Setter
-@Getter
-@ToString
+@Data
 @Builder
 @AllArgsConstructor
-@RequiredArgsConstructor
+@NoArgsConstructor
 @JsonIgnoreProperties(ignoreUnknown = true)
-public class ReqSaveQnaReplyDTO implements Serializable {
+public class ReqSaveQnaAnswerDTO implements Serializable {
 
-    @Schema(description = "게시판 고유 ID", example = "")
-    private String boardUuid;
+    @NotBlank(message = "E9100,QNA고유ID")
+    @Schema(description = "QNA고유ID", example = "")
+    private String qnaUuid;
 
-    @Schema(description = "답글 내용", example = "")
-    private String replyCntnt;
+    @Schema(description = "답변", example = "")
+    private String answer;
 }

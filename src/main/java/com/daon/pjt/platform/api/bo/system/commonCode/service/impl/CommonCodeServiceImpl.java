@@ -4,8 +4,8 @@ import com.daon.pjt.biz.common.commonCode.BizCommonCode;
 import com.daon.pjt.biz.common.commonCode.dto.BizCommonCodeDtlDTO;
 import com.daon.pjt.biz.common.commonCode.dto.BizCommonCodeMstDTO;
 import com.daon.pjt.biz.common.commonCode.dto.BizSrchCommonCodeDTO;
-import com.daon.pjt.core.constant.ResultCode;
 import com.daon.pjt.core.config.exception.ValidationCheckException;
+import com.daon.pjt.core.constant.ResultCode;
 import com.daon.pjt.core.utils.ConvertUtils;
 import com.daon.pjt.core.utils.logs.LogUtils;
 import com.daon.pjt.platform.api.bo.common.commonCode.dto.req.ReqCommonCodeListDTO;
@@ -24,7 +24,7 @@ import org.springframework.stereotype.Service;
 import java.util.ArrayList;
 import java.util.List;
 
-import static com.daon.pjt.core.constant.ResultCode.*;
+import static com.daon.pjt.core.constant.ResultCode.E9100;
 
 @Slf4j
 @Service(value = "BackofficeCommonCodeService")
@@ -156,6 +156,7 @@ public class CommonCodeServiceImpl implements CommonCodeService {
                 .ref08( rsBizCommonCodeDtlDTO.getRef08() )
                 .ref09( rsBizCommonCodeDtlDTO.getRef09() )
                 .ref10( rsBizCommonCodeDtlDTO.getRef10() )
+                .sortSeq( rsBizCommonCodeDtlDTO.getSortSeq() )
                 .build();
 
 

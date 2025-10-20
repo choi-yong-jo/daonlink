@@ -43,7 +43,7 @@
                 WHEN board_stat_typ_cd = '9999' THEN 1
                 ELSE 2
                 END
-            , crtn_dttm desc
+            , crtn_dttm DESC
         <if test="offset != null and limit != null">
             LIMIT #{limit}
             OFFSET #{offset}
@@ -149,7 +149,7 @@
     </select>
 
     <!-- 게시글 등록 -->
-    <insert id="insert" parameterType="com.daon.pjt.biz.common.bbs.board.dto.BizSrchBoardDTO">
+    <insert id="insert" parameterType="com.daon.pjt.biz.common.bbs.board.dto.BizBoardDTO">
         <selectKey order="BEFORE" resultType="string" keyProperty="boardUuid">
             SELECT gen_random_uuid()
         </selectKey>

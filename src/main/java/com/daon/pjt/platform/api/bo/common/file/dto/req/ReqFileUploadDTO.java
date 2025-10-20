@@ -1,17 +1,15 @@
-package com.daon.pjt.platform.api.bo.bbs.qna.dto.res;
+package com.daon.pjt.platform.api.bo.common.file.dto.req;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.*;
 
-import java.io.Serializable;
-
 /**
- * ReqSaveQnaDTO.java
- * Qna 답글 등록 응답 DTO
+ * ReqFileUploadDTO.java
+ * 첨부파일 업로드 요청 DTO
  *
- * @author 김예림
- * @since 2025-10-16
+ * @author 황인휘
+ * @since 2025-10-20
  * @version 1.0
  * @see
  *
@@ -20,7 +18,7 @@ import java.io.Serializable;
  *
  *   수정일      수정자           수정내용
  *  -------    -------------    ----------------------
- *   2025-10-16	김예림			최초 작성
+ *   2025-10-20	황인휘				최초 작성
  * </pre>
  */
 @Setter
@@ -30,9 +28,9 @@ import java.io.Serializable;
 @AllArgsConstructor
 @RequiredArgsConstructor
 @JsonIgnoreProperties(ignoreUnknown = true)
-public class ResSaveQnaReplyDTO implements Serializable {
+public class ReqFileUploadDTO {
 
-    @Schema(description = "게시판 고유 ID", example = "")
-    private String boardUuid;
+    @Schema(description = "첨부파일연결고유ID", example = "")
+    String atchmflCnncUuid;
 
 }

@@ -25,9 +25,6 @@ public class FeeListDTO implements Serializable {
     @Schema(description = "수수료 순번", example = "1")
     private Integer feeSeq;
 
-    @Schema(description = "수수료 그룹 코드", example = "FEE_GRP_01")
-    private String feeGrpCd;
-
     @Schema(description = "수수료 유형명", example = "")
     private String feeTypNm;
 
@@ -37,7 +34,7 @@ public class FeeListDTO implements Serializable {
     @Schema(description = "결제수단명", example = "")
     private String payMethodNm;
 
-    @Schema(description = "수수료금액유형명", example = "FEE_AMT_TYP_01")
+    @Schema(description = "수수료금액유형명", example = "")
     private String feeAmtTypNm;
 
     @Schema(description = "수수료 최소금액", example = "1000")

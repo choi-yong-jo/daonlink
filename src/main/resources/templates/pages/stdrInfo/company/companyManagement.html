@@ -40,7 +40,10 @@
                     {name: 'test006', 	    index: 'test006',  	    width: 100, 	sortable: false,    ...fnCreateLogBtn()     },
                     {name: 'companyUuid', 	index: 'companyUuid',  	hidden: true, 	}
                 ],
-                jsonReader  : {root: "resultData.companyList"},
+                jsonReader  : {
+                    root: "resultData.companyList",
+                    records: "resultData.totalCount"
+                },
                 // 그리드 더블클릭 이벤트
                 ondblClickRow: function(rowid, iRow, iCol, e) {
                     fnCompanyDetail(rowid);   // 상세 팝업 호출
@@ -150,7 +153,10 @@
                     {name: 'modrNm', 	    index: 'modrNm',  	    width: 100, 	sortable: false },
                     {name: 'modiDttm', 	    index: 'modiDttm',  	width: 100, 	sortable: false,    ...fnGrid002ModiDttm() }
                 ],
-                jsonReader  : {root: "resultData.companyChangeHistoryList"},
+                jsonReader  : {
+                    root: "resultData.companyChangeHistoryList",
+                    records: "resultData.totalCount"
+                },
             });
         }
 
@@ -322,11 +328,13 @@
         </div>
     </div>
 
+
+    <div id="printCnt" class="mB10 align-right"></div>
     <div class="grid-container grid-scroll" >
-        <div id="printCnt" class="mB10 align-right"></div>
         <table id="grid"></table>
-        <div id="pager"></div>
     </div>
+    <div id="pager"></div>
+
 
     <!-- 이력 확인 팝업 -->
     <div class="popup-layer" id="popupSample1">
@@ -359,11 +367,11 @@
                     </div>
                 </form>
 
+                <div id="printCnt002" class="mB20 align-right"></div>
                 <div class="grid-container grid-maxH">
-                    <div id="printCnt002" class="mB20 align-right"></div>
                     <table id="grid002"></table>
-                    <div id="pager002"></div>
                 </div>
+                <div id="pager002"></div>
             </div>
         </div>
     </div>

@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.daon.pjt.biz.common.bbs.faq.mapper.BizFaqMapper">
+
+    <!-- FAQ 다건 조회 (페이징) -->
+    <select id="selectList"
+            parameterType="com.daon.pjt.biz.common.bbs.faq.dto.BizSrchFaqDTO"
+            resultType="com.daon.pjt.biz.common.bbs.faq.dto.BizFaqDTO">
+        /*+ faq.xml BizFaqMapper.selectList */
+        SELECT
+            <!-- 테이블 컬럼 -->
+            faq_uuid                                        /* FAQ고유ID */
+            , faq_ctgry_cd                                  /* FAQ카테고리코드 */
+            , view_yn                                       /* 노출여부 */
+            , question                                      /* 질문 */
+            , answer                                        /* 답변 */
+            , del_yn                                        /* 삭제여부 */
+            , crtr_uuid                                     /* 생성자고유ID */
+            , crtn_dttm                                     /* 생성일시 */
+            , modr_uuid                                     /* 변경자고유ID */
+            , modi_dttm                                     /* 변경일시 */
+            <!-- 추가 -->
+            , fn_get_admin_name(crtr_uuid) AS crtr_nm       /* 생성자명 */
+            , to_char(crtn_dttm, 'YYYY-MM-DD') AS crtn_dt   /* 생성일자 */
+            , fn_get_admin_name(modr_uuid) AS modr_nm       /* 변경자명 */
+            , to_char(modi_dttm, 'YYYY-MM-DD') AS modi_dt   /* 변경일자 */
+        <include refid="sqlSelectFaq"/>
+        ORDER BY
+            crtn_dttm DESC
+        <if test="offset != null and limit != null">
+            LIMIT #{limit}
+            OFFSET #{offset}
+        </if>
+    </select>
+
+    <!-- FAQ 건수 조회 -->
+    <select id="count" resultType="integer">
+        /*+ faq.xml BizFaqMapper.count */
+        SELECT
+            count(1)
+        <include refid="sqlSelectFaq"/>
+    </select>
+
+    <!-- FAQ 조회 (include) -->
+    <sql id="sqlSelectFaq">
+        FROM
+            faq
+        WHERE
+            del_yn = 'N'
+        <if test="faqUuid != null and faqUuid != ''">
+            AND faq_uuid = #{faqUuid}
+        </if>
+        <if test="faqCtgryCd != null and faqCtgryCd != ''">
+            AND faq_ctgry_cd = #{faqCtgryCd}
+        </if>
+        <if test="viewYn != null and viewYn != ''">
+            AND view_yn = #{viewYn}
+        </if>
+        <if test="srchSttDt != null and srchSttDt != ''">
+<!--            AND crtn_dttm BETWEEN coalesce(nullif(#{srchSttDt}, ''), '19990101') AND coalesce(nullif(#{srchStpDt}, ''), '99991231')-->
+            <![CDATA[
+            AND crtn_dttm >=
+                CASE WHEN #{srchSttDt} = '' THEN '1900-01-01'::timestamp
+                     ELSE #{srchSttDt}::date::timestamp END
+            AND crtn_dttm <
+                CASE WHEN #{srchStpDt} = '' THEN '9999-12-31'::timestamp
+                     ELSE (#{srchStpDt}::date + INTERVAL '1 day')::timestamp END
+            ]]>
+        </if>
+        <if test="question != null and question != ''">
+            AND question LIKE concat('%', #{question}, '%')
+        </if>
+        <if test="crtrNm != null and crtrNm != ''">
+            AND fn_get_admin_name(crtr_uuid) LIKE concat('%', #{crtrNm}, '%')
+        </if>
+    </sql>
+
+    <!-- FAQ 단건 조회 -->
+    <select id="selectOne"
+            parameterType="com.daon.pjt.biz.common.bbs.faq.dto.BizSrchFaqDTO"
+            resultType="com.daon.pjt.biz.common.bbs.faq.dto.BizFaqDTO">
+        /*+ faq.xml BizFaqMapper.selectOne */
+        SELECT
+            <!-- 테이블 컬럼 -->
+            faq_uuid                                          /* FAQ고유ID */
+            , faq_ctgry_cd                                    /* FAQ카테고리코드 */
+            , view_yn                                         /* 노출여부 */
+            , question                                        /* 질문 */
+            , answer                                          /* 답변 */
+            , del_yn                                          /* 삭제여부 */
+            , crtr_uuid                                       /* 생성자고유ID */
+            , crtn_dttm                                       /* 생성일시 */
+            , modr_uuid                                       /* 변경자고유ID */
+            , modi_dttm                                       /* 변경일시 */
+            <!-- 추가 -->
+            , fn_get_admin_name(crtr_uuid) AS crtr_nm         /* 생성자명 */
+            , to_char(crtn_dttm, 'YYYY-MM-DD') AS crtn_dt     /* 생성일자 */
+            , fn_get_admin_name(modr_uuid) AS modr_nm         /* 변경자명 */
+            , to_char(modi_dttm, 'YYYY-MM-DD') AS modi_dt     /* 변경일자 */
+        FROM
+            faq
+        WHERE
+            del_yn = 'N'
+            AND faq_uuid = #{faqUuid}
+    </select>
+
+    <!-- FAQ 건수 조회 by Uuid -->
+    <select id="countByUuid" resultType="integer">
+        /*+ faq.xml BizFaqMapper.countByUuid */
+        SELECT
+            count(1)
+        FROM
+            faq
+        WHERE
+            faq_uuid = #{faqUuid}
+    </select>
+
+    <!-- FAQ 등록 -->
+    <insert id="insert" parameterType="com.daon.pjt.biz.common.bbs.faq.dto.BizFaqDTO">
+        <selectKey order="BEFORE" resultType="string" keyProperty="faqUuid">
+            SELECT gen_random_uuid()
+        </selectKey>
+        /*+ faq.xml BizFaqMapper.insert */
+        INSERT INTO faq (
+            faq_uuid
+            , faq_ctgry_cd
+            , view_yn
+            , question
+            , answer
+            , crtr_uuid
+            , modr_uuid
+        ) VALUES (
+            #{faqUuid}
+            , #{faqCtgryCd}
+            , #{viewYn}
+            , #{question}
+            , #{answer}
+            , #{crtrUuid}
+            , #{modrUuid}
+        )
+    </insert>
+
+    <!-- FAQ 수정 -->
+    <update id="update" parameterType="com.daon.pjt.biz.common.bbs.faq.dto.BizFaqDTO">
+        /*+ faq.xml BizFaqMapper.update */
+        UPDATE
+            faq
+        SET
+            modr_uuid = #{modrUuid}
+            , modi_dttm = now()
+        <if test='faqCtgryCd != null'>
+            , faq_ctgry_cd = #{faqCtgryCd}
+        </if>
+        <if test='viewYn != null'>
+            , view_yn = #{viewYn}
+        </if>
+        <if test='question != null'>
+            , question = #{question}
+        </if>
+        <if test='answer != null'>
+            , answer = #{answer}
+        </if>
+        <if test='delYn != null'>
+            , del_yn = #{delYn}
+        </if>
+        WHERE
+            faq_uuid = #{faqUuid}
+    </update>
+</mapper>

@@ -2,31 +2,28 @@ package com.daon.pjt.platform.api.bo.bbs.faq.dto;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import io.swagger.v3.oas.annotations.media.Schema;
-import lombok.*;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
 
 import java.io.Serializable;
 
-@Setter
-@Getter
-@ToString
+@Data
 @Builder
 @AllArgsConstructor
-@RequiredArgsConstructor
 @JsonIgnoreProperties(ignoreUnknown = true)
 @Schema(description = "FAQ 목록", example = "FAQ 목록")
-public class FaqListDTO implements Serializable {
+public class FaqDTO implements Serializable {
 
-    @Schema(description = "게시판 고유 ID", example = "")
-    private String boardUuid;
+    @Schema(description = "FAQ고유ID", example = "")
+    private String faqUuid;
 
-    @Schema(description = "제목", example = "")
-    private String title;
+    @Schema(description = "질문", example = "")
+    private String question;
 
     @Schema(description = "작성자", example = "")
     private String crtrNm;
 
     @Schema(description = "등록일", example = "")
-    private String crtnDttm;
-
-
+    private String crtnDt;
 }

@@ -34,8 +34,8 @@ import java.util.List;
 @JsonIgnoreProperties(ignoreUnknown = true)
 public class ReqRemoveNoticeDTO implements Serializable {
 
-    @NotEmpty(message = "E9100,삭제할 공지사항 게시글고유ID")
-    @Schema(description = "공지사항 게시글고유ID 목록")
+    @NotEmpty(message = "E9100,게시글고유ID")
+    @Schema(description = "게시글고유ID목록")
     @JsonProperty(value = "boardUuidList")
     private List<String> boardUuidList;
 

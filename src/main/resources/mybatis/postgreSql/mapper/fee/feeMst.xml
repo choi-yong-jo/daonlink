@@ -18,6 +18,30 @@
             fee_uuid = #{feeUuid}
         LIMIT 1
     </select>
+
+    <!-- 수수료 동일구분 상태 조회 -->
+    <select id="selectStatListByTypCd" parameterType="com.daon.pjt.biz.common.fee.dto.BizFeeMstDTO" resultType="com.daon.pjt.biz.common.fee.dto.BizFeeMstDTO">
+        /** feeMst.xml BizFeeMstMapper.selectStatListByTypCd */
+        SELECT
+            fm.*
+            , CASE
+                WHEN fm.fee_stt_dt <![CDATA[>]]> to_char(now(),'YYYYMMDD') THEN 'S'
+                WHEN fm.fee_stt_dt <![CDATA[<=]]> to_char(now(),'YYYYMMDD') THEN
+                    CASE
+                        WHEN to_char(now(),'YYYYMMDD') BETWEEN fm.fee_stt_dt AND fm.fee_stp_dt THEN 'I'
+                        ELSE 'B'
+                    END
+            END as fee_stat_cd
+        FROM
+            fee_mst fm
+        WHERE
+            fm.company_uuid = #{companyUuid}
+            AND fm.fee_typ_cd = #{feeTypCd}
+            AND fm.pay_method_typ_cd = #{payMethodTypCd}
+            AND fm.pay_method_cd = #{payMethodCd}
+            AND fm.del_yn = 'N'
+    </select>
+
     <select id="selectList" parameterType="com.daon.pjt.biz.common.fee.dto.BizSrchFeeMstDTO" resultType="com.daon.pjt.biz.common.fee.dto.BizFeeMstDTO">
         /** feeMst.xml BizFeeMstMapper.selectList */
         SELECT
@@ -36,6 +60,7 @@
             OFFSET #{offset}
         </if>
     </select>
+
     <select id="count" parameterType="com.daon.pjt.biz.common.fee.dto.BizSrchFeeMstDTO" resultType="java.lang.Integer">
         /** feeMst.xml BizFeeMstMapper.count */
         SELECT
@@ -48,6 +73,14 @@
         WHERE
             fm.company_uuid = #{companyUuid}
             AND fm.del_yn = 'N'
+            AND (CASE
+                WHEN fm.fee_stt_dt <![CDATA[>]]> to_char(now(),'YYYYMMDD') THEN 'S'
+                WHEN fm.fee_stt_dt <![CDATA[<=]]> to_char(now(),'YYYYMMDD') THEN
+                    CASE
+                        WHEN to_char(now(),'YYYYMMDD') BETWEEN fm.fee_stt_dt AND fm.fee_stp_dt THEN 'I'
+                        ELSE 'B'
+                    END
+            END) IN ('S','I')
     </sql>
 
     <!-- 수수료정보 등록  -->

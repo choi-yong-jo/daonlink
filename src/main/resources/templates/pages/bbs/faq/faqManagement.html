@@ -12,7 +12,8 @@
     //* window.onload
     //******************************************************************
     $(document).ready(function () {
-
+        do_utils.createCommCdCombo("srchFaqCtgryCd", "FAQ_CTGRY_CD", "선택");
+        do_utils.createCommCdCombo("faqCtgryCd", "FAQ_CTGRY_CD", "선택");
         fnGridInit(); // 그리드 생성
 
         fnSearch(); // 최초 조회
@@ -24,10 +25,10 @@
     function fnGridInit(){
         // FAQ 관리 그리드 생성
         $("#grid").jqGrid({
-            colNames: ['', '제목', '작성자', '등록일'],
+            colNames: ['', '', '제목', '작성자', '등록일'],
             colModel: [
                 {
-                    name: "",
+                    name: "select",
                     label: "",
                     width: 60,
                     align: "center",
@@ -36,17 +37,22 @@
                         const id = `noticeCk-${options.rowId}`;
                         return `
                             <span class="custom-ck">
-                                <input type="checkbox" class="select-checkbox" id="${id}" ${cellValue ? "checked" : ""} value="${rowObject.boardUuid}"/>
+                                <input type="checkbox" class="select-checkbox" id="${id}" ${cellValue ? "checked" : ""} value="${rowObject.faqUuid}"/>
                                 <label for="${id}"></label>
                             </span>
                         `;
                     }
                 },
-                { name: 'title', label: '질문', width: 300 },
+                { name: 'faqUuid', label: 'faqUuid', index: 'faqUuid', width: 80, align: 'center', hidden: true , key: true},
+                { name: 'question', label: '질문', width: 300 },
                 { name: 'crtrNm', label: '작성자', width: 100 },
-                { name: 'crtnDttm', label: '등록 일시', width: 150 }
+                { name: 'crtnDt', label: '등록 일시', width: 150 }
             ],
             datatype: "local",
+            jsonReader  : {
+                root: "resultData.faqList",
+                records: "resultData.totalCount"
+            },
             gridComplete: function () {
                 // 순번 설정 (연속 순번)
                 // do_utils.setGridRowNumbers('grid', 'seq', false);
@@ -74,27 +80,26 @@
                     const checked = $('#grid').find('tbody input.select-checkbox:checked').length;
                     $('#grid_selectAll').prop('checked', total > 0 && total === checked);
                 });
-            },
-            onCellSelect: function (rowId, iCol, cellcontent, e) {	// 셀 클릭 이벤트
-                const target = $(e.target);
-                console.log("onCellSelect", rowId, iCol, cellcontent, e);
-                console.log("target", target);
-                // multiselect 체크박스 클릭 시 onCellSelect 이벤트를 무시
-                if (iCol===0||target.hasClass('select-checkbox') || target.is('label')) {
-                    $(this).jqGrid('setSelection', rowId, true);
-                    return;
-                }
-
-                fnFaqPopupDetail(rowId); // 게시판 상세 조회
-            },
+                },
+            ondblClickRow: function(rowid, iRow, iCol, e) {
+                fnFaqPopupDetail(rowid); // 게시판 상세 조회
+            }
         });
     }
     //******************************************************************
     //* 게시판 조회
     //******************************************************************
     function  fnSearch(){
-        let jqGridFn = (result)=>{
+        const srchSttDt = document.getElementById("srchSttDt");
+        const srchStpDt = document.getElementById("srchStpDt");
 
+        if(srchSttDt.value > srchStpDt.value){
+            do_swal.alert("시작일이 종료일보다 큽니다.");
+            srchSttDt.focus();
+            return false;
+        }
+
+        let jqGridFn = (result)=>{
             let params = do_utils.fnCreateFormData("searchForm");
 
             $("#grid").setGridParam({
@@ -116,7 +121,6 @@
 
         //전체 체크 초기화
         $('#grid_selectAll').prop('checked', false);
-
     }
     //******************************************************************
     //* 게시판 상세 조회
@@ -124,9 +128,9 @@
     function fnFaqPopupDetail(rowid) {
         let rowData = $("#grid").jqGrid('getRowData', rowid);
 
-        let url = "/api/noticeMng/getNoticeDetail";
+        let url = "/api/faqMng/getFaqDetail";
         let params = {
-            srchFaqUuid: rowData.boardUuid
+            srchFaqUuid: rowData.faqUuid
         };
 
         let callBackFn = ( result ) => {
@@ -135,11 +139,11 @@
 
             let faqDetail = result.resultData.faqDetail;
 
-            $form.find("#boardUuid").val(faqDetail.boardUuid);   // 게시판 고유 ID
-            $form.find("#title").val(faqDetail.title);   // 제목
-            $form.find("#boardCtgryCd").val(faqDetail.boardCtgryCd);  // 게시판정보
+            $form.find("#faqUuid").val(faqDetail.faqUuid);   // 게시판 고유 ID
+            $form.find("#question").val(faqDetail.question);   // 제목
+            $form.find("#faqCtgryCd").val(faqDetail.faqCtgryCd);  // 게시판정보
             $form.find("#viewYn").val(faqDetail.viewYn);   // 노출여부
-            $form.find("#cntnt").val(faqDetail.cntnt);   // 내용
+            $form.find("#answer").val(faqDetail.answer);   // 내용
         }
 
         do_ajax.tokenAjax(url, params, callBackFn);
@@ -151,7 +155,7 @@
     function fnBoardDel() {
         let faqList =[];
         $('#grid').find('input.select-checkbox:checked').each(function () {
-            faqList.push({boardUuid: $(this).val()});
+            faqList.push({faqUuid: $(this).val()});
         });
         console.log(faqList)
 
@@ -163,15 +167,16 @@
         do_swal.confirm("선택된" + faqList.length + "건을 삭제 하시겠습니까?", function (isConfirmed) {
             if (isConfirmed) {
                 let url = "/api/faqMng/removeFaq";
-                let params = {faqList: faqList};
+                let params = {faqUuidList: faqList};
                 let callbackFn = function (result) {
                     if (result.httpStatus === 200) {
                         do_swal.alert("삭제 되었습니다.", function () {
+                            $('#searchForm')[0].reset();
                             fnSearch();
                         });
                     }
                 }
-                do_ajax.ajax(url, params, callbackFn, false);
+                do_ajax.tokenAjax(url, params, callbackFn);
             }
         });
     }
@@ -180,11 +185,11 @@
     //******************************************************************
     function fnBoardAdd() {
         $('#faqPopupForm')[0].reset();
-        $('#boardUuid').val('');
+        $('#faqUuid').val('');
 
         /* cdEditor_utils.setData("cntntEditors", "");	// 에디터 내용 비우기*/
 
-        $('#modalsrchTitle').text('faq 등록');
+        $('#modalsrchTitle').text('FAQ 등록');
         document.getElementById("faqPopup")?.classList.add('is-open');
     }
     //******************************************************************
@@ -193,7 +198,7 @@
     function closeFaqPopup() {
         console.log("closeFaqPopup");
         $('#faqPopupForm')[0].reset();
-        $('#boardUuid').val('');
+        $('#faqUuid').val('');
 
         document.getElementById("faqPopup")?.classList.remove('is-open');
     }
@@ -208,6 +213,7 @@
         let params = do_utils.fnCreateFormData("faqPopupForm");
         let callBackFn = ( result ) => {
             do_swal.alert( result.resultMsg , function() {
+                $('#searchForm')[0].reset();
                 closeFaqPopup();     // 팝업닫기
                 fnSearch(); // 목록 조회
             });
@@ -215,6 +221,7 @@
 
         do_ajax.tokenAjax(url, params, callBackFn);
     }
+
 </script>
 
 <body>
@@ -225,8 +232,8 @@
         <div class="search-area__content">
             <div>
                 <div class="label-box label-box--lg">
-                    <label for="srchTitle">제목</label>
-                    <input id="srchTitle" name="srchTitle" type="text">
+                    <label for="srchQuestion">제목</label>
+                    <input id="srchQuestion" name="srchQuestion" type="text" placeholder="검색어 입력">
                 </div>
             </div>
             <div class="search-area__content">
@@ -237,6 +244,11 @@
                         <span class="custom-date__dash">-</span>
                         <input type="date" id="srchStpDt" name="srchStpDt">
                     </div>
+                </div>
+                <div class="label-box">
+                    <label>카테고리</label>
+                    <select id="srchFaqCtgryCd" name="faqCtgryCd" class="form-select w-auto">
+                    </select>
                 </div>
                 <div class="label-box">
                     <label for="srchCrtrNm">작성자</label>
@@ -263,47 +275,69 @@
         <table id="grid"></table>
         <div id="pager"></div>
     </div>
+</main>
     <!--팝업-->
     <div class="popup-layer" id="faqPopup">
 
-
-        <div class="popup-overlay"></div>
+         <div class="popup-overlay"></div>
         <div class="popup-box">
 
             <div class="popup-header">
                 <h2 class="popup-title" id="modalsrchTitle">FAQ 상세</h2>
+                <button class="popup-close flex-none mLAuto"  onclick="closeFaqPopup();">
+                    <img src="/static/images/icon_close.svg" alt="닫기">
+                </button>
             </div>
             <form id="faqPopupForm" onsubmit="return false;">
+                <input type="hidden" id="faqUuid" name="faqUuid">
+
                 <div class="popup-body">
-                    <input type="hidden" id="boardUuid" name="boardUuid">
+                    <div class="tab-content on" data-tab-content="companyTab">
+                        <div class="custom-table">
+                            <table>
+                                <tbody>
+                                <tr>
+                                    <th>
+                                        <label><span class="label-required">*</span>카테고리</label>
+                                    </th>
+                                    <td>
+                                        <select id="faqCtgryCd" name="faqCtgryCd" class="form-select w-auto" required>
+                                            <option value="">선택</option>
+                                        </select>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th>
+                                        <label>노출여부</label>
+                                    </th>
+                                    <td colspan="3">
+                                        <span class="custom-ck" style="margin-top: 40px;">
+                                            <input type="checkbox" name="viewYn" id="viewYn" value="Y" checked>
+                                            <label for="viewYn">노출여부</label>
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th>
+                                        <label for="question"><span class="label-required">*</span>제목</label>
+                                    </th>
+                                    <td>
+                                        <input type="text" id="question" name="question" placeholder="질문" maxlength="50" required>
 
-                    <!-- 단독 사용 (width 100%) -->
-                    <div class="label-box w100 mB20">
-                        <label for="title"><span class="label-required">*</span>질문</label>
-                        <input type="text" id="title" name="title" placeholder="질문" maxlength="50" required>
-                    </div>
-                    <div class="field-group mB20">
-                        <div class="label-box">
-                            <label><span class="label-required">*</span>노출구분</label>
-                            <select id="boardCtgryCd" name="boardCtgryCd" class="form-select w-auto">
-                                <option value="">선택</option>
-                                <option value="1">선택1</option>
-                            </select>
-                        </div>
-                        <div class="label-box">
-                                <span class="custom-ck" style="margin-top: 40px;">
-                                    <input type="checkbox" name="viewYn" id="viewYn" value="Y" checked>
-                                    <label for="viewYn">노출여부</label>
-                                </span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th>
+                                        <label for="answer" class="form-label"><span class="label-required">*</span>답변</label>
+                                    </th>
+                                    <td>
+                                        <textarea id="answer" name="answer" required></textarea>
+                                    </td>
+                                </tr>
+                                </tbody>
+                            </table>
                         </div>
                     </div>
-                    <!-- 단독 사용 (width 100%) -->
-                    <div class="label-box w100 mB20">
-                        <label for="cntnt" class="form-label"><span class="label-required">*</span>답변</label>
-                        <textarea id="cntnt" name="cntnt"></textarea>
-                    </div>
-
-                <!--    <div class="dropzone" id="dropzone"></div>-->
                 </div>
             </form>
             <div class="popup-footer">
@@ -316,7 +350,5 @@
             </div>
         </div>
     </div>
-</main>
-
 </body>
 </html>

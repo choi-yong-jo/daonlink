@@ -86,6 +86,8 @@ public class SecurityConfig {
                     authorize.requestMatchers( new AntPathRequestMatcher( "/api/common/login/loginProc" )).permitAll(); // 공통 처리
                     authorize.requestMatchers( new AntPathRequestMatcher( "/api/common/jwt/getAccessToken" )).permitAll(); // 공통 처리
 
+                    authorize.requestMatchers( new AntPathRequestMatcher( "/api/common/file/**" )).permitAll(); // 첨부파일
+
                     authorize.requestMatchers( new AntPathRequestMatcher("/api/v1.0/sample/**")).permitAll();   // Sample Api
 
                     // Swagger 설정

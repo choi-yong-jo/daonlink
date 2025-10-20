@@ -17,7 +17,7 @@ const MultiDropzoneManager = (function () {
      * @property {boolean} clickable - 업로드 영역을 클릭하여 파일 브라우저를 열 수 있는지 여부를 결정합니다.
      */
     const defaultOptions = {
-        url: "/file/upload",
+        url: "/api/common/file/upload",
         paramName: "file",
         maxFilesize: 10, // 파일 하나당 최대 크기 (MB)
         acceptedFiles: ".png,.jpg,.jpeg,.svg,.gif,.bmp,.pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.odt,.ods,.odp,.zip,.rar,.7z,.tar,.gz,.hwp,.hwpx",
@@ -108,10 +108,10 @@ const MultiDropzoneManager = (function () {
         // Dropzone 캐시에 등록
         dropzones.set(dropzoneId, dropzone);
 
-        // additionalParams.combineUuid가 있는 경우 파일을 Dropzone에 미리 로드
-        if (additionalParams.combineUuid) {
-            console.log(`combineUuid '${additionalParams.combineUuid}'를 사용해 Dropzone에 파일을 로드합니다.`);
-            loadFilesToDropzone(dropzoneId, additionalParams.combineUuid);
+        // additionalParams.atchmflCnncUuid 있는 경우 파일을 Dropzone에 미리 로드
+        if (additionalParams.atchmflCnncUuid) {
+            console.log(`atchmflCnncUuid '${additionalParams.atchmflCnncUuid}'를 사용해 Dropzone에 파일을 로드합니다.`);
+            loadFilesToDropzone(dropzoneId, additionalParams.atchmflCnncUuid);
         }
 
         // 이벤트 바인딩
@@ -235,21 +235,21 @@ const MultiDropzoneManager = (function () {
     }
 
     /**
-     * 주어진 combineUuid를 기반으로 지정된 Dropzone에 파일 목록을 로드합니다.
+     * 주어진 atchmflCnncUuid 기반으로 지정된 Dropzone에 파일 목록을 로드합니다.
      *
      * @param {string} dropzoneId - 파일로 채울 Dropzone 요소의 ID입니다.
-     * @param {string} combineUuid - 서버에서 파일 목록을 가져오는 데 사용되는 UUID입니다.
+     * @param {string} atchmflCnncUuid - 서버에서 파일 목록을 가져오는 데 사용되는 UUID입니다.
      * @return {void} 이 함수는 값을 반환하지 않습니다. 결과에 따라 성공 또는 오류 메시지를 콘솔에 기록합니다.
      */
-    function loadFilesToDropzone(dropzoneId, combineUuid) {
-        if (!dropzoneId || !combineUuid) {
-            console.error("필수 매개변수(dropzoneId, combineUuid)가 부족합니다.");
+    function loadFilesToDropzone(dropzoneId, atchmflCnncUuid) {
+        if (!dropzoneId || !atchmflCnncUuid) {
+            console.error("필수 매개변수(dropzoneId, atchmflCnncUuid)가 부족합니다.");
             return;
         }
 
         let url = "/api/bo/getFileList2";
         let params = {
-            srchCombineUuid: combineUuid
+            srchAtchmflCnncUuid: atchmflCnncUuid
         };
 
         // 콜백 함수: 파일 리스트와 Dropzone 목록 채우기
@@ -275,7 +275,7 @@ const MultiDropzoneManager = (function () {
      * 각 파일 객체는 다음 속성을 포함해야 합니다.
      * - {string} viewFileNm: 사용자에게 표시되는 파일의 표시 이름입니다.
      * - {number} fileSize: 파일 크기(바이트)입니다.
-     * - {string} combineUuid: 파일과 연결된 결합된 UUID입니다.
+     * - {string} atchmflCnncUuid: 파일과 연결된 결합된 UUID입니다.
      * - {string} fileUuid: 파일의 고유 식별자입니다.
      *
      * @return {void} 아무것도 반환하지 않습니다. 파일 미리보기 및 클릭 이벤트를 추가하여 지정된 Dropzone 인스턴스를 직접 조작합니다.
@@ -295,10 +295,10 @@ const MultiDropzoneManager = (function () {
             }
 
             const mockFile = {
-                name        : file.viewFileNm,  // 사용자에게 표시할 파일 이름
-                size        : file.fileSize,     // 파일 크기
-                combineUuid : file.combineUuid,
-                fileUuid    : file.fileUuid
+                name            : file.viewFileNm,  // 사용자에게 표시할 파일 이름
+                size            : file.fileSize,     // 파일 크기
+                atchmflCnncUuid : file.atchmflCnncUuid,
+                fileUuid        : file.fileUuid
             };
 
             // 1. Dropzone에 추가된 파일로 MockFile 등록
@@ -343,7 +343,7 @@ const MultiDropzoneManager = (function () {
                     filePrevewButton.on("click", async () => {
                         // 이벤트 버블링 방지 (상위 요소의 클릭 이벤트가 트리거되지 않음)
                         event.stopPropagation();
-                        fnFilePrevew(file.combineUuid, file.fileUuid);
+                        fnFilePrevew(file.atchmflCnncUuid, file.fileUuid);
                     });
 
                     // 새 버튼을 프리뷰 요소에 추가
@@ -376,7 +376,7 @@ const MultiDropzoneManager = (function () {
                         if (isConfirmed) {
                             // 동작: 서버에서 파일 삭제
                             try {
-                                deleteFile(dropzone, file.combineUuid, file.fileUuid);
+                                deleteFile(dropzone, file.atchmflCnncUuid, file.fileUuid);
                                 // 제거 작업 성공 시 Dropzone에서 파일 제거
                                 dropzone.removeFile(mockFile);
                                 console.log(`파일 '${mockFile.name}'이 삭제되었습니다.`);
@@ -399,7 +399,7 @@ const MultiDropzoneManager = (function () {
             $previewElement.on("click", function () {
                 if (file.fileUuid) {
                     // UUID로 다운로드 트리거
-                    downloadFile(file.combineUuid, file.fileUuid);
+                    downloadFile(file.atchmflCnncUuid, file.fileUuid);
                 } else {
                     console.error("파일 UUID가 존재하지 않습니다.");
                 }
@@ -417,15 +417,15 @@ const MultiDropzoneManager = (function () {
     /**
      * 제공된 매개변수를 사용하여 동적으로 양식을 생성하고 제출하여 파일 다운로드를 시작합니다.
      *
-     * @param {string} combineUuid - 조합 엔터티에 해당하는 고유 식별자입니다.
+     * @param {string} atchmflCnncUuid - 조합 엔터티에 해당하는 고유 식별자입니다.
      * @param {string} fileUuid - 다운로드할 파일에 해당하는 고유 식별자입니다.
      * @return {void} 값을 반환하지 않습니다. 부작용으로 파일 다운로드가 시작됩니다.
      */
-    function downloadFile(combineUuid, fileUuid) {
+    function downloadFile(atchmflCnncUuid, fileUuid) {
         do_swal.confirm("다운로드 하시겠습니까?", function(isConfirmed) {
             if(isConfirmed) {
                 let params  = {
-                    srchCombineUuid: combineUuid,
+                    srchAtchmflCnncUuid: atchmflCnncUuid,
                     srchFileUuid   : fileUuid
                 };
 
@@ -458,10 +458,10 @@ const MultiDropzoneManager = (function () {
     /**
      * 첨부파일 미리보기
      */
-    function fnFilePrevew(combineUuid, fileUuid) {
+    function fnFilePrevew(atchmflCnncUuid, fileUuid) {
         // 쿼리스트링 조립
         const params = new URLSearchParams({
-            srchCombineUuid: combineUuid,
+            srchAtchmflCnncUuid: atchmflCnncUuid,
             srchFileUuid: fileUuid
         }).toString();
 
@@ -476,15 +476,15 @@ const MultiDropzoneManager = (function () {
      * 제공된 UUID를 사용하여 지정된 파일을 삭제하고, 성공 시 Dropzone 구성을 업데이트합니다.
      *
      * @param {Object} dropzone - 파일 및 구성을 관리하는 Dropzone 객체입니다.
-     * @param {string} combineUuid - 파일과 관련된 결합된 엔터티의 고유 식별자입니다.
+     * @param {string} atchmflCnncUuid - 파일과 관련된 결합된 엔터티의 고유 식별자입니다.
      * @param {string} fileUuid - 삭제할 파일의 고유 식별자입니다.
      * @return {Promise<void>} 파일 삭제 프로세스가 완료되면 확인되는 promise입니다.
      */
-    async function deleteFile(dropzone, combineUuid, fileUuid) {
+    async function deleteFile(dropzone, atchmflCnncUuid, fileUuid) {
         try {
             let url = "/api/bo/deleteFile";
             let params = {
-                srchCombineUuid: combineUuid,
+                srchAtchmflCnncUuid: atchmflCnncUuid,
                 srchFileUuid   : fileUuid
             }
             let callbockFn = function(response) {
@@ -525,7 +525,7 @@ const MultiDropzoneManager = (function () {
      * 지정된 열로 파일 목록을 표시하도록 jqGrid 테이블을 구성하고 파일 다운로드 기능을 활성화합니다.
      *
      * @param {Object} gridObj - 구성할 jqGrid 객체입니다.
-     * @param {string} combineUuid - 파일 목록을 필터링하는 데 사용되는 고유 식별자입니다.
+     * @param {string} atchmflCnncUuid - 파일 목록을 필터링하는 데 사용되는 고유 식별자입니다.
      * @return {void} 이 메서드는 값을 반환하지 않습니다.
      */
     function fnFileListGrid(gridObj) {
@@ -533,10 +533,10 @@ const MultiDropzoneManager = (function () {
             datatype    : "local",
             colNames    : ['파일명', '사이즈', '파일UUID(히든)', '연결고유ID(히든)'],
             colModel    : [
-                { name: 'viewFileNm',   index: 'viewFileNm',    width: 100,     sortable: false },
-                { name: 'fileSize',     index: 'fileSize',      width: 100,     sortable: false },
-                { name: 'fileUuid',     index: 'fileUuid',      hidden: true,   key: true },
-                { name: 'combineUuid',  index: 'combineUuid',   hidden: true    }
+                { name: 'viewFileNm',       index: 'viewFileNm',        width: 100,     sortable: false },
+                { name: 'fileSize',         index: 'fileSize',          width: 100,     sortable: false },
+                { name: 'fileUuid',         index: 'fileUuid',          hidden: true,   key: true },
+                { name: 'atchmflCnncUuid',  index: 'atchmflCnncUuid',   hidden: true    }
             ],
             paginationEnabled: false,
             onCellSelect: function(rowId, iCol, e) {
@@ -547,7 +547,7 @@ const MultiDropzoneManager = (function () {
 
                 // 클릭된 셀이 "viewFileNm"인지 확인
                 if (colName === 'viewFileNm') {
-                    downloadFile(rowData.combineUuid, rowData.fileUuid);
+                    downloadFile(rowData.atchmflCnncUuid, rowData.fileUuid);
                 }
             },
             rowNum: 0
@@ -561,12 +561,12 @@ const MultiDropzoneManager = (function () {
      * @param {string} 결합 Uuid - 파일 목록을 검색하는 데 사용되는 고유 식별자입니다.
      * @return {void} 이 함수는 값을 반환하지 않습니다.
      */
-    function fnFileSrchList(gridObj, combineUuid) {
+    function fnFileSrchList(gridObj, atchmflCnncUuid) {
         gridObj.setGridParam({
             url         : "/api/bo/getFileList",
             datatype	: "json",
             postData	: {
-                srchCombineUuid : combineUuid
+                srchAtchmflCnncUuid : atchmflCnncUuid
             }
         }).trigger("reloadGrid");
     }

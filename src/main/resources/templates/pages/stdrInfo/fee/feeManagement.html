@@ -42,7 +42,10 @@
                     {name: 'bizNum', 	    index: 'bizNum',  	    width: 100, sortable: false },
                     {name: 'companyUuid', 	index: 'companyUuid',  	hidden: true, 	}
                 ],
-                jsonReader  : {root: "resultData.companyList"},
+                jsonReader  : {
+                    root: "resultData.companyList",
+                    records: "resultData.totalCount"
+                },
                 // 행 클릭 이벤트
                 onSelectRow: function(rowId, status, eventObject) {
                     fnSearchGrid002Data(); // 수수료 조회
@@ -58,19 +61,23 @@
 
             $grid.jqGrid({
                 datatype    : "local",
-                colNames    : ['결제수단구분', '결제수단', '수수료구분', '수수료금액구분', '수수료율(%)', '최저수수료(원)', '수수료 적용 시작일자', '수수료 적용 종료일자', ''],
+                colNames    : ['결제수단구분', '결제수단', '수수료구분', '수수료금액구분', '수수료율(%)', '최저수수료(원)', '수수료 적용 시작일자', '수수료 적용 종료일자', '', ''],
                 colModel    : [
-                    {name: 'payMethodTypNm', 	index: 'payMethodTypNm',  	width: 100,     sortable: false },
-                    {name: 'payMethodNm', 	    index: 'payMethodNm',  	    width: 100,     sortable: false },
-                    {name: 'feeTypNm', 	        index: 'feeTypNm',  	    width: 100,     sortable: false },
-                    {name: 'feeAmtTypNm', 	    index: 'feeAmtTypNm',  	    width: 100,     sortable: false },
-                    {name: 'feeVal', 	        index: 'feeVal',  	        width: 100,     sortable: false },
-                    {name: 'feeMinAmt', 	    index: 'feeMinAmt',  	    width: 100,     sortable: false },
-                    {name: 'feeSttDt', 	        index: 'feeSttDt',  	    width: 100,     sortable: false },
-                    {name: 'feeStpDt', 	        index: 'feeStpDt',  	    width: 100,     sortable: false },
+                    {name: 'payMethodTypNm', 	index: 'payMethodTypNm',    align:'center', width: 100, sortable: false },
+                    {name: 'payMethodNm', 	    index: 'payMethodNm',       align:'center', width: 100, sortable: false },
+                    {name: 'feeTypNm', 	        index: 'feeTypNm',          align:'center', width: 100, sortable: false },
+                    {name: 'feeAmtTypNm', 	    index: 'feeAmtTypNm',       align:'center', width: 100, sortable: false },
+                    {name: 'feeVal', 	        index: 'feeVal',            align:'right',  width: 100, sortable: false,    formatter: 'currency', formatoptions: {decimalPlaces: 6, thousandsSeparator: ',', decimalSeparator: '.'} },
+                    {name: 'feeMinAmt', 	    index: 'feeMinAmt',         align:'right',  width: 100, sortable: false,    formatter: 'currency', formatoptions: {decimalPlaces: 0, thousandsSeparator: ',', decimalSeparator: '.'}   },
+                    {name: 'feeSttDt', 	        index: 'feeSttDt',          align:'center', width: 100, sortable: false,    ...fnDataCustom() },
+                    {name: 'feeStpDt', 	        index: 'feeStpDt',          align:'center', width: 100, sortable: false,    ...fnDataCustom() },
+                    {name: 'companyUuid', 	    index: 'companyUuid',  	    hidden: true    },
                     {name: 'feeUuid', 	        index: 'feeUuid',  	        hidden: true    }
                 ],
-                jsonReader  : {root: "resultData.feeList"},
+                jsonReader  : {
+                    root: "resultData.feeList",
+                    records: "resultData.totalCount"
+                },
                 // 그리드 더블클릭 이벤트
                 ondblClickRow: function(rowid, iRow, iCol, e) {
                     fnFeeDetail(rowid);   // 상세 팝업 호출
@@ -96,16 +103,19 @@
                 datatype    : "local",
                 colNames    : ['결제수단구분', '결제수단', '수수료구분', '수수료금액구분', '수수료율(%)', '최저수수료(원)', '수수료 적용 시작일자', '수수료 적용 종료일자'],
                 colModel    : [
-                    {name: 'payMethodTypNm', 	index: 'payMethodTypNm',  	width: 100, sortable: false },
-                    {name: 'payMethodNm', 	    index: 'payMethodNm',  	    width: 100, sortable: false },
-                    {name: 'feeTypNm', 	        index: 'feeTypNm',  	    width: 100, sortable: false },
-                    {name: 'feeAmtTypNm', 	    index: 'feeAmtTypNm',  	    width: 100, sortable: false },
-                    {name: 'feeVal', 	        index: 'feeVal',  	        width: 100, sortable: false },
-                    {name: 'feeMinAmt', 	    index: 'feeMinAmt',  	    width: 100, sortable: false },
-                    {name: 'feeSttDt', 	        index: 'feeSttDt',  	    width: 100, sortable: false },
-                    {name: 'feeStpDt', 	        index: 'feeStpDt',  	    width: 100, sortable: false }
+                    {name: 'payMethodTypNm', 	index: 'payMethodTypNm',    align:'center', width: 100, sortable: false },
+                    {name: 'payMethodNm', 	    index: 'payMethodNm',       align:'center', width: 100, sortable: false },
+                    {name: 'feeTypNm', 	        index: 'feeTypNm',          align:'center', width: 100, sortable: false },
+                    {name: 'feeAmtTypNm', 	    index: 'feeAmtTypNm',       align:'center', width: 100, sortable: false },
+                    {name: 'feeVal', 	        index: 'feeVal',            align:'right',  width: 100, sortable: false,    formatter: 'currency', formatoptions: {decimalPlaces: 6, thousandsSeparator: ',', decimalSeparator: '.'} },
+                    {name: 'feeMinAmt', 	    index: 'feeMinAmt',         align:'right',  width: 100, sortable: false,    formatter: 'currency', formatoptions: {decimalPlaces: 0, thousandsSeparator: ',', decimalSeparator: '.'}   },
+                    {name: 'feeSttDt', 	        index: 'feeSttDt',          align:'center', width: 100, sortable: false,    ...fnDataCustom() },
+                    {name: 'feeStpDt', 	        index: 'feeStpDt',          align:'center', width: 100, sortable: false,    ...fnDataCustom() }
                 ],
-                jsonReader  : {root: "resultData.feeHistoryList"},
+                jsonReader  : {
+                    root: "resultData.feeHistoryList",
+                    records: "resultData.totalCount"
+                },
             });
 
             // 그룹 헤더
@@ -118,6 +128,19 @@
         }
 
         //******************************************************************
+        //* 날짜 커스텀 (20251020 -> 2025-10-20)
+        //******************************************************************
+        function fnDataCustom() {
+            return {
+                formatter : function(cellValue, options, rowObject) {
+                    const stt = do_date.formatDate8to10(cellValue) || '';
+                    if (stt) return stt;
+                    return '';
+                }
+            };
+        }
+
+        //******************************************************************
         //* 수수료 : "추가" 버튼 클릭 이벤트
         //******************************************************************
         function fnOpenFeePopup() {
@@ -126,7 +149,7 @@
             // 그리드 설정 이후에 선택된 rowid 가져오기
             let selectedRowId = $grid.jqGrid('getGridParam', 'selrow');
             if(!selectedRowId) {
-                do_swal.alert("선택된 행이 없습니다.");
+                do_swal.alert("업체를 선택해 주세요.");
                 return;
             }
 
@@ -139,16 +162,24 @@
 
             $form.find("#companyUuid").val(rowData.companyUuid);
 
+            let nextDayStr = fnNextDay();
+            $form.find("#feeSttDt").attr("min", nextDayStr);
+            $form.find("#feeSttDt").val(nextDayStr);
+            $form.find("#feeStpDt").val("9999-12-31");
+
+            do_utils.setFormReadonly($form, false);
+        }
+
+        //******************************************************************
+        //* 오늘 기준 다음날짜를 가져온다.
+        //******************************************************************
+        function fnNextDay() {
             let today = new Date();
             today.setDate(today.getDate() + 1); // 내일 날짜로 세팅
             let yyyy = today.getFullYear();
             let mm = String(today.getMonth() + 1).padStart(2, '0');
             let dd = String(today.getDate()).padStart(2, '0');
-            let nextDayStr = yyyy + '-' + mm + '-' + dd;
-
-            $form.find("#feeSttDt").attr("min", nextDayStr);
-            $form.find("#feeSttDt").val(nextDayStr);
-            $form.find("#feeStpDt").val("9999-12-31");
+            return yyyy + '-' + mm + '-' + dd;
         }
 
         //******************************************************************
@@ -164,21 +195,24 @@
         //******************************************************************
         function fnOpenFeeHistPopup() {
             // 그리드의 모든 데이터를 비웁니다.
-            $("#grid002").jqGrid("clearGridData");
-
-            // 팝업 호출
-            $('#feePopupHist').addClass('is-open');
+            $("#grid003").jqGrid("clearGridData");
 
             let $grid = $("#grid");
             let gridRowId = $grid.jqGrid('getGridParam', 'selrow');
             let gridRowData = $grid.jqGrid('getRowData', gridRowId);
 
+            if(do_utils.isEmpty(gridRowData.companyUuid)) {
+                do_swal.alert("선택된 업체가 없습니다.");
+                return;
+            }
+
+            // 팝업 호출
+            $('#feePopupHist').addClass('is-open');
+
             let jqGridFn = (result) => {
-                $("#grid").setGridParam({
+                $("#grid003").setGridParam({
                     url: "/api/feeMng/getFeeHistoryList"
-                    , postData : {
-                        srchCompanyUuid : gridRowData.companyUuid
-                    }
+                    , postData : JSON.stringify({srchCompanyUuid : gridRowData.companyUuid})
                     , ajaxGridOptions: {
                         contentType: "application/json"
                         , headers: {
@@ -239,9 +273,7 @@
             let jqGridFn = (result) => {
                 $("#grid002").setGridParam({
                     url: "/api/feeMng/getFeeManageList"
-                    , postData : {
-                        srchCompanyUuid : companyUuid
-                    }
+                    , postData : JSON.stringify({srchCompanyUuid : companyUuid})
                     , ajaxGridOptions: {
                         contentType: "application/json"
                         , headers: {
@@ -284,10 +316,11 @@
             let grid002RowData = $grid002.jqGrid('getRowData', rowid);
 
             let url = "/api/feeMng/getFeeDetail";
-            let params = {
-                srchFeeUuid: grid002RowData.feeUuid
-            };
+            let params = {srchFeeUuid: grid002RowData.feeUuid};
             let callBackFn = ( result ) => {
+                // 팝업 호출
+                $('#feePopup').addClass('is-open');
+
                 let $form = $("#feeForm");
                 $form[0].reset();   // 폼객체 초기화
 
@@ -304,11 +337,52 @@
 
                 $form.find("#feeVal").val(feeDetail.feeVal);                    // 수수료율(%)
                 $form.find("#feeMinAmt").val(feeDetail.feeMinAmt);              // 최저수수료(원)
-                $form.find("#feeSttDt").val(feeDetail.feeSttDt);                // 수수료적용 시작일자
-                $form.find("#feeStpDt").val(feeDetail.feeStpDt);                // 수수료적용 종료일자
+                $form.find("#feeSttDt").val(do_date.formatDate8to10(feeDetail.feeSttDt));   // 수수료적용 시작일자
+                $form.find("#feeStpDt").val(do_date.formatDate8to10(feeDetail.feeStpDt));   // 수수료적용 종료일자
+
+                fnFeeUpdateCheck();
+
+                let nextDayStr = fnNextDay();
+                $form.find("#feeSttDt").attr("min", nextDayStr);
             }
 
             do_ajax.tokenAjax(url, params, callBackFn);
+        }
+
+        //******************************************************************
+        //* 수수료가 적용중이면 수정 불가능하게 막는다.
+        //******************************************************************
+        function fnFeeUpdateCheck() {
+            let $form = $("#feeForm");
+            let feeSttDt = do_date.formatDate8to10($form.find("#feeSttDt").val());
+            let feeStpDt = do_date.formatDate8to10($form.find("#feeStpDt").val());
+
+            // 오늘 날짜 구하기
+            const today = new Date();
+            const yyyy = today.getFullYear();
+            const mm = String(today.getMonth() + 1).padStart(2, '0');
+            const dd = String(today.getDate()).padStart(2, '0');
+            const todayStr = `${yyyy}-${mm}-${dd}`;
+
+            // 적용중: 시작일 <= 오늘 <= 종료일
+            if (feeSttDt <= todayStr && todayStr <= feeStpDt) {
+                do_utils.setFormReadonly($form, true);
+                $("#feeCancelBtn").prop("disabled", false);
+            }
+            // 적용예정: 오늘 < 시작일
+            else if (todayStr < feeSttDt) {
+                do_utils.setFormReadonly($form, false);
+
+                // KEY 3가지의 경우는 수정 불가능하게 한다.
+                $form.find("#payMethodTypCd").prop("disabled", true);
+                $form.find("#payMethodCd").prop("disabled", true);
+                $form.find("#feeTypCd").prop("disabled", true);
+            }
+            // 과거 내역 등
+            else {
+                do_utils.setFormReadonly($form, true);
+                $("#feeCancelBtn").prop("disabled", false);
+            }
         }
 
         //******************************************************************
@@ -356,8 +430,8 @@
             <div class="search-area__content">
                 <!-- 기본 조건 (가로 정렬) -->
                 <div class="label-box">
-                    <label for="searchCompanyName">업체명</label>
-                    <input type="text" id="searchCompanyName" name="searchCompanyName">
+                    <label for="srchCompanyNm">업체명</label>
+                    <input type="text" id="srchCompanyNm" name="srchCompanyNm">
                 </div>
             </div>
 
@@ -372,11 +446,12 @@
         <h3 class="sub-title">업체 목록</h3>
     </div>
 
+
+    <div id="printCnt" class="mB10 align-right"></div>
     <div class="grid-container grid-scroll">
-        <div id="printCnt" class="mB10 align-right"></div>
         <table id="grid"></table>
-        <div id="pager"></div>
     </div>
+    <div id="pager"></div>
 
     <div class="content-header">
         <h3 class="sub-title">수수료 목록</h3>
@@ -386,11 +461,11 @@
         </div>
     </div>
 
+    <div id="printCnt002" class="mB10 align-right"></div>
     <div class="grid-container grid-scroll">
-        <div id="printCnt002" class="mB10 align-right"></div>
         <table id="grid002"></table>
-        <div id="pager002"></div>
     </div>
+    <div id="pager002"></div>
 </main>
 
 <!-- 이력 확인 팝업 -->
@@ -405,11 +480,11 @@
                 </button>
             </div>
             <div class="popup-body">
+                <div id="printCnt003" class="mB20 align-right"></div>
                 <div class="grid-container grid-maxH">
-                    <div id="printCnt003" class="mB20 align-right"></div>
                     <table id="grid003"></table>
-                    <div id="pager003"></div>
                 </div>
+                <div id="pager003"></div>
             </div>
         </div>
     </div>
@@ -493,7 +568,7 @@
                         </table>
                     </div>
                     <div class="btn-group mT40">
-                        <button type="button" class="btn btn--cancel popup-close" onclick="fnFeeClosePopUp();">취소
+                        <button type="button" class="btn btn--cancel popup-close" id="feeCancelBtn" onclick="fnFeeClosePopUp();">취소
                         </button>
                         <button type="button" class="btn btn--save" onclick="fnSaveFee();">저장</button>
                     </div>
