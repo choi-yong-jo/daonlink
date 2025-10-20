@@ -94,7 +94,7 @@ public class NoticeServiceImpl implements NoticeService {
     @Override
     public ResNoticeDetailDTO getNoticeDetail(ReqNoticeDetailDTO reqNoticeDetailDTO) {
         BizBoardDTO bizBoardDTO = ofNullable(bizBoard.findOne(reqNoticeDetailDTO.getSrchBoardUuid()))
-                .orElseThrow(() -> new BadRequestException("존재하지 않는 공지사항입니다. boardUuid=" + reqNoticeDetailDTO.getSrchBoardUuid()));
+                .orElseThrow(() -> new BadRequestException("[ERROR] 존재하지 않는 공지사항입니다. boardUuid=" + reqNoticeDetailDTO.getSrchBoardUuid()));
 
         NoticeDetailDTO noticeDetailDTO = NoticeDetailDTO.builder()
                 .boardUuid(bizBoardDTO.getBoardUuid())
