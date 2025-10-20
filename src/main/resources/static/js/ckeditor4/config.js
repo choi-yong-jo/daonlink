@@ -80,8 +80,14 @@ CKEDITOR.editorConfig = function( config ) {
 		['Cut','Copy','Paste','PasteText','PasteFromWord','Undo','Redo'],
 		['Bold','Italic','Underline','Strike','Subscript','Superscript','RemoveFormat'],
 		['NumberedList','BulletedList','Outdent','Indent','Blockquote'],
-		['Link','Unlink','Anchor'],
-		['Image','Table','HorizontalRule','SpecialChar'],
+
+		// 링크제거
+		//['Link','Unlink','Anchor'],
+		
+		// 이미지 업로드 제거
+		//['Image','Table','HorizontalRule','SpecialChar'],
+		['Table','HorizontalRule','SpecialChar'],
+		
 		['Styles','Format','Font','FontSize'],
 		['TextColor','BGColor'],
 		['Maximize', 'ShowBlocks']
