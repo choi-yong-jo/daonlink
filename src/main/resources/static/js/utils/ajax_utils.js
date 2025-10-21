@@ -41,6 +41,7 @@ let do_ajax = {
                 typeof callbackFn === "function" && callbackFn( result );
             },
             error : (request, status, error) => { // 결과 에러 콜백함수
+                Spinner.hide(); // 스피너 숨김
                 do_utils.csLogDev("###################################################################");
                 do_utils.csLogDev("### ajax error ### url : ", url);
                 do_utils.csLogDev("### ajax error ### request : ", request);
@@ -76,6 +77,7 @@ let do_ajax = {
                 }
 
             }, beforeSend: ( xhr ) => {
+                Spinner.show(); // 스피너 실행
                 if( do_ACCESS_TOKEN.isNotEmpty() )
                 {
                     // Authorization header 추가
@@ -83,6 +85,7 @@ let do_ajax = {
                 }
             }
             , complete : ( xhr, textStatus ) => {
+                Spinner.hide(); // 스피너 숨김
                 // AccessToken 정보 초기화
                 do_ACCESS_TOKEN.set( null );
             }

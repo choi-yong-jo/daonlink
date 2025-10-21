@@ -151,6 +151,8 @@
         };
 
         let callBackFn = ( result ) => {
+            document.getElementById("noticePopup")?.classList.add('is-open');
+
             let $form = $("#noticePopupForm");
             $form[0].reset();   // 폼객체 초기화
 
@@ -167,11 +169,11 @@
 
             // 내용 세팅
             cdEditor_utils.setData("cntntEditors", noticeDetail.cntnt);
+
+            //fnCreateDropzone();	// 첨부파일 드래그앤 드랍존 생성
         }
 
         do_ajax.tokenAjax(url, params, callBackFn);
-
-        document.getElementById("noticePopup")?.classList.add('is-open');
     }
 
     //******************************************************************
@@ -464,7 +466,7 @@
                         </div>
                     </div>
 
-                    <!-- <div class="dropzone" id="dropzone"></div> -->
+                    <!--<div class="dropzone" id="dropzone"></div>-->
                 </div>
             </form>
             <div class="popup-footer">
