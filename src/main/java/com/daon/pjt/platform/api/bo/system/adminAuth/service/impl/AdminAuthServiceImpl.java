@@ -3,12 +3,10 @@ package com.daon.pjt.platform.api.bo.system.adminAuth.service.impl;
 import com.daon.pjt.biz.common.admin.BizAdmin;
 import com.daon.pjt.biz.common.admin.BizAdminAuthGrp;
 import com.daon.pjt.biz.common.admin.dto.*;
+import com.daon.pjt.platform.api.bo.system.admin.dto.req.ReqAdminAuthMenuMappingListDTO;
 import com.daon.pjt.platform.api.bo.system.adminAuth.dto.*;
 import com.daon.pjt.platform.api.bo.system.adminAuth.dto.req.*;
 import com.daon.pjt.platform.api.bo.system.adminAuth.dto.res.*;
-import com.daon.pjt.core.constant.InitStatus;
-import com.daon.pjt.core.utils.logs.LogUtils;
-import com.daon.pjt.platform.api.bo.system.admin.dto.req.ReqAdminAuthMenuMappingListDTO;
 import com.daon.pjt.platform.api.bo.system.adminAuth.service.AdminAuthService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -30,29 +28,33 @@ public class AdminAuthServiceImpl implements AdminAuthService {
      * 시스템 관리 > 관리자 관리
      * 시스템 관리 > 관리자 권한 관리
      * 관리자 권한 그룹 목록 조회
-     * @date 2025-08-19
+     *
      * @param reqAdminAuthGrpListDTO
      * @return
      * @throws Exception
+     * @date 2025-08-19
      */
     @Override
     public ResAdminAuthGrpListDTO getAdminAuthGrpList(ReqAdminAuthGrpListDTO reqAdminAuthGrpListDTO) throws Exception {
 
         SrchBizAdminDTO cSrchBizAdminDTO = SrchBizAdminDTO.builder()
-                .srchAdminAuthGrpNm( reqAdminAuthGrpListDTO.getSrchAdminAuthGrpNm() )
+                .srchAdminAuthGrpNm(reqAdminAuthGrpListDTO.getSrchAdminAuthGrpNm())
                 .build();
 
         List<BizAdminAuthGrpDTO> rsAdminAuthGrpList = cBizAdminAuthGrp.findAdminAuthGroupList(cSrchBizAdminDTO);
         List<AdminAuthGrpDTO> alAdminAuthGrpList = new ArrayList<>();
 
-        for( BizAdminAuthGrpDTO rsDTO : rsAdminAuthGrpList){
+        for (BizAdminAuthGrpDTO rsDTO : rsAdminAuthGrpList) {
             AdminAuthGrpDTO cAdminAuthGrpDTO = AdminAuthGrpDTO.builder()
                     .adminAuthGrpUuid(rsDTO.getAdminAuthGrpUuid())
                     .adminAuthGrpNm(rsDTO.getAdminAuthGrpNm())
                     .adminAuthGrpDesc(rsDTO.getAdminAuthGrpDesc())
                     .adminAuthUseCnt(rsDTO.getAdminAuthUseCnt())
+                    .modrUuid(rsDTO.getModrUuid())
+                    .modrNm(rsDTO.getModrNm())
+                    .modiDttm(rsDTO.getModiDttm())
                     .build();
-            alAdminAuthGrpList.add( cAdminAuthGrpDTO );
+            alAdminAuthGrpList.add(cAdminAuthGrpDTO);
         }
 
         return ResAdminAuthGrpListDTO.builder()
@@ -64,18 +66,19 @@ public class AdminAuthServiceImpl implements AdminAuthService {
      * 시스템 관리 > 관리자 관리
      * 시스템 관리 > 관리자 권한 관리
      * 관리자 권한 그룹 상세 목록 조회
-     * @date 2025-08-19
+     *
      * @return
      * @throws Exception
+     * @date 2025-08-19
      */
     @Override
     public ResAdminAuthGrpDtlListDTO getAdminAuthGrpDtlList(ReqAdminAuthGrpDtlListDTO pReqAdminAuthGrpDtlListDTO) throws Exception {
 
-        List<BizAdminAuthGrpDtlDTO> rsAdminAuthGrpDtlList = cBizAdminAuthGrp.findAdminAuthGroupDetailList( pReqAdminAuthGrpDtlListDTO.getSrchAdminAuthGrpUuid() );
+        List<BizAdminAuthGrpDtlDTO> rsAdminAuthGrpDtlList = cBizAdminAuthGrp.findAdminAuthGroupDetailList(pReqAdminAuthGrpDtlListDTO.getSrchAdminAuthGrpUuid());
 
         List<AdminAuthGrpDtlDTO> alAdminAuthGrpDtlList = new ArrayList<>();
 
-        for( BizAdminAuthGrpDtlDTO rsDTO : rsAdminAuthGrpDtlList){
+        for (BizAdminAuthGrpDtlDTO rsDTO : rsAdminAuthGrpDtlList) {
             AdminAuthGrpDtlDTO cAdminAuthGrpDtlDTO = AdminAuthGrpDtlDTO.builder()
                     .adminAuthUuid(rsDTO.getAdminAuthUuid())
                     .adminAuthGrpUuid(rsDTO.getAdminAuthGrpUuid())
@@ -83,7 +86,7 @@ public class AdminAuthServiceImpl implements AdminAuthService {
                     .adminAuthDesc(rsDTO.getAdminAuthDesc())
                     .authUserCnt(rsDTO.getAdminAuthUseCnt())
                     .build();
-            alAdminAuthGrpDtlList.add( cAdminAuthGrpDtlDTO );
+            alAdminAuthGrpDtlList.add(cAdminAuthGrpDtlDTO);
         }
 
         return ResAdminAuthGrpDtlListDTO.builder()
@@ -94,9 +97,10 @@ public class AdminAuthServiceImpl implements AdminAuthService {
     /**
      * 시스템 관리 > 관리자 권한 관리 > 권한 메뉴 목록 조회
      * 권한 메뉴 목록 조회
-     * @date 2025-08-20
+     *
      * @return
      * @throws Exception
+     * @date 2025-08-20
      */
     @Override
     public ResAdminAuthMenuMappingListDTO getAuthMenuMappingList(ReqAdminAuthMenuMappingListDTO pReqAdminAuthMenuMappingListDTO) throws Exception {
@@ -104,16 +108,16 @@ public class AdminAuthServiceImpl implements AdminAuthService {
         String sAdminAuthGrpUuid = pReqAdminAuthMenuMappingListDTO.getSrchAdminAuthGrpUuid();
         String sAdminAuthUuid = pReqAdminAuthMenuMappingListDTO.getSrchAdminAuthUuid();
 
-         List<BizAdminAuthMenuMappingDTO> rsBizAdminAuthMenuMappingList = cBizAdminAuthGrp.findAdminAuthMenuMappingList( sAdminAuthGrpUuid, sAdminAuthUuid , 1);
+        List<BizAdminAuthMenuMappingDTO> rsBizAdminAuthMenuMappingList = cBizAdminAuthGrp.findAdminAuthMenuMappingList(sAdminAuthGrpUuid, sAdminAuthUuid, 1);
 
-        List<AdminAuthMenuMappingListDTO>  alAdminAuthMenuMappingList = new ArrayList<>();
-        for(BizAdminAuthMenuMappingDTO rsDTO : rsBizAdminAuthMenuMappingList){
-            alAdminAuthMenuMappingList.add( this.makeAdminAuthMenuData(rsDTO));
+        List<AdminAuthMenuMappingListDTO> alAdminAuthMenuMappingList = new ArrayList<>();
+        for (BizAdminAuthMenuMappingDTO rsDTO : rsBizAdminAuthMenuMappingList) {
+            alAdminAuthMenuMappingList.add(this.makeAdminAuthMenuData(rsDTO));
 
 
-            List<BizAdminAuthMenuMappingDTO> rsBizAdminAuthSubMenuMappingList = cBizAdminAuthGrp.findAdminAuthMenuMappingList( sAdminAuthGrpUuid, sAdminAuthUuid , rsDTO.getMenuUuid());
+            List<BizAdminAuthMenuMappingDTO> rsBizAdminAuthSubMenuMappingList = cBizAdminAuthGrp.findAdminAuthMenuMappingList(sAdminAuthGrpUuid, sAdminAuthUuid, rsDTO.getMenuUuid());
 
-            for(BizAdminAuthMenuMappingDTO rsSubDTO : rsBizAdminAuthSubMenuMappingList){
+            for (BizAdminAuthMenuMappingDTO rsSubDTO : rsBizAdminAuthSubMenuMappingList) {
                 alAdminAuthMenuMappingList.add(this.makeAdminAuthMenuData(rsSubDTO));
             }
 
@@ -126,17 +130,18 @@ public class AdminAuthServiceImpl implements AdminAuthService {
 
     /**
      * [공통] 관리자 권한 메뉴 상위, 하위 메뉴 데이터 매핑 생성
+     *
      * @param rsDTO
      * @return
      */
-    private AdminAuthMenuMappingListDTO makeAdminAuthMenuData(BizAdminAuthMenuMappingDTO rsDTO){
+    private AdminAuthMenuMappingListDTO makeAdminAuthMenuData(BizAdminAuthMenuMappingDTO rsDTO) {
         AdminAuthMenuMappingListDTO cAdminAuthMenuMappingListDTO = AdminAuthMenuMappingListDTO.builder()
                 .adminAuthMenuMppUuid(rsDTO.getAdminAuthMenuMppUuid())
                 .adminAuthUuid(rsDTO.getAdminAuthUuid())
                 .menuUuid(rsDTO.getMenuUuid())
                 .menuNm(rsDTO.getMenuNm())
-                .menuDept( rsDTO.getMenuDept() )
-                .upperMenuUuid( rsDTO.getUpperMenuUuid() )
+                .menuDept(rsDTO.getMenuDept())
+                .upperMenuUuid(rsDTO.getUpperMenuUuid())
                 .viewYn(rsDTO.getViewYn())
                 .srchYn(rsDTO.getSrchYn())
                 .saveYn(rsDTO.getSaveYn())
@@ -154,22 +159,23 @@ public class AdminAuthServiceImpl implements AdminAuthService {
     /**
      * 시스템 관리 > 관리자 권한 관리 > 관리자 목록 조회
      * 권한 메뉴 목록 조회
-     * @date 2025-08-20
+     *
      * @return
      * @throws Exception
+     * @date 2025-08-20
      */
     @Override
     public ResAdminAuthAdminListDTO getAdminAuthAdminList(ReqAdminAuthAdminListDTO pReqAdminAuthAdminListDTO) throws Exception {
 
         SrchBizAdminDTO cSrchBizAdminDTO = SrchBizAdminDTO.builder()
-                .srchAdminAuthGrpUuid(pReqAdminAuthAdminListDTO.getSrchAdminAuthGrpUuid() )
-                .srchAdminAuthUuid( pReqAdminAuthAdminListDTO.getSrchAdminAuthUuid() )
-                .srchAdminNm(pReqAdminAuthAdminListDTO.getSrchAdminNm() )
+                .srchAdminAuthGrpUuid(pReqAdminAuthAdminListDTO.getSrchAdminAuthGrpUuid())
+                .srchAdminAuthUuid(pReqAdminAuthAdminListDTO.getSrchAdminAuthUuid())
+                .srchAdminNm(pReqAdminAuthAdminListDTO.getSrchAdminNm())
                 .build();
 
-        List<BizAdminDTO> rsAdminList = cBizAdmin.findList( cSrchBizAdminDTO );
+        List<BizAdminDTO> rsAdminList = cBizAdmin.findList(cSrchBizAdminDTO);
         List<AdminAuthAdminDTO> alAdminAuthAdminList = new ArrayList<>();
-        for( BizAdminDTO rsDTO : rsAdminList){
+        for (BizAdminDTO rsDTO : rsAdminList) {
             AdminAuthAdminDTO cAdminAuthAdminDTO = AdminAuthAdminDTO.builder()
                     .adminUuid(rsDTO.getAdminUuid())
                     .adminLoginId(rsDTO.getAdminLoginId())
@@ -186,6 +192,7 @@ public class AdminAuthServiceImpl implements AdminAuthService {
     /**
      * 시스템 관리 > 관리자 권한 관리
      * 관리자 권한 그룹 저장 처리
+     *
      * @param pRegistId
      * @param pReqSaveAdminAuthGrpDTO
      * @return
@@ -272,6 +279,7 @@ public class AdminAuthServiceImpl implements AdminAuthService {
     /**
      * 시스템 관리 > 관리자 권한 관리
      * 관리자 권한 그룹 메뉴 매핑 저장 처리
+     *
      * @param pRegistId
      * @param pReqSaveAuthMenuMappingDTO
      * @return
@@ -286,33 +294,32 @@ public class AdminAuthServiceImpl implements AdminAuthService {
 
         List<AdminAuthMenuMappingSaveDTO> alAdminAuthMenuMappingSaveDTOList = new ArrayList<>();
 
-        for( AdminAuthMenuMappingSaveDTO pDTO :  pReqSaveAuthMenuMappingDTO.getAuthMenuMappingList() )
-        {
+        for (AdminAuthMenuMappingSaveDTO pDTO : pReqSaveAuthMenuMappingDTO.getAuthMenuMappingList()) {
 
             BizAdminAuthMenuMappingDTO cBizAdminAuthMenuMappingDTO = BizAdminAuthMenuMappingDTO.builder()
                     .adminAuthMenuMppUuid(pDTO.getAdminAuthMenuMppUuid())
-                    .adminAuthUuid( sAdminAuthUuid )
+                    .adminAuthUuid(sAdminAuthUuid)
                     .menuUuid(pDTO.getMenuUuid())
-                    .viewYn( pDTO.getViewYn() )
-                    .srchYn( pDTO.getSrchYn() )
-                    .saveYn( pDTO.getSaveYn() )
-                    .reqYn( pDTO.getReqYn() )
-                    .apprYn( pDTO.getApprYn() )
-                    .printYn( pDTO.getPrintYn() )
+                    .viewYn(pDTO.getViewYn())
+                    .srchYn(pDTO.getSrchYn())
+                    .saveYn(pDTO.getSaveYn())
+                    .reqYn(pDTO.getReqYn())
+                    .apprYn(pDTO.getApprYn())
+                    .printYn(pDTO.getPrintYn())
                     .build();
 
             BizAdminAuthMenuMappingDTO rsBizAdminAuthMenuMappingDTO = cBizAdminAuthGrp.executeSaveAdminAuthMenuMapping(pRegistId, cBizAdminAuthMenuMappingDTO);
 
             AdminAuthMenuMappingSaveDTO cAdminAuthMenuMappingSaveDTO = AdminAuthMenuMappingSaveDTO.builder()
-                    .adminAuthMenuMppUuid( rsBizAdminAuthMenuMappingDTO.getAdminAuthMenuMppUuid() )
+                    .adminAuthMenuMppUuid(rsBizAdminAuthMenuMappingDTO.getAdminAuthMenuMppUuid())
                     .build();
 
             alAdminAuthMenuMappingSaveDTOList.add(cAdminAuthMenuMappingSaveDTO);
         }
 
         return ResAdminAuthMenuMappingSaveDTO.builder()
-                .adminAuthGrpUuid( sAdminAuthGrpUuid )
-                .adminAuthUuid( sAdminAuthUuid )
+                .adminAuthGrpUuid(sAdminAuthGrpUuid)
+                .adminAuthUuid(sAdminAuthUuid)
                 .authMenuMappingList(alAdminAuthMenuMappingSaveDTOList)
                 .build();
     }
@@ -321,6 +328,7 @@ public class AdminAuthServiceImpl implements AdminAuthService {
     /**
      * 시스템 관리 > 관리자 권한 관리
      * 관리자 권한 그룹 삭제 처리
+     *
      * @param pRegistId
      * @param pReqRemoveAdminAuthGrpDTO
      * @return
@@ -329,25 +337,24 @@ public class AdminAuthServiceImpl implements AdminAuthService {
     @Override
     public ResRemoveAdminAuthGrpDTO removeAdminAuthGrpMst(String pRegistId, ReqRemoveAdminAuthGrpDTO pReqRemoveAdminAuthGrpDTO) throws Exception {
 
-        for( String pAdminAuthGrpUuid : pReqRemoveAdminAuthGrpDTO.getAdminAuthGrpList())
-        {
+        for (String pAdminAuthGrpUuid : pReqRemoveAdminAuthGrpDTO.getAdminAuthGrpList()) {
             BizAdminAuthGrpDTO cBizAdminAuthGrpDTO = BizAdminAuthGrpDTO.builder()
-                    .adminAuthGrpUuid( pAdminAuthGrpUuid )
+                    .adminAuthGrpUuid(pAdminAuthGrpUuid)
                     .build();
 
             // 관리자 권한 상세 목록 조회
-            List<BizAdminAuthGrpDtlDTO> rsAdminAuthGroupDetailList = cBizAdminAuthGrp.findAdminAuthGroupDetailList( pAdminAuthGrpUuid );
-            for( BizAdminAuthGrpDtlDTO rsAdminAuthGrpDtl : rsAdminAuthGroupDetailList ){
+            List<BizAdminAuthGrpDtlDTO> rsAdminAuthGroupDetailList = cBizAdminAuthGrp.findAdminAuthGroupDetailList(pAdminAuthGrpUuid);
+            for (BizAdminAuthGrpDtlDTO rsAdminAuthGrpDtl : rsAdminAuthGroupDetailList) {
 
                 BizAdminAuthMenuMappingDTO cBizAdminAuthMenuMappingDTO = BizAdminAuthMenuMappingDTO.builder()
-                        .adminAuthUuid( rsAdminAuthGrpDtl.getAdminAuthUuid() )
+                        .adminAuthUuid(rsAdminAuthGrpDtl.getAdminAuthUuid())
                         .build();
                 // 관리자 권한 상세 메뉴 매핑 정보 삭제
-                cBizAdminAuthGrp.executeRemoveAdminAuthMenuMapping( pRegistId, cBizAdminAuthMenuMappingDTO );
+                cBizAdminAuthGrp.executeRemoveAdminAuthMenuMapping(pRegistId, cBizAdminAuthMenuMappingDTO);
             }
 
             // 관리자 권한 상세 정보 삭제
-            cBizAdminAuthGrp.removeAdminAuthGrpDtlByAdminAuthGrpUuid(pRegistId, pAdminAuthGrpUuid );
+            cBizAdminAuthGrp.removeAdminAuthGrpDtlByAdminAuthGrpUuid(pRegistId, pAdminAuthGrpUuid);
 
             // 관리자 권한 그룹 삭제
             cBizAdminAuthGrp.executeDeleteAdminAuthGrp(pRegistId, cBizAdminAuthGrpDTO);
@@ -362,17 +369,16 @@ public class AdminAuthServiceImpl implements AdminAuthService {
         // 관리자 권한 그룹 고유ID
         String sAdminAuthGrpUuid = pReqRemoveAdminAuthGrpDtlDTO.getAdminAuthGrpUuid();
 
-        for( String pAdminAuthUuid : pReqRemoveAdminAuthGrpDtlDTO.getAdminAuthGrpDtlList())
-        {
+        for (String pAdminAuthUuid : pReqRemoveAdminAuthGrpDtlDTO.getAdminAuthGrpDtlList()) {
             BizAdminAuthMenuMappingDTO cBizAdminAuthMenuMappingDTO = BizAdminAuthMenuMappingDTO.builder()
-                    .adminAuthUuid( pAdminAuthUuid )
+                    .adminAuthUuid(pAdminAuthUuid)
                     .build();
             // 관리자 권한 상세 메뉴 매핑 정보 삭제
-            cBizAdminAuthGrp.executeRemoveAdminAuthMenuMapping( pRegistId, cBizAdminAuthMenuMappingDTO );
+            cBizAdminAuthGrp.executeRemoveAdminAuthMenuMapping(pRegistId, cBizAdminAuthMenuMappingDTO);
 
             BizAdminAuthGrpDtlDTO cBizAdminAuthGrpDtlDTO = BizAdminAuthGrpDtlDTO.builder()
-                    .adminAuthGrpUuid( sAdminAuthGrpUuid )
-                    .adminAuthUuid( pAdminAuthUuid )
+                    .adminAuthGrpUuid(sAdminAuthGrpUuid)
+                    .adminAuthUuid(pAdminAuthUuid)
                     .build();
 
             // 관리자 권한 상세 정보 삭제
@@ -381,7 +387,7 @@ public class AdminAuthServiceImpl implements AdminAuthService {
 
 
         return ResRemoveAdminAuthGrpDtlDTO.builder()
-                .adminAuthGrpUuid( sAdminAuthGrpUuid )
+                .adminAuthGrpUuid(sAdminAuthGrpUuid)
                 .build();
     }
 }
