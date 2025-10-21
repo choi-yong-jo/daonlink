@@ -9,6 +9,7 @@ import java.util.List;
 public interface BizAdmin {
     /**
      * 관리자 정보 조회
+     *
      * @param pAdminMstUUID : 관리자고유ID
      * @return
      * @throws Exception
@@ -18,8 +19,9 @@ public interface BizAdmin {
 
     /**
      * 관리자 정보 조회
+     *
      * @param pAdminLoginId : 관리자ID
-     * @param pAdminPwd : 관리자PW
+     * @param pAdminPwd     : 관리자PW
      * @return
      * @throws Exception
      */
@@ -27,6 +29,7 @@ public interface BizAdmin {
 
     /**
      * 관리자 ID로 간리자 정보 조회
+     *
      * @param pAdminLoginId : 관리자고유ID
      * @return BizAdminDTO
      * @throws Exception
@@ -35,6 +38,7 @@ public interface BizAdmin {
 
     /**
      * 관리자 목록 조회
+     *
      * @param pSrchBizAdminDTO
      * @return
      * @throws Exception
@@ -43,6 +47,7 @@ public interface BizAdmin {
 
     /**
      * 관리자 등록/수정 처리
+     *
      * @param pRegistId
      * @param pBizAdminDTO
      * @return
@@ -50,9 +55,21 @@ public interface BizAdmin {
      */
     void executeSaveAdmin(String pRegistId, BizAdminDTO pBizAdminDTO) throws BizServiceException;
 
+    /**
+     * 관리자 비밀번호 수정 처리
+     *
+     * @param pRegistId
+     * @param adminUuid
+     * @param curAdminPw
+     * @param newAdminPw
+     * @return
+     * @throws Exception
+     */
+    void executeModifyAdminPw(String pRegistId, String adminUuid, String curAdminPw, String newAdminPw) throws BizServiceException;
 
     /**
      * 관리자 삭제 처리
+     *
      * @param pRegistId
      * @param pAdminUuidList
      * @return
@@ -62,14 +79,17 @@ public interface BizAdmin {
 
     /**
      * 관리자 삭제 처리
+     *
      * @param pRegistId
      * @param pBizAdminDTO
      * @return
      * @throws Exception
      */
     void remove(String pRegistId, BizAdminDTO pBizAdminDTO) throws BizServiceException;
+
     /**
      * 관리자 삭제 처리
+     *
      * @param pRegistId
      * @param pBizAdminDTO
      * @return

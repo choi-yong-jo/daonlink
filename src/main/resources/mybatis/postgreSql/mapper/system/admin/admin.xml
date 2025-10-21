@@ -62,23 +62,43 @@
     <update id="update" parameterType="com.daon.pjt.biz.common.admin.dto.BizAdminDTO" >
         /** admin.xml BizLocaleMessageMapper.update */
         update admin_mst set
-              admin_nm = #{adminNm}                  /* 관리자명 */
-            , mobile_num = #{mobileNum}                /* 휴대폰번호 */
-            , email_reg_typ_cd = #{emailRegTypCd}          /* 이메일등록구분코드(직접입력, 코드선택) */
-            , email_id = #{emailId}                  /* 이메일id */
-            , email_addr_cd  = #{emailAddrCd}            /* 이메일주소코드 */
-            , full_email_addr = #{fullEmailAddr}           /* 전체이메일주소 */
-            , fa_auth_yn   = #{faAuthYn}              /* 2차인증여부 */
-            , fa_auth_typ_cd  = #{faAuthTypCd}           /* 2차인증구분코드 */
+              modr_uuid = #{registId}                   /* 변경자고유id */
+            , modi_dttm = now()                         /* 변경일시 */
+            <if test='adminNm != null and adminNm != ""'>
+                , admin_nm = #{adminNm}                 /* 관리자명 */
+            </if>
+            <if test='mobileNum != null'>
+                , mobile_num = #{mobileNum}             /* 휴대폰번호 */
+            </if>
+            <if test='emailRegTypCd != null'>
+                , email_reg_typ_cd = #{emailRegTypCd}   /* 이메일등록구분코드(직접입력, 코드선택) */
+            </if>
+            <if test='emailId != null'>
+                , email_id = #{emailId}                 /* 이메일id */
+            </if>
+            <if test='emailAddrCd != null'>
+                , email_addr_cd  = #{emailAddrCd}       /* 이메일주소코드 */
+            </if>
+            <if test='fullEmailAddr != null'>
+                , full_email_addr = #{fullEmailAddr}    /* 전체이메일주소 */
+            </if>
+            <if test='faAuthYn != null and faAuthYn != ""'>
+                , fa_auth_yn   = #{faAuthYn}            /* 2차인증여부 */
+            </if>
+            <if test='faAuthTypCd != null and faAuthTypCd != ""'>
+                , fa_auth_typ_cd  = #{faAuthTypCd}      /* 2차인증구분코드 */
+            </if>
             <if test=' pwChangeYn == "Y" '>
                 , admin_pw  = #{adminPw}                /* 관리자비밀번호 */
-                , last_pw_modi_dttm  = now()        /* 마지막비밀번호변경일시 */
-                , pw_expr_dttm  = now() + interval '3 month'             /* 비밀번호유효일시(3개월) */
+                , last_pw_modi_dttm  = now()            /* 마지막비밀번호변경일시 */
+                , pw_expr_dttm  = now() + interval '3 month'   /* 비밀번호유효일시(3개월) */
             </if>
-            , admin_auth_grp_uuid = #{adminAuthGrpUuid}       /* 권한그룹관리고유id */
-            , admin_auth_uuid   = #{adminAuthUuid}         /* 관리자권한고유id */
-            , modr_uuid = #{registId}                /* 변경자고유id */
-            , modi_dttm = now()               /* 변경일시 */
+            <if test='adminAuthGrpUuid != null and adminAuthGrpUuid != ""'>
+                , admin_auth_grp_uuid = #{adminAuthGrpUuid}    /* 권한그룹관리고유id */
+            </if>
+            <if test='adminAuthUuid != null and adminAuthUuid != ""'>
+                , admin_auth_uuid   = #{adminAuthUuid}         /* 관리자권한고유id */
+            </if>
         where admin_uuid = #{adminUuid}
 
     </update>
