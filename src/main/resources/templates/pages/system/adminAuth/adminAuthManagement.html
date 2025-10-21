@@ -40,13 +40,14 @@
                 {name: 'grpUserCnt',    	index: 'grpUserCnt',     	width: 80,  	sortable: false },
                 {name: 'crtrNm',    		index: 'crtrNm',    		width: 80,  	sortable: false },
                 {name: 'crtnDttm',   		index: 'crtnDttm',    		width: 80,  	sortable: false },
+                {name: 'updateBtn',   		index: 'updateBtn',    		width: 80,  	sortable: false,    ...fnUpdate001() },
                 {name: '_rowStatus', 	 	index: '_rowStatus', 		hidden: true	},
                 {name: 'adminAuthGrpUuid',  index: 'adminAuthGrpUuid',  hidden: true,	key: true		}
             ];
 
             $("#grid001").jqGrid({
                 datatype    : "local",
-                colNames    : ['권한 그룹명', '권한 그룹 설명', '인원', '최근 작성자', '최근 작성일자', '행상태(히든)', '권한그룹관리고유ID(히든)'],
+                colNames    : ['권한 그룹명', '권한 그룹 설명', '인원', '최근 작성자', '최근 작성일자', '수정', '행상태(히든)', '권한그룹관리고유ID(히든)'],
                 jsonReader  : {root: "resultData.adminAuthGrpList"},
                 colModel    : jqg.fnApplyDefaultFormatter($colModel),
                 paginationEnabled	: false,
@@ -83,6 +84,18 @@
         }
 
         //******************************************************************
+        //* 권한 그룹 수정버튼 커스텀
+        //******************************************************************
+        function fnUpdate001() {
+            return {
+                formatter : function(cellValue, options, rowObject) {
+                    let rowId = options.rowId;
+                    return `<button class="btn btn--primary btnAdd" onClick="fnDetail001('${rowId}')">수정</button>`
+                }
+            };
+        }
+
+        //******************************************************************
         //* 권한 목록 그리드 생성
         //******************************************************************
         function fnGridLoad002() {
@@ -90,6 +103,7 @@
                 {name: 'adminAuthNm', 		index: 'adminAuthNm',  		width: 100, 	sortable: false },
                 {name: 'adminAuthDesc', 	index: 'adminAuthDesc',  	width: 100, 	sortable: false },
                 {name: 'authUserCnt',   	index: 'authUserCnt',   	width: 80,		sortable: false },
+                {name: 'updateBtn',   		index: 'updateBtn',    		width: 80,  	sortable: false,    ...fnUpdate002() },
                 {name: '_rowStatus', 	 	index: '_rowStatus', 		hidden: true	},
                 {name: 'delYn', 	 		index: 'delYn', 			hidden: true	},
                 {name: 'adminAuthGrpUuid',	index: 'adminAuthGrpUuid',	hidden: true	},
@@ -98,7 +112,7 @@
 
             $("#grid002").jqGrid({
                 datatype    : "local",
-                colNames    : ['권한명', '설명', '인원', '삭제', '행상태(히든)', '권한그룹관리고유ID(히든)', '권한UUID(히든)'],
+                colNames    : ['권한명', '설명', '인원', '수정', '삭제', '행상태(히든)', '권한그룹관리고유ID(히든)', '권한UUID(히든)'],
                 jsonReader  : {root: "resultData.adminAuthGrpDtlList"},
                 colModel    : jqg.fnApplyDefaultFormatter($colModel),
                 paginationEnabled	: false,
@@ -128,10 +142,26 @@
 
                     fnSearch003(rowData.adminAuthGrpUuid, rowData.adminAuthUuid);
                 },
+                // 그리드 더블클릭 이벤트
+                ondblClickRow: function(rowid, iRow, iCol, e) {
+                    fnDetail002(rowid);   // 상세 팝업 호출
+                },
                 rowNum		: 0,
                 height		: 200,
                 multiselect	: true
             });
+        }
+
+        //******************************************************************
+        //* 권한 수정버튼 커스텀
+        //******************************************************************
+        function fnUpdate002() {
+            return {
+                formatter : function(cellValue, options, rowObject) {
+                    let rowId = options.rowId;
+                    return `<button class="btn btn--primary btnAdd" onClick="fnDetail002('${rowId}')">수정</button>`
+                }
+            };
         }
 
         //******************************************************************
@@ -387,6 +417,8 @@
         //* 권한 그룹 상세 팝업 호출
         //******************************************************************
         function fnPopup001Open() {
+            $("#form001")[0].reset();
+            $('#form001').find('input[type=hidden]').val('');
             $('#popup001').addClass('is-open'); // 팝업호출
         }
 
@@ -401,6 +433,8 @@
         //* 권한 상세 팝업 호출
         //******************************************************************
         function fnPopup002Open() {
+            $("#form002")[0].reset();
+            $('#form002').find('input[type=hidden]').val('');
             $("#popup002").addClass('is-open');
         }
 
@@ -418,7 +452,10 @@
             let url = "/api/adminAuth/saveAdminAuthGrpMst";
             let params = do_utils.fnCreateFormData("form001");
             let callbackFn	= function(result) {
-                fnSearch001();
+                do_swal.alert( result.resultMsg , function() {
+                    fnSearch001();
+                    fnClosePopUp001();
+                });
             };
 
             do_ajax.tokenAjax(url, params, callbackFn);
@@ -431,7 +468,10 @@
             let url = "/api/adminAuth/saveAdminAuthGrpDtl";
             let params = do_utils.fnCreateFormData("form002");
             let callbackFn	= function(result) {
-                fnSearch002();
+                do_swal.alert( result.resultMsg , function() {
+                    fnSearch002();
+                    fnClosePopUp002();
+                });
             };
 
             do_ajax.tokenAjax(url, params, callbackFn);
@@ -471,17 +511,15 @@
 
             do_swal.confirm("그룹을 삭제 하시겠습니까?", function(isConfirmed) {
                 if(isConfirmed) {
-                    let url			= "/bo/sysManage/authorManage/api/deleteAdminAuthGrpMst";
-                    let params		= {rowDataArray : rowDataArray};
+                    let url = "/api/adminAuth/removeAdminAuthGrpMst";
+                    let params = {adminAuthGrpList : rowDataArray};
                     let callbackFn	= function(result) {
-                        if(result.httpStatus === 200) {
-                            do_swal.alert("삭제 되었습니다.", function() {
-                                fnSearch001();
-                            });
-                        }
-                    }
+                        do_swal.alert( result.resultMsg , function() {
+                            fnSearch001();
+                        });
+                    };
 
-                    do_ajax.ajax(url, params, callbackFn, false);
+                    do_ajax.tokenAjax(url, params, callbackFn);
                 }
             });
         }
@@ -509,17 +547,15 @@
 
             do_swal.confirm("그룹상세를 삭제 하시겠습니까?", function(isConfirmed) {
                 if(isConfirmed) {
-                    let url			= "/bo/sysManage/authorManage/api/deleteAdminAuthGrpDtl";
-                    let params		= {rowDataArray : rowDataArray};
+                    let url = "/api/adminAuth/removeAdminAuthGrpDtl";
+                    let params = {adminAuthGrpList : rowDataArray};
                     let callbackFn	= function(result) {
-                        if(result.httpStatus === 200) {
-                            do_swal.alert("삭제 되었습니다.", function() {
-                                fnSearch002();
-                            });
-                        }
-                    }
+                        do_swal.alert( result.resultMsg , function() {
+                            fnSearch002();
+                        });
+                    };
 
-                    do_ajax.ajax(url, params, callbackFn, false);
+                    do_ajax.tokenAjax(url, params, callbackFn);
                 }
             });
         }
@@ -545,6 +581,35 @@
             $("#authorAdminPopupForm")[0].reset();
 
             document.getElementById("authorAdminListPopup")?.classList.remove('is-open');
+        }
+
+        //******************************************************************
+        //* 팝업 : 권한그룹 상세 조회
+        //******************************************************************
+        function fnDetail001(rowid) {
+            $('#popup001').addClass('is-open'); // 팝업호출
+
+            let $form = $("#form001");
+            let rowData = $("#grid001").jqGrid('getRowData', rowid);
+
+            $form.find("#adminAuthGrpUuid").val(rowData.adminAuthGrpUuid);
+            $form.find("#adminAuthGrpNm").val(rowData.adminAuthGrpNm);
+            $form.find("#adminAuthGrpDesc").val(rowData.adminAuthGrpDesc);
+        }
+
+        //******************************************************************
+        //* 팝업 : 권한 상세 조회
+        //******************************************************************
+        function fnDetail002(rowid) {
+            $('#popup002').addClass('is-open'); // 팝업호출
+
+            let $form = $("#form002");
+            let rowData = $("#grid002").jqGrid('getRowData', rowid);
+
+            $form.find("#adminAuthGrpUuid").val(rowData.adminAuthGrpUuid);
+            $form.find("#adminAuthUuid").val(rowData.adminAuthUuid);
+            $form.find("#adminAuthNm").val(rowData.adminAuthNm);
+            $form.find("#adminAuthDesc").val(rowData.adminAuthDesc);
         }
     </script>
 </head>
