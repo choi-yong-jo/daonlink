@@ -85,10 +85,9 @@ public class RequestWrapper extends HttpServletRequestWrapper {
                 json.put("hdrAuthorization", sAuthorization);
                 json.put("hdrAccessToken", sToken);
 
-                String sXSS = ConvertUtils.escapeHtmlToJson( json.toJSONString() );
-
-                sBody = sXSS;
-                String sLogJson = LogUtils.getJsonLog( sXSS );
+                //String sXSS = ConvertUtils.escapeHtmlToJson( json.toJSONString() );
+                sBody = json.toJSONString();
+                String sLogJson = LogUtils.getJsonLog( json.toJSONString() );
 
                 log.info("request parameters " + sContextType + " : \n" + sLogJson );
             }
