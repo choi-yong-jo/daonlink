@@ -194,6 +194,7 @@ public class AdminAuthServiceImpl implements AdminAuthService {
     @Override
     public ResSaveAdminAuthGrpDTO saveAdminAuthGrp(String pRegistId, ReqSaveAdminAuthGrpDTO pReqSaveAdminAuthGrpDTO) throws Exception {
 
+        /*
         List<AdminAuthGrpSaveDTO> rsAdminAuthGrpList = new ArrayList<>();
         for( AdminAuthGrpSaveDTO pDTO : pReqSaveAdminAuthGrpDTO.getAdminAuthGrpList()){
 
@@ -221,10 +222,14 @@ public class AdminAuthServiceImpl implements AdminAuthService {
         return ResSaveAdminAuthGrpDTO.builder()
                 .adminAuthGrpList( rsAdminAuthGrpList )
                 .build();
+
+         */
+        return new ResSaveAdminAuthGrpDTO();
     }
 
     @Override
     public ResSaveAdminAuthGrpDtlDTO saveAdminAuthGrpDtl(String pRegistId, ReqSaveAdminAuthGrpDtlDTO pReqSaveAdminAuthGrpDtlDTO) throws Exception {
+        /*
         String sOperation = LogUtils.getOperation(this.getClass(), "saveAdminAuthGrpDtl");
 
         LogUtils.info(sOperation, "ReqSaveAdminAuthGrpDtlDTO", pReqSaveAdminAuthGrpDtlDTO);
@@ -259,6 +264,9 @@ public class AdminAuthServiceImpl implements AdminAuthService {
                 .adminAuthGrpUuid( pReqSaveAdminAuthGrpDtlDTO.getAdminAuthGrpUuid() )
                 .adminAuthGrpDtlList(rsAdminAuthGrpDtlList)
                 .build();
+         */
+
+        return new ResSaveAdminAuthGrpDtlDTO();
     }
 
     /**

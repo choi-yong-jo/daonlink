@@ -1,13 +1,10 @@
 package com.daon.pjt.platform.api.bo.system.adminAuth.dto.res;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
-import com.fasterxml.jackson.annotation.JsonProperty;
-import com.daon.pjt.platform.api.bo.system.adminAuth.dto.AdminAuthGrpSaveDTO;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.*;
 
 import java.io.Serializable;
-import java.util.List;
 
 @Setter
 @Getter
@@ -18,8 +15,7 @@ import java.util.List;
 @JsonIgnoreProperties(ignoreUnknown = true)
 public class ResSaveAdminAuthGrpDTO implements Serializable {
 
-    @Schema(description = "관리자권한그룹고유ID", example = "")
-    @JsonProperty(value = "adminAuthGrpList")
-    private List<AdminAuthGrpSaveDTO> adminAuthGrpList;
+    @Schema(description = "권한그룹관리고유id", example = "")
+    private String adminAuthGrpUuid;
 
 }
