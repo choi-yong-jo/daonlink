@@ -82,7 +82,7 @@ public class FileController {
      * @return
      * @throws Exception
      */
-    @PostMapping(value = "/fileDownload")
+    @PostMapping(value = "/fileView")
     @Operation(summary = "첨부파일 삭제", description = "")
     public ResFileViewDTO fileDownload(@Valid @RequestBody ReqFileViewDTO cReqFileViewDTO) throws Exception {
         return new ResFileViewDTO();
