@@ -29,6 +29,7 @@ public class MenuManagementServiceImpl implements MenuManagementService {
     /**
      * 시스템관리 > 메뉴관리
      * 메뉴 트리구조 목록 조회
+     *
      * @param pReqMenuAllTreeDTO
      * @return
      * @throws Exception
@@ -38,38 +39,38 @@ public class MenuManagementServiceImpl implements MenuManagementService {
 
         SrchBizMenuDTO cSrchBizMenuDTO = SrchBizMenuDTO.builder()
                 .build();
-        List<BizMenuDTO> rsMenuTreeList = cBizMenu.findList( cSrchBizMenuDTO );
+        List<BizMenuDTO> rsMenuTreeList = cBizMenu.findList(cSrchBizMenuDTO);
 
         List<MenuDTO> alMenuTreeList = new ArrayList<>();
-        for( BizMenuDTO rsDTO : rsMenuTreeList ){
+        for (BizMenuDTO rsDTO : rsMenuTreeList) {
             MenuDTO cMenuDTO = MenuDTO.builder()
-                    .menuUuid( rsDTO.getMenuUuid() )
-                    .menuCd( rsDTO.getMenuCd() )
-                    .menuNm( rsDTO.getMenuNm() )
-                    .menuIconImgPath( rsDTO.getMenuIconImgPath() )
-                    .menuDept( rsDTO.getMenuDept() )
-                    .upperMenuUuid(rsDTO.getUpperMenuUuid() )
-                    .upperMenuCd( rsDTO.getMenuUuid() )
-                    .menuUrl( rsDTO.getMenuUrl() )
-                    .viewYn( rsDTO.getViewYn() )
-                    .srchYn( rsDTO.getSrchYn() )
-                    .saveYn( rsDTO.getSaveYn() )
-                    .apprYn( rsDTO.getApprYn() )
-                    .printYn( rsDTO.getPrintYn() )
-                    .sortSeq( rsDTO.getSortSeq() )
+                    .menuUuid(rsDTO.getMenuUuid())
+                    .menuNm(rsDTO.getMenuNm())
+                    .menuIconImgPath(rsDTO.getMenuIconImgPath())
+                    .menuDept(rsDTO.getMenuDept())
+                    .upperMenuUuid(rsDTO.getUpperMenuUuid())
+                    .menuUrl(rsDTO.getMenuUrl())
+                    .viewYn(rsDTO.getViewYn())
+                    .srchYn(rsDTO.getSrchYn())
+                    .saveYn(rsDTO.getSaveYn())
+                    .apprYn(rsDTO.getApprYn())
+                    .printYn(rsDTO.getPrintYn())
+                    .sortSeq(rsDTO.getSortSeq())
+                    .delYn(rsDTO.getDelYn())
                     .build();
 
             alMenuTreeList.add(cMenuDTO);
         }
 
         return ResMenuAllTreeDTO.builder()
-                .menuTreeList( alMenuTreeList )
+                .menuTreeList(alMenuTreeList)
                 .build();
     }
 
     /**
      * 시스템관리 > 메뉴관리
      * 메뉴 저장 처리
+     *
      * @param pRegistId
      * @param pReqSaveMenuDTO
      * @return
@@ -79,18 +80,16 @@ public class MenuManagementServiceImpl implements MenuManagementService {
     public ResponseDto saveMenu(String pRegistId, ReqSaveMenuDTO pReqSaveMenuDTO) throws Exception {
         String sOperation = LogUtils.getOperation(this.getClass(), "saveMenu");
 
-        LogUtils.info( sOperation, "pReqSaveMenuDTO", pReqSaveMenuDTO);
+        LogUtils.info(sOperation, "pReqSaveMenuDTO", pReqSaveMenuDTO);
 
         BizMenuMstDTO cBizMenuMstDTO = BizMenuMstDTO.builder()
                 .menuUuid(pReqSaveMenuDTO.getMenuUuid())
-                .menuCd(pReqSaveMenuDTO.getMenuCode())
                 .menuNm(pReqSaveMenuDTO.getMenuNm())
                 .menuDesc(pReqSaveMenuDTO.getMenuDesc())
                 .menuIconImgPath(pReqSaveMenuDTO.getMenuIconImgPath())
                 .menuUrl(pReqSaveMenuDTO.getMenuUrl())
                 .menuDept(pReqSaveMenuDTO.getMenuDept())
                 .upperMenuUuid(pReqSaveMenuDTO.getUpperMenuUuid())
-                .upperMenuCd(pReqSaveMenuDTO.getMenuCode())
                 .sortSeq(pReqSaveMenuDTO.getSortSeq())
                 .viewYn(pReqSaveMenuDTO.getViewYn())
                 .build();
@@ -103,6 +102,7 @@ public class MenuManagementServiceImpl implements MenuManagementService {
     /**
      * 시스템관리 > 메뉴관리
      * 메뉴 삭제 처리
+     *
      * @param pRegistId
      * @param pReqRemoveMenuDTO
      * @return
@@ -112,7 +112,7 @@ public class MenuManagementServiceImpl implements MenuManagementService {
     public ResponseDto removeMenu(String pRegistId, ReqRemoveMenuDTO pReqRemoveMenuDTO) throws Exception {
         String sOperation = LogUtils.getOperation(this.getClass(), "removeMenu");
 
-        LogUtils.info( sOperation, "pReqRemoveMenuDTO", pReqRemoveMenuDTO);
+        LogUtils.info(sOperation, "pReqRemoveMenuDTO", pReqRemoveMenuDTO);
 
         BizMenuMstDTO cBizMenuMstDTO = BizMenuMstDTO.builder()
                 .menuUuid(pReqRemoveMenuDTO.getMenuUuid())

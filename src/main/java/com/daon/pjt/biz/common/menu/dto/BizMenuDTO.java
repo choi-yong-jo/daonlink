@@ -11,17 +11,15 @@ import java.util.List;
  * Menu DTO
  *
  * @author 김윤섭
- * @since 2025-08-04
  * @version 1.0
- * @see
- *
- * <pre>
+ * @see <pre>
  * << 개정이력(Modification Information) >>
  *
  *   수정일      수정자           수정내용
  *  -------    -------------    ----------------------
  *   2025-08-04	김윤섭				최초 작성
  * </pre>
+ * @since 2025-08-04
  */
 @Setter
 @Getter
@@ -33,9 +31,6 @@ public class BizMenuDTO extends CommonDTO {
 
     @Schema(description = "메뉴고유ID", example = "")
     private String menuUuid;               /* 메뉴고유ID */
-
-    @Schema(description = "메뉴코드", example = "")
-    private String menuCd;                 /* 메뉴코드 */
 
     @Schema(description = "메뉴명", example = "")
     private String menuNm;                 /* 메뉴명 */
@@ -51,9 +46,6 @@ public class BizMenuDTO extends CommonDTO {
 
     @Schema(description = "상위메뉴고유ID", example = "")
     private String upperMenuUuid;         /* 상위메뉴고유id */
-
-    @Schema(description = "상위메뉴코드", example = "")
-    private String upperMenuCd;           /* 상위메뉴코드 */
 
     @Schema(description = "노출여부", example = "")
     private String viewYn;             /* 노출여부 */
@@ -78,4 +70,7 @@ public class BizMenuDTO extends CommonDTO {
 
     @Schema(description = "메뉴 순번", example = "")
     private int sortSeq;    /* 메뉴 순번 */
+
+    @Schema(description = "삭제여부", example = "")
+    private String delYn;                /* 삭제여부 */
 }

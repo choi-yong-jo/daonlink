@@ -25,6 +25,7 @@
             , sort_seq
             , del_yn
             , crtr_uuid
+            , fn_get_admin_name(crtr_uuid) AS crtr_nm         /* 생성자명 */
             , crtn_dttm
             , modr_uuid
             , modi_dttm
@@ -62,6 +63,7 @@
             , sort_seq
             , del_yn
             , crtr_uuid
+            , fn_get_admin_name(crtr_uuid) AS crtr_nm         /* 생성자명 */
             , crtn_dttm
             , modr_uuid
             , modi_dttm
