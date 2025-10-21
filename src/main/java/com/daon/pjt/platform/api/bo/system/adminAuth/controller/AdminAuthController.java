@@ -2,8 +2,8 @@ package com.daon.pjt.platform.api.bo.system.adminAuth.controller;
 
 import com.daon.pjt.core.config.api.dto.ApiHeaderDTO;
 import com.daon.pjt.core.utils.RequestUtils;
-import com.daon.pjt.platform.api.bo.system.adminAuth.dto.req.*;
 import com.daon.pjt.platform.api.bo.system.admin.dto.req.ReqAdminAuthMenuMappingListDTO;
+import com.daon.pjt.platform.api.bo.system.adminAuth.dto.req.*;
 import com.daon.pjt.platform.api.bo.system.adminAuth.dto.res.*;
 import com.daon.pjt.platform.api.bo.system.adminAuth.service.AdminAuthService;
 import io.swagger.v3.oas.annotations.Operation;
@@ -109,12 +109,12 @@ public class AdminAuthController {
 
     /**
      * 시스템 관리 > 관리자 권한 관리
-     * 관리자 권한 그룹 저장 처리
+     * 관리자 권한 저장 처리
      * @date 2025-08-22
      * @return
      * @throws Exception
      */
-    @Operation(summary = "관리자 권한 그룹 저장 처리", description = "관리자 권한 그룹 저장 처리")
+    @Operation(summary = "관리자 권한 저장 처리", description = "관리자 권한 저장 처리")
     @PostMapping(value = "/saveAdminAuthGrpDtl")
     public ResSaveAdminAuthGrpDtlDTO saveAdminAuthGrpDtl(HttpServletRequest request, HttpServletResponse response, HttpSession session
             , @Valid @RequestBody ReqSaveAdminAuthGrpDtlDTO cReqSaveAdminAuthGrpDtlDT) throws Exception {
@@ -152,7 +152,6 @@ public class AdminAuthController {
         return cAdminAuthService.removeAdminAuthGrpMst( cApiHeaderDTO.getHdrAdminUuid(), cReqRemoveAdminAuthGrpDTO);
     }
 
-
     /**
      * 시스템 관리 > 관리자 권한 관리
      * 관리자 권한 그룹 삭제 처리
@@ -167,6 +166,5 @@ public class AdminAuthController {
         ApiHeaderDTO cApiHeaderDTO = RequestUtils.getRequestHeaderData( request );
         return cAdminAuthService.removeAdminAuthGrpDtl( cApiHeaderDTO.getHdrAdminUuid(), cReqRemoveAdminAuthGrpDtlDTO);
     }
-
 
 }

@@ -89,7 +89,7 @@ public class MenuManagementServiceImpl implements MenuManagementService {
                 .menuIconImgPath(pReqSaveMenuDTO.getMenuIconImgPath())
                 .menuUrl(pReqSaveMenuDTO.getMenuUrl())
                 .menuDept(pReqSaveMenuDTO.getMenuDept())
-                .upperMenuUuid(pReqSaveMenuDTO.getMenuUuid())
+                .upperMenuUuid(pReqSaveMenuDTO.getUpperMenuUuid())
                 .upperMenuCd(pReqSaveMenuDTO.getMenuCode())
                 .sortSeq(pReqSaveMenuDTO.getSortSeq())
                 .viewYn(pReqSaveMenuDTO.getViewYn())

@@ -113,10 +113,8 @@
                     menuUuid        : item.menuUuid,        // 메뉴 고유 식별자(UUID)
                     upperMenuUuid   : item.upperMenuUuid,   // 상위 메뉴의 UUID
                     id              : item.menuUuid,        // 메뉴 UUID(ID로 사용됨)
-                    menuCode        : item.menuCode,        // 메뉴 코드(ID로 사용됨)
                     text            : item.menuNm,          // 메뉴 이름(트리 노드의 텍스트)
                     menuNm          : item.menuNm,          // 메뉴 이름
-                    upperMenuCd     : item.upperMenuCd,     // 상위 메뉴 코드
                     menuUrl         : item.menuUrl,         // 메뉴 URL
                     menuDept        : item.menuDept,        // 메뉴 계층 깊이(Depth)
                     icon            : (item.menuDept === 0 || item.menuDept === 1) ? "jstree-folder" : "jstree-file", // 메뉴 깊이에 따른 아이콘 설정
@@ -197,7 +195,6 @@
                 icon    : "jstree-file" // 기본 파일 아이콘 추가
             }, "last", function(newNode) {
                 newNode.original.upperMenuUuid = parentNode.original.menuUuid;
-                newNode.original.upperMenuCd = parentNode.original.menuCode;
                 newNode.original.upperMenuNm = parentNode.original.menuNm;
                 newNode.original.sortSeq   = parentNode.children ? parentNode.children.length : 1;  // 마지막 순서 계산 (부모의 자식 노드 수 + 1)
                 newNode.original.viewYn    = "Y";
@@ -241,7 +238,6 @@
                 let $form   = $("#menuForm");
 
                 $form.find('#menuUuid').val(node.original.menuUuid);
-                $form.find('#upperMenuCd').val(displayParentNode.original.menuCode);
                 $form.find('#upperMenuUuid').val(displayParentNode.original.menuUuid);
                 $form.find('#upperMenuNm').text(displayParentNode.original.menuNm);
                 $form.find('#menuIconImgPath').val(node.original.menuIconImgPath);
@@ -351,8 +347,6 @@
                 <input type="hidden" id="menuDept" name="menuDept">
                 <input type="hidden" id="menuUuid" name="menuUuid">
                 <input type="hidden" id="upperMenuUuid" name="upperMenuUuid">
-                <input type="hidden" id="upperMenuCd" name="upperMenuCd">
-                <input type="hidden" id="menuIconImgPath" name="menuIconImgPath">
 
                 <div class="btn-group mB20">
                     <button class="btn btn--secondary" onclick="fnSaveMenu();">저장</button>
@@ -380,6 +374,14 @@
                             </th>
                             <td colspan="3">
                                 <textarea id="menuDesc" name="menuDesc"></textarea>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th>
+                                <label for="menuIconImgPath">메뉴아이콘이미지경로</label>
+                            </th>
+                            <td colspan="3">
+                                <input type="text" name="menuIconImgPath" id="menuIconImgPath">
                             </td>
                         </tr>
                         <tr>
