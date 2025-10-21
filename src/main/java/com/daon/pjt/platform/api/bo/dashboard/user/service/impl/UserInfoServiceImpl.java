@@ -3,6 +3,7 @@ package com.daon.pjt.platform.api.bo.dashboard.user.service.impl;
 import com.daon.pjt.biz.common.admin.BizAdmin;
 import com.daon.pjt.biz.common.admin.dto.BizAdminDTO;
 import com.daon.pjt.core.config.exception.BizServiceException;
+import com.daon.pjt.core.config.exception.ValidationCheckException;
 import com.daon.pjt.platform.api.bo.dashboard.user.dto.UserInfoDetailDTO;
 import com.daon.pjt.platform.api.bo.dashboard.user.dto.req.ReqSaveAdminPwDTO;
 import com.daon.pjt.platform.api.bo.dashboard.user.dto.req.ReqSaveUserInfoDTO;
@@ -97,7 +98,16 @@ public class UserInfoServiceImpl implements UserInfoService {
      * @return
      */
     @Override
-    public ResAdminPwSaveDTO saveAdminPw(String adminUuid, ReqSaveAdminPwDTO reqSaveAdminPwDTO) {
-        return null;
+    public ResAdminPwSaveDTO saveAdminPw(String adminUuid, ReqSaveAdminPwDTO reqSaveAdminPwDTO) throws BizServiceException {
+        // validation
+        if (!reqSaveAdminPwDTO.getAdminPw02().equals(reqSaveAdminPwDTO.getAdminPw03())) {
+            throw new ValidationCheckException("[ERROR] 변경할 관리자비밀번호를 확인해주세요.");
+        }
+
+        bizAdmin.executeModifyAdminPw(adminUuid, adminUuid, reqSaveAdminPwDTO.getAdminPw01(), reqSaveAdminPwDTO.getAdminPw02());
+
+        return ResAdminPwSaveDTO.builder()
+                .adminUuid(adminUuid)
+                .build();
     }
 }

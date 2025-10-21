@@ -76,7 +76,7 @@ public class UserInfoController {
      * @return
      * @throws Exception
      */
-    @Operation(summary = "사용자 정보 등록 및 수정", description = "")
+    @Operation(summary = "사용자 비밀번호 등록 및 수정", description = "")
     @PostMapping(value = "/saveAdminPw")
     public ResAdminPwSaveDTO saveAdminPw(@Valid @RequestBody ReqSaveAdminPwDTO reqSaveAdminPwDTO,
                                          HttpServletRequest request) throws Exception {

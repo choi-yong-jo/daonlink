@@ -49,5 +49,5 @@ public interface UserInfoService {
      * @param reqSaveAdminPwDTO
      * @return
      */
-    ResAdminPwSaveDTO saveAdminPw(String adminUuid, @Valid ReqSaveAdminPwDTO reqSaveAdminPwDTO);
+    ResAdminPwSaveDTO saveAdminPw(String adminUuid, @Valid ReqSaveAdminPwDTO reqSaveAdminPwDTO) throws BizServiceException;
 }
