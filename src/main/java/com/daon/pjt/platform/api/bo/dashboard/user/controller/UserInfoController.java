@@ -30,6 +30,7 @@ import static com.daon.pjt.core.utils.RequestUtils.getHeaderAdminUuid;
  *   수정일      수정자           수정내용
  *  -------    -------------    ----------------------
  *   2025-10-21	황인휘				최초 작성 - Sample 코드
+ *   2025-10-21	강석원				비즈니스 로직 추가
  * </pre>
  * @since 2025-10-21
  */
