@@ -221,7 +221,7 @@
         if (!valid.requiredChecked("faqPopupForm")) return;
 
         let params = do_utils.fnCreateFormData("faqPopupForm");
-        params.cntnt = cdEditor_utils.getData("cntntEditors");
+        params.answer = cdEditor_utils.getData("cntntEditors");
 
         let url = "/api/faqMng/saveFaqMng";
         let callBackFn = ( result ) => {
