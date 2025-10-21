@@ -65,7 +65,7 @@
                 , modr_uuid     /* 변경자고유id */
                 , modi_dttm     /* 변경일시 */
         FROM comm_cd_mst
-        WHERE del_yn = 'N'
+        WHERE 1=1
         <if test='srchCommCdGrpId != null and srchCommCdGrpId != ""'>
             AND UPPER(comm_cd_grp_id) LIKE UPPER('%' || #{srchCommCdGrpId} || '%')
         </if>
