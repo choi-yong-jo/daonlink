@@ -54,7 +54,7 @@
         FROM
             fee_mst fm
         <include refid="sqlSelectListCondition"/>
-        ORDER BY fm.fee_grp_cd,fm.fee_seq desc
+        ORDER BY fm.fee_typ_cd,fm.pay_method_typ_cd,fm.pay_method_cd,fm.fee_stt_dt desc
         <if test='offset != null and limit != null'>
             LIMIT #{limit}
             OFFSET #{offset}

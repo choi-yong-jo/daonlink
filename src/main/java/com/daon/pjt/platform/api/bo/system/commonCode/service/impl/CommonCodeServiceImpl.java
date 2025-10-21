@@ -35,6 +35,7 @@ public class CommonCodeServiceImpl implements CommonCodeService {
 
     /**
      * 공통코드 목록 조회
+     *
      * @param cReqCommonCodeListDTO
      * @return
      * @throws Exception
@@ -42,26 +43,26 @@ public class CommonCodeServiceImpl implements CommonCodeService {
     @Override
     public ResCommonCodeListDTO getCommonCodeList(ReqCommonCodeListDTO cReqCommonCodeListDTO) throws Exception {
 
-        List<BizCommonCodeDtlDTO> rsList = cBizCommonCode.getCommonCodeList( cReqCommonCodeListDTO.getSrchCommCdGrpId() );
+        List<BizCommonCodeDtlDTO> rsList = cBizCommonCode.getCommonCodeList(cReqCommonCodeListDTO.getSrchCommCdGrpId());
 
         return getResCommonCodeDTO(rsList);
     }
 
     private ResCommonCodeListDTO getResCommonCodeDTO(List<BizCommonCodeDtlDTO> rsList) {
         List<CommonCodeDtlDTO> alCommCdDtlList = new ArrayList<>();
-        for( BizCommonCodeDtlDTO rsDTO : rsList)
-        {
+        for (BizCommonCodeDtlDTO rsDTO : rsList) {
             CommonCodeDtlDTO cCommonCodeDtlDTO = (CommonCodeDtlDTO) ConvertUtils.dataObjectToDataObject(rsDTO, CommonCodeDtlDTO.class);
-            alCommCdDtlList.add( cCommonCodeDtlDTO );
+            alCommCdDtlList.add(cCommonCodeDtlDTO);
         }
 
         return ResCommonCodeListDTO.builder()
-                .commCdList( alCommCdDtlList )
+                .commCdList(alCommCdDtlList)
                 .build();
     }
 
     /**
      * 공통 코드 마스터 - 목록 조회
+     *
      * @param pCommonCodeMasterList
      * @return
      * @throws Exception
@@ -71,25 +72,29 @@ public class CommonCodeServiceImpl implements CommonCodeService {
 
         BizSrchCommonCodeDTO cBizSrchCommonCodeDTO = BizSrchCommonCodeDTO.builder()
                 .srchCommCdGrpId(pCommonCodeMasterList.getSrchCommCdGrpId())
+                .srchCommCdGrpNm(pCommonCodeMasterList.getSrchCommCdGrpNm())
+                .srchDelYn(pCommonCodeMasterList.getSrchDelYn())
                 .build();
 
         List<BizCommonCodeMstDTO> rsCommonCodeMstList = cBizCommonCode.getCommonCodeGrpList(cBizSrchCommonCodeDTO);
 
         List<CommonCodeGrpListDTO> alCommonCodeGrpList = new ArrayList<>();
-        for( BizCommonCodeMstDTO rsDTO : rsCommonCodeMstList )
-        {
+        for (BizCommonCodeMstDTO rsDTO : rsCommonCodeMstList) {
             CommonCodeGrpListDTO cCommonCodeGrpListDTO = CommonCodeGrpListDTO.builder()
                     .commCdGrpUuid(rsDTO.getCommCdGrpUuid())
                     .commCdGrpNm(rsDTO.getCommCdGrpNm())
                     .commCdGrpId(rsDTO.getCommCdGrpId())
                     .commCdGrpDesc(rsDTO.getCommCdGrpDesc())
+                    .delYn(rsDTO.getDelYn())
+                    .crtrNm(rsDTO.getCrtrNm())
+                    .crtrDttm(rsDTO.getCrtnDttm())
                     .build();
 
-            alCommonCodeGrpList.add( cCommonCodeGrpListDTO );
+            alCommonCodeGrpList.add(cCommonCodeGrpListDTO);
         }
 
         return ResCommonCodeGrpListDTO.builder()
-                .commCdGrpList( alCommonCodeGrpList )
+                .commCdGrpList(alCommonCodeGrpList)
                 .build();
     }
 
@@ -121,7 +126,7 @@ public class CommonCodeServiceImpl implements CommonCodeService {
                 .build();
 
         return ResCommonCodeGrpDTO.builder()
-                .commCdGrp( cCommonCodeGrpDTO )
+                .commCdGrp(cCommonCodeGrpDTO)
                 .build();
     }
 
@@ -131,42 +136,42 @@ public class CommonCodeServiceImpl implements CommonCodeService {
     @Override
     public ResCommonCodeGrpDtlDTO getCommonCodeGrpDtl(ReqCommonCodeGrpDtlDTO pReqCommonCodeGrpDtlDTO) throws Exception {
         String sCommCdGrpUuid = pReqCommonCodeGrpDtlDTO.getSrchCommCdGrpUuid();
-        BizCommonCodeMstDTO rsBizCommonCodeMstDTO = cBizCommonCode.findOneByCommCdGrpUUID( sCommCdGrpUuid );
+        BizCommonCodeMstDTO rsBizCommonCodeMstDTO = cBizCommonCode.findOneByCommCdGrpUUID(sCommCdGrpUuid);
 
-        if( rsBizCommonCodeMstDTO == null )
-        {
+        if (rsBizCommonCodeMstDTO == null) {
             throw new ValidationCheckException(E9100, ResultCode.E9100_MSG);
         }
 
         BizCommonCodeDtlDTO rsBizCommonCodeDtlDTO = cBizCommonCode.getCommonCodeDetail(sCommCdGrpUuid, pReqCommonCodeGrpDtlDTO.getSrchCommCdDtlUuid());
 
         CommonCodeDtlDTO cCommonCodeDtlDTO = CommonCodeDtlDTO.builder()
-                .commCdGrpUuid( rsBizCommonCodeDtlDTO.getCommCdGrpUuid() )
-                .commCdDtlUuid( rsBizCommonCodeDtlDTO.getCommCdDtlUuid() )
-                .commCd( rsBizCommonCodeDtlDTO.getCommCd() )
-                .commCdNm( rsBizCommonCodeDtlDTO.getCommCdNm() )
-                .commCdDesc( rsBizCommonCodeDtlDTO.getCommCdDesc() )
-                .ref01( rsBizCommonCodeDtlDTO.getRef01() )
-                .ref02( rsBizCommonCodeDtlDTO.getRef02() )
-                .ref03( rsBizCommonCodeDtlDTO.getRef03() )
-                .ref04( rsBizCommonCodeDtlDTO.getRef04() )
-                .ref05( rsBizCommonCodeDtlDTO.getRef05() )
-                .ref06( rsBizCommonCodeDtlDTO.getRef06() )
-                .ref07( rsBizCommonCodeDtlDTO.getRef07() )
-                .ref08( rsBizCommonCodeDtlDTO.getRef08() )
-                .ref09( rsBizCommonCodeDtlDTO.getRef09() )
-                .ref10( rsBizCommonCodeDtlDTO.getRef10() )
-                .sortSeq( rsBizCommonCodeDtlDTO.getSortSeq() )
+                .commCdGrpUuid(rsBizCommonCodeDtlDTO.getCommCdGrpUuid())
+                .commCdDtlUuid(rsBizCommonCodeDtlDTO.getCommCdDtlUuid())
+                .commCd(rsBizCommonCodeDtlDTO.getCommCd())
+                .commCdNm(rsBizCommonCodeDtlDTO.getCommCdNm())
+                .commCdDesc(rsBizCommonCodeDtlDTO.getCommCdDesc())
+                .ref01(rsBizCommonCodeDtlDTO.getRef01())
+                .ref02(rsBizCommonCodeDtlDTO.getRef02())
+                .ref03(rsBizCommonCodeDtlDTO.getRef03())
+                .ref04(rsBizCommonCodeDtlDTO.getRef04())
+                .ref05(rsBizCommonCodeDtlDTO.getRef05())
+                .ref06(rsBizCommonCodeDtlDTO.getRef06())
+                .ref07(rsBizCommonCodeDtlDTO.getRef07())
+                .ref08(rsBizCommonCodeDtlDTO.getRef08())
+                .ref09(rsBizCommonCodeDtlDTO.getRef09())
+                .ref10(rsBizCommonCodeDtlDTO.getRef10())
+                .sortSeq(rsBizCommonCodeDtlDTO.getSortSeq())
                 .build();
 
 
         return ResCommonCodeGrpDtlDTO.builder()
-                .commCdDtl( cCommonCodeDtlDTO )
+                .commCdDtl(cCommonCodeDtlDTO)
                 .build();
     }
 
     /**
      * 공통코드 마스터 저장 처리
+     *
      * @param pRegistId
      * @param pReqSaveCommonCodeGrpDTO
      * @return
@@ -192,10 +197,10 @@ public class CommonCodeServiceImpl implements CommonCodeService {
                 .ref10(pReqSaveCommonCodeGrpDTO.getRef10())
                 .build();
 
-        cBizCommonCode.executeSaveCommonCodeMst( pRegistId, cBizCommonCodeMstDTO );
+        cBizCommonCode.executeSaveCommonCodeMst(pRegistId, cBizCommonCodeMstDTO);
 
         return ResSaveCommonCodeGrpDTO.builder()
-                .commCdGrpUuid( cBizCommonCodeMstDTO.getCommCdGrpUuid() )
+                .commCdGrpUuid(cBizCommonCodeMstDTO.getCommCdGrpUuid())
                 .build();
     }
 
@@ -203,6 +208,7 @@ public class CommonCodeServiceImpl implements CommonCodeService {
     /**
      * 시스템 관리 > 공통코드 관리
      * 공통코드 그룹 상세 목록 조회
+     *
      * @param pReqCommonCodeGrpDtlListDTO
      * @return ResCommonCodeDTO
      * @throws Exception
@@ -211,36 +217,33 @@ public class CommonCodeServiceImpl implements CommonCodeService {
     public ResCommonCodeGrpDtlListDTO getCommonCodeGrpDtlList(ReqCommonCodeGrpDtlListDTO pReqCommonCodeGrpDtlListDTO) throws Exception {
 
         String sCommCdGrpUuid = pReqCommonCodeGrpDtlListDTO.getCommCdGrpUuid();
-        BizCommonCodeMstDTO rsBizCommonCodeMstDTO = cBizCommonCode.findOneByCommCdGrpUUID( sCommCdGrpUuid );
+        BizCommonCodeMstDTO rsBizCommonCodeMstDTO = cBizCommonCode.findOneByCommCdGrpUUID(sCommCdGrpUuid);
 
-        if( rsBizCommonCodeMstDTO == null )
-        {
+        if (rsBizCommonCodeMstDTO == null) {
             throw new ValidationCheckException(E9100, "공통코드 마스터");
         }
 
         BizSrchCommonCodeDTO cBizSrchCommonCodeDTO = BizSrchCommonCodeDTO.builder()
-                .srchCommCdGrpUuid( rsBizCommonCodeMstDTO.getCommCdGrpUuid() )
+                .srchCommCdGrpUuid(rsBizCommonCodeMstDTO.getCommCdGrpUuid())
                 .build();
 
         List<BizCommonCodeDtlDTO> rsList = cBizCommonCode.getCommonCodeList(cBizSrchCommonCodeDTO);
 
         List<CommonCodeGrpDtlListDTO> alCommonCodeGrpDtlList = new ArrayList<>();
-        for( BizCommonCodeDtlDTO rsDTO : rsList)
-        {
-            CommonCodeGrpDtlListDTO cCommonCodeGrpDtlListDTO =CommonCodeGrpDtlListDTO.builder()
-                    .commCdGrpUuid( rsDTO.getCommCdGrpUuid() )
-                    .commCdDtlUuid( rsDTO.getCommCdDtlUuid() )
-                    .commCd( rsDTO.getCommCd() )
-                    .commCdNm( rsDTO.getCommCdNm() )
-                    .delYn( rsDTO.getDelYn() )
-                    .sortSeq( rsDTO.getSortSeq() )
-                    .crtrNm( rsDTO.getCrtrNm() )
-                    .crtnDttm( rsDTO.getCrtnDttm() )
+        for (BizCommonCodeDtlDTO rsDTO : rsList) {
+            CommonCodeGrpDtlListDTO cCommonCodeGrpDtlListDTO = CommonCodeGrpDtlListDTO.builder()
+                    .commCdGrpUuid(rsDTO.getCommCdGrpUuid())
+                    .commCdDtlUuid(rsDTO.getCommCdDtlUuid())
+                    .commCd(rsDTO.getCommCd())
+                    .commCdNm(rsDTO.getCommCdNm())
+                    .delYn(rsDTO.getDelYn())
+                    .sortSeq(rsDTO.getSortSeq())
+                    .crtrNm(rsDTO.getCrtrNm())
+                    .crtnDttm(rsDTO.getCrtnDttm())
                     .build();
 
             alCommonCodeGrpDtlList.add(cCommonCodeGrpDtlListDTO);
         }
-
 
 
         return ResCommonCodeGrpDtlListDTO.builder()
@@ -269,19 +272,20 @@ public class CommonCodeServiceImpl implements CommonCodeService {
                 .ref08(pReqSaveCommonCodeGrpDtlDTO.getRef08())
                 .ref09(pReqSaveCommonCodeGrpDtlDTO.getRef09())
                 .ref10(pReqSaveCommonCodeGrpDtlDTO.getRef10())
-                .sortSeq( Integer.parseInt( pReqSaveCommonCodeGrpDtlDTO.getSortSeq() ) )
+                .sortSeq(Integer.parseInt(pReqSaveCommonCodeGrpDtlDTO.getSortSeq()))
                 .build();
 
         cBizCommonCode.executeSaveCommonCodeDtl(pRegistId, cBizCommonCodeDtlDTO);
 
         return ResSaveCommonCodeGrpDtlDTO.builder()
-                .commCdGrpUuid( cBizCommonCodeDtlDTO.getCommCdGrpUuid() )
+                .commCdGrpUuid(cBizCommonCodeDtlDTO.getCommCdGrpUuid())
                 .build();
     }
 
 
     /**
      * 공통코드 그룹 삭제 처리
+     *
      * @param pRegistId
      * @param pReqRemoveCommonCodeGrpDTO
      * @return
@@ -289,20 +293,21 @@ public class CommonCodeServiceImpl implements CommonCodeService {
      */
     @Override
     public ReqRemoveCommonCodeGrpDTO removeCommonCodeGrp(String pRegistId, ReqRemoveCommonCodeGrpDTO pReqRemoveCommonCodeGrpDTO) throws Exception {
-        String sOperation = LogUtils.getOperation( this.getClass(), "removeCommonCodeGrp" );
-        LogUtils.info( sOperation, "pReqRemoveCommCdDTO", pReqRemoveCommonCodeGrpDTO );
+        String sOperation = LogUtils.getOperation(this.getClass(), "removeCommonCodeGrp");
+        LogUtils.info(sOperation, "pReqRemoveCommCdDTO", pReqRemoveCommonCodeGrpDTO);
 
         List<String> alCommCdGrpUuidList = pReqRemoveCommonCodeGrpDTO.getRemoveTargetKeyList();
 
         cBizCommonCode.executeCommonCodeMstRemove(pRegistId, alCommCdGrpUuidList);
 
         return ReqRemoveCommonCodeGrpDTO.builder()
-                .removeTargetKeyList( alCommCdGrpUuidList )
+                .removeTargetKeyList(alCommCdGrpUuidList)
                 .build();
     }
 
     /**
      * 공통코드 상세 삭제 처리
+     *
      * @param pRegistId
      * @param pReqRemoveCommCodeGrpDtlDTO
      * @return
@@ -313,15 +318,15 @@ public class CommonCodeServiceImpl implements CommonCodeService {
 
         String sCommCdGrpUuid = pReqRemoveCommCodeGrpDtlDTO.getCommCdGrpUuid();
         List<String> alCommCdGrpDtlUuidList = pReqRemoveCommCodeGrpDtlDTO.getRemoveTargetKeyList();
-        cBizCommonCode.executeCommonCodeDtlRemove(pRegistId, sCommCdGrpUuid, alCommCdGrpDtlUuidList );
+        cBizCommonCode.executeCommonCodeDtlRemove(pRegistId, sCommCdGrpUuid, alCommCdGrpDtlUuidList);
 
         BizCommonCodeDtlDTO cBizCommonCodeDtlDTO = BizCommonCodeDtlDTO.builder()
-                .commCdGrpUuid( sCommCdGrpUuid )
+                .commCdGrpUuid(sCommCdGrpUuid)
                 .build();
 
         return ResRemoveCommonCodeGrpDtlDTO.builder()
-                .commCdGrpUuid( sCommCdGrpUuid )
-                .removeTargetKeyList( alCommCdGrpDtlUuidList )
+                .commCdGrpUuid(sCommCdGrpUuid)
+                .removeTargetKeyList(alCommCdGrpDtlUuidList)
                 .build();
     }
 }
