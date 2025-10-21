@@ -18,15 +18,6 @@ public class ReqSaveUserInfoDTO implements Serializable {
     @Schema(description = "관리자 로그인 아이디", example = "admin01")
     private String adminLoginId;
 
-    @Schema(description = "현재 관리자비밀번호", example = "admin01")
-    private String oleAdminPw;
-
-    @Schema(description = "변경할 관리자비밀번호", example = "admin01")
-    private String newAdminPw;
-
-    @Schema(description = "변경할 관리자비밀번호 확인", example = "admin01")
-    private String newAdminPwConf;
-
     @Schema(description = "관리자 이름", example = "홍길동")
     private String adminNm;
 
