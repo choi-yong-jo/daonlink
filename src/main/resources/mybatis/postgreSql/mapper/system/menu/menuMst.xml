@@ -29,7 +29,7 @@
         <if test=' srchUpperMenuUuid != null and srchUpperMenuUuid != "" '>
             and mst.upper_menu_uuid = #{srchUpperMenuUuid}
         </if>
-
+        order by sort_seq
     </select>
 
     <!--  메뉴 목록 조회  -->
@@ -51,6 +51,7 @@
                 , modr_uuid
                 , modi_dttm
         from    menu_mst
+        order by sort_seq
 
     </select>
     <!--  권한 메뉴 목록 조회  -->
