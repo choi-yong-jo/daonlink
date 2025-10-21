@@ -2,6 +2,7 @@ package com.daon.pjt.platform.api.bo.dashboard.user.service.impl;
 
 import com.daon.pjt.biz.common.admin.BizAdmin;
 import com.daon.pjt.biz.common.admin.dto.BizAdminDTO;
+import com.daon.pjt.core.config.exception.BizServiceException;
 import com.daon.pjt.platform.api.bo.dashboard.user.dto.UserInfoDetailDTO;
 import com.daon.pjt.platform.api.bo.dashboard.user.dto.req.ReqSaveAdminPwDTO;
 import com.daon.pjt.platform.api.bo.dashboard.user.dto.req.ReqSaveUserInfoDTO;
@@ -69,8 +70,23 @@ public class UserInfoServiceImpl implements UserInfoService {
      * @return
      */
     @Override
-    public ResUserInfoSaveDTO saveUserInfo(String adminUuid, ReqSaveUserInfoDTO reqSaveUserInfoDTO) {
-        return null;
+    public ResUserInfoSaveDTO saveUserInfo(String adminUuid, ReqSaveUserInfoDTO reqSaveUserInfoDTO) throws BizServiceException {
+        BizAdminDTO bizAdminDTO = BizAdminDTO.builder()
+                .adminUuid(adminUuid)
+                .adminLoginId(reqSaveUserInfoDTO.getAdminLoginId())
+                .adminNm(reqSaveUserInfoDTO.getAdminNm())
+                .mobileNum(reqSaveUserInfoDTO.getMobileNum())
+                .emailRegTypCd(reqSaveUserInfoDTO.getEmailRegTypCd())
+                .emailId(reqSaveUserInfoDTO.getEmailId())
+                .emailAddrCd(reqSaveUserInfoDTO.getEmailAddrCd())
+                .fullEmailAddr(reqSaveUserInfoDTO.getFullEmailAddr())
+                .build();
+
+        bizAdmin.executeSaveAdmin(adminUuid, bizAdminDTO);
+
+        return ResUserInfoSaveDTO.builder()
+                .adminUuid(adminUuid)
+                .build();
     }
 
     /**

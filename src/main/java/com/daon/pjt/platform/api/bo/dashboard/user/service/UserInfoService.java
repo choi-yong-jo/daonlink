@@ -1,5 +1,6 @@
 package com.daon.pjt.platform.api.bo.dashboard.user.service;
 
+import com.daon.pjt.core.config.exception.BizServiceException;
 import com.daon.pjt.platform.api.bo.dashboard.user.dto.req.ReqSaveAdminPwDTO;
 import com.daon.pjt.platform.api.bo.dashboard.user.dto.req.ReqSaveUserInfoDTO;
 import com.daon.pjt.platform.api.bo.dashboard.user.dto.res.ResAdminPwSaveDTO;
@@ -39,7 +40,7 @@ public interface UserInfoService {
      * @param reqSaveUserInfoDTO
      * @return
      */
-    ResUserInfoSaveDTO saveUserInfo(String adminUuid, @Valid ReqSaveUserInfoDTO reqSaveUserInfoDTO);
+    ResUserInfoSaveDTO saveUserInfo(String adminUuid, @Valid ReqSaveUserInfoDTO reqSaveUserInfoDTO) throws BizServiceException;
 
     /**
      * 사용자 정보 > 비밀번호 > 수정
