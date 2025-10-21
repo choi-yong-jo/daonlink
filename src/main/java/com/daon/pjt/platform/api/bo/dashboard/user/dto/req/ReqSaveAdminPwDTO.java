@@ -16,12 +16,12 @@ import java.io.Serializable;
 public class ReqSaveAdminPwDTO implements Serializable {
 
     @Schema(description = "현재 관리자비밀번호", example = "admin01")
-    private String oleAdminPw;
+    private String adminPw01;
 
     @Schema(description = "변경할 관리자비밀번호", example = "admin01")
-    private String newAdminPw;
+    private String adminPw02;
 
     @Schema(description = "변경할 관리자비밀번호 확인", example = "admin01")
-    private String newAdminPwConf;
+    private String adminPw03;
 
 }
