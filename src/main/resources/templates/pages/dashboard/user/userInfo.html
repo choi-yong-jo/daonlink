@@ -11,8 +11,35 @@
         //* window.onload
         //******************************************************************
         $(document).ready(function () {
-            do_utils.createCommCdCombo("emailRegTypeCd", "EMAIL_REG_TYPE_CD", "선택");   // 에미일 주소 selectbox
+            do_utils.createCommCdCombo("emailRegTypCd", "EMAIL_REG_TYPE_CD", "선택");   // 에미일 주소 selectbox
+
+            fnGetUserInfoDetail();
         });
+
+        //******************************************************************
+        //* 사용자정보 상세 조회
+        //******************************************************************
+        function fnGetUserInfoDetail() {
+            let url = "/api/userInfo/getUserInfoDetail";
+            let params = {};
+            let callBackFn = ( result ) => {
+                let $form = $("#userInfoForm");
+                let userInfoDetail = result.resultData.userInfoDetail;
+
+                if(!do_utils.isEmpty(userInfoDetail)) {
+                    $form.find("#adminNm").val(userInfoDetail.adminNm);                 // 관리자명
+                    $form.find("#companyTypCd").text(userInfoDetail.adminLoginId);      // 로그인ID
+                    $form.find("#mobileNum").val(userInfoDetail.mobileNum);             // 휴대폰번호
+                    $form.find("#emailId").val(userInfoDetail.emailId);                 // 이메일ID
+                    $form.find("#emailAddrCd").val(userInfoDetail.emailAddrCd);         // 이메일@뒤 주소
+                    $form.find("#emailRegTypCd").val(userInfoDetail.emailRegTypCd);     // 이메일 코드
+                    $form.find("#adminAuthGrpNm").text(userInfoDetail.adminAuthGrpNm);  // 관리자권한그룹명
+                    $form.find("#adminAuthNm").text(userInfoDetail.adminAuthNm);        // 관리자권한명
+                }
+            }
+
+            do_ajax.tokenAjax(url, params, callBackFn);
+        }
 
         //******************************************************************
         //* 비밀번호 변경 버튼 클릭 이벤트
@@ -46,30 +73,15 @@
         //* 저장 버튼 클릭 이벤트
         //******************************************************************
         function fnSave() {
-            let $form       = $("#userInfoForm");
-            let emailId     = $form.find("#emailId").val();
-            let emailAddrCd = $form.find("#emailAddrCd").val();
-            let errorMsg    = "은(는) 필수입력값 ";
+            let url = "/api/userInfo/saveUserInfo";
+            let params = do_utils.fnCreateFormData("userInfoForm");
+            let callBackFn = ( result ) => {
+                do_swal.alert( result.resultMsg , function() {
 
-            if(do_utils.isEmpty(emailId)) {
-                do_swal.alert("이메일ID" + errorMsg);
-                return;
-            } else if(do_utils.isEmpty(emailAddrCd)) {
-                do_swal.alert("이메일 주소" + errorMsg);
-                return;
-            }
+                });
+            };
 
-            $form.find("#fullEmailAddr").val(emailId + "@" + emailAddrCd);  // 이메일 전체 주소
-
-            let url         = "/api/bo/sysManage/mngrManage/updateMngrManage";
-            let params      = do_utils.fnCreateFormData("userInfoForm");
-            let callbackFn  = function(result) {
-                if(result.httpStatus === 200) {
-                    do_swal.alert("저장 되었습니다.");
-                }
-            }
-
-            do_ajax.ajax(url, params, callbackFn, false);
+            do_ajax.tokenAjax(url, params, callBackFn);
         }
 
         //******************************************************************
@@ -84,66 +96,46 @@
             // 비밀번호 체크
             if(adminPw01 === adminPw02) {
                 do_swal.alert("현재 비밀번호를 사용할 수 없습니다.");
-                return
+                return;
             } else if(!do_utils.fnPasswordCheck(adminPw02)) {
                 return;
             } else if(adminPw02 !== adminPw03) {
                 do_swal.alert("비밀번호를 확인해 주세요.");
-                return
+                return;
             }
 
-            let url         = "/api/bo/sysManage/mngrManage/updateAdminPw";
-            let params      = do_utils.fnCreateFormData("adminPwChangeForm");
-            let callbackFn  = function(result) {
-                if(result.httpStatus === 200) {
-                    do_swal.alert("변경 되었습니다.", function() {
-                        $("#adminPwChangeLayer").find("input").val("");
-                        fnPwChangeLayerClose();
-                    });
-                }
-            }
+            let url = "/api/userInfo/saveAdminPw";
+            let params = do_utils.fnCreateFormData("adminPwChangeForm");
+            let callBackFn = ( result ) => {
+                do_swal.alert( result.resultMsg , function() {
+                    fnPwChangeLayerClose();
+                });
+            };
 
-            do_ajax.ajax(url, params, callbackFn, false);
+            do_ajax.tokenAjax(url, params, callBackFn);
         }
     </script>
 
     <main class="main-content">
         <div class="custom-table mB20">
             <form id="userInfoForm" onsubmit="return false;">
-                <input type="hidden" name="adminUuid" id="adminUuid">
-                <input type="hidden" name="adminLoginId" id="adminLoginId">
-                <input type="hidden" name="adminAuthGrpUuid" id="adminAuthGrpUuid">
-                <input type="hidden" name="adminAuthUuid" id="adminAuthUuid">
-                <input type="hidden" name="fullEmailAddr" id="fullEmailAddr">
-                <input type="hidden" name="adminStatCd" id="adminStatCd">
-                <input type="hidden" name="faAuthYn" id="faAuthYn">
-                <input type="hidden" name="faAuthTypeCd" id="faAuthTypeCd">
-
                 <table>
                     <tbody>
                     <tr>
                         <th>
                             <label for="adminNm">관리자명</label>
                         </th>
-                        <td>
+                        <td colspan="3">
                             <div class="input-group flex-nowrap">
                                 <input type="text" name="adminNm" id="adminNm" required>
                             </div>
-                        </td>
-                        <th>
-                            <label for="empNo">사원번호</label>
-                        </th>
-                        <td>
-                            <input type="text" name="empNo" id="empNo">
                         </td>
                     </tr>
                     <tr>
                         <th>
                             <label>로그인ID</label>
                         </th>
-                        <td>
-
-                        </td>
+                        <td id="adminLoginId"></td>
                         <th>
                             <label>비밀번호</label>
                         </th>
@@ -153,10 +145,10 @@
                     </tr>
                     <tr>
                         <th>
-                            <label for="mobileNo"><span class="label-required">*</span>휴대전화번호</label>
+                            <label for="mobileNum"><span class="label-required">*</span>휴대전화번호</label>
                         </th>
                         <td colspan="3">
-                            <input type="text" name="mobileNo" id="mobileNo" placeholder="010-0000-0000" required>
+                            <input type="text" name="mobileNum" id="mobileNum" placeholder="010-0000-0000" required>
                         </td>
                     </tr>
                     <tr>
@@ -167,44 +159,26 @@
                             <div class="input-group">
                                 <input type="text" name="emailId" id="emailId" placeholder="이메일 아이디" required>@
                                 <input type="text" name="emailAddrCd" id="emailAddrCd" placeholder="이메일 주소" required>
-                                <select id="emailRegTypeCd" name="emailRegTypeCd" class="form-select w-auto" onchange="fnEmailAddrCdChg(this);"></select>
+                                <select id="emailRegTypCd" name="emailRegTypCd" class="form-select w-auto" onchange="fnEmailAddrCdChg(this);"></select>
                             </div>
-                        </td>
-                    </tr>
-                    <tr>
-                        <th>
-                            <label for="positionNm">직책</label>
-                        </th>
-                        <td>
-                            <input type="text" name="positionNm" id="positionNm">
-                        </td>
-                        <th>
-                            <label for="assignPartNm">소속부서</label>
-                        </th>
-                        <td>
-                            <input type="text" name="assignPartNm" id="assignPartNm">
                         </td>
                     </tr>
                     <tr>
                         <th>
                             <label>관리자권한그룹</label>
                         </th>
-                        <td>
-
-                        </td>
+                        <td id="adminAuthGrpNm"></td>
                         <th>
                             <label>관리자권한</label>
                         </th>
-                        <td>
-
-                        </td>
+                        <td id="adminAuthNm"></td>
                     </tr>
                     </tbody>
                 </table>
             </form>
         </div>
         <div class="btn-group">
-            <button class="btn" onclick="refresh()">취소</button>
+            <button class="btn" onclick="fnRefresh();">취소</button>
             <button class="btn btn--primary" onclick="fnSave()">저장</button>
         </div>
     </main>
