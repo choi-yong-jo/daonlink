@@ -34,9 +34,6 @@ public class UserInfoDetailDTO implements Serializable {
     @Schema(description = "이메일 도메인 코드", example = "gmail.com")
     private String emailAddrCd;
 
-    @Schema(description = "전체 이메일 주소", example = "user.email@gmail.com")
-    private String fullEmailAddr;
-
     @Schema(description = "관리자 권한 그룹명", example = "auth-group-uuid-001")
     private String adminAuthGrpNm;
 
