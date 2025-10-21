@@ -519,7 +519,7 @@
                 let url = "/api/adminAuth/saveAuthMenuMapping";
                 let callbackFn	= function(result) {
                     do_swal.alert( result.resultMsg , function() {
-                        fnSearch003();
+                        fnSearch003(grid002RowData.adminAuthGrpUuid, grid002RowData.adminAuthUuid);
                     });
                 };
 
@@ -687,7 +687,6 @@
                 <div class="btn-group mLAuto">
                     <button class="btn btnSave" onclick="fnGridDelete002();">삭제</button>
                     <button class="btn btnSave btn--primary" onclick="fnPopup002Open();">추가</button>
-                    <button class="btn btnSave btn--secondary" onclick="fnSave002();">저장</button>
                 </div>
             </div>
             <div class="grid-container">
