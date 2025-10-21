@@ -19,18 +19,20 @@
             , modi_dttm
             , (
                 select
-                        count(admin_auth_grp_uuid)
+                    count(admin_auth_grp_uuid)
                 from admin_mst am
                 where am.admin_auth_grp_uuid = mst.admin_auth_grp_uuid
             ) as admin_auth_use_cnt /* 상세 */
         from admin_auth_grp_mst mst
-
+        where 1=1
+        <if test="srchAdminAuthGrpNm != null and srchAdminAuthGrpNm !=''">
+            AND admin_auth_grp_nm like concat('%',#{srchAdminAuthGrpNm},'%')
+        </if>
     </select>
 
     <!-- 관리자 권한 그룹 상세 목록 조회   -->
     <select id="findAdminAuthGrpDtlList" parameterType="com.daon.pjt.biz.common.admin.dto.SrchBizAdminDTO" resultType="com.daon.pjt.biz.common.admin.dto.BizAdminAuthGrpDtlDTO">
         /** adminAuthGrp.xml BizAdminAuthGrpMapper.findAdminAuthGrpDtlList */
-
         select
                 admin_auth_uuid         /* 관리자권한상세고유id */
                 , admin_auth_grp_uuid         /* 권한그룹관리고유id */
@@ -49,13 +51,11 @@
                 ) as admin_auth_use_cnt /* 상세 */
         from admin_auth_grp_dtl dtl
         where dtl.admin_auth_grp_uuid = #{srchAdminAuthGrpUuid}
-
     </select>
 
     <!-- 관리자 권한 메뉴 목록 조회   -->
     <select id="findAdminAuthMenuMappingList" parameterType="com.daon.pjt.biz.common.admin.dto.SrchBizAdminDTO" resultType="com.daon.pjt.biz.common.admin.dto.BizAdminAuthMenuMappingDTO">
         /** adminAuthGrp.xml BizAdminAuthGrpMapper.findAdminAuthMenuMappingList */
-
         select
             mm.menu_uuid
             , mm.menu_nm
@@ -78,10 +78,7 @@
         <if test='srchUpperMenuUuid != null and srchUpperMenuUuid != ""'>
             and mm.upper_menu_uuid = #{srchUpperMenuUuid}
         </if>
-
         order by mm.sort_seq
-
-
     </select>
 
     <!-- 관리자 권한 그룹 정보 등록   -->
