@@ -1,12 +1,8 @@
 package com.daon.pjt.platform.api.bo.system.adminAuth.dto.req;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
-import com.fasterxml.jackson.annotation.JsonProperty;
-import com.daon.pjt.platform.api.bo.system.adminAuth.dto.AdminAuthGrpDtlSaveDTO;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.*;
-
-import java.util.List;
 
 @Setter
 @Getter
@@ -17,11 +13,16 @@ import java.util.List;
 @JsonIgnoreProperties(ignoreUnknown = true)
 public class ReqSaveAdminAuthGrpDtlDTO {
 
-    @Schema(description = "관리자권한그룹고유ID", example = "user-uuid-456")
-    @JsonProperty(value = "adminAuthGrpUuid")
+    @Schema(description = "관리자권한그룹고유ID", example = "")
     private String adminAuthGrpUuid;
 
-    @Schema(description = "권한그룹상세목록", example = "user-uuid-456")
-    @JsonProperty(value = "adminAuthDtlList")
-    private List<AdminAuthGrpDtlSaveDTO> adminAuthDtlList;
+    @Schema(description = "관리자권한고유id", example = "")
+    private String adminAuthUuid;
+
+    @Schema(description = "관리자 권한 설명", example = "")
+    private String adminAuthDesc;
+
+    @Schema(description = "관리자 권한 명", example = "")
+    private String adminAuthNm;
+
 }
