@@ -5,11 +5,11 @@ import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.*;
 
 /**
- * ReqFileUploadDTO.java
- * 첨부파일 업로드 요청 DTO
+ * ReqFileDownloadDTO.java
+ * 첨부파일 다운로드 요청 DTO
  *
  * @author 황인휘
- * @since 2025-10-20
+ * @since 2025-10-21
  * @version 1.0
  * @see
  *
@@ -18,7 +18,7 @@ import lombok.*;
  *
  *   수정일      수정자           수정내용
  *  -------    -------------    ----------------------
- *   2025-10-20	황인휘				최초 작성
+ *   2025-10-21	황인휘				최초 작성
  * </pre>
  */
 @Setter
@@ -28,9 +28,12 @@ import lombok.*;
 @AllArgsConstructor
 @RequiredArgsConstructor
 @JsonIgnoreProperties(ignoreUnknown = true)
-public class ReqFileUploadDTO {
+public class ReqFileDownloadDTO {
 
     @Schema(description = "첨부파일연결고유ID", example = "")
     String atchmflCnncUuid;
+
+    @Schema(description = "파일 고유ID", example = "file-uuid-001")
+    private String fileUuid;
 
 }

@@ -21,18 +21,20 @@
     // 마스터 코드 - 그리드1 생성
     //******************************************************************
     function setGrid1() {
+        let clickTimer = null;
         $("#grid1").jqGrid({
             datatype: "local",
             jsonReader: {root: "resultData.commCdGrpList"},
             colNames: [
-                '마스터 코드', '마스터 코드명', '삭제여부', '등록자', '등록일자', '상태(히든)', '공통코드그룹고유ID(히든)'
+                '마스터 코드', '마스터 코드명', '삭제여부', '등록자', '등록일자', '', '상태(히든)', '공통코드그룹고유ID(히든)'
             ],
             colModel: [
                 {name: 'commCdGrpId',   index: 'commCdGrpId',   width: 100,     sortable: false,    align: 'center', editable: false   },
                 {name: 'commCdGrpNm',   index: 'commCdGrpNm',   width: 100,     sortable: false,    align: 'center', editable: false   },
                 {name: 'delYn',       index: 'delYn',       width: 100,     sortable: false,    align: 'center', editable: false   },
                 {name: 'crtrNm',        index: 'crtrNm',        width: 100,     sortable: false,    align: 'center', editable: false   },
-                {name: 'crtnDttm',      index: 'crtnDttm',      width: 100,     sortable: false,    align: 'center', editable: false   },
+                {name: 'crtrDttm',      index: 'crtrDttm',      width: 100,     sortable: false,    align: 'center', editable: false   },
+                {label:  '', name: 'updateBtn',   		index: 'updateBtn',    		width: 80,  	sortable: false,    ...fnUpdate001() },
                 {name: '_rowStatus',    index: '_rowStatus',    hidden: true    },
                 {name: 'commCdGrpUuid', index: 'commCdGrpUuid', hidden: true,   key: true           }
             ],
@@ -42,19 +44,34 @@
             rowNum: 0,
             height: 318,
             multiselect: true,
-            onCellSelect: function (rowId, iCol, cellcontent, e) {
+           onCellSelect: function (rowId, iCol, cellcontent, e) {
                 if (jqg.isSkipEvent(rowId, e, this)) return;
+               clearTimeout(clickTimer);
+               clickTimer = setTimeout(() => {
+              // if (e.detail === 2) return; // 더블클릭일 경우 무시
                 searchGrid2(rowId); // 공통 코드 그리드 데이터 로딩
-            },
-            ondblClickRow: function (rowId, iRow, iCol, e) {
-                if (jqg.isSkipEvent(rowId, e, this)) return;
+               }, 200); // 0.2초 내에 더블클릭이 없으면 실행
 
+           },
+           /* ondblClickRow: function (rowId, iRow, iCol, e) {
+                if (jqg.isSkipEvent(rowId, e, this)) return;
                 // 마스터 코드 상세정보 조회 팝업 열기
-                openMasterCodePop();
-            },
+                openMasterCodePop(rowId);
+            },*/
         });
     }
 
+    //******************************************************************
+    //* 권한 그룹 수정버튼 커스텀
+    //******************************************************************
+    function fnUpdate001() {
+        return {
+            formatter : function(cellValue, options, rowObject) {
+                let rowId = options.rowId;
+                return `<img src="/static/images/icon_pencil.png" style="width: 20px;" onClick="loadMasterCodeData('${rowId}')"/>`
+            }
+        };
+    }
     //******************************************************************
     // 일반 코드 - 그리드2 생성
     //******************************************************************
@@ -71,6 +88,7 @@
                 {label: '삭제여부', name: 'delYn',         index: 'delYn',       width: 100,     sortable: false, align: 'center', editable: false},
                 {label: '등록자', name: 'crtrNm',        index: 'crtrNm',        width: 100,     sortable: false, align: 'center', editable: false},
                 {label: '등록일자', name: 'crtnDttm',      index: 'crtnDttm',      width: 100,     sortable: false, align: 'center', editable: false},
+                {label:  ' ', name: 'updateBtn',   		index: 'updateBtn',    		width: 80,  	sortable: false,    ...fnUpdate002() },
                 {label: '상태', name: '_rowStatus',    index: '_rowStatus',    hidden: true    },
                 {label: '공통코드상세고유ID', name: 'commCdDtlUuid', index: 'commCdDtlUuid', hidden: true,   key: true},
                 {label: '공통코드그룹고유ID', name: 'commCdGrpUuid', index: 'commCdGrpUuid', hidden: true    }
@@ -83,16 +101,25 @@
             onCellSelect: function (rowId, iCol, cellcontent, e) {
                 if (jqg.isSkipEvent(rowId, e, this)) return;
             },
-            ondblClickRow: function (rowId, iRow, iCol, e) {
+          /*  ondblClickRow: function (rowId, iRow, iCol, e) {
                 if (jqg.isSkipEvent(rowId, e, this)) return;
-
                 // 공통 코드 상세정보 조회 팝업 열기
                 openCommonCodePop(rowId);
-            }
+            }*/
         });
     }
 
-
+    //******************************************************************
+    //* 권한 수정버튼 커스텀
+    //******************************************************************
+    function fnUpdate002() {
+        return {
+            formatter : function(cellValue, options, rowObject) {
+                let rowId = options.rowId;
+                return `<img src="/static/images/icon_pencil.png" style="width: 20px;"  onClick="loadCommonCodeData('${rowId}')" />`
+            }
+        };
+    }
 
     //******************************************************************
     // 마스터 코드 - 목록 조회(검색)
@@ -154,7 +181,7 @@
     //******************************************************************
     // 마스터 코드 팝업 - 오픈
     //******************************************************************
-    function openMasterCodePop() {
+   /* function openMasterCodePop() {
         // 공통코드 마스터 목록의 선택된 rowid 가져오기
         let rowId = $("#grid1").getGridParam("selrow");
 
@@ -165,12 +192,12 @@
             // 기존 마스터 코드 선택: 팝업에 마스터 코드 데이터 로딩
             loadMasterCodeData(rowId);
         }
-    }
+    }*/
 
     //******************************************************************
     // 공통 코드 팝업 - 오픈
     //******************************************************************
-    function openCommonCodePop() {
+  /*  function openCommonCodePop() {
         if (isNotSelectMasterCode()) return;
 
         // 공통코드 마스터 목록의 선택된 rowid 가져오기
@@ -189,7 +216,18 @@
             $("#common_commCdGrpUuid").val( commCdGrpUuid );
         }
     }
+*/
+    function openCommonCodePopNew() {
+        if (isNotSelectMasterCode()) return;
 
+        // 공통코드 마스터 목록의 선택된 rowid 가져오기
+        let commCdGrpUuid = $("#grid1").getGridParam("selrow");
+
+        resetFormFields("commonCodeForm");
+        $("#commonCodePopup").addClass('is-open'); // 팝업 오픈
+
+        $("#common_commCdGrpUuid").val( commCdGrpUuid );
+    }
     //******************************************************************
     // 팝업 - 닫기
     // - codeType = 'master' or 'common'
@@ -203,15 +241,29 @@
     // 마스터 코드 팝업 - 조회
     //******************************************************************
     function loadMasterCodeData(commCdGrpUuid) {
+        console.log("저장 호출됨");
+
+        resetFormFields("masterCodeForm");
+        $("#masterCodePopup").addClass('is-open'); // 팝업 오픈
+
         let url = "/api/commonCode/getCommonCodeGrp";
         let params = {
             srchCommCdGrpUuid: commCdGrpUuid
         };
         let callbackFn = (result) => {
-            let data = result.resultData.commCdMst;
+            let data = result.resultData.commCdGrp;
             setFormValues(data, 'masterCodeForm');
         }
         do_ajax.tokenAjax(url, params, callbackFn);
+    }
+
+    //신규팝업
+    function loadMasterCode() {
+        console.log("팝업 호출됨");
+        $('#masterCodeForm')[0].reset();
+        $('#commCdGrpUuid').val('');
+
+        document.getElementById("masterCodePopup")?.classList.add('is-open');
     }
 
     //******************************************************************
@@ -219,6 +271,10 @@
     //******************************************************************
     function loadCommonCodeData(commCdDtlUuid) {
         // 공통코드 마스터 목록의 선택된 rowid 가져오기
+        resetFormFields("commonCodeForm");
+
+        $("#commonCodePopup").addClass('is-open'); // 팝업 오픈
+
         let commCdGrpUuid = $("#grid1").getGridParam("selrow");
 
         let url = "/api/commonCode/getCommonCodeGrpDtl";
@@ -287,11 +343,22 @@
     // - 하위 코드도 함께 삭제
     //******************************************************************
     function deleteDataGrid1() {
-        let deleteTargetIds = jqg.fnGetSelectedRowIds("grid1");
+        /*let deleteTargetIds = jqg.fnGetSelectedRowIds("grid1");*/
+
+        let selectedRows = $("#grid1").jqGrid('getGridParam', 'selarrrow'); // 선택된 row id 배열
+
+        let deleteTargetIds = [];
+
+        selectedRows.forEach(rowId => {
+            const rowData = $("#grid1").jqGrid('getRowData', rowId);
+            deleteTargetIds.push({ commCdGrpUuid: rowData.commCdGrpUuid });
+        });
         if (do_utils.isEmpty(deleteTargetIds) || deleteTargetIds.length === 0) {
             do_swal.alert("선택된 데이터가 없습니다.");
             return;
         }
+
+        console.log(deleteTargetIds,"그룹코드삭제");
 
         do_swal.confirm("공통코드 그룹을 삭제 하시겠습니까?", function(isConfirmed) {
             if(isConfirmed) {
@@ -319,7 +386,15 @@
 
         let commCdGrpUuid = $("#grid1").getGridParam("selrow");
 
-        let deleteTargetIds = jqg.fnGetSelectedRowIds("grid2");
+        let selectedRows = $("#grid2").jqGrid('getGridParam', 'selarrrow'); // 선택된 row id 배열
+        /*let deleteTargetIds = jqg.fnGetSelectedRowIds("grid2");*/
+        let deleteTargetIds = [];
+        selectedRows.forEach(rowId => {
+            const rowData = $("#grid2").jqGrid('getRowData', rowId);
+            deleteTargetIds.push({ commCdDtlUuid: rowData.commCdDtlUuid });
+        });
+
+        console.log(deleteTargetIds,"하위코드삭제")
         if (do_utils.isEmpty(deleteTargetIds) || deleteTargetIds.length === 0) {
             do_swal.alert("선택된 데이터가 없습니다.");
             return;
@@ -522,7 +597,7 @@
             </div>
             <div class="label-box">
                 <label for="srchDelYn">삭제여부</label>
-                <select id="srchDelYn">
+                <select id="srchDelYn"  name="srchDelYn">
                     <option value="">전체</option>
                     <option value="N">사용</option>
                     <option value="Y">삭제</option>
@@ -540,7 +615,7 @@
         <h3 class="sub-title">마스터 코드</h3>
         <div class="btn-group mLAuto">
             <button class="btn btnDelete" onclick="deleteDataGrid1();">삭제</button>
-            <button class="btn btn--primary btnAdd" onclick="openMasterCodePop()">추가</button>
+            <button class="btn btn--primary btnAdd" onclick="loadMasterCode()">추가</button>
         </div>
     </div>
     <div class="grid-container grid-scroll grid-maxH">
@@ -552,7 +627,7 @@
         <h3 class="sub-title">공통 코드</h3>
         <div class="btn-group mLAuto">
             <button class="btn btnDelete" onclick="deleteDataGrid2();">삭제</button>
-            <button class="btn btn--primary btnAdd" onclick="openCommonCodePop()">추가</button>
+            <button class="btn btn--primary btnAdd" onclick="openCommonCodePopNew()">추가</button>
         </div>
     </div>
     <div class="grid-container grid-scroll grid-maxH">
