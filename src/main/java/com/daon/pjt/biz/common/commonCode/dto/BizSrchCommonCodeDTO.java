@@ -22,5 +22,7 @@ public class BizSrchCommonCodeDTO implements Serializable {
     private String srchCommCd;  /*공통코드*/
     private String srchCommCdNm;  /*공통코드명*/
 
+    private String srchDelYn;
+
 
 }

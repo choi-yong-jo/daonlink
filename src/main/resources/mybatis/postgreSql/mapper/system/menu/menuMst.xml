@@ -8,14 +8,12 @@
         /** menuMst.xml BizMenuMapper.findOne */
         select
             menu_uuid
-            , menu_cd
             , menu_nm
             , menu_desc
             , menu_icon_img_path
             , menu_url
             , menu_dept
             , upper_menu_uuid
-            , upper_menu_cd
             , sort_seq
             , view_yn
             , del_yn
@@ -39,14 +37,12 @@
         /** menuMst.xml BizMenuMapper.findList */
         select
                   menu_uuid
-                , menu_cd
                 , menu_nm
                 , menu_desc
                 , menu_icon_img_path
                 , menu_url
                 , menu_dept
                 , upper_menu_uuid
-                , upper_menu_cd
                 , sort_seq
                 , view_yn
                 , del_yn
@@ -62,13 +58,11 @@
         /** menuMst.xml BizMenuMapper.findListByAuthMenuList */
         select
                 amm.menu_uuid
-                , mm.menu_cd
                 , mm.menu_nm
                 , mm.menu_icon_img_path
                 , mm.menu_url
                 , mm.menu_dept
                 , mm.upper_menu_uuid
-                , mm.upper_menu_cd
                 , mm.sort_seq
                 , amm.view_yn
                 , amm.srch_yn
@@ -99,14 +93,12 @@
         /** menuMst.xml BizMenuMapper.insertMenuMst */
         insert into menu_mst (
             menu_uuid
-            , menu_cd
             , menu_nm
             , menu_desc
             , menu_icon_img_path
             , menu_url
             , menu_dept
             , upper_menu_uuid
-            , upper_menu_cd
             , sort_seq
             , view_yn
             , del_yn
@@ -116,14 +108,12 @@
             , modi_dttm
         ) values (
             gen_random_uuid()                /* 메뉴 UUID */
-            , #{menuCd}                       /* 메뉴코드 */
             , #{menuNm}                       /* 메뉴명 */
             , #{menuDesc}                   /* 메뉴 설명 */
             , #{menuIconImgPath}            /* 메뉴 아이콘 이미지 경로 */
             , #{menuUrl}                    /* 메뉴 URL */
             , #{menuDept}                   /* 메뉴 깊이 */
             , #{upperMenuUuid}              /* 상위 메뉴 UUID */
-            , #{upperMenuCd}                /* 상위 메뉴 코드 */
             , #{sortSeq}                    /* 정렬 순서 */
             , coalesce(#{viewYn},'N')        /* 화면 표시 여부 (기본값: 'N') */
             , coalesce(#{delYn}, 'N')         /* 삭제 여부 (기본값: 'N') */

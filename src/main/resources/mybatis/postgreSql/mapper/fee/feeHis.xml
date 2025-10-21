@@ -6,6 +6,11 @@
         /** feeHis.xml BizFeeHisMapper.selectList */
         SELECT
             fh.*
+            , fn_get_code_name('FEE_TYP_CD',fh.fee_typ_cd) as fee_typ_nm
+            , fn_get_code_name('PAY_METHOD_TYP_CD',fh.pay_method_typ_cd) as pay_method_typ_nm
+            , fn_get_code_name('PAY_METHOD_CD',fh.pay_method_cd) as pay_method_nm
+            , fn_get_code_name('FEE_AMT_TYP_CD',fh.fee_amt_typ_cd) as fee_amt_typ_nm
+            , fn_get_code_name('APPR_STAT_CD',fh.appr_stat_cd) as appr_stat_nm
             , fn_get_code_name('CHANGE_TYP_CD',fh.change_typ_cd) as change_typ_nm
             , fn_get_admin_name(fh.modr_uuid) as modr_nm
         FROM

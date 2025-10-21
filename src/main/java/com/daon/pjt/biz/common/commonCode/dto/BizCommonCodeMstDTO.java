@@ -1,7 +1,7 @@
 package com.daon.pjt.biz.common.commonCode.dto;
 
-import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.daon.pjt.core.extend.dto.CommonDTO;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import lombok.*;
 
 import java.io.Serializable;
@@ -32,6 +32,7 @@ public class BizCommonCodeMstDTO extends CommonDTO implements Serializable {
     private int sortSeq;         // 정렬순서
     private String delYn;           // 삭제여부
     private String crtrUuid;        // 생성자고유ID
+    private String crtrNm;        // 생성자
     private String crtnDttm;        // 생성일시
     private String modrUuid;        // 변경자고유ID
     private String modiDttm;        // 변경일시
