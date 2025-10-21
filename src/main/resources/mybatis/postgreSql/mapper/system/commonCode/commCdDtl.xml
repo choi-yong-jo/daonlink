@@ -30,7 +30,7 @@
             , modr_uuid
             , modi_dttm
         FROM 	comm_cd_dtl ccd
-        WHERE 	ccd.del_yn = 'N'
+        WHERE 	1=1
         <if test=' srchCommCdGrpUuid != null and srchCommCdGrpUuid != "" '>
             AND ccd.comm_cd_grp_uuid = #{srchCommCdGrpUuid}
         </if>
@@ -68,7 +68,7 @@
             , modr_uuid
             , modi_dttm
         FROM 	comm_cd_dtl ccd
-        WHERE 	ccd.del_yn = 'N'
+        WHERE 	1=1
         <if test=' srchCommCdGrpUuid != null and srchCommCdGrpUuid != "" '>
             AND ccd.comm_cd_grp_uuid = #{srchCommCdGrpUuid}
         </if>
