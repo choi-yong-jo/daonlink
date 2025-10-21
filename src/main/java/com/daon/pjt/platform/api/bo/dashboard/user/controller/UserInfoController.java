@@ -1,6 +1,8 @@
 package com.daon.pjt.platform.api.bo.dashboard.user.controller;
 
+import com.daon.pjt.platform.api.bo.dashboard.user.dto.req.ReqSaveAdminPwDTO;
 import com.daon.pjt.platform.api.bo.dashboard.user.dto.req.ReqSaveUserInfoDTO;
+import com.daon.pjt.platform.api.bo.dashboard.user.dto.res.ResAdminPwSaveDTO;
 import com.daon.pjt.platform.api.bo.dashboard.user.dto.res.ResUserInfoDetailDTO;
 import com.daon.pjt.platform.api.bo.dashboard.user.dto.res.ResUserInfoSaveDTO;
 import io.swagger.v3.oas.annotations.Operation;
@@ -46,7 +48,7 @@ public class UserInfoController {
     }
 
     /**
-     * 사용자 정보 > 등록/수정
+     * 사용자 정보 > 수정
      * adminUuid는 세션에서 가져와 처리 하도록 한다.
      * @param cReqSaveUserInfoDTO
      * @return
@@ -56,6 +58,19 @@ public class UserInfoController {
     @PostMapping(value = "/saveUserInfo")
     public ResUserInfoSaveDTO saveCompanyMng(@Valid @RequestBody ReqSaveUserInfoDTO cReqSaveUserInfoDTO) throws Exception {
         return new ResUserInfoSaveDTO();
+    }
+
+    /**
+     * 사용자 정보 > 비밀번호 > 수정
+     * adminUuid는 세션에서 가져와 처리 하도록 한다.
+     * @param cReqSaveUserInfoDTO
+     * @return
+     * @throws Exception
+     */
+    @Operation(summary = "사용자 정보 등록 및 수정", description = "")
+    @PostMapping(value = "/saveAdminPw")
+    public ResAdminPwSaveDTO saveAdminPw(@Valid @RequestBody ReqSaveAdminPwDTO cReqSaveUserInfoDTO) throws Exception {
+        return new ResAdminPwSaveDTO();
     }
 
 }
