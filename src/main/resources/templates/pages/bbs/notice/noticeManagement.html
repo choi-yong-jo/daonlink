@@ -151,6 +151,8 @@
         };
 
         let callBackFn = ( result ) => {
+            document.getElementById("noticePopup")?.classList.add('is-open');
+
             let $form = $("#noticePopupForm");
             $form[0].reset();   // 폼객체 초기화
 
@@ -167,11 +169,11 @@
 
             // 내용 세팅
             cdEditor_utils.setData("cntntEditors", noticeDetail.cntnt);
+
+            fnCreateDropzone();	// 첨부파일 드래그앤 드랍존 생성
         }
 
         do_ajax.tokenAjax(url, params, callBackFn);
-
-        document.getElementById("noticePopup")?.classList.add('is-open');
     }
 
     //******************************************************************
@@ -215,7 +217,7 @@
         $('#noticePopupForm')[0].reset();
         $('#boardUuid').val('');
 
-        //fnCreateDropzone();	// 첨부파일 드래그앤 드랍존 생성
+        fnCreateDropzone();	// 첨부파일 드래그앤 드랍존 생성
 
         $('#modalsrchTitle').text('공지사항 등록');
         document.getElementById("noticePopup")?.classList.add('is-open');
@@ -262,7 +264,6 @@
             return false;
         }
 
-        /*
         // 드랍존에서 신규 등록할 파일이 있는지 확인
         let isUploadFile = MultiDropzoneManager.hasQueuedFiles("dropzone");
 
@@ -293,9 +294,8 @@
         } else {
             fnNoticePopupFormSubmit();   // 데이터 저장
         }
-        */
 
-        fnNoticePopupFormSubmit();   // 데이터 저장
+        //fnNoticePopupFormSubmit();   // 데이터 저장
     }
 
     //******************************************************************
@@ -464,7 +464,7 @@
                         </div>
                     </div>
 
-                    <!-- <div class="dropzone" id="dropzone"></div> -->
+                    <div class="dropzone" id="dropzone"></div>
                 </div>
             </form>
             <div class="popup-footer">
