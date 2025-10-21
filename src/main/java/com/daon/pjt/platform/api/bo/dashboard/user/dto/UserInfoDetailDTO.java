@@ -16,9 +16,6 @@ import java.io.Serializable;
 @Schema(description = "업체 목록", example = "업체 목록")
 public class UserInfoDetailDTO implements Serializable {
 
-    @Schema(description = "관리자 고유ID", example = "admin-uuid-001")
-    private String adminUuid;
-
     @Schema(description = "관리자 로그인 아이디", example = "admin01")
     private String adminLoginId;
 
@@ -40,10 +37,10 @@ public class UserInfoDetailDTO implements Serializable {
     @Schema(description = "전체 이메일 주소", example = "user.email@gmail.com")
     private String fullEmailAddr;
 
-    @Schema(description = "관리자 권한 그룹 고유ID", example = "auth-group-uuid-001")
-    private String adminAuthGrpUuid;
+    @Schema(description = "관리자 권한 그룹명", example = "auth-group-uuid-001")
+    private String adminAuthGrpNm;
 
-    @Schema(description = "관리자 권한 고유ID", example = "auth-uuid-001")
-    private String adminAuthUuid;
+    @Schema(description = "관리자 권한명", example = "auth-uuid-001")
+    private String adminAuthNm;
 
 }

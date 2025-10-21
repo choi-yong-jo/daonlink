@@ -15,11 +15,17 @@ import java.io.Serializable;
 @JsonIgnoreProperties(ignoreUnknown = true)
 public class ReqSaveUserInfoDTO implements Serializable {
 
-    @Schema(description = "관리자 고유ID", example = "admin-uuid-001")
-    private String adminUuid;
-
     @Schema(description = "관리자 로그인 아이디", example = "admin01")
     private String adminLoginId;
+
+    @Schema(description = "현재 관리자비밀번호", example = "admin01")
+    private String oleAdminPw;
+
+    @Schema(description = "변경할 관리자비밀번호", example = "admin01")
+    private String newAdminPw;
+
+    @Schema(description = "변경할 관리자비밀번호 확인", example = "admin01")
+    private String newAdminPwConf;
 
     @Schema(description = "관리자 이름", example = "홍길동")
     private String adminNm;
@@ -38,11 +44,5 @@ public class ReqSaveUserInfoDTO implements Serializable {
 
     @Schema(description = "전체 이메일 주소", example = "user.email@gmail.com")
     private String fullEmailAddr;
-
-    @Schema(description = "관리자 권한 그룹 고유ID", example = "auth-group-uuid-001")
-    private String adminAuthGrpUuid;
-
-    @Schema(description = "관리자 권한 고유ID", example = "auth-uuid-001")
-    private String adminAuthUuid;
 
 }
