@@ -90,7 +90,7 @@ let do_ajax = {
     }
     , tokenAjax( url , params , callbackFn){
         let tokenCallbackFn = function(){
-            do_ajax.ajax(url, params, callbackFn);
+            do_ajax.ajax(url, params, callbackFn, false);
         }
         do_utils.getToken(tokenCallbackFn);
 
