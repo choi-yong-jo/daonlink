@@ -14,10 +14,18 @@
     $(document).ready(function () {
         do_utils.createCommCdCombo("srchFaqCtgryCd", "FAQ_CTGRY_CD", "선택");
         do_utils.createCommCdCombo("faqCtgryCd", "FAQ_CTGRY_CD", "선택");
-        fnGridInit(); // 그리드 생성
 
+        fnGridInit(); // 그리드 생성
+        createEditor(); // 에디터 생성
         fnSearch(); // 최초 조회
     });
+
+    //******************************************************************
+    //* 에디터 생성
+    //******************************************************************
+    function createEditor() {
+        cdEditor_utils.create("cntntEditors");
+    }
 
     //******************************************************************
     //* FAQ 목록 그리드 생성
@@ -143,7 +151,8 @@
             $form.find("#question").val(faqDetail.question);   // 제목
             $form.find("#faqCtgryCd").val(faqDetail.faqCtgryCd);  // 게시판정보
             $form.find("#viewYn").val(faqDetail.viewYn);   // 노출여부
-            $form.find("#answer").val(faqDetail.answer);   // 내용
+            cdEditor_utils.setData("cntntEditors", faqDetail.answer); //내용
+
         }
 
         do_ajax.tokenAjax(url, params, callBackFn);
@@ -200,6 +209,8 @@
         $('#faqPopupForm')[0].reset();
         $('#faqUuid').val('');
 
+        cdEditor_utils.setData("cntntEditors", "");
+
         document.getElementById("faqPopup")?.classList.remove('is-open');
     }
     //******************************************************************
@@ -209,8 +220,10 @@
 
         if (!valid.requiredChecked("faqPopupForm")) return;
 
-        let url = "/api/faqMng/saveFaqMng";
         let params = do_utils.fnCreateFormData("faqPopupForm");
+        params.cntnt = cdEditor_utils.getData("cntntEditors");
+
+        let url = "/api/faqMng/saveFaqMng";
         let callBackFn = ( result ) => {
             do_swal.alert( result.resultMsg , function() {
                 $('#searchForm')[0].reset();
@@ -328,10 +341,10 @@
                                 </tr>
                                 <tr>
                                     <th>
-                                        <label for="answer" class="form-label"><span class="label-required">*</span>답변</label>
+                                        <label class="form-label"><span class="label-required">*</span>답변</label>
                                     </th>
                                     <td>
-                                        <textarea id="answer" name="answer" required></textarea>
+                                        <textarea id="cntntEditors" name="cntntEditors" required></textarea>
                                     </td>
                                 </tr>
                                 </tbody>

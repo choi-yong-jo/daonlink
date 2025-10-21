@@ -574,106 +574,103 @@
                 <input type="hidden" id="master_commCdGrpUuid" name="commCdGrpUuid"><!-- 공통코드그룹고유ID -->
                 <input type="hidden" id="master_orgCommCdGrpId" name="orgCommCdGrpId"><!-- 이전공통코드그룹ID -->
                 <!----------------------------------------------------------------------------------->
-                <div class="field-row mB10">
-
-                    <!-- 공통코드그룹ID -->
-                    <div class="label-box">
-                        <label for="master_commCdGrpId"><span class="label-required">*</span>마스터 코드</label>
-                        <input type="text" id="master_commCdGrpId" name="commCdGrpId" data-max-byte="40" data-is-code="true" required/>
-                    </div>
-
-                    <!-- 공통코드그룹명 -->
-                    <div class="label-box">
-                        <label for="master_commCdGrpNm"><span class="label-required">*</span>마스터 코드명</label>
-                        <input type="text" id="master_commCdGrpNm" name="commCdGrpNm" data-max-byte="100" required/>
-                    </div>
-
-                </div>
-                <!----------------------------------------------------------------------------------->
-                <div class="field-row mB10">
-
-                    <!-- 공통코드그룹설명 -->
-                    <div class="label-box w100" style="flex-basis: 100%;">
-                        <label for="master_commCdGrpDesc">설명</label>
-                        <input type="text" id="master_commCdGrpDesc" name="commCdGrpDesc" data-max-byte="200"/>
-                    </div>
-
-                </div>
-                <!----------------------------------------------------------------------------------->
-                <div class="field-row mB10">
-
-                    <!-- 속성값01 -->
-                    <div class="label-box">
-                        <label for="master_ref01">속성값01 설명</label>
-                        <input type="text" id="master_ref01" name="ref01" data-max-byte="20"/>
-                    </div>
-
-                    <!-- 속성값02 -->
-                    <div class="label-box">
-                        <label for="master_ref02">속성값02 설명</label>
-                        <input type="text" id="master_ref02" name="ref02" data-max-byte="20"/>
-                    </div>
-
-                    <!-- 속성값03 -->
-                    <div class="label-box">
-                        <label for="master_ref03">속성값03 설명</label>
-                        <input type="text" id="master_ref03" name="ref03" data-max-byte="20"/>
-                    </div>
-
-                </div>
-                <!----------------------------------------------------------------------------------->
-                <div class="field-row mB10">
-
-                    <!-- 속성값04 -->
-                    <div class="label-box">
-                        <label for="master_ref04">속성값04 설명</label>
-                        <input type="text" id="master_ref04" name="ref04" data-max-byte="20"/>
-                    </div>
-
-                    <!-- 속성값05 -->
-                    <div class="label-box">
-                        <label for="master_ref05">속성값05 설명</label>
-                        <input type="text" id="master_ref05" name="ref05" data-max-byte="20"/>
-                    </div>
-
-                    <!-- 속성값06 -->
-                    <div class="label-box">
-                        <label for="master_ref06">속성값06 설명</label>
-                        <input type="text" id="master_ref06" name="ref06" data-max-byte="20"/>
-                    </div>
-
-                </div>
-                <!----------------------------------------------------------------------------------->
-                <div class="field-row mB10">
-
-                    <!-- 속성값07 -->
-                    <div class="label-box">
-                        <label for="master_ref07">속성값07 설명</label>
-                        <input type="text" id="master_ref07" name="ref07" data-max-byte="20"/>
-                    </div>
-
-                    <!-- 속성값08 -->
-                    <div class="label-box">
-                        <label for="master_ref08">속성값08 설명</label>
-                        <input type="text" id="master_ref08" name="ref08" data-max-byte="20"/>
-                    </div>
-
-                    <!-- 속성값09 -->
-                    <div class="label-box">
-                        <label for="master_ref09">속성값09 설명</label>
-                        <input type="text" id="master_ref09" name="ref09" data-max-byte="20"/>
-                    </div>
-
-                </div>
-                <!----------------------------------------------------------------------------------->
-                <div class="field-row mB10">
-
-                    <!-- 속성값10 -->
-                    <div class="label-box">
-                        <label for="master_ref10">속성값10 설명</label>
-                        <input type="text" id="master_ref10" name="ref10" data-max-byte="20"/>
-                    </div>
-
+                <div class="tab-content on" data-tab-content="companyTab">
+                    <div class="custom-table">
+                        <table>
+                            <tbody>
+                            <tr>
+                                <th>
+                                    <label for="master_commCdGrpId"><span class="label-required">*</span>마스터 코드</label>
+                                </th>
+                                <td>
+                                    <input type="text" id="master_commCdGrpId" name="commCdGrpId" data-max-byte="40" data-is-code="true" required/>
+                                </td>
+                                <th>
+                                <!-- 공통코드그룹명 -->
+                                    <label for="master_commCdGrpNm"><span class="label-required">*</span>마스터 코드명</label>
+                                </th>
+                                <td>
+                                    <input type="text" id="master_commCdGrpNm" name="commCdGrpNm" data-max-byte="100" required/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <th>
+                                    <label for="master_commCdGrpDesc">설명</label>
+                                </th>
+                                <td colspan="3">
+                                    <input type="text" id="master_commCdGrpDesc" name="commCdGrpDesc" data-max-byte="200"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <th>
+                                    <label for="master_ref01">속성값01 설명</label>
+                                </th>
+                                <td>
+                                    <input type="text" id="master_ref01" name="ref01" data-max-byte="20"/>
+                                </td>
+                                <th>
+                                    <label for="master_ref02">속성값02 설명</label>
+                                </th>
+                                <td>
+                                    <input type="text" id="master_ref02" name="ref02" data-max-byte="20"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <th>
+                                    <label for="master_ref03">속성값03 설명</label>
+                                </th>
+                                <td>
+                                    <input type="text" id="master_ref03" name="ref03" data-max-byte="20"/>
+                                </td>
+                                <th>
+                                    <label for="master_ref04">속성값04 설명</label>
+                                </th>
+                                <td>
+                                    <input type="text" id="master_ref04" name="ref04" data-max-byte="20"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <th>
+                                    <label for="master_ref05">속성값05 설명</label>
+                                </th>
+                                <td>
+                                    <input type="text" id="master_ref05" name="ref05" data-max-byte="20"/>
+                                </td>
+                                <th>
+                                    <label for="master_ref06">속성값06 설명</label>
+                                </th>
+                                <td>
+                                    <input type="text" id="master_ref06" name="ref06" data-max-byte="20"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <th>
+                                    <label for="master_ref07">속성값07 설명</label>
+                                </th>
+                                <td>
+                                    <input type="text" id="master_ref07" name="ref07" data-max-byte="20"/>
+                                </td>
+                                <th>
+                                    <label for="master_ref08">속성값08 설명</label>
+                                </th>
+                                <td>
+                                    <input type="text" id="master_ref08" name="ref08" data-max-byte="20"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <th>
+                                    <label for="master_ref09">속성값09 설명</label>
+                                </th>
+                                <td>
+                                    <input type="text" id="master_ref09" name="ref09" data-max-byte="20"/>
+                                </td>
+                                <th>
+                                    <label for="master_ref10">속성값10 설명</label>
+                                </th>
+                                <td>
+                                    <input type="text" id="master_ref10" name="ref10" data-max-byte="20"/>
+                                </td>
+                            </tr>
                     <!-- 정렬 순서 -->
                     <!--
                     <div class="label-box">
@@ -681,7 +678,9 @@
                         <input type="number" id="master_sortSeq" name="sortSeq" min="0" required>
                     </div>
                     -->
-
+                            </tbody>
+                        </table>
+                    </div>
                 </div>
                 <!----------------------------------------------------------------------------------->
             </form>
@@ -710,114 +709,114 @@
                 <input type="hidden" id="common_commCdDtlUuid" name="commCdDtlUuid"><!-- 공통코드상세고유ID -->
                 <input type="hidden" id="common_commCdGrpUuid" name="commCdGrpUuid"><!-- 공통코드그룹고유ID -->
                 <!----------------------------------------------------------------------------------->
-                <div class="field-row mB10">
-
-                    <!-- 공통코드 -->
-                    <div class="label-box">
-                        <label for="common_commCd"><span class="label-required">*</span>공통 코드</label>
-                        <input type="text" id="common_commCd" name="commCd" data-max-byte="40" data-is-code="true" required/>
+                <div class="tab-content on" data-tab-content="companyTab">
+                    <div class="custom-table">
+                        <table>
+                            <tbody>
+                            <tr>
+                                <th>
+                                    <label for="common_commCd"><span class="label-required">*</span>공통 코드</label>
+                                </th>
+                                <td>
+                                    <input type="text" id="common_commCd" name="commCd" data-max-byte="40" data-is-code="true" required/>
+                                </td>
+                                <th>
+                                    <label for="common_commCdNm"><span class="label-required">*</span>공통 코드명</label>
+                                </th>
+                                <td>
+                                    <input type="text" id="common_commCdNm" name="commCdNm" data-max-byte="100" required/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <th>
+                                    <label for="common_commCdDesc">설명</label>
+                                </th>
+                                <td colspan="3">
+                                    <input type="text" id="common_commCdDesc" name="commCdDesc" data-max-byte="200"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <th>
+                                    <label for="common_ref01">속성값01</label>
+                                </th>
+                                <td>
+                                    <input type="text" id="common_ref01" name="ref01" data-max-byte="20"/>
+                                </td>
+                                <th>
+                                    <label for="common_ref02">속성값02</label>
+                                </th>
+                                <td>
+                                    <input type="text" id="common_ref02" name="ref02" data-max-byte="20"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <th>
+                                    <label for="common_ref03">속성값03</label>
+                                </th>
+                                <td>
+                                    <input type="text" id="common_ref03" name="ref03" data-max-byte="20"/>
+                                </td>
+                                <th>
+                                    <label for="common_ref04">속성값04</label>
+                                </th>
+                                <td>
+                                    <input type="text" id="common_ref04" name="ref04" data-max-byte="20"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <th>
+                                    <label for="common_ref05">속성값05</label>
+                                </th>
+                                <td>
+                                    <input type="text" id="common_ref05" name="ref05" data-max-byte="20"/>
+                                </td>
+                                <th>
+                                    <label for="common_ref06">속성값06</label>
+                                </th>
+                                <td>
+                                    <input type="text" id="common_ref06" name="ref06" data-max-byte="20"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <th>
+                                    <label for="common_ref07">속성값07</label>
+                                </th>
+                                <td>
+                                    <input type="text" id="common_ref07" name="ref07" data-max-byte="20"/>
+                                </td>
+                                <th>
+                                    <label for="common_ref08">속성값08</label>
+                                </th>
+                                <td>
+                                    <input type="text" id="common_ref08" name="ref08" data-max-byte="20"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <th>
+                                    <label for="common_ref09">속성값09</label>
+                                </th>
+                                <td>
+                                    <input type="text" id="common_ref09" name="ref09" data-max-byte="20"/>
+                                </td>
+                                <th>
+                                    <label for="common_ref10">속성값10</label>
+                                </th>
+                                <td>
+                                    <input type="text" id="common_ref10" name="ref10" data-max-byte="20"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <th>
+                                    <label for="common_sortSeq"><span class="label-required">*</span>정렬 순서</label>
+                                </th>
+                                <td>
+                                    <input type="number" id="common_sortSeq" name="sortSeq" min="0" required>
+                                </td>
+                            </tr>
+                            </tbody>
+                        </table>
                     </div>
-
-                    <!-- 공통코드명 -->
-                    <div class="label-box">
-                        <label for="common_commCdNm"><span class="label-required">*</span>공통 코드명</label>
-                        <input type="text" id="common_commCdNm" name="commCdNm" data-max-byte="100" required/>
-                    </div>
-
                 </div>
-                <!----------------------------------------------------------------------------------->
-                <div class="field-row mB10">
-
-                    <!-- 공통코드설명 -->
-                    <div class="label-box w100" style="flex-basis: 100%;">
-                        <label for="common_commCdDesc">설명</label>
-                        <input type="text" id="common_commCdDesc" name="commCdDesc" data-max-byte="200"/>
-                    </div>
-
-                </div>
-                <!----------------------------------------------------------------------------------->
-                <div class="field-row mB10">
-
-                    <!-- 속성값01 -->
-                    <div class="label-box">
-                        <label for="common_ref01">속성값01</label>
-                        <input type="text" id="common_ref01" name="ref01" data-max-byte="20"/>
-                    </div>
-
-                    <!-- 속성값02 -->
-                    <div class="label-box">
-                        <label for="common_ref02">속성값02</label>
-                        <input type="text" id="common_ref02" name="ref02" data-max-byte="20"/>
-                    </div>
-
-                    <!-- 속성값03 -->
-                    <div class="label-box">
-                        <label for="common_ref03">속성값03</label>
-                        <input type="text" id="common_ref03" name="ref03" data-max-byte="20"/>
-                    </div>
-
-                </div>
-                <!----------------------------------------------------------------------------------->
-                <div class="field-row mB10">
-
-                    <!-- 속성값04 -->
-                    <div class="label-box">
-                        <label for="common_ref04">속성값04</label>
-                        <input type="text" id="common_ref04" name="ref04" data-max-byte="20"/>
-                    </div>
-
-                    <!-- 속성값05 -->
-                    <div class="label-box">
-                        <label for="common_ref05">속성값05</label>
-                        <input type="text" id="common_ref05" name="ref05" data-max-byte="20"/>
-                    </div>
-
-                    <!-- 속성값06 -->
-                    <div class="label-box">
-                        <label for="common_ref06">속성값06</label>
-                        <input type="text" id="common_ref06" name="ref06" data-max-byte="20"/>
-                    </div>
-
-                </div>
-                <!----------------------------------------------------------------------------------->
-                <div class="field-row mB10">
-
-                    <!-- 속성값07 -->
-                    <div class="label-box">
-                        <label for="common_ref07">속성값07</label>
-                        <input type="text" id="common_ref07" name="ref07" data-max-byte="20"/>
-                    </div>
-
-                    <!-- 속성값08 -->
-                    <div class="label-box">
-                        <label for="common_ref08">속성값08</label>
-                        <input type="text" id="common_ref08" name="ref08" data-max-byte="20"/>
-                    </div>
-
-                    <!-- 속성값09 -->
-                    <div class="label-box">
-                        <label for="common_ref09">속성값09</label>
-                        <input type="text" id="common_ref09" name="ref09" data-max-byte="20"/>
-                    </div>
-
-                </div>
-                <!----------------------------------------------------------------------------------->
-                <div class="field-row mB10">
-
-                    <!-- 속성값10 -->
-                    <div class="label-box">
-                        <label for="common_ref10">속성값10</label>
-                        <input type="text" id="common_ref10" name="ref10" data-max-byte="20"/>
-                    </div>
-
-                    <!-- 정렬 순서 -->
-                    <div class="label-box">
-                        <label for="common_sortSeq"><span class="label-required">*</span>정렬 순서</label>
-                        <input type="number" id="common_sortSeq" name="sortSeq" min="0" required>
-                    </div>
-
-                </div>
-                <!----------------------------------------------------------------------------------->
             </form>
         </div>
         <div class="popup-footer">
