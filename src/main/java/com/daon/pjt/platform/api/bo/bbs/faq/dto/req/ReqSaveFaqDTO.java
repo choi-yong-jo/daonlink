@@ -1,5 +1,6 @@
 package com.daon.pjt.platform.api.bo.bbs.faq.dto.req;
 
+import com.daon.pjt.core.config.xss.XssExclude;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.NotBlank;
@@ -47,6 +48,7 @@ public class ReqSaveFaqDTO implements Serializable {
     @Schema(description = "질문", example = "")
     private String question;
 
+    @XssExclude
     @NotBlank(message = "E9100,답변")
     @Schema(description = "답변", example = "")
     private String answer;
