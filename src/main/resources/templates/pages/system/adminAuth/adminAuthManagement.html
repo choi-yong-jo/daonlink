@@ -175,7 +175,6 @@
                 {name: 'reqYnChk',    			index: 'reqYnChk', 	    		width: 80,  	sortable: false,	align: "center",	...fnGrid003CheckboxFormatter("reqYn")		},
                 {name: 'apprYnChk',    			index: 'apprYnChk',     		width: 80,  	sortable: false,	align: "center",	...fnGrid003CheckboxFormatter("apprYn")		},
                 {name: 'printYnChk',    		index: 'printYnChk',     		width: 80,  	sortable: false,	align: "center",	...fnGrid003CheckboxFormatter("printYn")	},
-                {name: 'ivifYnChk',	    		index: 'ivifYnChk',    	 		width: 80,  	sortable: false,	align: "center",	...fnGrid003CheckboxFormatter("ivifYn")		},
                 {name: '_rowStatus', 	 		index: '_rowStatus', 			hidden: true	},
                 {name: 'adminAuthMenuMppUuid',	index: 'adminAuthMenuMppUuid',	hidden: true	},
                 {name: 'adminAuthUuid',			index: 'adminAuthUuid',			hidden: true	},
@@ -197,7 +196,6 @@
                     `요청 <span class="custom-ck"><input type="checkbox" id="all_reqYn"><label for="all_reqYn" onclick="fnGrid003AllYn('reqYn');"></label></span>`,
                     `승인 <span class="custom-ck"><input type="checkbox" id="all_apprYn"><label for="all_apprYn" onclick="fnGrid003AllYn('apprYn');"></label></span>`,
                     `출력 <span class="custom-ck"><input type="checkbox" id="all_printYn"><label for="all_printYn" onclick="fnGrid003AllYn('printYn');"></label></span>`,
-                    `개인정보 <span class="custom-ck"><input type="checkbox" id="all_ivifYn"><label for="all_ivifYn" onclick="fnGrid003AllYn('ivifYn');"></label></span>`,
                     '', '', '', '', '', '', '', '', '', ''
                 ],
                 jsonReader: {root: "resultData.adminAuthMenuMappingList"},
@@ -235,7 +233,7 @@
                     let menuDept		= rowObject["menuDept"];
                     let colModelName	= options.colModel.name;
 
-                    if(menuDept === "1" && (colModelName === "saveYnChk"|| colModelName === "reqYnChk" || colModelName === "apprYnChk" || colModelName === "printYnChk" || colModelName === "ivifYnChk"))
+                    if(menuDept === 1 && (colModelName === "saveYnChk"|| colModelName === "reqYnChk" || colModelName === "apprYnChk" || colModelName === "printYnChk"))
                         return "";
 
                     cellvalue = rowObject[hiddenColName];
@@ -481,12 +479,52 @@
         //* 그리드003 저장
         //******************************************************************
         function fnSave003() {
-            let url			= "/bo/sysManage/authorManage/api/saveAuthMenuMpp";
-            let callbackFn	= function(result) {
-                fnSearch003();
-            };
+            let $grid = $("#grid003");
 
-            jqg.fnSaveGridChangedCells("grid003", url, callbackFn);
+            jqg.fnSaveEditingCell("grid003");
+
+            // 전체 저장모드로 전환
+            let rowIds  = $grid.getDataIDs();
+            for(let i = 0; i < rowIds.length; i++) {
+                $grid.saveRow(rowIds[i]);
+            }
+
+            // 수정된 행들을 Object배열로 받아온다.
+            let gridModifiedRows = [];
+            let allRows = $grid.jqGrid("getRowData");
+            allRows.forEach(function (row) {
+                if (row._rowStatus === "C" || row._rowStatus === "U") {
+                    gridModifiedRows.push(row);
+                }
+            });
+
+            if (gridModifiedRows.length === 0) {
+                do_swal.alert("추가 및 수정 데이터가 없습니다.");
+            } else {
+                // delYnChk에 HTML 코드가 값으로 넘어가는 문제 수정
+                gridModifiedRows.forEach(function (row) {
+                    row.delYnChk = '';
+                });
+
+                let $grid002 = $("#grid002");
+                let grid002RowId = $grid002.jqGrid('getGridParam', 'selrow');
+                let grid002RowData = $grid002.jqGrid('getRowData', grid002RowId);
+                let params = {
+                    adminAuthGrpUuid: grid002RowData.adminAuthGrpUuid,
+                    adminAuthUuid: grid002RowData.adminAuthUuid,
+                    authMenuMappingList: gridModifiedRows
+                };
+
+                // 등록 ajax 호출
+                let url = "/api/adminAuth/saveAuthMenuMapping";
+                let callbackFn	= function(result) {
+                    do_swal.alert( result.resultMsg , function() {
+                        fnSearch003();
+                    });
+                };
+
+                do_ajax.tokenAjax(url, params, callbackFn);
+            }
         }
 
         //******************************************************************
