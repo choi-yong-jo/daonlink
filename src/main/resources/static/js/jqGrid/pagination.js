@@ -393,50 +393,6 @@ jqg.setCellWithStatus = function (gridId, rowId) {
 }
 
 //******************************************************************
-//* 그리드의 추가,수정된 데이터를 추출하여 입력된 url로 저장 처리 한다.
-//******************************************************************
-jqg.fnSaveGridChangedCells = function (gridId, url, callBackFn) {
-    let $grid = $("#" + gridId);
-
-    jqg.fnSaveEditingCell(gridId);
-
-    // 전체 저장모드로 전환
-    let rowIds  = $grid.getDataIDs();
-    for(let i = 0; i < rowIds.length; i++) {
-        $grid.saveRow(rowIds[i]);
-    }
-
-    // 수정된 행들을 Object배열로 받아온다.
-    let gridModifiedRows = [];
-    let allRows = $grid.jqGrid("getRowData");
-    allRows.forEach(function (row) {
-        if (row._rowStatus === "C" || row._rowStatus === "U") {
-            gridModifiedRows.push(row);
-        }
-    });
-
-    if (gridModifiedRows.length === 0) {
-        do_swal.alert("추가 및 수정 데이터가 없습니다.");
-    } else {
-        // delYnChk에 HTML 코드가 값으로 넘어가는 문제 수정
-        gridModifiedRows.forEach(function (row) {
-            row.delYnChk = '';
-        });
-
-        let params = {
-            gridList: gridModifiedRows
-        };
-
-        // 등록 ajax 호출
-        do_ajax.ajax(url, params, function (result) {
-            if (result.httpStatus === 200) {
-                do_swal.alert("저장 되었습니다.", typeof callBackFn === "function" && callBackFn());
-            }
-        });
-    }
-};
-
-//******************************************************************
 //* postData + formData 병합 함수
 //******************************************************************
 jqg.fnReloadGridWithForm = function (gridId, formId) {
