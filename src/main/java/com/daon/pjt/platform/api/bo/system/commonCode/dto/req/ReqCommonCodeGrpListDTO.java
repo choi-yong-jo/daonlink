@@ -53,6 +53,8 @@ public class ReqCommonCodeGrpListDTO {
     @Schema(description = "공통코드", example = "01")
     private String srchCommCd;  /*공통코드*/
 
+    @JsonProperty(value = "srchDelYn")
+    @Schema(description = "삭제여부", example = "Y")
     private String srchDelYn;
 
 }
