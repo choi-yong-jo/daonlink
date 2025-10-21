@@ -18,8 +18,6 @@ import java.time.LocalDateTime;
 public class ReqSaveMenuDTO {
     @Schema(description = "메뉴고유ID", example = "menu-uuid-123")
     private String menuUuid;
-    @Schema(description = "메뉴코드", example = "MENU001")
-    private String menuCode;
 
     @NotBlank(message = "E9101,메뉴명")
     @Size(max = 50, message = "E9103, 메뉴명, 50")
@@ -36,8 +34,6 @@ public class ReqSaveMenuDTO {
     private int menuDept;
     @Schema(description = "상위메뉴고유ID", example = "parent-menu-uuid")
     private String upperMenuUuid;
-    @Schema(description = "상위메뉴코드", example = "PARENT001")
-    private String upperMenuCd;
     @Schema(description = "정렬순서", example = "1")
     private Integer sortSeq;
     @Schema(description = "삭제여부 (Y/N)", example = "N")

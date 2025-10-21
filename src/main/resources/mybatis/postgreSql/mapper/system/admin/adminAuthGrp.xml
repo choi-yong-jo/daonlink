@@ -15,6 +15,7 @@
             , crtr_uuid
             , crtn_dttm
             , modr_uuid
+            , fn_get_admin_name(modr_uuid) AS modr_nm
             , modi_dttm
             , (
                 select
