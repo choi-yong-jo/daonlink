@@ -26,10 +26,19 @@ public class ResultCode {
     public static final String E9999_MSG = "시스템 오류가 발생하였습니다.";
 
     public static final String E9100= "E9100";
-    public static final String E9100_MSG = "필수값이 없습니다.";
+    public static final String E9100_MSG = "{0} 값이 없습니다.";
+
+    public static final String E9105= "E9105";
+    public static final String E9105_MSG = "{0} 을(를) 확인해주세요.";
+
+    public static final String E9106= "E9106";
+    public static final String E9106_MSG = "중복된 {0} 값이 존재합니다.";
 
     public static final String E9104= "E9104";
     public static final String E9104_MSG = "중복된 값이 존재합니다.";
+
+    public static final String E9107= "E9107";
+    public static final String E9107_MSG = "필수값이 없습니다.";
 
     /** Login  관련 Error Code */
     public static final String E9101= "E9101";

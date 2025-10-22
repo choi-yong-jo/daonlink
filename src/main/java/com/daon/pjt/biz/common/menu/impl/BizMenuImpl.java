@@ -5,7 +5,6 @@ import com.daon.pjt.biz.common.menu.dto.BizMenuDTO;
 import com.daon.pjt.biz.common.menu.dto.BizMenuMstDTO;
 import com.daon.pjt.biz.common.menu.dto.SrchBizMenuDTO;
 import com.daon.pjt.biz.common.menu.mapper.BizMenuMapper;
-import com.daon.pjt.core.constant.ResultCode;
 import com.daon.pjt.core.config.exception.ValidationCheckException;
 import com.daon.pjt.core.utils.StringUtils;
 import com.daon.pjt.core.utils.logs.LogUtils;
@@ -14,6 +13,9 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+
+import static com.daon.pjt.core.constant.ResultCode.E9107;
+import static com.daon.pjt.core.constant.ResultCode.E9152;
 
 /**
  * BizMenu.java
@@ -195,7 +197,7 @@ public class BizMenuImpl implements BizMenu {
              * 없을 경우 Error 응답 발생
              */
             if( rsBizMenuMstDTO == null ){
-                throw new ValidationCheckException(ResultCode.E9100, ResultCode.E9100_MSG);
+                throw new ValidationCheckException(E9107);
             }
 
             /**
@@ -250,7 +252,7 @@ public class BizMenuImpl implements BizMenu {
         // 메뉴 고유ID 있는지 확인 여부
         if( StringUtils.isNull( pMenuUUID ) )
         {
-            throw new ValidationCheckException(ResultCode.E9152, ResultCode.E9152_MSG);
+            throw new ValidationCheckException(E9152);
         }
 
         SrchBizMenuDTO cSrchBizMenuDTO = SrchBizMenuDTO.builder()

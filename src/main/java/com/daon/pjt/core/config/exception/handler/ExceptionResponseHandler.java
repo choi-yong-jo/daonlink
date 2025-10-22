@@ -5,8 +5,6 @@ import com.daon.pjt.core.config.api.handler.ApiResponse;
 import com.daon.pjt.core.config.exception.BadRequestException;
 import com.daon.pjt.core.config.exception.LoginException;
 import com.daon.pjt.core.config.exception.ValidationCheckException;
-import com.daon.pjt.core.config.message.utils.LocaleMessageUtils;
-import com.daon.pjt.core.utils.StringUtils;
 import com.daon.pjt.core.utils.logs.LogUtils;
 import com.daon.pjt.platform.api.bo.common.login.dto.req.ReqLoginDTO;
 import lombok.RequiredArgsConstructor;
@@ -25,7 +23,11 @@ import org.springframework.web.context.request.WebRequest;
 import org.springframework.web.servlet.NoHandlerFoundException;
 import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExceptionHandler;
 
+import java.text.MessageFormat;
 import java.util.Arrays;
+
+import static com.daon.pjt.core.config.message.utils.LocaleMessageUtils.getLocaleMessage;
+import static com.daon.pjt.core.utils.StringUtils.isNull;
 
 /**
  * Exception 발생시 특정 Exception 처리 응답 처리 진행 한다.
@@ -47,9 +49,9 @@ public class ExceptionResponseHandler extends ResponseEntityExceptionHandler {
     @ExceptionHandler(BadRequestException.class)
     public ResponseEntity<Object> handleBadRequestException(BadRequestException e, WebRequest request) {
         log.error("### BadRequestException" + e.getMsg() == null ? e.getMessage() : e.getMsg());
-        String sErrMsg = LocaleMessageUtils.getLocaleMessage(e.getCode(), null, request.getLocale());
+        String sErrMsg = getLocaleMessage(e.getCode(), null, request.getLocale());
 
-        if (StringUtils.isNull(sErrMsg)) {
+        if (isNull(sErrMsg)) {
             sErrMsg = e.getMsg() == null ? e.getMessage() : e.getMsg();
         }
 
@@ -65,11 +67,14 @@ public class ExceptionResponseHandler extends ResponseEntityExceptionHandler {
      */
     @ExceptionHandler(ValidationCheckException.class)
     public ResponseEntity<Object> handleValidationCheckException(ValidationCheckException e, WebRequest request) {
-        log.error("### ValidationCheckException" + e.getMsg() == null ? e.getMessage() : e.getMsg());
-        String sErrMsg = LocaleMessageUtils.getLocaleMessage(e.getCode(), null, request.getLocale());
-        if (StringUtils.isNull(sErrMsg)) {
-            sErrMsg = e.getMsg() == null ? e.getMessage() : e.getMsg();
+        String exceptionMsg = e.getMsg() == null ? e.getMessage() : e.getMsg();
+        String sErrMsg = getLocaleMessage(e.getCode(), null, request.getLocale());
+        if (isNull(sErrMsg)) {
+            sErrMsg = exceptionMsg;
+        } else if (sErrMsg.contains("{0}")) {
+            sErrMsg = MessageFormat.format(sErrMsg, exceptionMsg);
         }
+        log.error("### ValidationCheckException {}", sErrMsg);
         return ApiResponse.response(HttpStatus.BAD_REQUEST, e.getCode(), sErrMsg, null);
     }
 
@@ -83,8 +88,8 @@ public class ExceptionResponseHandler extends ResponseEntityExceptionHandler {
     @ExceptionHandler(LoginException.class)
     public ResponseEntity<Object> handleLoginException(LoginException e, WebRequest request) {
         log.error("### LoginException" + e.getMsg() == null ? e.getMessage() : e.getMsg());
-        String sErrMsg = LocaleMessageUtils.getLocaleMessage(e.getCode(), null, request.getLocale());
-        if (StringUtils.isNull(sErrMsg)) {
+        String sErrMsg = getLocaleMessage(e.getCode(), null, request.getLocale());
+        if (isNull(sErrMsg)) {
             sErrMsg = e.getMsg() == null ? e.getMessage() : e.getMsg();
         }
 
@@ -120,7 +125,7 @@ public class ExceptionResponseHandler extends ResponseEntityExceptionHandler {
         assert errorMessage != null;
         String[] arrErr = errorMessage.split(",");
         String[] arrErrMsg = Arrays.copyOfRange(arrErr, 1, arrErr.length);
-        String sErrMsg = LocaleMessageUtils.getLocaleMessage(arrErr[0], arrErrMsg, request.getLocale());
+        String sErrMsg = getLocaleMessage(arrErr[0], arrErrMsg, request.getLocale());
 
         return ApiResponse.response(HttpStatus.BAD_REQUEST, arrErr[0], sErrMsg, null);
     }
