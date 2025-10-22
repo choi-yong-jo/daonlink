@@ -137,6 +137,7 @@
                 ondblClickRow: function(rowid, iRow, iCol, e) {
                     fnDetail002(rowid);   // 상세 팝업 호출
                 },
+                rownumbers: false,
                 rowNum		: 0,
                 height		: 200,
                 cellEdit: true,
@@ -583,7 +584,7 @@
             do_swal.confirm("그룹상세를 삭제 하시겠습니까?", function(isConfirmed) {
                 if(isConfirmed) {
                     let url = "/api/adminAuth/removeAdminAuthGrpDtl";
-                    let params = {adminAuthGrpList : rowDataArray};
+                    let params = {adminAuthGrpDtlList : rowDataArray};
                     let callbackFn	= function(result) {
                         do_swal.alert( result.resultMsg , function() {
                             fnSearch002();
