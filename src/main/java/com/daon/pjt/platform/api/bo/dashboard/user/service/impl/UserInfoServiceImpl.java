@@ -15,6 +15,8 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
+import static com.daon.pjt.core.constant.ResultCode.E9105;
+
 /**
  * 사용자 정보 변경 service
  *
@@ -101,7 +103,7 @@ public class UserInfoServiceImpl implements UserInfoService {
     public ResAdminPwSaveDTO saveAdminPw(String adminUuid, ReqSaveAdminPwDTO reqSaveAdminPwDTO) throws BizServiceException {
         // validation
         if (!reqSaveAdminPwDTO.getAdminPw02().equals(reqSaveAdminPwDTO.getAdminPw03())) {
-            throw new ValidationCheckException("[ERROR] 변경할 관리자비밀번호를 확인해주세요.");
+            throw new ValidationCheckException(E9105, "변경할 관리자비밀번호");
         }
 
         bizAdmin.executeModifyAdminPw(adminUuid, adminUuid, reqSaveAdminPwDTO.getAdminPw01(), reqSaveAdminPwDTO.getAdminPw02());
