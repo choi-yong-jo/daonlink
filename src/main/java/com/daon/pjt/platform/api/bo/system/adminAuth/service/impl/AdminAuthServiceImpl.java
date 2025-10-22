@@ -3,6 +3,7 @@ package com.daon.pjt.platform.api.bo.system.adminAuth.service.impl;
 import com.daon.pjt.biz.common.admin.BizAdmin;
 import com.daon.pjt.biz.common.admin.BizAdminAuthGrp;
 import com.daon.pjt.biz.common.admin.dto.*;
+import com.daon.pjt.core.utils.logs.LogUtils;
 import com.daon.pjt.platform.api.bo.system.admin.dto.req.ReqAdminAuthMenuMappingListDTO;
 import com.daon.pjt.platform.api.bo.system.adminAuth.dto.*;
 import com.daon.pjt.platform.api.bo.system.adminAuth.dto.req.*;
@@ -14,6 +15,8 @@ import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
 import java.util.List;
+
+import static java.util.Optional.ofNullable;
 
 @Slf4j
 @Service
@@ -200,80 +203,40 @@ public class AdminAuthServiceImpl implements AdminAuthService {
      */
     @Override
     public ResSaveAdminAuthGrpDTO saveAdminAuthGrp(String pRegistId, ReqSaveAdminAuthGrpDTO pReqSaveAdminAuthGrpDTO) throws Exception {
-
-        /*
-        List<AdminAuthGrpSaveDTO> rsAdminAuthGrpList = new ArrayList<>();
-        for( AdminAuthGrpSaveDTO pDTO : pReqSaveAdminAuthGrpDTO.getAdminAuthGrpList()){
-
-            String sRowStatus = pDTO.getRowStatus();
-            // 등록인 경우 AdminAuthGrpUuid값 초기화
-            // Grid에서 임의의 값 전송 처리 됨
-            if( sRowStatus.equals(InitStatus.INSERT) )
-                pDTO.setAdminAuthGrpUuid("");
-
-            BizAdminAuthGrpDTO cBizAdminAuthGrpDTO = BizAdminAuthGrpDTO.builder()
-                    .adminAuthGrpUuid(pDTO.getAdminAuthGrpUuid())
-                    .adminAuthGrpNm(pDTO.getAdminAuthGrpNm())
-                    .adminAuthGrpDesc(pDTO.getAdminAuthGrpDesc())
-                    .build();
-
-            BizAdminAuthGrpDTO rsBizAdminAuthGrpDTO = cBizAdminAuthGrp.executeSaveAdminAuthGrp(pRegistId, cBizAdminAuthGrpDTO);
-
-            AdminAuthGrpSaveDTO cAdminAuthGrpSaveDTO = AdminAuthGrpSaveDTO.builder()
-                    .adminAuthGrpUuid(rsBizAdminAuthGrpDTO.getAdminAuthGrpUuid())
-                    .build();
-
-            rsAdminAuthGrpList.add(cAdminAuthGrpSaveDTO);
-        }
-
-        return ResSaveAdminAuthGrpDTO.builder()
-                .adminAuthGrpList( rsAdminAuthGrpList )
+        BizAdminAuthGrpDTO cBizAdminAuthGrpDTO = BizAdminAuthGrpDTO.builder()
+                .adminAuthGrpUuid(pReqSaveAdminAuthGrpDTO.getAdminAuthGrpUuid())
+                .adminAuthGrpNm(pReqSaveAdminAuthGrpDTO.getAdminAuthGrpNm())
+                .adminAuthGrpDesc(pReqSaveAdminAuthGrpDTO.getAdminAuthGrpDesc())
                 .build();
 
-         */
-        return new ResSaveAdminAuthGrpDTO();
+        BizAdminAuthGrpDTO rsBizAdminAuthGrpDTO = ofNullable(cBizAdminAuthGrp.executeSaveAdminAuthGrp(pRegistId, cBizAdminAuthGrpDTO))
+                .orElseThrow(() -> new RuntimeException("관리자 권한 그룹 저장에 실패하였습니다. adminAuthGrpUuid=" + pReqSaveAdminAuthGrpDTO.getAdminAuthGrpUuid()));
+
+        return ResSaveAdminAuthGrpDTO.builder()
+                .adminAuthGrpUuid(rsBizAdminAuthGrpDTO.getAdminAuthGrpUuid())
+                .build();
     }
 
     @Override
     public ResSaveAdminAuthGrpDtlDTO saveAdminAuthGrpDtl(String pRegistId, ReqSaveAdminAuthGrpDtlDTO pReqSaveAdminAuthGrpDtlDTO) throws Exception {
-        /*
         String sOperation = LogUtils.getOperation(this.getClass(), "saveAdminAuthGrpDtl");
-
         LogUtils.info(sOperation, "ReqSaveAdminAuthGrpDtlDTO", pReqSaveAdminAuthGrpDtlDTO);
 
-        List<AdminAuthGrpDtlSaveDTO> rsAdminAuthGrpDtlList = new ArrayList<>();
-        for( AdminAuthGrpDtlSaveDTO pDTO : pReqSaveAdminAuthGrpDtlDTO.getAdminAuthDtlList()  ){
+        BizAdminAuthGrpDtlDTO cBizAdminAuthGrpDTO = BizAdminAuthGrpDtlDTO.builder()
+                .adminAuthGrpUuid(pReqSaveAdminAuthGrpDtlDTO.getAdminAuthGrpUuid())
+                .adminAuthUuid(pReqSaveAdminAuthGrpDtlDTO.getAdminAuthUuid())
+                .adminAuthNm(pReqSaveAdminAuthGrpDtlDTO.getAdminAuthNm())
+                .adminAuthDesc(pReqSaveAdminAuthGrpDtlDTO.getAdminAuthDesc())
+                .build();
 
-            String sRowStatus = pDTO.getRowStatus();
-            // 등록인 경우 AdminAuthGrpUuid값 초기화
-            // Grid에서 임의의 값 전송 처리 됨
-            if( sRowStatus.equals(InitStatus.INSERT) )
-                pDTO.setAdminAuthUuid("");
-
-            BizAdminAuthGrpDtlDTO cBizAdminAuthGrpDTO = BizAdminAuthGrpDtlDTO.builder()
-                    .adminAuthGrpUuid(pDTO.getAdminAuthGrpUuid())
-                    .adminAuthUuid(pDTO.getAdminAuthUuid())
-                    .adminAuthNm(pDTO.getAdminAuthNm())
-                    .adminAuthDesc(pDTO.getAdminAuthDesc())
-                    .build();
-
-            BizAdminAuthGrpDtlDTO rsBizAdminAuthGrpDtlDTO = cBizAdminAuthGrp.executeSaveAdminAuthGrpDtl(pRegistId, cBizAdminAuthGrpDTO);
-
-            AdminAuthGrpDtlSaveDTO cAdminAuthGrpSaveDTO = AdminAuthGrpDtlSaveDTO.builder()
-                    .adminAuthGrpUuid(rsBizAdminAuthGrpDtlDTO.getAdminAuthGrpUuid())
-                    .adminAuthUuid(rsBizAdminAuthGrpDtlDTO.getAdminAuthUuid())
-                    .build();
-
-            rsAdminAuthGrpDtlList.add(cAdminAuthGrpSaveDTO);
-        }
+        BizAdminAuthGrpDtlDTO rsBizAdminAuthGrpDtlDTO = ofNullable(cBizAdminAuthGrp.executeSaveAdminAuthGrpDtl(pRegistId, cBizAdminAuthGrpDTO))
+                .orElseThrow(() -> new RuntimeException("관리자 권한 그룹 상세 저장에 실패하였습니다. adminAuthUuid=" + pReqSaveAdminAuthGrpDtlDTO.getAdminAuthUuid()));
 
         return ResSaveAdminAuthGrpDtlDTO.builder()
-                .adminAuthGrpUuid( pReqSaveAdminAuthGrpDtlDTO.getAdminAuthGrpUuid() )
-                .adminAuthGrpDtlList(rsAdminAuthGrpDtlList)
+                .adminAuthGrpUuid(rsBizAdminAuthGrpDtlDTO.getAdminAuthGrpUuid())
+                .adminAuthUuid(rsBizAdminAuthGrpDtlDTO.getAdminAuthUuid())
                 .build();
-         */
 
-        return new ResSaveAdminAuthGrpDtlDTO();
     }
 
     /**
@@ -286,7 +249,8 @@ public class AdminAuthServiceImpl implements AdminAuthService {
      * @throws Exception
      */
     @Override
-    public ResAdminAuthMenuMappingSaveDTO saveAdminAuthMenuMapping(String pRegistId, ReqSaveAuthMenuMappingDTO pReqSaveAuthMenuMappingDTO) throws Exception {
+    public ResAdminAuthMenuMappingSaveDTO saveAdminAuthMenuMapping(String pRegistId, ReqSaveAuthMenuMappingDTO
+            pReqSaveAuthMenuMappingDTO) throws Exception {
 
         String sAdminAuthGrpUuid = pReqSaveAuthMenuMappingDTO.getAdminAuthGrpUuid();
         String sAdminAuthUuid = pReqSaveAuthMenuMappingDTO.getAdminAuthUuid();
@@ -335,7 +299,8 @@ public class AdminAuthServiceImpl implements AdminAuthService {
      * @throws Exception
      */
     @Override
-    public ResRemoveAdminAuthGrpDTO removeAdminAuthGrpMst(String pRegistId, ReqRemoveAdminAuthGrpDTO pReqRemoveAdminAuthGrpDTO) throws Exception {
+    public ResRemoveAdminAuthGrpDTO removeAdminAuthGrpMst(String pRegistId, ReqRemoveAdminAuthGrpDTO
+            pReqRemoveAdminAuthGrpDTO) throws Exception {
 
         for (String pAdminAuthGrpUuid : pReqRemoveAdminAuthGrpDTO.getAdminAuthGrpList()) {
             BizAdminAuthGrpDTO cBizAdminAuthGrpDTO = BizAdminAuthGrpDTO.builder()
@@ -364,7 +329,8 @@ public class AdminAuthServiceImpl implements AdminAuthService {
     }
 
     @Override
-    public ResRemoveAdminAuthGrpDtlDTO removeAdminAuthGrpDtl(String pRegistId, ReqRemoveAdminAuthGrpDtlDTO pReqRemoveAdminAuthGrpDtlDTO) throws Exception {
+    public ResRemoveAdminAuthGrpDtlDTO removeAdminAuthGrpDtl(String pRegistId, ReqRemoveAdminAuthGrpDtlDTO
+            pReqRemoveAdminAuthGrpDtlDTO) throws Exception {
 
         // 관리자 권한 그룹 고유ID
         String sAdminAuthGrpUuid = pReqRemoveAdminAuthGrpDtlDTO.getAdminAuthGrpUuid();
