@@ -13,7 +13,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import static com.daon.pjt.core.utils.RequestUtils.getHeaderAdminUuid;
+import static com.daon.pjt.core.utils.RequestUtils.getAdminUuidFromRequestHeader;
 
 /**
  * QnaManagementController.java
@@ -76,7 +76,7 @@ public class QnaManagementController {
     @PostMapping(value = "/saveQnaMng")
     public ResSaveQnaDTO saveQnaMng(@Valid @RequestBody ReqSaveQnaDTO reqSaveQnaDTO,
                                     HttpServletRequest request) throws Exception {
-        return qnaService.saveQnaMng(reqSaveQnaDTO, getHeaderAdminUuid(request));
+        return qnaService.saveQnaMng(reqSaveQnaDTO, getAdminUuidFromRequestHeader(request));
     }
 
     /**
@@ -90,7 +90,7 @@ public class QnaManagementController {
     @PostMapping(value = "/saveQnaAnswerMng")
     public ResSaveQnaAnswerDTO saveQnaAnswerMng(@Valid @RequestBody ReqSaveQnaAnswerDTO reqSaveQnaAnswerDTO,
                                                 HttpServletRequest request) throws Exception {
-        return qnaService.saveQnaAnswerMng(reqSaveQnaAnswerDTO, getHeaderAdminUuid(request));
+        return qnaService.saveQnaAnswerMng(reqSaveQnaAnswerDTO, getAdminUuidFromRequestHeader(request));
     }
 
     /**
@@ -104,7 +104,7 @@ public class QnaManagementController {
     @PostMapping(value = "/removeQna")
     public ResRemoveQnaDTO removeQna(@Valid @RequestBody ReqRemoveQnaDTO reqRemoveQnaDTO,
                                      HttpServletRequest request) throws Exception {
-        return qnaService.removeQna(reqRemoveQnaDTO, getHeaderAdminUuid(request));
+        return qnaService.removeQna(reqRemoveQnaDTO, getAdminUuidFromRequestHeader(request));
     }
 
 }
