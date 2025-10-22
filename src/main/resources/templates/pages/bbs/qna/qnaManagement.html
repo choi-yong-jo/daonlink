@@ -206,7 +206,7 @@
         document.getElementById("qnaReadPopup")?.classList.remove('is-open');
     }
     function closeAddQnaPopup() {
-        console.log("qnaAddPopupForm");
+        console.log("closeAddQnaPopup");
         $('#qnaAddPopupForm')[0].reset();
         $('#faqUuid').val('');
         $('#oriAnswer').val('');
@@ -317,7 +317,7 @@
 
             <div class="popup-header">
                 <h2 class="popup-title" id="modalsrchTitle">Q&A 상세</h2>
-                <button class="popup-close flex-none mLAuto"  onclick="closeAddQnaPopup();">
+                <button class="popup-close flex-none mLAuto"  onclick="closeQnaPopup();">
                     <img src="/static/images/icon_close.svg" alt="닫기">
                 </button>
             </div>

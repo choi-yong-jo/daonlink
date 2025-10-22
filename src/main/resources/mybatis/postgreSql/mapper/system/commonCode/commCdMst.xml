@@ -64,7 +64,7 @@
                 , del_yn        /* 삭제여부 */
                 , crtr_uuid     /* 생성자고유id */
                 , fn_get_admin_name(crtr_uuid) AS crtr_nm         /* 생성자명 */
-                , crtn_dttm     /* 생성일시 */
+                , to_char(crtn_dttm, 'YYYY-MM-DD') AS crtn_dttm     /* 생성일시 */
                 , modr_uuid     /* 변경자고유id */
                 , modi_dttm     /* 변경일시 */
         FROM comm_cd_mst
