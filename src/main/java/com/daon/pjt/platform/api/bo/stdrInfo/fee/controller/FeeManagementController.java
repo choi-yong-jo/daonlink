@@ -1,7 +1,5 @@
 package com.daon.pjt.platform.api.bo.stdrInfo.fee.controller;
 
-import com.daon.pjt.core.config.api.dto.ApiHeaderDTO;
-import com.daon.pjt.core.utils.RequestUtils;
 import com.daon.pjt.platform.api.bo.stdrInfo.fee.dto.req.ReqFeeDetailDTO;
 import com.daon.pjt.platform.api.bo.stdrInfo.fee.dto.req.ReqFeeHistoryDTO;
 import com.daon.pjt.platform.api.bo.stdrInfo.fee.dto.req.ReqFeeListDTO;
@@ -20,6 +18,8 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+
+import static com.daon.pjt.core.utils.RequestUtils.getAdminUuidFromRequestHeader;
 
 /**
  * FeeManagementController.java
@@ -69,8 +69,7 @@ public class FeeManagementController {
     @Operation(summary = "수수료 등록 및 수정", description = "")
     @PostMapping(value = "/saveFeeMng")
     public ResFeeSaveDTO saveFeeMng(HttpServletRequest request, @Valid @RequestBody ReqSaveFeeDTO reqSaveFeeDTO) throws Exception {
-        ApiHeaderDTO apiHeaderDTO = RequestUtils.getRequestHeaderData(request);
-        return feeService.saveFeeMng(apiHeaderDTO.getHdrAdminUuid(), reqSaveFeeDTO);
+        return feeService.saveFeeMng(getAdminUuidFromRequestHeader(request), reqSaveFeeDTO);
     }
 
     /**

@@ -16,7 +16,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import static com.daon.pjt.core.utils.RequestUtils.getHeaderAdminUuid;
+import static com.daon.pjt.core.utils.RequestUtils.getAdminUuidFromRequestHeader;
 
 /**
  * UserInfoController.java
@@ -51,7 +51,7 @@ public class UserInfoController {
     @PostMapping(value = "/getUserInfoDetail")
     @Operation(summary = "사용자 정보 상세 조회", description = "")
     public ResUserInfoDetailDTO getUserInfoDetail(HttpServletRequest request) throws Exception {
-        return userInfoService.getUserInfoDetail(getHeaderAdminUuid(request));
+        return userInfoService.getUserInfoDetail(getAdminUuidFromRequestHeader(request));
     }
 
     /**
@@ -66,7 +66,7 @@ public class UserInfoController {
     @PostMapping(value = "/saveUserInfo")
     public ResUserInfoSaveDTO saveUserInfo(@Valid @RequestBody ReqSaveUserInfoDTO reqSaveUserInfoDTO,
                                            HttpServletRequest request) throws Exception {
-        return userInfoService.saveUserInfo(getHeaderAdminUuid(request), reqSaveUserInfoDTO);
+        return userInfoService.saveUserInfo(getAdminUuidFromRequestHeader(request), reqSaveUserInfoDTO);
     }
 
     /**
@@ -81,6 +81,6 @@ public class UserInfoController {
     @PostMapping(value = "/saveAdminPw")
     public ResAdminPwSaveDTO saveAdminPw(@Valid @RequestBody ReqSaveAdminPwDTO reqSaveAdminPwDTO,
                                          HttpServletRequest request) throws Exception {
-        return userInfoService.saveAdminPw(getHeaderAdminUuid(request), reqSaveAdminPwDTO);
+        return userInfoService.saveAdminPw(getAdminUuidFromRequestHeader(request), reqSaveAdminPwDTO);
     }
 }

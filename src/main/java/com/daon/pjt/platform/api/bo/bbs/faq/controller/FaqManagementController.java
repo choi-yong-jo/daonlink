@@ -19,7 +19,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import static com.daon.pjt.core.utils.RequestUtils.getHeaderAdminUuid;
+import static com.daon.pjt.core.utils.RequestUtils.getAdminUuidFromRequestHeader;
 
 /**
  * FaqManagementController.java
@@ -82,7 +82,7 @@ public class FaqManagementController {
     @PostMapping(value = "/saveFaqMng")
     public ResSaveFaqDTO saveFaqMng(@Valid @RequestBody ReqSaveFaqDTO reqSaveFaqDTO,
                                     HttpServletRequest request) throws Exception {
-        return faqService.saveFaqMng(reqSaveFaqDTO, getHeaderAdminUuid(request));
+        return faqService.saveFaqMng(reqSaveFaqDTO, getAdminUuidFromRequestHeader(request));
     }
 
     /**
@@ -96,7 +96,7 @@ public class FaqManagementController {
     @PostMapping(value = "/removeFaq")
     public ResRemoveFaqDTO removeFaq(@Valid @RequestBody ReqRemoveFaqDTO reqRemoveFaqDTO,
                                      HttpServletRequest request) throws Exception {
-        return faqService.removeFaq(reqRemoveFaqDTO, getHeaderAdminUuid(request));
+        return faqService.removeFaq(reqRemoveFaqDTO, getAdminUuidFromRequestHeader(request));
     }
 
 }
