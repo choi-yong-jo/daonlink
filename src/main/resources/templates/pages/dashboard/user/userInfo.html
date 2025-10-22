@@ -28,7 +28,7 @@
 
                 if(!do_utils.isEmpty(userInfoDetail)) {
                     $form.find("#adminNm").val(userInfoDetail.adminNm);                 // 관리자명
-                    $form.find("#companyTypCd").text(userInfoDetail.adminLoginId);      // 로그인ID
+                    $form.find("#adminLoginId").text(userInfoDetail.adminLoginId);      // 로그인ID
                     $form.find("#mobileNum").val(userInfoDetail.mobileNum);             // 휴대폰번호
                     $form.find("#emailId").val(userInfoDetail.emailId);                 // 이메일ID
                     $form.find("#emailAddrCd").val(userInfoDetail.emailAddrCd);         // 이메일@뒤 주소

@@ -90,7 +90,7 @@
             return {
                 formatter : function(cellValue, options, rowObject) {
                     let rowId = options.rowId;
-                    return `<button class="btn btn--primary btnAdd" onClick="fnDetail001('${rowId}')">수정</button>`
+                    return `<img src="/static/images/icon_pencil.png" style="width: 20px;" onClick="fnDetail001('${rowId}')"/>`
                 }
             };
         }
@@ -159,7 +159,7 @@
             return {
                 formatter : function(cellValue, options, rowObject) {
                     let rowId = options.rowId;
-                    return `<button class="btn btn--primary btnAdd" onClick="fnDetail002('${rowId}')">수정</button>`
+                    return `<img src="/static/images/icon_pencil.png" style="width: 20px;" onClick="fnDetail002('${rowId}')"/>`
                 }
             };
         }

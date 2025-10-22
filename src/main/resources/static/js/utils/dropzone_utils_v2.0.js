@@ -147,8 +147,8 @@ const MultiDropzoneManager = (function () {
         const defaultEvents = {
             success: (file, response) => {
                 if(response.httpStatus === 200) {
-                    if (response && response.data.data) {
-                        file.serverUuid = response.data.data;
+                    if (response && response.resultData.atchmflCnncUuid) {
+                        file.serverUuid = response.resultData.atchmflCnncUuid;
                     }
                 }
             },
@@ -189,8 +189,8 @@ const MultiDropzoneManager = (function () {
                     // 각 파일의 업로드 결과 수집
                     dropzone.on("success", (file, response) => {
                         // 전체 dropzone의 serverUuid를 캐싱
-                        if (response?.httpStatus === 200 && response.data?.data) {
-                            serverUuid = response.data.data; // 서버 응답 UUID
+                        if (response?.httpStatus === 200 && response.resultData?.atchmflCnncUuid) {
+                            serverUuid = response.resultData.atchmflCnncUuid; // 서버 응답 UUID
                         }
 
                         // 파일 단위 상태 구성
@@ -247,15 +247,15 @@ const MultiDropzoneManager = (function () {
             return;
         }
 
-        let url = "/api/bo/getFileList2";
+        let url = "/api/common/file/fileList";
         let params = {
-            srchAtchmflCnncUuid: atchmflCnncUuid
+            atchmflCnncUuid: atchmflCnncUuid
         };
 
         // 콜백 함수: 파일 리스트와 Dropzone 목록 채우기
         let callbackFn = function (response) {
-            if (response && response.data && Array.isArray(response.data.fileList)) {
-                populateFiles(dropzoneId, response.data.fileList);
+            if (response && response.resultData && Array.isArray(response.resultData.fileList)) {
+                populateFiles(dropzoneId, response.resultData.fileList);
                 console.log(`Dropzone '${dropzoneId}'에 파일 리스트를 성공적으로 추가했습니다.`);
             } else {
                 console.error("파일 리스트가 비어 있거나 잘못된 서버 응답입니다.");
