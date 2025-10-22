@@ -2,6 +2,7 @@ package com.daon.pjt.biz.common.admin.mapper;
 
 import com.daon.pjt.biz.common.admin.dto.BizAdminDTO;
 import com.daon.pjt.biz.common.admin.dto.SrchBizAdminDTO;
+import com.daon.pjt.biz.common.bbs.board.dto.BizSrchBoardDTO;
 import com.daon.pjt.core.config.exception.BizServiceException;
 import org.apache.ibatis.annotations.Mapper;
 
@@ -32,6 +33,14 @@ public interface BizAdminMapper {
      * @throws BizServiceException
      */
     BizAdminDTO findOne(SrchBizAdminDTO srchBizAdminDTO) throws BizServiceException;
+
+    /**
+     * 게시글 건수 조회
+     *
+     * @param srchBizAdminDTO
+     * @return
+     */
+    Integer count(SrchBizAdminDTO srchBizAdminDTO);
 
     /**
      * 관리자 정보 등록

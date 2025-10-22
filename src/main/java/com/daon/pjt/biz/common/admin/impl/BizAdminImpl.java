@@ -4,6 +4,7 @@ import com.daon.pjt.biz.common.admin.BizAdmin;
 import com.daon.pjt.biz.common.admin.dto.BizAdminDTO;
 import com.daon.pjt.biz.common.admin.dto.SrchBizAdminDTO;
 import com.daon.pjt.biz.common.admin.mapper.BizAdminMapper;
+import com.daon.pjt.biz.common.bbs.board.dto.BizSrchBoardDTO;
 import com.daon.pjt.core.config.exception.BizServiceException;
 import com.daon.pjt.core.config.exception.ValidationCheckException;
 import com.daon.pjt.core.utils.StringUtils;
@@ -92,6 +93,17 @@ public class BizAdminImpl implements BizAdmin {
     @Override
     public List<BizAdminDTO> findList(SrchBizAdminDTO pSrchBizAdminDTO) throws BizServiceException {
         return bizAdminMapper.findList(pSrchBizAdminDTO);
+    }
+
+    /**
+     * 게시글 건수 조회
+     *
+     * @param srchBizAdminDTO
+     * @return
+     */
+    @Override
+    public Integer count(SrchBizAdminDTO srchBizAdminDTO) {
+        return bizAdminMapper.count(srchBizAdminDTO);
     }
 
     /**

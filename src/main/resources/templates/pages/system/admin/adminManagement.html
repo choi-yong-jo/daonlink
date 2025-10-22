@@ -74,7 +74,8 @@
             $("#grid").jqGrid({
                 datatype: "local"
                 , jsonReader: {
-                    root: "resultData.adminList"
+                    root: "resultData.adminList",
+                    records: "resultData.totalCount"
                 }
                 , colModel: [
                     {label: 'adminUuid', name: 'adminUuid', index: 'adminUuid', width: 80, align: 'center', hidden: true , key: true},
@@ -82,7 +83,7 @@
                     {label: '관리자명', name: 'adminNm',index: 'adminNm', width: 100, align: 'center'},
                     {label: '이메일',name: 'fullEmailAddr',index: 'fullEmailAddr',width: 150,align: 'center'}
                 ]
-                , aginationEnabled: false
+              //  , paginationEnabled: false
                 , cellEdit: true // 셀 편집 활성화
                 , rownumbers: false // 번호 사용 안 함
                 , rowNum: 0
@@ -140,16 +141,20 @@
         //******************************************************************
         function deleteSelectedAdmins() {
 
-            // 관리자 목록 Grid
-            let checkIds = jqg.fnGetSelectedRowIds("grid");
-            let checkLen = checkIds.length;
+            let selectedRows = $("#grid").jqGrid('getGridParam', 'selarrrow'); // 선택된 row id 배열
+            let checkIds = [];
+            selectedRows.forEach(rowId => {
+                const rowData = $("#grid").jqGrid('getRowData', rowId);
+                checkIds.push({ adminUuid: rowData.adminUuid });
+            });
 
+            // 관리자 목록 Grid
             console.log(checkIds);
-            if (checkLen === 0) {
+            if (do_utils.isEmpty(checkIds) || checkIds.length === 0) {
                 do_swal.alert("선택된 항목이 없습니다.");
                 return;
             }
-            do_swal.confirm("선택된 "+checkLen+"건 삭제 하시겠습니까?", function(isConfirmed) {
+            do_swal.confirm("선택된 "+ checkIds.length+"건 삭제 하시겠습니까?", function(isConfirmed) {
                 if(isConfirmed) {
                     let url = "/api/adminMng/removeAdmin";
                     let params = {

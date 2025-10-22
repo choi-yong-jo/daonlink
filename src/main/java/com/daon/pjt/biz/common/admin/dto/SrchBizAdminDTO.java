@@ -1,19 +1,21 @@
 package com.daon.pjt.biz.common.admin.dto;
 
+import com.daon.pjt.core.extend.dto.SrchCommonDTO;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import lombok.*;
+import lombok.experimental.SuperBuilder;
 
 import java.io.Serializable;
 
 
 @Setter
 @Getter
-@Builder
+@SuperBuilder
 @AllArgsConstructor
-@RequiredArgsConstructor
+/*@RequiredArgsConstructor*/
 @ToString
 @JsonIgnoreProperties(ignoreUnknown = true)
-public class SrchBizAdminDTO implements Serializable {
+public class SrchBizAdminDTO extends SrchCommonDTO {
     private String srchAdminNm;         /* 관리자명 */
     private String srchAdminUuid;       /* 관리자고유id */
     private String srchAdminLoginId;    /* 관리자고유id */
