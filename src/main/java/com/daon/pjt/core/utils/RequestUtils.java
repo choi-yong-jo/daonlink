@@ -151,7 +151,7 @@ public class RequestUtils {
      * @return
      * @throws Exception
      */
-    public static String getHeaderAdminUuid(HttpServletRequest request) throws Exception {
+    public static String getAdminUuidFromRequestHeader(HttpServletRequest request) throws Exception {
         return getRequestHeaderData(request)
                 .getHdrAdminUuid();
     }

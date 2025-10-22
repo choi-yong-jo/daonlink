@@ -19,7 +19,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import static com.daon.pjt.core.utils.RequestUtils.getHeaderAdminUuid;
+import static com.daon.pjt.core.utils.RequestUtils.getAdminUuidFromRequestHeader;
 
 /**
  * NoticeManagementController.java
@@ -81,7 +81,7 @@ public class NoticeManagementController {
     @PostMapping(value = "/saveNoticeMng")
     public ResSaveNoticeDTO saveNoticeMng(@Valid @RequestBody ReqSaveNoticeDTO reqSaveNoticeDTO,
                                           HttpServletRequest request) throws Exception {
-        return noticeService.saveNoticeMng(reqSaveNoticeDTO, getHeaderAdminUuid(request));
+        return noticeService.saveNoticeMng(reqSaveNoticeDTO, getAdminUuidFromRequestHeader(request));
     }
 
     /**
@@ -95,6 +95,6 @@ public class NoticeManagementController {
     @PostMapping(value = "/removeNotice")
     public ResRemoveNoticeDTO removeNotice(@Valid @RequestBody ReqRemoveNoticeDTO reqRemoveNoticeDTO,
                                            HttpServletRequest request) throws Exception {
-        return noticeService.removeNotice(reqRemoveNoticeDTO, getHeaderAdminUuid(request));
+        return noticeService.removeNotice(reqRemoveNoticeDTO, getAdminUuidFromRequestHeader(request));
     }
 }
