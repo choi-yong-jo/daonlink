@@ -456,16 +456,16 @@
         //* 그룹 상세 저장
         //******************************************************************
         function fnSave002() {
-            const selectedAdminAuthGrpUuid = $("#grid001").getGridParam("selrow");
-            if (selectedAdminAuthGrpUuid) {
-                $("#form002").find("input[name='adminAuthGrpUuid']").val(selectedAdminAuthGrpUuid);
+            const adminAuthGrpUuid = $("#grid001").getGridParam("selrow");
+            if (adminAuthGrpUuid) {
+                $("#form002").find("input[name='adminAuthGrpUuid']").val(adminAuthGrpUuid);
             }
 
             const url = "/api/adminAuth/saveAdminAuthGrpDtl";
             const params = do_utils.fnCreateFormData("form002");
             const callbackFn = function(result) {
                 do_swal.alert( result.resultMsg , function() {
-                    fnSearch002();
+                    fnSearch002(adminAuthGrpUuid);
                     fnClosePopUp002();
                 });
             };
@@ -587,7 +587,8 @@
                     let params = {adminAuthGrpDtlList : rowDataArray};
                     let callbackFn	= function(result) {
                         do_swal.alert( result.resultMsg , function() {
-                            fnSearch002();
+                            const adminAuthGrpUuid = $("#grid001").getGridParam("selrow");
+                            fnSearch002(adminAuthGrpUuid);
                         });
                     };
 
