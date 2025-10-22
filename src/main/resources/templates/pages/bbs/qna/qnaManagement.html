@@ -25,7 +25,7 @@
     function fnGridInit(){
         // Q&A 그리드 생성
         $("#grid").jqGrid({
-            colNames: ['', '', '제목', '작성자', '등록일'],
+            colNames: ['', '', '제목', '작성자', '등록일', '답변여부'],
             colModel: [
                 {
                     name: 'select',
@@ -46,7 +46,8 @@
                 { name: 'qnaUuid', label: 'qnaUuid', index: 'qnaUuid', width: 80, align: 'center', hidden: true , key: true},
                 { name: 'title', label: '질문', width: 300 },
                 { name: 'crtrNm', label: '작성자', width: 100 },
-                { name: 'crtnDt', label: '등록일', width: 150 }
+                { name: 'crtnDt', label: '등록일', width: 150 },
+                { name: 'answerYn', label: '답변여부', width: 150 }
             ],
             datatype: "local",
             jsonReader  : {

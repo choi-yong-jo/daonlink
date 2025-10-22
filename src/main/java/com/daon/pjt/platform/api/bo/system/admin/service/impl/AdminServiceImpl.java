@@ -63,19 +63,22 @@ public class AdminServiceImpl implements AdminService {
         SrchBizAdminDTO srchBizAdminDTO = SrchBizAdminDTO.builder()
                 .srchAdminNm(pReqAdminListDTO.getSrchAdminNm())
                 .srchAdminAuthGrpUuid(pReqAdminListDTO.getSrchAdminAuthGrpUuid())
+                .offset(pReqAdminListDTO.getOffset())
+                .limit(pReqAdminListDTO.getLimit())
                 .build();
 
         // 관리자 목록 조회
         List<BizAdminDTO> rsBizAdminList = cBizAdmin.findList( srchBizAdminDTO );
-
         List<AdminListDTO> rsAdminList = new ArrayList<>();
         for (BizAdminDTO rsAdminDTO : rsBizAdminList) {
             AdminListDTO cAdminListDTO = (AdminListDTO) ConvertUtils.dataObjectToDataObject(rsAdminDTO, AdminListDTO.class);
             rsAdminList.add( cAdminListDTO );
         }
+        Integer totalCount = cBizAdmin.count(srchBizAdminDTO);
 
         return ResAdminListDTO.builder()
                 .adminList( rsAdminList )
+                .totalCount(totalCount)
                 .build();
     }
 

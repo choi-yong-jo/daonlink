@@ -179,12 +179,27 @@
             , am.crtn_dttm
             , am.modr_uuid
             , am.modi_dttm
+        <include refid="sqlSelectAdmin"/>
+        <if test="offset != null and limit != null">
+            LIMIT #{limit}
+            OFFSET #{offset}
+        </if>
+    </select>
+
+    <select id="count" resultType="integer">
+        /*+ admin.xml BizAdminMapper.count */
+        SELECT
+        count(1)
+        <include refid="sqlSelectAdmin"/>
+    </select>
+
+    <sql id="sqlSelectAdmin">
         from admin_mst am
         left join admin_auth_grp_mst aagm on am.admin_auth_grp_uuid = aagm.admin_auth_grp_uuid
         left join admin_auth_grp_dtl aagd on am.admin_auth_grp_uuid = aagd.admin_auth_grp_uuid and am.admin_auth_uuid = aagd.admin_auth_uuid
         where am.del_yn = 'N'
         <if test=' srchAdminNm != null and srchAdminNm !="" ' >
-            and     am.admin_nm = #{srchAdminNm}
+            and     am.admin_nm like concat('%',#{srchAdminNm},'%')
         </if>
         <if test=' srchAdminAuthGrpUuid != null and srchAdminAuthGrpUuid !="" ' >
             and     am.admin_auth_grp_uuid = #{srchAdminAuthGrpUuid}
@@ -192,8 +207,7 @@
         <if test=' srchAdminAuthUuid != null and srchAdminAuthUuid !="" ' >
             and     am.admin_auth_uuid = #{srchAdminAuthUuid}
         </if>
-
-    </select>
+    </sql>
 
     <!-- 관리자 정보 삭제 -->
     <update id="remove" parameterType="com.daon.pjt.biz.common.admin.dto.BizAdminDTO"  >

@@ -40,4 +40,9 @@ public class ReqAdminListDTO {
     @JsonProperty( value = "srchAdminAuthGrpUuid")
     private String srchAdminAuthGrpUuid;    /* 권한별 */
 
+    @Schema(description = "출력시작행번호", example = "")
+    private Integer offset;
+
+    @Schema(description = "출력행수", example = "")
+    private Integer limit;
 }

@@ -35,14 +35,6 @@ import java.util.List;
 @JsonIgnoreProperties(ignoreUnknown = true)
 public class ResAdminListDTO {
 
-    @Schema(description = "현재페이지", example = "1")
-    @JsonProperty(value = "currentPage")
-    private int currentPage;
-
-    @Schema(description = "페이지사이즈", example = "10")
-    @JsonProperty(value = "pageSize")
-    private int pageSize;
-
     @Schema(description = "전체건수", example = "144")
     @JsonProperty(value = "totalCount")
     private int totalCount;

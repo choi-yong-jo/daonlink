@@ -2,6 +2,7 @@ package com.daon.pjt.biz.common.admin;
 
 import com.daon.pjt.biz.common.admin.dto.BizAdminDTO;
 import com.daon.pjt.biz.common.admin.dto.SrchBizAdminDTO;
+import com.daon.pjt.biz.common.bbs.board.dto.BizSrchBoardDTO;
 import com.daon.pjt.core.config.exception.BizServiceException;
 
 import java.util.List;
@@ -44,6 +45,14 @@ public interface BizAdmin {
      * @throws Exception
      */
     List<BizAdminDTO> findList(SrchBizAdminDTO pSrchBizAdminDTO) throws Exception;
+
+    /**
+     * 게시글 건수 조회
+     *
+     * @param srchBizAdminDTO
+     * @return
+     */
+    Integer count(SrchBizAdminDTO srchBizAdminDTO);
 
     /**
      * 관리자 등록/수정 처리

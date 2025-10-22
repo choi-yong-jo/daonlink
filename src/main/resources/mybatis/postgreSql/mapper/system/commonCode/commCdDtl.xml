@@ -37,7 +37,9 @@
         <if test=' srchCommCdNm != null and srchCommCdNm != "" '>
             AND ccd.comm_cd_nm LIKE '%' || #{srchCommCdNm} || '%'
         </if>
-
+        <if test=' srchDelYn != null and srchDelYn != "" '>
+            AND del_yn = #{srchDelYn}
+        </if>
         ORDER BY ccd.sort_seq
     </select>
 
@@ -75,7 +77,9 @@
         <if test=' srchCommCdDtlUuid != null and srchCommCdDtlUuid != "" '>
             AND ccd.comm_cd_dtl_uuid = #{srchCommCdDtlUuid}
         </if>
-
+        <if test=' srchDelYn != null and srchDelYn != "" '>
+            AND del_yn = #{srchDelYn}
+        </if>
         ORDER BY ccd.sort_seq
     </select>
 

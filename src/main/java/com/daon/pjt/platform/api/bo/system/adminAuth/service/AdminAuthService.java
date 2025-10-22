@@ -1,7 +1,7 @@
 package com.daon.pjt.platform.api.bo.system.adminAuth.service;
 
-import com.daon.pjt.platform.api.bo.system.adminAuth.dto.req.*;
 import com.daon.pjt.platform.api.bo.system.admin.dto.req.ReqAdminAuthMenuMappingListDTO;
+import com.daon.pjt.platform.api.bo.system.adminAuth.dto.req.*;
 import com.daon.pjt.platform.api.bo.system.adminAuth.dto.res.*;
 
 public interface AdminAuthService {
@@ -56,9 +56,10 @@ public interface AdminAuthService {
      * @throws Exception
      */
     ResSaveAdminAuthGrpDTO saveAdminAuthGrp(String pRegistId, ReqSaveAdminAuthGrpDTO pReqSaveAdminAuthGrpDTO) throws Exception;
+
     /**
      * 시스템 관리 > 관리자 권한 관리
-     * 관리자 권한 그룹 저장 처리
+     * 관리자 권한 그룹 상세 저장 처리
      * @param pRegistId
      * @param pReqSaveAdminAuthGrpDtlDTO
      * @return

@@ -92,6 +92,7 @@ public class MenuManagementServiceImpl implements MenuManagementService {
                 .upperMenuUuid(pReqSaveMenuDTO.getUpperMenuUuid())
                 .sortSeq(pReqSaveMenuDTO.getSortSeq())
                 .viewYn(pReqSaveMenuDTO.getViewYn())
+                .delYn(pReqSaveMenuDTO.getDelYn())
                 .build();
 
         cBizMenu.executeSaveMenu(pRegistId, cBizMenuMstDTO);
