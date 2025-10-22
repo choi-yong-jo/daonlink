@@ -1,4 +1,4 @@
-package com.daon.pjt.platform.api.bo.stdrInfo.fee.dto.req;
+package com.daon.pjt.platform.api.bo.stdrInfo.fee.dto;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import io.swagger.v3.oas.annotations.media.Schema;
@@ -14,7 +14,10 @@ import java.io.Serializable;
 @AllArgsConstructor
 @RequiredArgsConstructor
 @JsonIgnoreProperties(ignoreUnknown = true)
-public class ReqSaveFeeDTO implements Serializable {
+public class FeeSaveDTO implements Serializable {
+
+    @Schema(description = "Flag", example = "")
+    private String flag;
 
     @Schema(description = "수수료 고유ID", example = "fee-uuid-001")
     private String feeUuid;

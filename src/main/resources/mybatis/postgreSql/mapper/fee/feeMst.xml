@@ -19,19 +19,11 @@
         LIMIT 1
     </select>
 
-    <!-- 수수료 동일구분 상태 조회 -->
-    <select id="selectStatListByTypCd" parameterType="com.daon.pjt.biz.common.fee.dto.BizFeeMstDTO" resultType="com.daon.pjt.biz.common.fee.dto.BizFeeMstDTO">
-        /** feeMst.xml BizFeeMstMapper.selectStatListByTypCd */
+    <!-- 수수료 동일구분 중복일자 조회 -->
+    <select id="selectOneByTypCdAndSttDtDup" parameterType="com.daon.pjt.biz.common.fee.dto.BizFeeMstDTO" resultType="com.daon.pjt.biz.common.fee.dto.BizFeeMstDTO">
+        /** feeMst.xml BizFeeMstMapper.selectOneByTypCdAndSttDtDup */
         SELECT
-            fm.*
-            , CASE
-                WHEN fm.fee_stt_dt <![CDATA[>]]> to_char(now(),'YYYYMMDD') THEN 'S'
-                WHEN fm.fee_stt_dt <![CDATA[<=]]> to_char(now(),'YYYYMMDD') THEN
-                    CASE
-                        WHEN to_char(now(),'YYYYMMDD') BETWEEN fm.fee_stt_dt AND fm.fee_stp_dt THEN 'I'
-                        ELSE 'B'
-                    END
-            END as fee_stat_cd
+            *
         FROM
             fee_mst fm
         WHERE
@@ -40,6 +32,42 @@
             AND fm.pay_method_typ_cd = #{payMethodTypCd}
             AND fm.pay_method_cd = #{payMethodCd}
             AND fm.del_yn = 'N'
+            AND fm.fee_stt_dt = replace(#{feeSttDt},'-','')
+        LIMIT 1
+    </select>
+    <!-- 수수료 동일구분 이후일자 조회 -->
+    <select id="selectOneByTypCdAndSttDtPost" parameterType="com.daon.pjt.biz.common.fee.dto.BizFeeMstDTO" resultType="com.daon.pjt.biz.common.fee.dto.BizFeeMstDTO">
+        /** feeMst.xml BizFeeMstMapper.selectStatListByTypCd */
+        SELECT
+            *
+        FROM
+            fee_mst fm
+        WHERE
+            fm.company_uuid = #{companyUuid}
+            AND fm.fee_typ_cd = #{feeTypCd}
+            AND fm.pay_method_typ_cd = #{payMethodTypCd}
+            AND fm.pay_method_cd = #{payMethodCd}
+            AND fm.del_yn = 'N'
+            AND fm.fee_stt_dt <![CDATA[>]]> #{feeSttDt}
+        ORDER BY fm.fee_stt_dt
+        LIMIT 1
+    </select>
+    <!-- 수수료 동일구분 이전일자 조회 -->
+    <select id="selectOneByTypCdAndSttDtPre" parameterType="com.daon.pjt.biz.common.fee.dto.BizFeeMstDTO" resultType="com.daon.pjt.biz.common.fee.dto.BizFeeMstDTO">
+        /** feeMst.xml BizFeeMstMapper.selectStatListByTypCd */
+        SELECT
+            *
+        FROM
+            fee_mst fm
+        WHERE
+            fm.company_uuid = #{companyUuid}
+            AND fm.fee_typ_cd = #{feeTypCd}
+            AND fm.pay_method_typ_cd = #{payMethodTypCd}
+            AND fm.pay_method_cd = #{payMethodCd}
+            AND fm.del_yn = 'N'
+            AND fm.fee_stt_dt <![CDATA[<]]> #{feeSttDt}
+        ORDER BY fm.fee_stt_dt desc
+        LIMIT 1
     </select>
 
     <select id="selectList" parameterType="com.daon.pjt.biz.common.fee.dto.BizSrchFeeMstDTO" resultType="com.daon.pjt.biz.common.fee.dto.BizFeeMstDTO">

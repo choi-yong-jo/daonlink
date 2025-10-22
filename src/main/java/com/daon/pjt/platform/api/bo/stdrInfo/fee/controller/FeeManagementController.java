@@ -3,7 +3,7 @@ package com.daon.pjt.platform.api.bo.stdrInfo.fee.controller;
 import com.daon.pjt.platform.api.bo.stdrInfo.fee.dto.req.ReqFeeDetailDTO;
 import com.daon.pjt.platform.api.bo.stdrInfo.fee.dto.req.ReqFeeHistoryDTO;
 import com.daon.pjt.platform.api.bo.stdrInfo.fee.dto.req.ReqFeeListDTO;
-import com.daon.pjt.platform.api.bo.stdrInfo.fee.dto.req.ReqSaveFeeDTO;
+import com.daon.pjt.platform.api.bo.stdrInfo.fee.dto.req.ReqFeeSaveDTO;
 import com.daon.pjt.platform.api.bo.stdrInfo.fee.dto.res.ResFeeDetailDTO;
 import com.daon.pjt.platform.api.bo.stdrInfo.fee.dto.res.ResFeeHistoryListDTO;
 import com.daon.pjt.platform.api.bo.stdrInfo.fee.dto.res.ResFeeListDTO;
@@ -68,7 +68,7 @@ public class FeeManagementController {
      */
     @Operation(summary = "수수료 등록 및 수정", description = "")
     @PostMapping(value = "/saveFeeMng")
-    public ResFeeSaveDTO saveFeeMng(HttpServletRequest request, @Valid @RequestBody ReqSaveFeeDTO reqSaveFeeDTO) throws Exception {
+    public ResFeeSaveDTO saveFeeMng(HttpServletRequest request, @Valid @RequestBody ReqFeeSaveDTO reqSaveFeeDTO) throws Exception {
         return feeService.saveFeeMng(getAdminUuidFromRequestHeader(request), reqSaveFeeDTO);
     }
 
