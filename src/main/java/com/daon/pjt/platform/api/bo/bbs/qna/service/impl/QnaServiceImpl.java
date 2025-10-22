@@ -16,6 +16,8 @@ import org.springframework.stereotype.Service;
 import java.util.List;
 import java.util.Optional;
 
+import static com.daon.pjt.core.utils.StringUtils.isNotNull;
+
 /**
  * FAQ
  *
@@ -62,6 +64,7 @@ public class QnaServiceImpl implements QnaService {
                         .title(bizQnaDTO.getTitle())
                         .crtrNm(bizQnaDTO.getCrtrNm())
                         .crtnDt(bizQnaDTO.getCrtnDt())
+                        .answerYn(isNotNull(bizQnaDTO.getAnswer()) ? "Y" : "N")
                         .build())
                 .toList();
 

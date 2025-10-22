@@ -26,4 +26,7 @@ public class QnaDTO implements Serializable {
 
     @Schema(description = "등록일", example = "")
     private String crtnDt;
+
+    @Schema(description = "답변여부", example = "")
+    private String answerYn;
 }
