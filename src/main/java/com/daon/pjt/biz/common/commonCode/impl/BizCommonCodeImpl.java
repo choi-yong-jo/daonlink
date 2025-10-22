@@ -7,7 +7,6 @@ import com.daon.pjt.biz.common.commonCode.dto.BizSrchCommonCodeDTO;
 import com.daon.pjt.biz.common.commonCode.mapper.BizCommonCodeDtlMapper;
 import com.daon.pjt.biz.common.commonCode.mapper.BizCommonCodeMstMapper;
 import com.daon.pjt.core.config.exception.ValidationCheckException;
-import com.daon.pjt.core.constant.ResultCode;
 import com.daon.pjt.core.utils.StringUtils;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -16,6 +15,7 @@ import org.springframework.stereotype.Service;
 import java.util.List;
 
 import static com.daon.pjt.core.constant.ResultCode.E9100;
+import static com.daon.pjt.core.constant.ResultCode.E9104;
 
 
 @Slf4j
@@ -170,7 +170,7 @@ public class BizCommonCodeImpl implements BizCommonCode {
             );
             // 중복된 코드 있을 경우
             if (rsOrgCnt > 0) {
-                throw new ValidationCheckException(ResultCode.E9104, "공통코드그룹ID");
+                throw new ValidationCheckException(E9104, "공통코드그룹ID");
             }
 
             cBizCommonCodeMstMapper.updateCommCdMst(pBizCommonCodeMstDTO);
@@ -224,13 +224,13 @@ public class BizCommonCodeImpl implements BizCommonCode {
     public List<BizCommonCodeDtlDTO> getCommonCodeList(String pSrchCommCdGrpId) throws Exception {
 
         if (StringUtils.isNull(pSrchCommCdGrpId)) {
-            throw new ValidationCheckException(ResultCode.E9100, "공통코드그룹ID 값이 없습니다.");
+            throw new ValidationCheckException(E9100, "공통코드그룹ID");
         }
 
         BizCommonCodeMstDTO rsBizCommonCodeMstDTO = this.findOneByCommCdGrpId(pSrchCommCdGrpId);
 
         if (rsBizCommonCodeMstDTO == null) {
-            throw new ValidationCheckException(E9100, "공통코드그룹코드 정보가 없습니다.");
+            throw new ValidationCheckException(E9100, "공통코드그룹코드");
         }
 
         BizSrchCommonCodeDTO cBizSrchCommonCodeDTO = BizSrchCommonCodeDTO.builder()
@@ -281,7 +281,7 @@ public class BizCommonCodeImpl implements BizCommonCode {
             );
             // 중복된 코드 있을 경우
             if (rsCnt > 0) {
-                throw new ValidationCheckException(ResultCode.E9104, "공통코드");
+                throw new ValidationCheckException(E9104, "공통코드");
             }
 
             cBizCommonCodeDtlMapper.insertCommCdDtl(pBizCommonCodeDtlDTO);
@@ -294,7 +294,7 @@ public class BizCommonCodeImpl implements BizCommonCode {
                         , pBizCommonCodeDtlDTO.getCommCd());
                 // 중복된 코드 있을 경우
                 if (rsCnt > 0) {
-                    throw new ValidationCheckException(ResultCode.E9104, "공통코드");
+                    throw new ValidationCheckException(E9104, "공통코드");
                 }
             }
 

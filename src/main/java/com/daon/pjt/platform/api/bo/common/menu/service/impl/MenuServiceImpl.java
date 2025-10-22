@@ -4,7 +4,6 @@ import com.daon.pjt.biz.common.admin.BizAdmin;
 import com.daon.pjt.biz.common.admin.dto.BizAdminDTO;
 import com.daon.pjt.biz.common.menu.BizMenu;
 import com.daon.pjt.biz.common.menu.dto.BizMenuDTO;
-import com.daon.pjt.core.constant.ResultCode;
 import com.daon.pjt.core.config.exception.ValidationCheckException;
 import com.daon.pjt.core.utils.StringUtils;
 import com.daon.pjt.platform.api.bo.common.menu.service.MenuService;
@@ -13,6 +12,9 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+
+import static com.daon.pjt.core.constant.ResultCode.E9107;
+import static com.daon.pjt.core.constant.ResultCode.E9151;
 
 @Slf4j
 @Service
@@ -35,7 +37,7 @@ public class MenuServiceImpl implements MenuService {
         BizAdminDTO cBizAdminDTO = cBizAdmin.findOneByAdminMstUUID(adminUUID);
 
         if( cBizAdminDTO == null ){
-            throw new ValidationCheckException(ResultCode.E9100, ResultCode.E9100_MSG);
+            throw new ValidationCheckException(E9107);
         }
         
         // 관리자 권한 정보 조회
@@ -43,11 +45,11 @@ public class MenuServiceImpl implements MenuService {
         String sAdminAuthUuid = cBizAdminDTO.getAdminAuthUuid();
 
         if(StringUtils.isNull( sAdminAuthGrpUuid )) {
-            throw new ValidationCheckException(ResultCode.E9151, ResultCode.E9151_MSG);
+            throw new ValidationCheckException(E9151);
         }
 
         if(StringUtils.isNull( sAdminAuthUuid )) {
-            throw new ValidationCheckException(ResultCode.E9151, ResultCode.E9151_MSG);
+            throw new ValidationCheckException(E9151);
         }
 
         List<BizMenuDTO> rsMenuList = cBizMenu.findListByAuthMenuList(sAdminAuthGrpUuid, sAdminAuthUuid, 1);

@@ -5,7 +5,6 @@ import com.daon.pjt.biz.common.commonCode.dto.BizCommonCodeDtlDTO;
 import com.daon.pjt.biz.common.commonCode.dto.BizCommonCodeMstDTO;
 import com.daon.pjt.biz.common.commonCode.dto.BizSrchCommonCodeDTO;
 import com.daon.pjt.core.config.exception.ValidationCheckException;
-import com.daon.pjt.core.constant.ResultCode;
 import com.daon.pjt.core.utils.ConvertUtils;
 import com.daon.pjt.core.utils.logs.LogUtils;
 import com.daon.pjt.platform.api.bo.common.commonCode.dto.req.ReqCommonCodeListDTO;
@@ -25,6 +24,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import static com.daon.pjt.core.constant.ResultCode.E9100;
+import static com.daon.pjt.core.constant.ResultCode.E9107;
 
 @Slf4j
 @Service(value = "BackofficeCommonCodeService")
@@ -139,7 +139,7 @@ public class CommonCodeServiceImpl implements CommonCodeService {
         BizCommonCodeMstDTO rsBizCommonCodeMstDTO = cBizCommonCode.findOneByCommCdGrpUUID(sCommCdGrpUuid);
 
         if (rsBizCommonCodeMstDTO == null) {
-            throw new ValidationCheckException(E9100, ResultCode.E9100_MSG);
+            throw new ValidationCheckException(E9107);
         }
 
         BizCommonCodeDtlDTO rsBizCommonCodeDtlDTO = cBizCommonCode.getCommonCodeDetail(sCommCdGrpUuid, pReqCommonCodeGrpDtlDTO.getSrchCommCdDtlUuid());

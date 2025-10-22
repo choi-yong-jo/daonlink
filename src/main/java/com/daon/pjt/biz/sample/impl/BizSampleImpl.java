@@ -2,7 +2,6 @@ package com.daon.pjt.biz.sample.impl;
 
 import com.daon.pjt.biz.sample.BizSample;
 import com.daon.pjt.biz.sample.mapper.BizSampleMapper;
-import com.daon.pjt.core.constant.ResultCode;
 import com.daon.pjt.core.config.exception.ValidationCheckException;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -10,6 +9,8 @@ import org.springframework.stereotype.Service;
 
 import java.util.HashMap;
 import java.util.Map;
+
+import static com.daon.pjt.core.constant.ResultCode.E9001;
 
 /**
  * BizSampleImpl.java Class
@@ -45,7 +46,7 @@ public class BizSampleImpl implements BizSample {
 		log.info( "=============================" + s );
 		
 		if ( s != null)
-			throw new ValidationCheckException(ResultCode.E9001, ResultCode.E9001);
+			throw new ValidationCheckException(E9001);
 		
 		Map<String, Object> rsMap = new HashMap<>();
 		rsMap.put("Key", s);
@@ -57,7 +58,7 @@ public class BizSampleImpl implements BizSample {
 	public boolean setSample( String s ) throws Exception {
 		
 		if ( s == null)
-			throw new ValidationCheckException(ResultCode.E9001, ResultCode.E9001);
+			throw new ValidationCheckException(E9001);
 
 		return false;
 	}

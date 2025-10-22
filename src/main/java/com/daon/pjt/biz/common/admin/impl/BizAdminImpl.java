@@ -6,7 +6,6 @@ import com.daon.pjt.biz.common.admin.dto.SrchBizAdminDTO;
 import com.daon.pjt.biz.common.admin.mapper.BizAdminMapper;
 import com.daon.pjt.core.config.exception.BizServiceException;
 import com.daon.pjt.core.config.exception.ValidationCheckException;
-import com.daon.pjt.core.constant.ResultCode;
 import com.daon.pjt.core.utils.StringUtils;
 import com.daon.pjt.core.utils.logs.LogUtils;
 import lombok.RequiredArgsConstructor;
@@ -15,6 +14,8 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+
+import static com.daon.pjt.core.constant.ResultCode.*;
 
 /**
  * BizAdminImpl.java Class
@@ -117,12 +118,12 @@ public class BizAdminImpl implements BizAdmin {
 
             BizAdminDTO rsBizAdminDTO = this.findOneByLoginId(pBizAdminDTO.getAdminLoginId());
             if (rsBizAdminDTO != null) {
-                throw new ValidationCheckException(ResultCode.E9104, "중복된 로그인ID입니다.");
+                throw new ValidationCheckException(E9106, "로그인ID");
             }
 
             String sAdminPw = pBizAdminDTO.getAdminPw();
             if (StringUtils.isNull(sAdminPw))
-                throw new ValidationCheckException(ResultCode.E9100, "비밀번호값이 없습니다.");
+                throw new ValidationCheckException(E9100, "비밀번호");
 
 
             // 비밀번호 암호화 처리 Spring Security
@@ -167,7 +168,7 @@ public class BizAdminImpl implements BizAdmin {
         // validate: 현재 비밀번호 유효성 체크
         String encodedSavedAdminPw = findOneByAdminMstUUID(adminUuid).getAdminPw();
         if (!passwordEncoder.matches(curAdminPw, encodedSavedAdminPw)) {
-            throw new ValidationCheckException("현재 비밀번호가 틀렸습니다.");
+            throw new ValidationCheckException(E9105, "현재 비밀번호");
         }
 
         BizAdminDTO bizAdminDTO = BizAdminDTO.builder()
