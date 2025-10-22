@@ -184,7 +184,7 @@
         left join admin_auth_grp_dtl aagd on am.admin_auth_grp_uuid = aagd.admin_auth_grp_uuid and am.admin_auth_uuid = aagd.admin_auth_uuid
         where am.del_yn = 'N'
         <if test=' srchAdminNm != null and srchAdminNm !="" ' >
-            and     am.admin_nm = #{srchAdminNm}
+            and     am.admin_nm like concat('%',#{srchAdminNm},'%')
         </if>
         <if test=' srchAdminAuthGrpUuid != null and srchAdminAuthGrpUuid !="" ' >
             and     am.admin_auth_grp_uuid = #{srchAdminAuthGrpUuid}
