@@ -25,12 +25,28 @@ public interface BizFeeMstMapper {
     List<BizFeeMstDTO> selectList(BizSrchFeeMstDTO bizSrchFeeMstDTO);
 
     /**
-     * 타입별 상태조회
+     * 타입별 중복일자조회
      *
      * @param bizFeeMstDTO
      * @return
      */
-    List<BizFeeMstDTO> selectStatListByTypCd(BizFeeMstDTO bizFeeMstDTO);
+    BizFeeMstDTO selectOneByTypCdAndSttDtDup(BizFeeMstDTO bizFeeMstDTO);
+
+    /**
+     * 타입별 이후건조회
+     *
+     * @param bizFeeMstDTO
+     * @return
+     */
+    BizFeeMstDTO selectOneByTypCdAndSttDtPost(BizFeeMstDTO bizFeeMstDTO);
+
+    /**
+     * 타입별 이전건조회
+     *
+     * @param bizFeeMstDTO
+     * @return
+     */
+    BizFeeMstDTO selectOneByTypCdAndSttDtPre(BizFeeMstDTO bizFeeMstDTO);
 
     /**
      * SELECT

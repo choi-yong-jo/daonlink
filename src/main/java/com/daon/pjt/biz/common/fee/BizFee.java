@@ -15,7 +15,7 @@ public interface BizFee {
 
     Integer count(BizSrchFeeMstDTO bizSrchFeeMstDTO);
 
-    void executeSave(BizFeeMstDTO bizFeeMstDTO);
+    void executeSave(List<BizFeeMstDTO> listBizFeeMstDTO);
 
     void executeAdd(BizFeeMstDTO bizFeeMstDTO);
 
