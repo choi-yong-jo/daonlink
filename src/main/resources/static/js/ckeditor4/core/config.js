@@ -65,7 +65,12 @@ CKEDITOR.ENTER_DIV = 3;
  * @singleton
  */
 CKEDITOR.config = {
-	/**
+    /**
+     * 버튼 제거: 소스 보기, 블록 보기
+     */
+    removeButtons: 'Source,ShowBlocks',
+
+    /**
 	 * The URL path to the custom configuration file to be loaded. If not
 	 * overwritten with inline configuration, it defaults to the `config.js`
 	 * file present in the root of the CKEditor installation directory.
@@ -342,7 +347,7 @@ CKEDITOR.config = {
 	 *
 	 * @cfg {String/String[]}
 	 */
-	removePlugins: '',
+	removePlugins: 'elementspath',
 
 	/**
 	 * A list of regular expressions to be executed on input HTML,
