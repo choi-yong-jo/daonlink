@@ -263,29 +263,28 @@
 </script>
 <body>
 <main class="main-content">
-    <form id="searchForm" class="search-form border-bottom pb-3 mb-3" onsubmit="return false;">
     <!-- 상단 검색 -->
+    <form id="searchForm" class="search-form border-bottom pb-3 mb-3" onsubmit="return false;">
     <div class="search-area">
         <div class="search-area__content">
-            <div>
-                <div class="label-box label-box--lg">
-                    <label for="srchTitle">제목</label>
-                    <input id="srchTitle" name="srchTitle" type="text" placeholder="제목">
+            <div class="label-box label-box--lg">
+                <label for="srchTitle">제목</label>
+                <input id="srchTitle" name="srchTitle" type="text" placeholder="제목">
+            </div>
+
+
+            <div class="label-box">
+                <label for="srchSttDt">등록기간</label>
+                <div class="custom-date">
+                    <input type="date" id="srchSttDt" name="srchSttDt">
+                    <span class="custom-date__dash">-</span>
+                    <input type="date" id="srchStpDt" name="srchStpDt">
                 </div>
             </div>
-            <div class="search-area__content">
-                <div class="label-box">
-                    <label for="srchSttDt">등록기간</label>
-                    <div class="custom-date">
-                        <input type="date" id="srchSttDt" name="srchSttDt">
-                        <span class="custom-date__dash">-</span>
-                        <input type="date" id="srchStpDt" name="srchStpDt">
-                    </div>
-                </div>
-                <div class="label-box">
-                    <label for="srchCrtrNm">작성자</label>
-                    <input type="text" id="srchCrtrNm" name="srchCrtrNm" placeholder="작성자 입력">
-                </div>
+
+            <div class="label-box">
+                <label for="srchCrtrNm">작성자</label>
+                <input type="text" id="srchCrtrNm" name="srchCrtrNm" placeholder="작성자 입력">
             </div>
         </div>
 
