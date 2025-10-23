@@ -466,12 +466,9 @@
             }
 
             if(isRowSave) {
-                let rowData = $grid.jqGrid("getRowData", ids[i]);
-
-                // 각 행 ID를 순회하며 editRow 메서드 호출
                 for(let i = 0; i < ids.length; i++) {
-                    // 신규 또는 수정 또는 삭제 상태값이 있다면 카운트를 올린다.
-                    if(rowData._rowStatus === "C" || rowData._rowStatus === "U" || rowData._rowStatus === "D") {
+                    let rowData = $grid.jqGrid("getRowData", ids[i]);
+                    if (rowData._rowStatus === "C" || rowData._rowStatus === "U" || rowData._rowStatus === "D") {
                         saveRowCnt++;
                     }
                 }
@@ -488,6 +485,10 @@
 
             for(let i = 0; i < ids.length; i++) {
                 let row = $grid.jqGrid("getRowData", ids[i]);
+
+                // _rowStatus가 'D'면 건너뜀
+                if(row._rowStatus === 'D') continue;
+
                 let key = [
                     row.payMethodTypCd || '',   // 결제수단구분
                     row.payMethodCd   || '',    // 결제수단
