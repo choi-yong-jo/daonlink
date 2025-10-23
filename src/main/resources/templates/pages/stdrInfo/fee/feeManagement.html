@@ -226,7 +226,27 @@
                 },
                 editoptions: {
                     dataInit: function (element) {
+                        let nextDay = fnNextDay();
+
+                        // 기본 date타입 및 min 셋팅
                         $(element).attr("type", "date");
+                        $(element).attr("min", nextDay);    // 내일부터 선택 가능
+
+                        // 포커스아웃 시 입력값 유효성 검사
+                        $(element).on("blur change", function() {
+                            let val = $(this).val();
+                            if(!val) return;
+
+                            // 입력값이 오늘 이하(과거~오늘)이면 에러!
+                            if(val < nextDay) {
+                                // 1. 알림
+                                do_swal.alert('오늘을 포함한 과거 날짜는 입력할 수 없습니다.');
+                                // 2. 값 초기화(또는 원래값 복원)
+                                $(this).val('');
+                                // 3. 필요하면 포커스 재진입
+                                setTimeout(() => { this.focus(); }, 10);
+                            }
+                        });
                     }
                 }
             };
@@ -421,7 +441,6 @@
                 let feeMinAmt = rowData.feeMinAmt;
                 let feeSttDt = rowData.feeSttDt ? rowData.feeSttDt.replace(/[^0-9]/g, '') : null;   // 수수료 적용 시작 일자
                 let feeStpDt = rowData.feeStpDt ? rowData.feeStpDt.replace(/[^0-9]/g, '') : null;   // 수수료 적용 종료 일자
-                let toDay = fnTodaysDate();
 
                 let requiredMsg = "은(는) 필수 입력 입니다.";
 
@@ -513,7 +532,7 @@
                         // upper: 앞쪽(위)구간, lower: 아래쪽(뒤)구간
                         let upperSttDt = upper.feeSttDt ? upper.feeSttDt.replace(/[^0-9]/g, '') : null;
                         let lowerStpDt = lower.feeStpDt ? lower.feeStpDt.replace(/[^0-9]/g, '') : null;
-                        let upperSttDtMinus1 = do_date.getPerDateStr(upperSttDt);
+                        let upperSttDtMinus1 = do_date.getDateCalcStr(upperSttDt, -1);
 
                         if(!do_utils.isEmpty(lowerStpDt)){
                             if(upperSttDtMinus1 !== lowerStpDt){

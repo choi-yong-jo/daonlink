@@ -251,12 +251,12 @@ let do_date = {
         return '' + dt.getFullYear() + mm + dd;
     },
 
-    // 날짜 + 1일
-    getPerDateStr : (dateStr) => {
+    // 날짜 - 1일
+    getDateCalcStr : (dateStr, val) => {
         let dt = do_date.parseYYYYMMDD(dateStr);
         if (!dt) return '';
-        dt.setDate(dt.getDate() - 1);
+        dt.setDate(dt.getDate() - val);
         return do_date.formatYYYYMMDD(dt);
-    },
+    }
 
 }
