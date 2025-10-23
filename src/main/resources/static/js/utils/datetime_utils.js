@@ -218,5 +218,28 @@ let do_date = {
             /^(\d{4}-\d{2}-\d{2})[T ](\d{2}:\d{2}:\d{2})(\.\d+)?$/,
             '$1 $2'
         );
+    },
+
+    // YYYYMMDD 문자열 → Date 객체로 변환
+    parseYYYYMMDD : (str) => {
+        if (!str || str.length !== 8) return null;
+        return new Date(parseInt(str.substr(0,4)), parseInt(str.substr(4,2))-1, parseInt(str.substr(6,2)));
+    },
+
+    // Date 객체 → YYYYMMDD 문자열로 변환
+    formatYYYYMMDD : (dt) => {
+        if (!dt) return '';
+        const mm = (dt.getMonth() + 1).toString().padStart(2, '0');
+        const dd = dt.getDate().toString().padStart(2, '0');
+        return '' + dt.getFullYear() + mm + dd;
+    },
+
+    // 종료일 + 1일
+    getPerDateStr : (dateStr) => {
+        let dt = do_date.parseYYYYMMDD(dateStr);
+        if (!dt) return '';
+        dt.setDate(dt.getDate() - 1);
+        return do_date.formatYYYYMMDD(dt);
     }
+
 }
