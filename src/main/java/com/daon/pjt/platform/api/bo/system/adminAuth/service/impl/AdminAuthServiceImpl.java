@@ -176,6 +176,8 @@ public class AdminAuthServiceImpl implements AdminAuthService {
                 .srchAdminAuthUuid(pReqAdminAuthAdminListDTO.getSrchAdminAuthUuid())
                 .srchAdminNm(pReqAdminAuthAdminListDTO.getSrchAdminNm())
                 .srchAdminLoginId(pReqAdminAuthAdminListDTO.getSrchAdminLoginId())
+                .offset(pReqAdminAuthAdminListDTO.getOffset())
+                .limit(pReqAdminAuthAdminListDTO.getLimit())
                 .build();
 
         List<BizAdminDTO> rsAdminList = cBizAdmin.findList(cSrchBizAdminDTO);
@@ -188,9 +190,11 @@ public class AdminAuthServiceImpl implements AdminAuthService {
                     .build();
             alAdminAuthAdminList.add(cAdminAuthAdminDTO);
         }
+        Integer totalCount = cBizAdmin.count(cSrchBizAdminDTO);
 
         return ResAdminAuthAdminListDTO.builder()
                 .adminAuthAdminList(alAdminAuthAdminList)
+                .totalCount(totalCount)
                 .build();
     }
 
