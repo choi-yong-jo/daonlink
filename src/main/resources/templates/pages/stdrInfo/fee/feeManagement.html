@@ -255,7 +255,7 @@
                             if(!val) return;
 
                             // 입력값이 오늘 이하(과거~오늘)이면 에러!
-                            if(val <= nextDay) {
+                            if(val < nextDay) {
                                 // 1. 알림
                                 do_swal.alert('오늘을 포함한 과거 날짜는 입력할 수 없습니다.');
                                 // 2. 값 초기화(또는 원래값 복원)
