@@ -44,10 +44,10 @@
                     }
                 },
                 { name: 'qnaUuid', label: 'qnaUuid', index: 'qnaUuid', width: 80, align: 'center', hidden: true , key: true},
-                { name: 'title', label: '질문', width: 300, align: 'left' },
-                { name: 'crtrNm', label: '작성자', width: 100 },
-                { name: 'crtnDt', label: '등록일', width: 150 },
-                { name: 'answerYn', label: '답변여부', width: 150 }
+                { name: 'title', label: '질문', width: 300, sortable: false, align: 'left' },
+                { name: 'crtrNm', label: '작성자', width: 100, sortable: false },
+                { name: 'crtnDt', label: '등록일', width: 150, sortable: false },
+                { name: 'answerYn', label: '답변여부', width: 150, sortable: false }
             ],
             datatype: "local",
             jsonReader  : {
