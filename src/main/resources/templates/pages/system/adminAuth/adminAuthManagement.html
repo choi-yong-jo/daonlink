@@ -209,7 +209,10 @@
                     {name: 'adminNm', 		index: 'adminNm', 	 	width: 100, 	sortable: false, 	editable: true 	},
                     {name: 'adminUuid',		index: 'adminUuid',		hidden: true,	key: true			}
                 ],
-                jsonReader  : {root: "resultData.adminAuthAdminList"}
+                jsonReader  : {
+                    root: "resultData.adminAuthAdminList",
+                    records: "resultData.totalCount"
+                }
             });
         }
 
@@ -366,6 +369,7 @@
                         }
                     }
                     , datatype: "json"
+                    , page: 1
                 }).trigger("reloadGrid");
             }
 
@@ -749,7 +753,7 @@
                     </div>
                 </div>
             </form>
-            <div class="label-box label-box--row mL20 mB20" id="printCnt004"></div>
+            <div class="mB10 align-right" id="printCnt004"></div>
             <table id="grid004"></table>
             <div id="pager004"></div>
         </div>
