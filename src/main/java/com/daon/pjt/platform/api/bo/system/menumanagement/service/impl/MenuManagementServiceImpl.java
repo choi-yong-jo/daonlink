@@ -38,6 +38,7 @@ public class MenuManagementServiceImpl implements MenuManagementService {
     public ResMenuAllTreeDTO getMenuTreeList(ReqMenuAllTreeDTO pReqMenuAllTreeDTO) throws Exception {
 
         SrchBizMenuDTO cSrchBizMenuDTO = SrchBizMenuDTO.builder()
+                .srchMenuNm(pReqMenuAllTreeDTO.getSrchMenuNm())
                 .build();
         List<BizMenuDTO> rsMenuTreeList = cBizMenu.findList(cSrchBizMenuDTO);
 

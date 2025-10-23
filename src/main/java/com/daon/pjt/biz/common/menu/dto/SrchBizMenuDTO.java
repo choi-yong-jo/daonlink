@@ -35,4 +35,5 @@ public class SrchBizMenuDTO implements Serializable {
     private String srchMenuUuid;        /* 메뉴고유id */
     private String srchUpperMenuUuid;    /* 상위메뉴고유id */
     private int srchMenuDept;            /* 메뉴깊이 */
+    private String srchMenuNm;    /* 검색용 메뉴명 */
 }
