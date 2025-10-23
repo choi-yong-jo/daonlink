@@ -231,22 +231,6 @@
                         // 기본 date타입 및 min 셋팅
                         $(element).attr("type", "date");
                         $(element).attr("min", nextDay);    // 내일부터 선택 가능
-
-                        // 포커스아웃 시 입력값 유효성 검사
-                        $(element).on("blur change", function() {
-                            let val = $(this).val();
-                            if(!val) return;
-
-                            // 입력값이 오늘 이하(과거~오늘)이면 에러!
-                            if(val < nextDay) {
-                                // 1. 알림
-                                do_swal.alert('오늘을 포함한 과거 날짜는 입력할 수 없습니다.');
-                                // 2. 값 초기화(또는 원래값 복원)
-                                $(this).val('');
-                                // 3. 필요하면 포커스 재진입
-                                setTimeout(() => { this.focus(); }, 10);
-                            }
-                        });
                     }
                 }
             };
@@ -381,6 +365,8 @@
             defaultData._rowStatus = "C";
             defaultData.companyUuid = gridRowData.companyUuid;
             defaultData.feeUuid = "";
+            defaultData.feeSttDt = fnNextDay();
+            defaultData.feeStpDt = "9999-12-31";
 
             let newRowId = jqg.fnGridAddRow("grid002", defaultData);
 
