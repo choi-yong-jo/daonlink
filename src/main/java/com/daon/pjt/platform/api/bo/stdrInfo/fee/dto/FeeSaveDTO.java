@@ -1,6 +1,7 @@
 package com.daon.pjt.platform.api.bo.stdrInfo.fee.dto;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.NotBlank;
 import lombok.*;
@@ -17,6 +18,7 @@ import java.io.Serializable;
 public class FeeSaveDTO implements Serializable {
 
     @Schema(description = "Flag", example = "")
+    @JsonProperty(value = "_rowStatus")
     private String flag;
 
     @Schema(description = "수수료 고유ID", example = "fee-uuid-001")
