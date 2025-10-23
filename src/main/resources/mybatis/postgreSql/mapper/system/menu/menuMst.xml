@@ -69,7 +69,9 @@
                 , mm.menu_dept
                 , mm.upper_menu_uuid
                 , mm.sort_seq
-                , amm.view_yn
+                , CASE WHEN amm.view_yn ='Y' THEN
+                    CASE WHEN mm.view_yn = 'Y' THEN 'Y' ELSE 'N' END
+                ELSE 'N' END as view_yn
                 , amm.srch_yn
                 , amm.save_yn
                 , amm.req_yn
