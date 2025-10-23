@@ -22,7 +22,6 @@
             , fa_auth_typ_cd            /* 2차인증구분코드 */
             , last_pw_modi_dttm         /* 마지막비밀번호변경일시 */
             , pw_expr_dttm              /* 비밀번호유효일시(3개월) */
-            , admin_stat_cd             /* 관리자상태코드 */
             , admin_auth_grp_uuid       /* 권한그룹관리고유id */
             , admin_auth_uuid           /* 관리자권한고유id */
             , password_fail_cnt         /* 비밀번호 실패 횟수 */
@@ -45,7 +44,6 @@
             , #{faAuthTypCd}            /* 2차인증구분코드 */
             , now()                     /* 마지막비밀번호변경일시 */
             , now() + interval '3 month'              /* 비밀번호유효일시(3개월) */
-            , #{adminStatCd}             /* 관리자상태코드 */
             , #{adminAuthGrpUuid}       /* 권한그룹관리고유id */
             , #{adminAuthUuid}           /* 관리자권한고유id */
             , 0         /* 비밀번호 실패 횟수 */
@@ -122,7 +120,6 @@
             , am.last_login_dttm
             , am.last_pw_modi_dttm
             , am.pw_expr_dttm
-            , am.admin_stat_cd
             , am.admin_auth_grp_uuid
             , am.admin_auth_uuid
             , am.password_fail_cnt
@@ -168,7 +165,6 @@
             , am.last_login_dttm
             , am.last_pw_modi_dttm
             , am.pw_expr_dttm
-            , am.admin_stat_cd
             , am.admin_auth_grp_uuid
             , am.admin_auth_uuid
             , am.password_fail_cnt
@@ -200,6 +196,9 @@
         left join admin_auth_grp_mst aagm on am.admin_auth_grp_uuid = aagm.admin_auth_grp_uuid
         left join admin_auth_grp_dtl aagd on am.admin_auth_grp_uuid = aagd.admin_auth_grp_uuid and am.admin_auth_uuid = aagd.admin_auth_uuid
         where am.del_yn = 'N'
+        <if test=' srchAdminLoginId != null and srchAdminLoginId !="" ' >
+            and     am.admin_login_id like concat('%',#{srchAdminLoginId},'%')
+        </if>
         <if test=' srchAdminNm != null and srchAdminNm !="" ' >
             and     am.admin_nm like concat('%',#{srchAdminNm},'%')
         </if>

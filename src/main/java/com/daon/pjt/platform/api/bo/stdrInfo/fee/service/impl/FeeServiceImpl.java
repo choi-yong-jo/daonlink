@@ -152,29 +152,31 @@ public class FeeServiceImpl implements FeeService {
                     log.info("getPayMethodTypCd:{}/{}", saveDTO.getPayMethodTypCd(), compareDTO.getPayMethodTypCd());
                     log.info("getPayMethodCd:{}/{}", saveDTO.getPayMethodCd(), compareDTO.getPayMethodCd());
                     log.info("idx:{}/{}", idxSave.toString(), idxCompare.toString());
-                    //동일구분건이면서 자신제외
-                    if (saveDTO.getFeeTypCd().equals(compareDTO.getFeeTypCd())
-                            && saveDTO.getPayMethodTypCd().equals(compareDTO.getPayMethodTypCd())
-                            && saveDTO.getPayMethodCd().equals(compareDTO.getPayMethodCd())
-                            && !idxSave.equals(idxCompare)) {
-                        //공통 검증 - 겹치는 기간 없어야함
-                        //시작일자가 비교대상의 시작일이나 종료일과 같으면 에러
-                        if (saveStartDate.isEqual(compareStartDate) || saveStartDate.isEqual(compareStopDate)) {
-                            throw new RuntimeException("[ERROR] 날짜 겹침 오류");
-                        }
-                        //시작일자가 비교대상의 시작일과 종료일의 사이에 있으면 에러
-                        if (saveStartDate.isAfter(compareStartDate)
-                                && saveStartDate.isBefore(compareStopDate)) {
-                            throw new RuntimeException("[ERROR] 날짜 겹침 오류");
-                        }
-                        //종료일자가 비교대상의 시작일이나 종료일과 같으면 에러
-                        if (saveStopDate.isEqual(compareStartDate) || saveStopDate.isEqual(compareStopDate)) {
-                            throw new RuntimeException("[ERROR] 날짜 겹침 오류");
-                        }
-                        //종료일자가 비교대상의 시작일과 종료일의 사이에 있으면 에러
-                        if (saveStopDate.isAfter(compareStartDate)
-                                && saveStopDate.isBefore(compareStopDate)) {
-                            throw new RuntimeException("[ERROR] 날짜 겹침 오류");
+                    if (!"D".equals(compareDTO.getFlag())) {
+                        //동일구분건이면서 자신제외
+                        if (saveDTO.getFeeTypCd().equals(compareDTO.getFeeTypCd())
+                                && saveDTO.getPayMethodTypCd().equals(compareDTO.getPayMethodTypCd())
+                                && saveDTO.getPayMethodCd().equals(compareDTO.getPayMethodCd())
+                                && !idxSave.equals(idxCompare)) {
+                            //공통 검증 - 겹치는 기간 없어야함
+                            //시작일자가 비교대상의 시작일이나 종료일과 같으면 에러
+                            if (saveStartDate.isEqual(compareStartDate) || saveStartDate.isEqual(compareStopDate)) {
+                                throw new RuntimeException("[ERROR] 날짜 겹침 오류");
+                            }
+                            //시작일자가 비교대상의 시작일과 종료일의 사이에 있으면 에러
+                            if (saveStartDate.isAfter(compareStartDate)
+                                    && saveStartDate.isBefore(compareStopDate)) {
+                                throw new RuntimeException("[ERROR] 날짜 겹침 오류");
+                            }
+                            //종료일자가 비교대상의 시작일이나 종료일과 같으면 에러
+                            if (saveStopDate.isEqual(compareStartDate) || saveStopDate.isEqual(compareStopDate)) {
+                                throw new RuntimeException("[ERROR] 날짜 겹침 오류");
+                            }
+                            //종료일자가 비교대상의 시작일과 종료일의 사이에 있으면 에러
+                            if (saveStopDate.isAfter(compareStartDate)
+                                    && saveStopDate.isBefore(compareStopDate)) {
+                                throw new RuntimeException("[ERROR] 날짜 겹침 오류");
+                            }
                         }
                     }
                 }
@@ -228,7 +230,7 @@ public class FeeServiceImpl implements FeeService {
 
             } else if ("D".equals(feeSaveDTO.getFlag())) {
                 //삭제
-                bizFee.executeRemove(bizFeeMstDTO.getFeeUuid());
+                bizFee.executeRemove(bizFeeMstDTO.getFeeUuid(), adminUuid);
                 //이력
                 BizFeeHisDTO hisDTO = BizFeeHisDTO.builder()
                         .feeUuid(bizFeeMstDTO.getFeeUuid())

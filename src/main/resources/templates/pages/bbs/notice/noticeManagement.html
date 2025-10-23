@@ -55,12 +55,12 @@
                     }
                 },
                 {label: 'boardUuid', name: 'boardUuid', index: 'boardUuid', width: 80, align: 'center', hidden: true , key: true},
-                { name: 'boardStatTypCd', label: '구분', width: 80, formatter: value => boardStat[value] || '-' },
-                { name: 'viewSttDt', label: '시작일자', width: 100 },
-                { name: 'viewStpDt', label: '종료일자', width: 100 },
-                { name: 'title', label: '제목', width: 300, align: 'left' },
-                { name: 'crtrNm', label: '작성자', width: 100 },
-                { name: 'crtnDt', label: '등록일', width: 150 }
+                { name: 'boardStatTypCd', label: '구분', width: 80, sortable: false, formatter: value => boardStat[value] || '-' },
+                { name: 'viewSttDt', label: '시작일자', width: 100, sortable: false },
+                { name: 'viewStpDt', label: '종료일자', width: 100, sortable: false },
+                { name: 'title', label: '제목', width: 300, align: 'left', sortable: false },
+                { name: 'crtrNm', label: '작성자', width: 100, sortable: false },
+                { name: 'crtnDt', label: '등록일', width: 150, sortable: false }
             ],
             datatype: "local",
             jsonReader  : {
@@ -97,6 +97,8 @@
             },
             // 그리드 더블클릭 이벤트
             ondblClickRow: function(rowid, iRow, iCol, e) {
+                if (jqg.isSkipEvent(rowid, e, this)) return;
+
                 fnNoticePopupDetail(rowid); // 게시판 상세 조회
             }
         });
@@ -343,12 +345,12 @@
             </div>
 
             <div class="label-box">
-                <label for="srchSttDt">기간</label>
+                <label for="srchSttDt">등록기간</label>
                 <div class="custom-date">
                     <input type="date" id="srchSttDt" name="srchSttDt">
                     <span class="custom-date__dash">-</span>
                     <input type="date" id="srchStpDt" name="srchStpDt">
-            </div>
+                </div>
             </div>
 
             <div class="label-box">

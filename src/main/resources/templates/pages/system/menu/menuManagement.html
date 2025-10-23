@@ -25,9 +25,11 @@
         //* 메뉴 트리 구조 생성
         //******************************************************************
         function fnSearchMenuTree() {
+            isNewParentNodeCreated = false; //하위메뉴 추가 초기화
+
             let url         = "/api/menuMng/getMenuTreeList";
             let params      = {
-                menuNm  : $('#menu-search').val()
+                srchMenuNm  : $('#menu-search').val()
             };
             let callbackFn  = function(result) {
                 const resultData = result.resultData.menuTreeList ?? [];

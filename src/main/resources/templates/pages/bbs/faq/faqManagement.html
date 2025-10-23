@@ -33,7 +33,7 @@
     function fnGridInit(){
         // FAQ 관리 그리드 생성
         $("#grid").jqGrid({
-            colNames: ['', '', '제목', '작성자', '등록일'],
+            colNames: ['', '', '카테고리', '질문', '작성자', '등록일'],
             colModel: [
                 {
                     name: "select",
@@ -52,9 +52,10 @@
                     }
                 },
                 { name: 'faqUuid', label: 'faqUuid', index: 'faqUuid', width: 80, align: 'center', hidden: true , key: true},
-                { name: 'question', label: '질문', width: 300, align: 'left' },
-                { name: 'crtrNm', label: '작성자', width: 100 },
-                { name: 'crtnDt', label: '등록 일시', width: 150 }
+                { name: 'faqCtgryCdNm', label: '카테고리', width: 100, sortable: false},
+                { name: 'question', label: '질문', width: 300, sortable: false, align: 'left' },
+                { name: 'crtrNm', label: '작성자', width: 100, sortable: false },
+                { name: 'crtnDt', label: '등록 일시', width: 150, sortable: false }
             ],
             datatype: "local",
             jsonReader  : {
@@ -90,6 +91,8 @@
                 });
                 },
             ondblClickRow: function(rowid, iRow, iCol, e) {
+                if (jqg.isSkipEvent(rowid, e, this)) return;
+
                 fnFaqPopupDetail(rowid); // 게시판 상세 조회
             }
         });
@@ -152,7 +155,6 @@
             $form.find("#faqCtgryCd").val(faqDetail.faqCtgryCd);  // 게시판정보
             $form.find("#viewYn").val(faqDetail.viewYn);   // 노출여부
             cdEditor_utils.setData("cntntEditors", faqDetail.answer); //내용
-
         }
 
         do_ajax.tokenAjax(url, params, callBackFn);
@@ -239,34 +241,33 @@
 
 <body>
 <main class="main-content">
-    <form id="searchForm" class="search-form border-bottom pb-3 mb-3" onsubmit="return false;">
     <!-- 상단 검색 -->
+    <form id="searchForm" class="search-form border-bottom pb-3 mb-3" onsubmit="return false;">
     <div class="search-area">
         <div class="search-area__content">
-            <div>
-                <div class="label-box label-box--lg">
-                    <label for="srchQuestion">제목</label>
-                    <input id="srchQuestion" name="srchQuestion" type="text" placeholder="검색어 입력">
+            <div class="label-box label-box--lg">
+                <label for="srchQuestion">제목</label>
+                <input id="srchQuestion" name="srchQuestion" type="text" placeholder="검색어 입력">
+            </div>
+
+            <div class="label-box">
+                <label for="srchSttDt">등록기간</label>
+                <div class="custom-date">
+                    <input type="date" id="srchSttDt" name="srchSttDt">
+                    <span class="custom-date__dash">-</span>
+                    <input type="date" id="srchStpDt" name="srchStpDt">
                 </div>
             </div>
-            <div class="search-area__content">
-                <div class="label-box">
-                    <label for="srchSttDt">기간</label>
-                    <div class="custom-date">
-                        <input type="date" id="srchSttDt" name="srchSttDt">
-                        <span class="custom-date__dash">-</span>
-                        <input type="date" id="srchStpDt" name="srchStpDt">
-                    </div>
-                </div>
-                <div class="label-box">
-                    <label>카테고리</label>
-                    <select id="srchFaqCtgryCd" name="faqCtgryCd" class="form-select w-auto">
-                    </select>
-                </div>
-                <div class="label-box">
-                    <label for="srchCrtrNm">작성자</label>
-                    <input type="text" id="srchCrtrNm" name="srchCrtrNm" placeholder="작성자 입력">
-                </div>
+
+            <div class="label-box">
+                <label>카테고리</label>
+                <select id="srchFaqCtgryCd" name="faqCtgryCd" class="form-select w-auto">
+                </select>
+            </div>
+
+            <div class="label-box">
+                <label for="srchCrtrNm">작성자</label>
+                <input type="text" id="srchCrtrNm" name="srchCrtrNm" placeholder="작성자 입력">
             </div>
         </div>
 
@@ -332,7 +333,7 @@
                                 </tr>
                                 <tr>
                                     <th>
-                                        <label for="question"><span class="label-required">*</span>제목</label>
+                                        <label for="question"><span class="label-required">*</span>질문</label>
                                     </th>
                                     <td>
                                         <input type="text" id="question" name="question" placeholder="질문" maxlength="50" required>

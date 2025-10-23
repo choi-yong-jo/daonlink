@@ -3,137 +3,144 @@
 <body>
 <!-- Sidebar 영역 -->
 <script type="text/javascript">
-	//******************************************************************
-	//* window.onload
-	//******************************************************************
-	$(document).ready(function () {
-		fnMenuCall();
-		fnMenuToggle();
-	});
+    //******************************************************************
+    //* window.onload
+    //******************************************************************
+    $(document).ready(function () {
+        fnMenuCall();
+        fnMenuToggle();
+    });
 
-	//******************************************************************
-	//* LNB 메뉴 호출
-	//******************************************************************
-	function fnMenuCall() {
-		let url			= "/api/common/menu/mainMenuList";
-		let params		= {};
-		let callbackFn	= function(result) {
-			let presentPageUrl = location.pathname;		// 현재 접속된 url 정보 가져옴
+    //******************************************************************
+    //* LNB 메뉴 호출
+    //******************************************************************
+    function fnMenuCall() {
+        let url			= "/api/common/menu/mainMenuList";
+        let params		= {};
+        let callbackFn	= function(result) {
+            let presentPageUrl = location.pathname;		// 현재 접속된 url 정보 가져옴
 
-			let rsMenuList = result.resultData.menuList;
-			rsMenuList.forEach(el => {
-				let parentMenuId = el.menuUuid;
-				let parentTitle = el.menuNm;
-				// 대메뉴 생성
-				let dep1Menu = ``;
-				// 2DEPT 메뉴 생성
-				if( el.subMenuList.length > 0 )
-				{
+            let rsMenuList = result.resultData.menuList;
+            rsMenuList.forEach(el => {
+                let parentMenuId = el.menuUuid;
+                let parentTitle = el.menuNm;
+                // 대메뉴 생성
+                let dep1Menu = ``;
+                // 2DEPT 메뉴 생성
+                if( el.subMenuList.length > 0 )
+                {
 
-					let dep2Menu = ``;
-					let upperOnFlag = false;
-					el.subMenuList.forEach(sub => {
-						// 하위 메뉴 추가
-						dep2Menu += `<li class="dep2-li">`;
-						if( presentPageUrl === sub.menuUrl) {
-							if( parentMenuId === sub.upperMenuUuid ){
-								upperOnFlag = true;
-							}
-							$("#titleParent").text( parentTitle );
-							$("#titleCurrent").text( `${sub.menuNm}` );
-							dep2Menu += `<a class="dep2-a on" href="${sub.menuUrl}" >${sub.menuNm}</a>`;
-						}
-						else
-						{
-							dep2Menu += `<a class="dep2-a" href="${sub.menuUrl}" >${sub.menuNm}</a>`;
-						}
-						dep2Menu += `</li>`;
-					});
-					dep2Menu += `</ul>`;
+                    let dep2Menu = ``;
+                    let upperOnFlag = false;
+                    el.subMenuList.forEach(sub => {
+                        console.log(sub.viewYn)
+                        // 하위 메뉴 추가
+                        dep2Menu += `<li class="dep2-li">`;
+                        if( presentPageUrl === sub.menuUrl) {
+                            if( parentMenuId === sub.upperMenuUuid ){
+                                upperOnFlag = true;
+                            }
+                            $("#titleParent").text( parentTitle );
+                            $("#titleCurrent").text( `${sub.menuNm}` );
+                            if(sub.viewYn == 'Y'){
+                                dep2Menu += `<a class="dep2-a on" href="${sub.menuUrl}" >${sub.menuNm}</a>`;
+                            }
+                        }
+                        else
+                        {
+                            if(sub.viewYn == 'Y'){
+                                dep2Menu += `<a class="dep2-a" href="${sub.menuUrl}" >${sub.menuNm}</a>`;
+                            }
+                        }
+                        dep2Menu += `</li>`;
+                    });
+                    dep2Menu += `</ul>`;
 
-					let dep2MenuTilte = ``;
-					// 화면 변경시 메뉴 클릭 된 경우 화면 노출 처리
-					if( upperOnFlag ) {
-						dep2MenuTilte +=`<ul class="dep2-ul" style="display: block;">`;
-					}else{
-						dep2MenuTilte +=`<ul class="dep2-ul">`;
-					}
+                    let dep2MenuTilte = ``;
+                    // 화면 변경시 메뉴 클릭 된 경우 화면 노출 처리
+                    if( upperOnFlag ) {
+                        dep2MenuTilte +=`<ul class="dep2-ul" style="display: block;">`;
+                    }else{
+                        dep2MenuTilte +=`<ul class="dep2-ul">`;
+                    }
 
-					let makeTxt = dep2MenuTilte + dep2Menu;
+                    let makeTxt = dep2MenuTilte + dep2Menu;
+                    if(el.viewYn=='Y'){
 
-					// 대메뉴 생성
-					dep1Menu = `<li class="dep1-li" id="menu-${el.menuUuid}">`;
-					// 화면 변경시 메뉴 클릭 된 경우 화면 노출 처리
-					if( upperOnFlag ) {
-						dep1Menu +=`<a class="dep1-a on" href="#none;">`;
-					}else{
-						dep1Menu +=`<a class="dep1-a" href="#none;">`;
-					}
-					dep1Menu +=`
-                                    <img src="${el.menuIconImgPath}" alt="" class="menu-ico">
-                                        ${el.menuNm}
-                                    </a>
-                                `;
+                        // 대메뉴 생성
+                        dep1Menu = `<li class="dep1-li" id="menu-${el.menuUuid}">`;
+                        // 화면 변경시 메뉴 클릭 된 경우 화면 노출 처리
+                        if( upperOnFlag ) {
+                            dep1Menu +=`<a class="dep1-a on" href="#none;">`;
+                        }else{
+                            dep1Menu +=`<a class="dep1-a" href="#none;">`;
+                        }
+                        dep1Menu +=`
+                                        <img src="${el.menuIconImgPath}" alt="" class="menu-ico">
+                                            ${el.menuNm}
+                                        </a>
+                                    `;
 
-					dep1Menu += makeTxt;
+                        dep1Menu += makeTxt;
 
-					dep1Menu += `</li>`;
-				}
-				else
-				{
-					dep1Menu += `
+                        dep1Menu += `</li>`;
+                    }
+                }
+                else
+                {
+                    dep1Menu += `
                         <li class="dep1-li" id="menu-${el.menuUuid}">
                             <a class="dep1-a" href="${el.menuUrl}">
                                 <img src="${el.menuIconImgPath}" alt="" class="menu-ico">
                                     ${el.menuNm}
                             </a>
                         </li>
-				    `;
-				}
+                    `;
+                }
 
-				$('#sidebar-nav > .dep1-ul').append(dep1Menu);
+                $('#sidebar-nav > .dep1-ul').append(dep1Menu);
 
-			});
-		}
+            });
+        }
 
-		do_ajax.tokenAjax(url, params, callbackFn, false);
-	}
+        do_ajax.tokenAjax(url, params, callbackFn, false);
+    }
 
-	//******************************************************************
-	//* LNB 토글 이벤트
-	//******************************************************************
-	function fnMenuToggle() {
-		$('#sidebar-nav').on('click', '.dep1-a', function (e) {
-			const $this = $(this);
-			const $subMenu = $this.siblings('.dep2-ul');
+    //******************************************************************
+    //* LNB 토글 이벤트
+    //******************************************************************
+    function fnMenuToggle() {
+        $('#sidebar-nav').on('click', '.dep1-a', function (e) {
+            const $this = $(this);
+            const $subMenu = $this.siblings('.dep2-ul');
 
-			if ($subMenu.length > 0) {
-				e.preventDefault();
-				$this.toggleClass('on');
-				$subMenu.stop().slideToggle(300);
-			}
-		});
-	}
+            if ($subMenu.length > 0) {
+                e.preventDefault();
+                $this.toggleClass('on');
+                $subMenu.stop().slideToggle(300);
+            }
+        });
+    }
 </script>
 
 <!-- 메뉴 Form -->
 <form id="menuPageForm" method="post">
-	<input type="hidden" id="menuUuid" name="menuUuid" th:value="${menuUuid}">
+    <input type="hidden" id="menuUuid" name="menuUuid" th:value="${menuUuid}">
 </form>
 
 <div id="sidebar-area">
-	<h1 class="sidebar-logo">
-		<a href="/">
-			<img src="/static/images/logo.svg" alt="로고">
-			<p class="sidebar-logo__text">
-				<strong>Back office</strong>
-			</p>
-		</a>
-	</h1>
-	<nav id="sidebar-nav">
-		<ul class="dep1-ul">
-		</ul>
-	</nav>
+    <h1 class="sidebar-logo">
+        <a href="/view/dashboard/dashboard">
+            <img src="/static/images/logo.svg" alt="로고">
+            <p class="sidebar-logo__text">
+                <strong>Back office</strong>
+            </p>
+        </a>
+    </h1>
+    <nav id="sidebar-nav">
+        <ul class="dep1-ul">
+        </ul>
+    </nav>
 </div>
 
 </body>

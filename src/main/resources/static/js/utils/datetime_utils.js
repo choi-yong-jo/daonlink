@@ -65,7 +65,7 @@ let do_date = {
         return new Date( times );
     },
     /**
-     * 금일 기준으로  +-X초 구하기
+     * 금일 기준으로  +-X분 구하기
      * @param val
      * @returns {*}
      */
@@ -81,7 +81,7 @@ let do_date = {
         return new Date( times );
     },
     /**
-     * 금일 기준으로  +-X초 구하기
+     * 금일 기준으로  +-X시 구하기
      * @param val
      * @returns {*}
      */
@@ -95,6 +95,23 @@ let do_date = {
             times =  oldDate.getTime() - ( Math.abs( val ) * 1000 * 60 * 60);
 
         return new Date( times );
+    },
+    /**
+     * 금일 기준으로  +-X일 구하기
+     * @param val
+     * @returns {*}
+     */
+    getAddDateChangeDate : ( val ) => {
+        do_DATE_TIME.setDate( new Date() );
+        let pDate = do_DATE_TIME.getDate();
+
+        if( do_utils.isNegativeFlag( val ) )
+            do_DATE_TIME.setDate( pDate + Math.abs( val ) );
+        else
+            do_DATE_TIME.setDate( pDate - Math.abs( val ) );
+
+        do_DATE_TIME.setDate( do_DATE_TIME.getDate() );
+        return do_DATE_TIME.getDate();
     },
     /**
      * 금일 기준으로  +-X월 구하기
@@ -114,7 +131,7 @@ let do_date = {
         return do_DATE_TIME.getDate();
     },
     /**
-     * 금일 기준으로  +-X월 구하기
+     * 금일 기준으로  +-X년 구하기
      * @param val
      * @returns {*}
      */
@@ -234,11 +251,11 @@ let do_date = {
         return '' + dt.getFullYear() + mm + dd;
     },
 
-    // 종료일 + 1일
-    getPerDateStr : (dateStr) => {
+    // 날짜 - 1일
+    getDateCalcStr : (dateStr, val) => {
         let dt = do_date.parseYYYYMMDD(dateStr);
         if (!dt) return '';
-        dt.setDate(dt.getDate() - 1);
+        dt.setDate(dt.getDate() + val);
         return do_date.formatYYYYMMDD(dt);
     }
 

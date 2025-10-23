@@ -28,7 +28,6 @@ public class BizAdminDTO extends CommonDTO implements Serializable {
     private String pwChangeYn;       /* 비밀번호 변경 여부 */
     private String lastPwModiDttm;   /* 마지막 비밀번호 변경 일시 */
     private String pwExprDttm;       /* 비밀번호 만료 일시 */
-    private String adminStatCd;      /* 관리자 상태 코드 */
     private String adminAuthGrpUuid; /* 관리자 권한 그룹 UUID */
     private String adminAuthGrpNm;   /* 관리자 권한 그룹명 */
     private String adminAuthUuid;    /* 관리자 권한 UUID */

@@ -78,10 +78,10 @@
                     records: "resultData.totalCount"
                 }
                 , colModel: [
-                    {label: 'adminUuid', name: 'adminUuid', index: 'adminUuid', width: 80, align: 'center', hidden: true , key: true},
-                    {label: '관리자ID', name: 'adminLoginId',index: 'adminNm', width: 80, align: 'center'},
-                    {label: '관리자명', name: 'adminNm',index: 'adminNm', width: 100, align: 'center'},
-                    {label: '이메일',name: 'fullEmailAddr',index: 'fullEmailAddr',width: 150,align: 'center'}
+                    {label: 'adminUuid', name: 'adminUuid', index: 'adminUuid', hidden: true , key: true},
+                    {label: '관리자ID', name: 'adminLoginId',index: 'adminNm', width: 80, sortable: false, align: 'center'},
+                    {label: '관리자명', name: 'adminNm', index: 'adminNm', width: 100, sortable: false, align: 'center'},
+                    {label: '이메일', name: 'fullEmailAddr', index: 'fullEmailAddr', width: 150, sortable: false, align: 'center'}
                 ]
               //  , paginationEnabled: false
                 , cellEdit: true // 셀 편집 활성화
@@ -735,6 +735,9 @@
             <div class="popup-box">
                 <div class="popup-header">
                     <h2 class="popup-title" id="modalTitle">관리자 등록</h2>
+                    <button class="popup-close flex-none mLAuto"  type="button" onclick="closeAdminModal();">
+                        <img src="/static/images/icon_close.svg" alt="닫기">
+                    </button>
                 </div>
                 <div class="popup-body">
                     <div class="field-group mB20">

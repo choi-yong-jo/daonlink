@@ -44,10 +44,10 @@
                     }
                 },
                 { name: 'qnaUuid', label: 'qnaUuid', index: 'qnaUuid', width: 80, align: 'center', hidden: true , key: true},
-                { name: 'title', label: '질문', width: 300, align: 'left' },
-                { name: 'crtrNm', label: '작성자', width: 100 },
-                { name: 'crtnDt', label: '등록일', width: 150 },
-                { name: 'answerYn', label: '답변여부', width: 150 }
+                { name: 'title', label: '질문', width: 300, sortable: false, align: 'left' },
+                { name: 'crtrNm', label: '작성자', width: 100, sortable: false },
+                { name: 'crtnDt', label: '등록일', width: 150, sortable: false },
+                { name: 'answerYn', label: '답변여부', width: 150, sortable: false }
             ],
             datatype: "local",
             jsonReader  : {
@@ -83,6 +83,8 @@
                 });
             },
             ondblClickRow: function(rowid, iRow, iCol, e) {
+                if (jqg.isSkipEvent(rowid, e, this)) return;
+
                 fnQnaPopupDetail(rowid); // 게시판 상세 조회
             }
         });
@@ -263,29 +265,28 @@
 </script>
 <body>
 <main class="main-content">
-    <form id="searchForm" class="search-form border-bottom pb-3 mb-3" onsubmit="return false;">
     <!-- 상단 검색 -->
+    <form id="searchForm" class="search-form border-bottom pb-3 mb-3" onsubmit="return false;">
     <div class="search-area">
         <div class="search-area__content">
-            <div>
-                <div class="label-box label-box--lg">
-                    <label for="srchTitle">제목</label>
-                    <input id="srchTitle" name="srchTitle" type="text" placeholder="제목">
+            <div class="label-box label-box--lg">
+                <label for="srchTitle">제목</label>
+                <input id="srchTitle" name="srchTitle" type="text" placeholder="제목">
+            </div>
+
+
+            <div class="label-box">
+                <label for="srchSttDt">등록기간</label>
+                <div class="custom-date">
+                    <input type="date" id="srchSttDt" name="srchSttDt">
+                    <span class="custom-date__dash">-</span>
+                    <input type="date" id="srchStpDt" name="srchStpDt">
                 </div>
             </div>
-            <div class="search-area__content">
-                <div class="label-box">
-                    <label for="srchSttDt">기간</label>
-                    <div class="custom-date">
-                        <input type="date" id="srchSttDt" name="srchSttDt">
-                        <span class="custom-date__dash">-</span>
-                        <input type="date" id="srchStpDt" name="srchStpDt">
-                    </div>
-                </div>
-                <div class="label-box">
-                    <label for="srchCrtrNm">작성자</label>
-                    <input type="text" id="srchCrtrNm" name="srchCrtrNm" placeholder="작성자 입력">
-                </div>
+
+            <div class="label-box">
+                <label for="srchCrtrNm">작성자</label>
+                <input type="text" id="srchCrtrNm" name="srchCrtrNm" placeholder="작성자 입력">
             </div>
         </div>
 
@@ -297,7 +298,7 @@
 
     <div class="content-header">
         <h3 class="sub-title">Q&A 목록</h3>
-        <div class="btn-group mLAuto mT20 mB20">
+        <div class="btn-group mLAuto">
             <button class="btn" id="btnDel" onclick="fnBoardDel();">삭제</button>
             <button class="btn btn--primary" id="btnAdd" onclick="fnBoardAdd();">추가</button>
         </div>

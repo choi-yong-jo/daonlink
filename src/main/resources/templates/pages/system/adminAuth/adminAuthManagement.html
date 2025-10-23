@@ -1,6 +1,5 @@
 <!DOCTYPE html>
 <html lang="ko"
-      xmlns:th="http://www.thymeleaf.org"
       xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
       layout:decorate="~{layouts/layout_default}"
       layout:fragment="Content"
@@ -13,8 +12,6 @@
         //* window.onload
         //******************************************************************
         $(document).ready(function () {
-            do_utils.createCommCdCombo("srchAdminStatCd", "ADMIN_STAT_CD", "전체");
-
             $("#btnDetailToggle").on("click", function() {
                 console.log('click');
                 $("#detailSearch").slideToggle();
@@ -39,8 +36,8 @@
                 {name: 'adminAuthGrpNm', 	index: 'adminAuthGrpNm',  	width: 100, 	editable: false, sortable: false	},
                 {name: 'adminAuthGrpDesc',  index: 'adminAuthGrpDesc',  width: 200, 	editable: false, sortable: false	},
                 {name: 'grpUserCnt',    	index: 'grpUserCnt',     	width: 80,  	editable: false, sortable: false },
-                {name: 'crtrNm',    		index: 'crtrNm',    		width: 80,  	editable: false, sortable: false },
-                {name: 'crtnDttm',   		index: 'crtnDttm',    		width: 80,  	editable: false, sortable: false },
+                {name: 'modrNm',    		index: 'modrNm',    		width: 80,  	editable: false, sortable: false },
+                {name: 'modiDttm',   		index: 'modiDttm',    		width: 80,  	editable: false, sortable: false },
                 {name: 'updateBtn',   		index: 'updateBtn',    		width: 80,  	editable: false, sortable: false,    ...fnUpdate001() },
                 {name: '_rowStatus', 	 	index: '_rowStatus', 		hidden: true	},
                 {name: 'adminAuthGrpUuid',  index: 'adminAuthGrpUuid',  hidden: true,	key: true		}
@@ -162,7 +159,7 @@
         //******************************************************************
         function fnGridLoad003() {
             let $colModel	= [
-                {name: 'menuNm',				index: 'menuNm',				width: 100,		sortable: false,	align: "left"		},
+                {name: 'menuNm',				index: 'menuNm',				width: 100,		sortable: false,	align: "center"		},
                 {name: 'viewYnChk',				index: 'viewYnChk',				width: 80,		sortable: false,	align: "center",	...fnGrid003CheckboxFormatter("viewYn")		},
                 {name: 'saveYnChk',    			index: 'saveYnChk',    			width: 80,		sortable: false,	align: "center",	...fnGrid003CheckboxFormatter("saveYn")		},
                 {name: 'reqYnChk',    			index: 'reqYnChk', 	    		width: 80,  	sortable: false,	align: "center",	...fnGrid003CheckboxFormatter("reqYn")		},
@@ -194,6 +191,7 @@
                 jsonReader: {root: "resultData.adminAuthMenuMappingList"},
                 colModel    : jqg.fnApplyDefaultFormatter($colModel),
                 paginationEnabled	: false,
+                rownumbers: false,
                 rowNum		: 0,
                 height		: 200
             });
@@ -205,11 +203,10 @@
         function fnGridLoad004() {
             $("#grid004").jqGrid({
                 datatype    : "local",
-                colNames    : ['아이디', '이름', '상태', ''],
+                colNames    : ['아이디', '이름', ''],
                 colModel    : [
                     {name: 'adminLoginId', 	index: 'adminLoginId',	width: 100, 	sortable: false, 	editable: true 	},
                     {name: 'adminNm', 		index: 'adminNm', 	 	width: 100, 	sortable: false, 	editable: true 	},
-                    {name: 'adminStatNm',   index: 'adminStatNm',   width: 80,		sortable: false 	},
                     {name: 'adminUuid',		index: 'adminUuid',		hidden: true,	key: true			}
                 ],
                 jsonReader  : {root: "resultData.adminAuthAdminList"}
@@ -379,7 +376,6 @@
         //* 그리드1 초기화
         //******************************************************************
         function fnGrid001Reset() {
-            $("#spanGridCnt001").text(`(0)`);
             $("#grid001").jqGrid("clearGridData");
         }
 
@@ -387,7 +383,6 @@
         //* 그리드2 초기화
         //******************************************************************
         function fnGrid002Reset() {
-            $("#spanGridCnt002").text(`(0)`);
             $("#grid002").jqGrid("clearGridData");
         }
 
@@ -424,9 +419,24 @@
         //* 권한 상세 팝업 호출
         //******************************************************************
         function fnPopup002Open() {
+            if (isNotSelectAdminAuthGrp()) return;
+
             $("#form002")[0].reset();
             $('#form002').find('input[type=hidden]').val('');
             $("#popup002").addClass('is-open');
+        }
+
+        //******************************************************************
+        // 권한 그룹 선택 여부 반환
+        // - 권한 그룹 선택 안하면 true
+        //******************************************************************
+        function isNotSelectAdminAuthGrp() {
+            const rowId = $("#grid001").getGridParam("selrow");
+            if (do_utils.isEmpty(rowId) || rowId === 'emptyMsg') {
+                do_swal.alert('권한 그룹을 선택하세요.');
+                return true;
+            }
+            return false;
         }
 
         //******************************************************************
@@ -669,7 +679,7 @@
     </form>
 
     <div class="content-header">
-        <h3 class="sub-title">권한 그룹 목록 <span id="spanGridCnt001">(0)</span></h3>
+        <h3 class="sub-title">권한 그룹 목록</h3>
         <div class="btn-group mLAuto">
             <button class="btn btnSave" onclick="fnGridDelete001();">삭제</button>
             <button id="addRowBtn" class="btn btnSave btn--primary" onclick="fnPopup001Open();">추가</button>
@@ -682,7 +692,7 @@
     <div class="content-row content-row--50">
         <div class="content-row__left">
             <div class="content-header">
-                <h3 class="sub-title">권한 목록 <span id="spanGridCnt002">(0)</span></h3>
+                <h3 class="sub-title">권한 목록</h3>
                 <div class="btn-group mLAuto">
                     <button class="btn btnSave" onclick="fnGridDelete002();">삭제</button>
                     <button class="btn btnSave btn--primary" onclick="fnPopup002Open();">추가</button>
@@ -711,7 +721,12 @@
 <div class="popup-layer" id="authorAdminListPopup">
     <div class="popup-overlay"></div>
     <div class="popup-box">
-        <div class="popup-header"><h2 class="popup-title" id="modalsrchTitle">권한별 관리자 목록</h2></div>
+        <div class="popup-header">
+            <h2 class="popup-title" id="modalsrchTitle">권한별 관리자 목록</h2>
+            <button class="popup-close flex-none" onclick="fnCloseAuthorAdminPopup('master')">
+                <img src="/static/images/icon_close.svg" alt="닫기">
+            </button>
+        </div>
         <div class="popup-body">
             <form id="authorAdminPopupForm" class="mB20" onsubmit="return false;">
                 <input type="hidden" name="srchAdminAuthGrpUuid" id="srchAdminAuthGrpUuid">
@@ -726,10 +741,6 @@
                             <label for="srchAdminNm">이름</label>
                             <input type="text" id="srchAdminNm" name="srchAdminNm" placeholder="이름 입력">
                         </div>
-                        <div class="label-box">
-                            <label for="srchAdminStatCd">상태</label>
-                            <select id="srchAdminStatCd" name="srchAdminStatCd"></select>
-                        </div>
                     </div>
                     <div class="mLAuto">
                         <button class="btn btn--line" onclick="fnSearch004();">검색</button>
@@ -742,7 +753,8 @@
         </div>
         <div class="popup-footer">
             <div class="btn-group">
-                <button type="button" class="btn btn--cancel popup-close" onclick="fnCloseAuthorAdminPopup();">닫기</button>
+                <button type="button" class="btn btn--cancel popup-close" onclick="fnCloseAuthorAdminPopup();">닫기
+                </button>
             </div>
         </div>
     </div>
@@ -755,7 +767,7 @@
         <!-- ① 팝업 헤더 -->
         <div class="popup-header">
             <h2 class="popup-title mR20" id="modalTitle">권한 그룹 상세 정보</h2>
-            <button class="popup-close flex-none mLAuto"  onclick="fnClosePopUp001();">
+            <button class="popup-close flex-none mLAuto" onclick="fnClosePopUp001();">
                 <img src="/static/images/icon_close.svg" alt="닫기">
             </button>
         </div>
@@ -788,7 +800,8 @@
                         </table>
                     </div>
                     <div class="btn-group mT40">
-                        <button type="button" class="btn btn--cancel popup-close" onclick="fnClosePopUp001();">취소</button>
+                        <button type="button" class="btn btn--cancel popup-close" onclick="fnClosePopUp001();">취소
+                        </button>
                         <button type="button" class="btn btn--save" onclick="fnSave001();">저장</button>
                     </div>
                 </form>
@@ -804,7 +817,7 @@
         <!-- ① 팝업 헤더 -->
         <div class="popup-header">
             <h2 class="popup-title mR20" id="modalTitle002">권한 상세 정보</h2>
-            <button class="popup-close flex-none mLAuto"  onclick="fnClosePopUp002();">
+            <button class="popup-close flex-none mLAuto" onclick="fnClosePopUp002();">
                 <img src="/static/images/icon_close.svg" alt="닫기">
             </button>
         </div>
@@ -838,7 +851,8 @@
                         </table>
                     </div>
                     <div class="btn-group mT40">
-                        <button type="button" class="btn btn--cancel popup-close" onclick="fnClosePopUp002();">취소</button>
+                        <button type="button" class="btn btn--cancel popup-close" onclick="fnClosePopUp002();">취소
+                        </button>
                         <button type="button" class="btn btn--save" onclick="fnSave002();">저장</button>
                     </div>
                 </form>

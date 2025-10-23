@@ -62,17 +62,18 @@
 
             $grid.jqGrid({
                 datatype    : "local",
-                colNames    : ['상태', '결제수단구분', '결제수단', '수수료구분', '수수료금액구분', '율(%) 또는 건당', '최저수수료(원)', '수수료 적용 시작일자', '수수료 적용 종료일자', '', ''],
+                colNames    : ['상태', '결제수단구분', '결제수단', '수수료구분', '수수료금액구분', '율(%) 또는 건당', '최저수수료(원)', '수수료 적용 시작일자', '수수료 적용 종료일자', '삭제', '', ''],
                 colModel    : [
                     {name: '_rowStatus', 	    index: '_rowStatus',        align:'center', width: 50,  sortable: false     },
                     {name: 'payMethodTypCd', 	index: 'payMethodTypCd',    align:'center', width: 100, sortable: false,    editable: true,     ...fnGridSelecCreate("PAY_METHOD_TYP_CD")   },
                     {name: 'payMethodCd', 	    index: 'payMethodCd',       align:'center', width: 100, sortable: false,    editable: true,     ...fnGridSelecCreate("PAY_METHOD_CD")       },
                     {name: 'feeTypCd', 	        index: 'feeTypCd',          align:'center', width: 100, sortable: false,    editable: true,     ...fnGridSelecCreate("FEE_TYP_CD")          },
                     {name: 'feeAmtTypCd', 	    index: 'feeAmtTypCd',       align:'center', width: 100, sortable: false,    editable: true,     ...fnGridSelecCreate("FEE_AMT_TYP_CD")      },
-                    {name: 'feeVal', 	        index: 'feeVal',            align:'right',  width: 100, sortable: false,    editable: true,     formatter: 'currency', formatoptions: {decimalPlaces: 6, thousandsSeparator: ',', decimalSeparator: '.'} },
-                    {name: 'feeMinAmt', 	    index: 'feeMinAmt',         align:'right',  width: 100, sortable: false,    editable: true,     formatter: 'currency', formatoptions: {decimalPlaces: 0, thousandsSeparator: ',', decimalSeparator: '.'}   },
-                    {name: 'feeSttDt', 	        index: 'feeSttDt',          align:'center', width: 100, sortable: false,    editable: true,     ...fnDataCustom() },
-                    {name: 'feeStpDt', 	        index: 'feeStpDt',          align:'center', width: 100, sortable: false,    editable: true,     ...fnDataCustom() },
+                    {name: 'feeVal', 	        index: 'feeVal',            align:'right',  width: 100, sortable: false,    editable: true,     formatter: 'currency',  formatoptions: {decimalPlaces: 6, thousandsSeparator: ',', decimalSeparator: '.'} },
+                    {name: 'feeMinAmt', 	    index: 'feeMinAmt',         align:'right',  width: 100, sortable: false,    editable: true,     formatter: 'integer'    },
+                    {name: 'feeSttDt', 	        index: 'feeSttDt',          align:'center', width: 100, sortable: false,    editable: true,     ...fnDataCustom()       },
+                    {name: 'feeStpDt', 	        index: 'feeStpDt',          align:'center', width: 100, sortable: false,    editable: true,     ...fnDataCustom()       },
+                    {name: 'delBtn', 	        index: 'delBtn',            align:'center', width: 100, sortable: false,    ...fnDelBtnCustom() },
                     {name: 'companyUuid', 	    index: 'companyUuid',  	    hidden: true    },
                     {name: 'feeUuid', 	        index: 'feeUuid',  	        hidden: true,   key: true   }
                 ],
@@ -80,17 +81,25 @@
                     root: "resultData.feeList",
                     records: "resultData.totalCount"
                 },
-                cellEdit: true, // 셀 편집 활성화
+                cellEdit: false, // 셀 편집 활성화
                 height: '318px',
                 paginationEnabled: false,
                 rowNum: 0,
-                loadComplete: function() {
-                    // 그리드에 있는 모든 행 ID를 가져옴
-                    let ids = $(this).jqGrid('getDataIDs');
+                onCellSelect: function(rowid, iCol, cellcontent, e) {
+                    let colModel = $(this).jqGrid('getGridParam', 'colModel');
+                    let colName = colModel[iCol].name; // 클릭된 셀의 열 이름 가져오기
+                    let _rowStatus = $(this).jqGrid('getCell', rowid, '_rowStatus');
 
-                    // 각 행 ID를 순회하며 editRow 메서드 호출
-                    for (let i = 0; i < ids.length; i++) {
-                        fnGrid002RowCus(ids[i]);
+                    if(_rowStatus === "D" || colName === "delBtn") {
+                        $(this).jqGrid("saveRow", rowid);    // 저장 모드로 변경
+                    } else {
+                        // 행 내부에 input, select 등의 편집 가능한 요소가 있는지 확인
+                        let row = $("#" + rowid);
+                        if (row.find("input, select").length > 0) {
+                            return;
+                        }
+
+                        fnGrid002RowCus(rowid);
                     }
                 }
             });
@@ -105,26 +114,36 @@
         }
 
         //******************************************************************
+        //* 수수료 목록 삭제 버튼
+        //******************************************************************
+        function fnDelBtnCustom() {
+            return {
+                formatter : function(cellValue, options, rowObject) {
+                    return `<button class="btn btn--primary btnAdd" onClick="fnFeeDelete('${options.rowId}')">삭제</button>`
+                }
+            };
+        }
+
+        //******************************************************************
         //* 수수료 목록 행 커스텀
         //******************************************************************
         function fnGrid002RowCus(rowid) {
             let $grid = $("#grid002");
 
-            // 각 날짜값 파싱 (yyyy-mm-dd 또는 실제 데이터 포맷에 맞게!)
+            // 행 데이터 출력
             let rowData = $grid.jqGrid("getRowData", rowid);
+
+            // 각 날짜값 파싱 (yyyy-mm-dd 또는 실제 데이터 포맷에 맞게!)
             let feeSttDt = rowData.feeSttDt ? rowData.feeSttDt.replace(/[^0-9]/g, '') : null;   // 수수료 적용 시작 일자
             let feeStpDt = rowData.feeStpDt ? rowData.feeStpDt.replace(/[^0-9]/g, '') : null;   // 수수료 적용 종료 일자
-            let today = (function() {
-                let d = new Date();
-                return d.getFullYear() + ('0'+(d.getMonth()+1)).slice(-2) + ('0'+d.getDate()).slice(-2);
-            })();
+            let today = fnTodaysDate();
 
             $grid.jqGrid('editRow', rowid);  // 편집모드 활성화
 
             fnAttachFeeAmtTypCdHandler(rowid);  // 수수료금액구분 변경 이벤트
 
             // 조건: 시작 < 오늘 < 종료
-            if (feeSttDt && feeStpDt && feeSttDt < today && today < feeStpDt) {
+            if (feeSttDt && feeStpDt && feeSttDt <= today && today <= feeStpDt) {
                 // 비활성화 할 필드 목록
                 const noEditFields = ['payMethodTypCd', 'payMethodCd', 'feeTypCd', 'feeAmtTypCd', 'feeVal', 'feeMinAmt', 'feeSttDt'];
 
@@ -177,15 +196,16 @@
         }
 
         //******************************************************************
-        //* 수수료 이전적용내역 목록 그리드 생성
+        //* 수수료 이력 목록 그리드 생성
         //******************************************************************
         function fnGridLoad003() {
             let $grid = $("#grid003");
 
             $grid.jqGrid({
                 datatype    : "local",
-                colNames    : ['결제수단구분', '결제수단', '수수료구분', '수수료금액구분', '율(%) 또는 건당', '최저수수료(원)', '수수료 적용 시작일자', '수수료 적용 종료일자'],
+                colNames    : ['상태', '결제수단구분', '결제수단', '수수료구분', '수수료금액구분', '율(%) 또는 건당', '최저수수료(원)', '수수료 적용 시작일자', '수수료 적용 종료일자'],
                 colModel    : [
+                    {name: 'changeTypNm', 	    index: 'changeTypNm',       align:'center', width: 100, sortable: false },
                     {name: 'payMethodTypNm', 	index: 'payMethodTypNm',    align:'center', width: 100, sortable: false },
                     {name: 'payMethodNm', 	    index: 'payMethodNm',       align:'center', width: 100, sortable: false },
                     {name: 'feeTypNm', 	        index: 'feeTypNm',          align:'center', width: 100, sortable: false },
@@ -222,7 +242,29 @@
                 },
                 editoptions: {
                     dataInit: function (element) {
+                        let nextDay = fnNextDay();
+
+                        // 기본 date타입 및 min 셋팅
                         $(element).attr("type", "date");
+                        $(element).attr("min", nextDay);    // 내일부터 선택 가능
+
+                        // 포커스아웃 시 입력값 유효성 검사
+                        $(element).on("blur", function () {
+                            let val = $(this).val();
+                            let nextDay = fnNextDay();
+                            if(!val) return;
+
+                            // 입력값이 오늘 이하(과거~오늘)이면 에러!
+                            if(val <= nextDay) {
+                                // 1. 알림
+                                do_swal.alert('오늘을 포함한 과거 날짜는 입력할 수 없습니다.');
+                                // 2. 값 초기화(또는 원래값 복원)
+                                $(this).val('');
+                                // 3. 필요하면 포커스 재진입
+                                setTimeout(() => { this.focus(); }, 10);
+
+                            }
+                        });
                     }
                 }
             };
@@ -357,6 +399,8 @@
             defaultData._rowStatus = "C";
             defaultData.companyUuid = gridRowData.companyUuid;
             defaultData.feeUuid = "";
+            defaultData.feeSttDt = fnNextDay();
+            defaultData.feeStpDt = "9999-12-31";
 
             let newRowId = jqg.fnGridAddRow("grid002", defaultData);
 
@@ -394,16 +438,21 @@
         function fnFeeSave() {
             let $grid = $("#grid002");
             let isRowSave = true;
+            let saveRowCnt = 0;
 
             // 그리드에 있는 모든 행 ID를 가져옴
             let ids = $grid.jqGrid('getDataIDs');
 
-            // 각 행 ID를 순회하며 editRow 메서드 호출
+            // 모든행을 저장모드로 변경
             for(let i = 0; i < ids.length; i++) {
                 $grid.jqGrid("saveRow", ids[i]);    // 저장 모드로 변경
+            }
 
+            // 각 행 ID를 순회하며 editRow 메서드 호출
+            for(let i = 0; i < ids.length; i++) {
                 let rowData = $grid.jqGrid("getRowData", ids[i]);
 
+                let _rowStatus = rowData._rowStatus;
                 let payMethodTypCd = rowData.payMethodTypCd;
                 let payMethodCd = rowData.payMethodCd;
                 let feeTypCd = rowData.feeTypCd;
@@ -415,59 +464,110 @@
 
                 let requiredMsg = "은(는) 필수 입력 입니다.";
 
-                if(do_utils.isEmpty(payMethodTypCd)) {
-                    do_swal.alert("[" + (i + 1) + "행]의 결제수단구분" + requiredMsg);
-                    isRowSave = false;
-                    break;
-                } else if(do_utils.isEmpty(payMethodCd)) {
-                    do_swal.alert("[" + (i + 1) + "행]의 결제수단" + requiredMsg);
-                    isRowSave = false;
-                    break;
-                } else if(do_utils.isEmpty(feeTypCd)) {
-                    do_swal.alert("[" + (i + 1) + "행]의 수수료구분" + requiredMsg);
-                    isRowSave = false;
-                    break;
-                } else if(do_utils.isEmpty(feeAmtTypCd)) {
-                    do_swal.alert("[" + (i + 1) + "행]의 수수료금액구분" + requiredMsg);
-                    isRowSave = false;
-                    break;
-                } else if(do_utils.isEmpty(feeSttDt)) {
-                    do_swal.alert("[" + (i + 1) + "행]의 수수료적용 시작일자" + requiredMsg);
-                    isRowSave = false;
-                    break;
-                } else if(do_utils.isEmpty(feeStpDt)) {
-                    do_swal.alert("[" + (i + 1) + "행]의 수수료적용 종료일자" + requiredMsg);
-                    isRowSave = false;
-                    break;
-                } else if(feeSttDt > feeStpDt) {
-                    do_swal.alert("[" + (i + 1) + "행]의 수수료적용 시작일자가 종료일자보다 큽니다.");
-                    isRowSave = false;
-                    break;
-                }
-
-                // 연속된 날짜 체크 ======================================
-                // 현재 행
-                let upperRow = $grid.jqGrid("getRowData", ids[i]);
-                let upperSttDt = upperRow.feeSttDt ? upperRow.feeSttDt.replace(/[^0-9]/g, '') : null;
-                let upperStpDt = upperRow.feeStpDt ? upperRow.feeStpDt.replace(/[^0-9]/g, '') : null;
-
-                // 아래 행(바로 아래쪽)
-                let lowerRow = $grid.jqGrid("getRowData", ids[i + 1]);
-                let lowerSttDt = lowerRow.feeSttDt ? lowerRow.feeSttDt.replace(/[^0-9]/g, '') : null;
-                let lowerStpDt = lowerRow.feeStpDt ? lowerRow.feeStpDt.replace(/[^0-9]/g, '') : null;
-
-                // 현재행의 시작일자 - 1일은 다음행의 종료일자와 동일해야한다.
-                let upperSttDtIsPerDay = do_date.getPerDateStr(upperSttDt);
-
-                // 다음행의 종료일자가 NULL이 아닐경우에 체크
-                if(!do_utils.isEmpty(lowerStpDt)) {
-                    if(upperSttDtIsPerDay !== lowerStpDt) {
-                        do_swal.alert(`[(행 ${i+2})의 종료일 +1] 과 [(행 ${i+1})의 시작일]이 이어지도록 등록하세요. 아래 기간의 끝 다음날이 바로 위 기간의 시작이어야 합니다. [${i+2}행]~[${i+1}행]`);
+                if(_rowStatus !== "D" && !do_utils.isEmpty(_rowStatus)) {
+                    if(do_utils.isEmpty(payMethodTypCd)) {
+                        do_swal.alert("[" + (i + 1) + "행]의 결제수단구분" + requiredMsg);
+                        isRowSave = false;
+                        break;
+                    } else if(do_utils.isEmpty(payMethodCd)) {
+                        do_swal.alert("[" + (i + 1) + "행]의 결제수단" + requiredMsg);
+                        isRowSave = false;
+                        break;
+                    } else if(do_utils.isEmpty(feeTypCd)) {
+                        do_swal.alert("[" + (i + 1) + "행]의 수수료구분" + requiredMsg);
+                        isRowSave = false;
+                        break;
+                    } else if(do_utils.isEmpty(feeAmtTypCd)) {
+                        do_swal.alert("[" + (i + 1) + "행]의 수수료금액구분" + requiredMsg);
+                        isRowSave = false;
+                        break;
+                    } else if(do_utils.isEmpty(feeSttDt)) {
+                        do_swal.alert("[" + (i + 1) + "행]의 수수료적용 시작일자" + requiredMsg);
+                        isRowSave = false;
+                        break;
+                    } else if(do_utils.isEmpty(feeStpDt)) {
+                        do_swal.alert("[" + (i + 1) + "행]의 수수료적용 종료일자" + requiredMsg);
+                        isRowSave = false;
+                        break;
+                    } else if(feeSttDt > feeStpDt) {
+                        do_swal.alert("[" + (i + 1) + "행]의 수수료적용 시작일자가 종료일자보다 큽니다.");
                         isRowSave = false;
                         break;
                     }
                 }
             }
+
+            if(isRowSave) {
+                for(let i = 0; i < ids.length; i++) {
+                    let rowData = $grid.jqGrid("getRowData", ids[i]);
+                    if (rowData._rowStatus === "C" || rowData._rowStatus === "U" || rowData._rowStatus === "D") {
+                        saveRowCnt++;
+                    }
+                }
+
+                if(saveRowCnt === 0) {
+                    do_swal.alert("신규, 수정, 삭제된 데이터가 없습니다.");
+                    isRowSave = false;
+                }
+            }
+
+            // 일반 벨리데이션 체크가 끝나고 연속된 날짜 체크 시작 =========================================
+            // 모든 데이터를 그룹핑(키: 결제구분-결제수단-수수료금액구분)
+            let rowGroups = {}; // 예시: { 'A-B-X': [rowObj, rowObj...], ... }
+
+            for(let i = 0; i < ids.length; i++) {
+                let row = $grid.jqGrid("getRowData", ids[i]);
+
+                // _rowStatus가 'D'면 건너뜀
+                if(row._rowStatus === 'D') continue;
+
+                let key = [
+                    row.payMethodTypCd || '',   // 결제수단구분
+                    row.payMethodCd   || '',    // 결제수단
+                    row.feeTypCd   || ''        // 수수료구분
+                ].join('||');
+                if(!rowGroups[key]) rowGroups[key] = [];
+                rowGroups[key].push({ ...row, __rowIdx: i, __jqId: ids[i] }); // (원본순번, jqGrid id 포함)
+            }
+
+            if(isRowSave) {
+                for(const key in rowGroups) {
+                    // 그룹별 기간 오름차순(종료일자 기준) 정렬: 기간뒤→앞 순으로 sort
+                    let groupRows = rowGroups[key].sort((a, b) => {
+                        // 종료일자가 같으면 시작일자 비교
+                        let aEnd = a.feeStpDt ? a.feeStpDt.replace(/[^0-9]/g, '') : '';
+                        let bEnd = b.feeStpDt ? b.feeStpDt.replace(/[^0-9]/g, '') : '';
+                        if(aEnd === bEnd){
+                            let aStart = a.feeSttDt ? a.feeSttDt.replace(/[^0-9]/g, '') : '';
+                            let bStart = b.feeSttDt ? b.feeSttDt.replace(/[^0-9]/g, '') : '';
+                            return bStart.localeCompare(aStart);
+                        }
+                        return bEnd.localeCompare(aEnd);
+                    });
+
+                    for(let i = 0; i < groupRows.length-1; i++) {
+                        const upper = groupRows[i];
+                        const lower = groupRows[i+1];
+
+                        // upper: 앞쪽(위)구간, lower: 아래쪽(뒤)구간
+                        let upperSttDt = upper.feeSttDt ? upper.feeSttDt.replace(/[^0-9]/g, '') : null;
+                        let lowerStpDt = lower.feeStpDt ? lower.feeStpDt.replace(/[^0-9]/g, '') : null;
+                        let upperSttDtMinus1 = do_date.getDateCalcStr(upperSttDt, -1);
+
+                        if(!do_utils.isEmpty(lowerStpDt)){
+                            if(upperSttDtMinus1 !== lowerStpDt){
+                                do_swal.alert(
+                                    `[${upper.__rowIdx+1}행 ~ ${lower.__rowIdx+1}행]동일 그룹(결제수단구분, 결제수단, 수수료금액구분)의 기간이 끊겨 있습니다.바로 아래 행의 종료일자 +1일이, 위 행의 시작일자와 반드시 이어지게 입력하세요.`
+                                );
+                                isRowSave = false;
+                                break;
+                            }
+                        }
+                    }
+                    if(!isRowSave) break;
+                }
+            }
+            // 일반 벨리데이션 체크가 끝나고 연속된 날짜 체크 종료 =========================================
 
             // 벨리데이션 실패시 다시 전체 편집모드
             if(!isRowSave) {
@@ -475,6 +575,66 @@
                     fnGrid002RowCus(ids[i]);
                 }
             }
+
+            // 저장처리
+            if(isRowSave) {
+                let url = "/api/feeMng/saveFeeMng";
+                let params = {
+                    feeSaveList : $("#grid002").jqGrid("getRowData")
+                };
+                let callBackFn = ( result ) => {
+                    do_swal.alert( result.resultMsg , function() {
+                        fnSearchGrid002Data();
+                    });
+                };
+
+                do_ajax.tokenAjax(url, params, callBackFn);
+            }
+        }
+
+        //******************************************************************
+        //* 수수료 목록 "삭제" 버튼 클릭 이벤트
+        //******************************************************************
+        function fnFeeDelete(rowid) {
+            let $grid = $("#grid002");
+
+            $grid.jqGrid("saveRow", rowid);    // 저장 모드로 변경
+
+            let rowData = $grid.jqGrid("getRowData", rowid);
+
+            let _rowStatus = rowData._rowStatus;
+
+            // 단순 추가된 행을 삭제처리하면 행을 삭제한다.
+            if(_rowStatus === "C") {
+                $grid.jqGrid("delRowData", rowid);
+            }
+
+            // 적용중인 수수료는 삭제가 불가능하게 막는다.
+            let feeSttDt = rowData.feeSttDt ? rowData.feeSttDt.replace(/[^0-9]/g, '') : null;   // 수수료 적용 시작 일자
+            let feeStpDt = rowData.feeStpDt ? rowData.feeStpDt.replace(/[^0-9]/g, '') : null;   // 수수료 적용 종료 일자
+            let today = fnTodaysDate();
+
+            // 조건: 시작 < 오늘 < 종료
+            if (feeSttDt && feeStpDt && feeSttDt <= today && today <= feeStpDt) {
+                do_swal.alert("적용중인 수수료는 삭제가 불가능 합니다.");
+                fnGrid002RowCus(rowid);
+                return;
+            }
+
+            $grid.jqGrid("setCell", rowid, "_rowStatus", "D");
+            $grid.jqGrid("setRowData", rowid, false, {
+                "background-color": "#f86e6e"
+            });
+        }
+
+        //******************************************************************
+        //* 오늘일자 조회
+        //******************************************************************
+        function fnTodaysDate() {
+            return (function() {
+                let d = new Date();
+                return d.getFullYear() + ('0'+(d.getMonth()+1)).slice(-2) + ('0'+d.getDate()).slice(-2);
+            })();
         }
     </script>
 
@@ -512,7 +672,7 @@
     <div class="content-header">
         <h3 class="sub-title">수수료 목록</h3>
         <div class="btn-group mLAuto">
-            <button data-popup-open="popupSample1" class="btn btnAdd" onclick="fnOpenFeeHistPopup()">이전적용내역</button>
+            <button data-popup-open="popupSample1" class="btn btnAdd" onclick="fnOpenFeeHistPopup()">수수료이력</button>
             <button data-popup-open="companyPopup" class="btn btnAdd" onclick="fnAddFeeRow();">추가</button>
             <button data-popup-open="companyPopup" class="btn btnAdd" onclick="fnFeeSave();">저장</button>
         </div>
@@ -531,7 +691,7 @@
         <div class="popup-overlay"></div>
         <div class="popup-box popup-box--lg">
             <div class="popup-header">
-                <h2 class="popup-title">이전 적용내역</h2>
+                <h2 class="popup-title">수수료이력</h2>
                 <button class="popup-close flex-none"  onclick="fnFeeCloseHistPopUp();">
                     <img src="/static/images/icon_close.svg" alt="닫기">
                 </button>

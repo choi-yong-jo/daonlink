@@ -175,6 +175,7 @@ public class AdminAuthServiceImpl implements AdminAuthService {
                 .srchAdminAuthGrpUuid(pReqAdminAuthAdminListDTO.getSrchAdminAuthGrpUuid())
                 .srchAdminAuthUuid(pReqAdminAuthAdminListDTO.getSrchAdminAuthUuid())
                 .srchAdminNm(pReqAdminAuthAdminListDTO.getSrchAdminNm())
+                .srchAdminLoginId(pReqAdminAuthAdminListDTO.getSrchAdminLoginId())
                 .build();
 
         List<BizAdminDTO> rsAdminList = cBizAdmin.findList(cSrchBizAdminDTO);
