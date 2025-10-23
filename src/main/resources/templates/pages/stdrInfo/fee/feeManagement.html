@@ -620,6 +620,7 @@
             // 단순 추가된 행을 삭제처리하면 행을 삭제한다.
             if(_rowStatus === "C") {
                 $grid.jqGrid("delRowData", rowid);
+                return;
             }
 
             // 적용중인 수수료는 삭제가 불가능하게 막는다.
