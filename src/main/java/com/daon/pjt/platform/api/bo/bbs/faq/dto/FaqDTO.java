@@ -18,6 +18,9 @@ public class FaqDTO implements Serializable {
     @Schema(description = "FAQ고유ID", example = "")
     private String faqUuid;
 
+    @Schema(description = "FAQ카테고리코드명", example = "")
+    private String faqCtgryCdNm;
+
     @Schema(description = "질문", example = "")
     private String question;
 
