@@ -419,9 +419,24 @@
         //* 권한 상세 팝업 호출
         //******************************************************************
         function fnPopup002Open() {
+            if (isNotSelectAdminAuthGrp()) return;
+
             $("#form002")[0].reset();
             $('#form002').find('input[type=hidden]').val('');
             $("#popup002").addClass('is-open');
+        }
+
+        //******************************************************************
+        // 권한 그룹 선택 여부 반환
+        // - 권한 그룹 선택 안하면 true
+        //******************************************************************
+        function isNotSelectAdminAuthGrp() {
+            const rowId = $("#grid001").getGridParam("selrow");
+            if (do_utils.isEmpty(rowId) || rowId === 'emptyMsg') {
+                do_swal.alert('권한 그룹을 선택하세요.');
+                return true;
+            }
+            return false;
         }
 
         //******************************************************************
