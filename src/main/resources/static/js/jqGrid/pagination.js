@@ -282,6 +282,7 @@ jqg.drawCustomPagination = function (gridId, pagerId, containerId) {
 jqg.goPage = function (gridId, pageNo, rowNum) {
     let $grid = $("#" + gridId);
     let offset = (pageNo - 1) * rowNum;               // 시작 인덱스
+    offset = offset < 0 ? 0 : offset;
 
     // 기존 postData 읽기
     let oldPostData = $grid.getGridParam("postData");

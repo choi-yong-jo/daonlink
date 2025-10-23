@@ -21,6 +21,7 @@
             , modr_uuid                                     /* 변경자고유ID */
             , modi_dttm                                     /* 변경일시 */
             <!-- 추가 -->
+            , fn_get_code_name('FAQ_CTGRY_CD', faq_ctgry_cd) AS faq_ctgry_cd_nm  /* FAQ카테고리코드명 */
             , fn_get_admin_name(crtr_uuid) AS crtr_nm       /* 생성자명 */
             , to_char(crtn_dttm, 'YYYY-MM-DD') AS crtn_dt   /* 생성일자 */
             , fn_get_admin_name(modr_uuid) AS modr_nm       /* 변경자명 */

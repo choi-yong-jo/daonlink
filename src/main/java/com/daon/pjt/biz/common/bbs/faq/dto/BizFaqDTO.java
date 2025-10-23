@@ -28,6 +28,7 @@ public class BizFaqDTO extends CommonDTO {
     private LocalDateTime modiDttm;   //변경일시
 
     // 추가
+    private String faqCtgryCdNm;      //FAQ카테고리코드명
     private String crtrNm;            //생성자명
     private String crtnDt;            //생성일자
     private String modrNm;            //변경자명
