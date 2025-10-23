@@ -21,7 +21,7 @@ public interface BizFee {
 
     void executeModify(BizFeeMstDTO bizFeeMstDTO);
 
-    void executeRemove(String feeUuid);
+    void executeRemove(String feeUuid, String modrUuid);
 
     List<BizFeeHisDTO> findHisList(BizSrchFeeHisDTO bizSrchFeeHisDTO);
 

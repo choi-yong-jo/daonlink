@@ -228,7 +228,7 @@ public class FeeServiceImpl implements FeeService {
 
             } else if ("D".equals(feeSaveDTO.getFlag())) {
                 //삭제
-                bizFee.executeRemove(bizFeeMstDTO.getFeeUuid());
+                bizFee.executeRemove(bizFeeMstDTO.getFeeUuid(), adminUuid);
                 //이력
                 BizFeeHisDTO hisDTO = BizFeeHisDTO.builder()
                         .feeUuid(bizFeeMstDTO.getFeeUuid())
