@@ -431,7 +431,7 @@
     //******************************************************************
     function isNotSelectMasterCode() {
         let commCdGrpUuid = $("#grid1").getGridParam("selrow");
-        if (do_utils.isEmpty( commCdGrpUuid )) {
+        if (do_utils.isEmpty(commCdGrpUuid) || commCdGrpUuid === 'emptyMsg') {
             do_swal.alert('마스터 코드를 선택하세요.');
             return true;
         }
