@@ -1,6 +1,5 @@
 <!DOCTYPE html>
 <html lang="ko"
-      xmlns:th="http://www.thymeleaf.org"
       xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
       layout:decorate="~{layouts/layout_default}"
       layout:fragment="Content"
@@ -284,6 +283,7 @@
         };
         let callbackFn = function (result) {
             let data = result.resultData.commCdDtl;
+            console.log(typeof data.sortSeq, data.sortSeq);
             setFormValues(data, 'commonCodeForm');
         }
         do_ajax.tokenAjax(url, params, callbackFn);
@@ -563,24 +563,27 @@
     function setFormValues(data, formId) {
         Object.keys(data).forEach(function (key) {
             const $input = $("#" + formId + " [name='" + key + "']");  // name 속성 선택자 사용
-            if ($input.length > 0 && $input.is('input, textarea, select')) {
-                const value = data[key] || '';
-                $input.val(value);
-            }
+            setValue($input, data[key]);
 
-            let first = key.substring(0,1).toUpperCase();
-            let last = key.substring(1);
-
-            console.log( "'org" + first + last + "'" );
-
+            const first = key.substring(0,1).toUpperCase();
+            const last = key.substring(1);
             const $orgInput = $("#" + formId + " [name='org" + first + last + "']");  // name 속성 선택자 사용
-            if ($orgInput.length > 0 && $orgInput.is('input, textarea, select')) {
-                const value = data[key] || '';
-                $orgInput.val(value);
-            }
+            setValue($orgInput, data[key]);
         });
     }
 
+    function setValue($field, value) {
+        if ($field.length < 1 || !$field.is('input, textarea, select')) {
+            return;
+        }
+
+        value = (value !== null && value !== undefined) ? value : '';
+        if (typeof value === 'number' && $field.attr('type') === 'number') {
+            $field.val(String(value));
+        } else {
+            $field.val(value);
+        }
+    }
 </script>
 <main class="main-content">
     <!-- 상단 검색 -->
