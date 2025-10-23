@@ -93,6 +93,12 @@
                     if(_rowStatus === "D" || colName === "delBtn") {
                         $(this).jqGrid("saveRow", rowid);    // 저장 모드로 변경
                     } else {
+                        // 행 내부에 input, select 등의 편집 가능한 요소가 있는지 확인
+                        let row = $("#" + rowid);
+                        if (row.find("input, select").length > 0) {
+                            return;
+                        }
+
                         fnGrid002RowCus(rowid);
                     }
                 }
@@ -197,8 +203,9 @@
 
             $grid.jqGrid({
                 datatype    : "local",
-                colNames    : ['결제수단구분', '결제수단', '수수료구분', '수수료금액구분', '율(%) 또는 건당', '최저수수료(원)', '수수료 적용 시작일자', '수수료 적용 종료일자'],
+                colNames    : ['상태', '결제수단구분', '결제수단', '수수료구분', '수수료금액구분', '율(%) 또는 건당', '최저수수료(원)', '수수료 적용 시작일자', '수수료 적용 종료일자'],
                 colModel    : [
+                    {name: 'changeTypNm', 	    index: 'changeTypNm',       align:'center', width: 100, sortable: false },
                     {name: 'payMethodTypNm', 	index: 'payMethodTypNm',    align:'center', width: 100, sortable: false },
                     {name: 'payMethodNm', 	    index: 'payMethodNm',       align:'center', width: 100, sortable: false },
                     {name: 'feeTypNm', 	        index: 'feeTypNm',          align:'center', width: 100, sortable: false },
@@ -647,7 +654,7 @@
     <div class="content-header">
         <h3 class="sub-title">수수료 목록</h3>
         <div class="btn-group mLAuto">
-            <button data-popup-open="popupSample1" class="btn btnAdd" onclick="fnOpenFeeHistPopup()">이전적용내역</button>
+            <button data-popup-open="popupSample1" class="btn btnAdd" onclick="fnOpenFeeHistPopup()">수수료이력</button>
             <button data-popup-open="companyPopup" class="btn btnAdd" onclick="fnAddFeeRow();">추가</button>
             <button data-popup-open="companyPopup" class="btn btnAdd" onclick="fnFeeSave();">저장</button>
         </div>
@@ -666,7 +673,7 @@
         <div class="popup-overlay"></div>
         <div class="popup-box popup-box--lg">
             <div class="popup-header">
-                <h2 class="popup-title">이전 적용내역</h2>
+                <h2 class="popup-title">수수료이력</h2>
                 <button class="popup-close flex-none"  onclick="fnFeeCloseHistPopUp();">
                     <img src="/static/images/icon_close.svg" alt="닫기">
                 </button>
