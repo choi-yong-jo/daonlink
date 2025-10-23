@@ -343,22 +343,13 @@
     // - 하위 코드도 함께 삭제
     //******************************************************************
     function deleteDataGrid1() {
-        /*let deleteTargetIds = jqg.fnGetSelectedRowIds("grid1");*/
-
-        let selectedRows = $("#grid1").jqGrid('getGridParam', 'selarrrow'); // 선택된 row id 배열
-
-        let deleteTargetIds = [];
-
-        selectedRows.forEach(rowId => {
-            const rowData = $("#grid1").jqGrid('getRowData', rowId);
-            deleteTargetIds.push({ commCdGrpUuid: rowData.commCdGrpUuid });
-        });
-        if (do_utils.isEmpty(deleteTargetIds) || deleteTargetIds.length === 0) {
+        const deleteTargetIds = $("#grid1").jqGrid('getGridParam', 'selarrrow'); // 선택된 row id 배열
+        if (do_utils.isEmpty(deleteTargetIds)
+            || deleteTargetIds.length === 0
+            || (deleteTargetIds.length === 1 && deleteTargetIds[0] === 'emptyMsg')) {
             do_swal.alert("선택된 데이터가 없습니다.");
             return;
         }
-
-        console.log(deleteTargetIds,"그룹코드삭제");
 
         do_swal.confirm("공통코드 그룹을 삭제 하시겠습니까?", function(isConfirmed) {
             if(isConfirmed) {
@@ -384,17 +375,9 @@
     function deleteDataGrid2() {
         if (isNotSelectMasterCode()) return;
 
-        let commCdGrpUuid = $("#grid1").getGridParam("selrow");
+        const deleteTargetIds = $("#grid2").jqGrid('getGridParam', 'selarrrow'); // 선택된 row id 배열
+        const rowData = $("#grid2").jqGrid('getRowData', deleteTargetIds[0]);
 
-        let selectedRows = $("#grid2").jqGrid('getGridParam', 'selarrrow'); // 선택된 row id 배열
-        /*let deleteTargetIds = jqg.fnGetSelectedRowIds("grid2");*/
-        let deleteTargetIds = [];
-        selectedRows.forEach(rowId => {
-            const rowData = $("#grid2").jqGrid('getRowData', rowId);
-            deleteTargetIds.push({ commCdDtlUuid: rowData.commCdDtlUuid });
-        });
-
-        console.log(deleteTargetIds,"하위코드삭제")
         if (do_utils.isEmpty(deleteTargetIds) || deleteTargetIds.length === 0) {
             do_swal.alert("선택된 데이터가 없습니다.");
             return;
@@ -404,7 +387,7 @@
             if(isConfirmed) {
                 let url = "/api/commonCode/removeCommonCodeGrpDtl";
                 let params = {
-                    commCdGrpUuid : commCdGrpUuid
+                    commCdGrpUuid : rowData.commCdGrpUuid
                     , removeTargetKeyList : deleteTargetIds
                 };
 
