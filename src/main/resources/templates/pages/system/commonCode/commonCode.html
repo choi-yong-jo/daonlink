@@ -375,17 +375,9 @@
     function deleteDataGrid2() {
         if (isNotSelectMasterCode()) return;
 
-        let commCdGrpUuid = $("#grid1").getGridParam("selrow");
+        const deleteTargetIds = $("#grid2").jqGrid('getGridParam', 'selarrrow'); // 선택된 row id 배열
+        const rowData = $("#grid2").jqGrid('getRowData', deleteTargetIds[0]);
 
-        let selectedRows = $("#grid2").jqGrid('getGridParam', 'selarrrow'); // 선택된 row id 배열
-        /*let deleteTargetIds = jqg.fnGetSelectedRowIds("grid2");*/
-        let deleteTargetIds = [];
-        selectedRows.forEach(rowId => {
-            const rowData = $("#grid2").jqGrid('getRowData', rowId);
-            deleteTargetIds.push({ commCdDtlUuid: rowData.commCdDtlUuid });
-        });
-
-        console.log(deleteTargetIds,"하위코드삭제")
         if (do_utils.isEmpty(deleteTargetIds) || deleteTargetIds.length === 0) {
             do_swal.alert("선택된 데이터가 없습니다.");
             return;
@@ -395,7 +387,7 @@
             if(isConfirmed) {
                 let url = "/api/commonCode/removeCommonCodeGrpDtl";
                 let params = {
-                    commCdGrpUuid : commCdGrpUuid
+                    commCdGrpUuid : rowData.commCdGrpUuid
                     , removeTargetKeyList : deleteTargetIds
                 };
 
