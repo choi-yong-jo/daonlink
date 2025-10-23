@@ -34,13 +34,14 @@
         //* 권한 그룹 목록 그리드 생성
         //******************************************************************
         function fnGridLoad001() {
+            let clickTimer = null;
             let $colModel = [
-                {name: 'adminAuthGrpNm', 	index: 'adminAuthGrpNm',  	width: 100, 	sortable: false	},
-                {name: 'adminAuthGrpDesc',  index: 'adminAuthGrpDesc',  width: 200, 	sortable: false	},
-                {name: 'grpUserCnt',    	index: 'grpUserCnt',     	width: 80,  	sortable: false },
-                {name: 'crtrNm',    		index: 'crtrNm',    		width: 80,  	sortable: false },
-                {name: 'crtnDttm',   		index: 'crtnDttm',    		width: 80,  	sortable: false },
-                {name: 'updateBtn',   		index: 'updateBtn',    		width: 80,  	sortable: false,    ...fnUpdate001() },
+                {name: 'adminAuthGrpNm', 	index: 'adminAuthGrpNm',  	width: 100, 	editable: false, sortable: false	},
+                {name: 'adminAuthGrpDesc',  index: 'adminAuthGrpDesc',  width: 200, 	editable: false, sortable: false	},
+                {name: 'grpUserCnt',    	index: 'grpUserCnt',     	width: 80,  	editable: false, sortable: false },
+                {name: 'crtrNm',    		index: 'crtrNm',    		width: 80,  	editable: false, sortable: false },
+                {name: 'crtnDttm',   		index: 'crtnDttm',    		width: 80,  	editable: false, sortable: false },
+                {name: 'updateBtn',   		index: 'updateBtn',    		width: 80,  	editable: false, sortable: false,    ...fnUpdate001() },
                 {name: '_rowStatus', 	 	index: '_rowStatus', 		hidden: true	},
                 {name: 'adminAuthGrpUuid',  index: 'adminAuthGrpUuid',  hidden: true,	key: true		}
             ];
@@ -52,22 +53,16 @@
                 colModel    : jqg.fnApplyDefaultFormatter($colModel),
                 paginationEnabled	: false,
                 onCellSelect		: function(rowId, iCol, cellcontent, e) {	// 셀 클릭 이벤트
-                    const target	= $(e.target);
-                    let rowData		= $(this).getRowData(rowId);	// 해당 행 데이터
+                    if (jqg.isSkipEvent(rowId, e, this)) return;
 
-                    // multiselect 체크박스 클릭 시 onCellSelect 이벤트를 무시
-                    if ($(this).getGridParam("multiselect")) {
-                        if (target.is('input[type="checkbox"]')) {
-                            $(this).jqGrid('setSelection', rowId, true);
-                            return;
-                        }
-                    }
+                    clearTimeout(clickTimer);
+                    clickTimer = setTimeout(() => {
+                        searchGrid2(rowId); // 공통 코드 그리드 데이터 로딩
+                    }, 200); // 0.2초 내에 더블클릭이 없으면 실행
 
-                    // colModel 가져오기
-                    let colModel = $(this).jqGrid("getGridParam", "colModel");
-
-                    // 클릭한 컬럼 name 가져오기
-                    let colName = colModel[iCol].name;
+                    const colModel = $(this).jqGrid("getGridParam", "colModel"); // colModel 가져오기
+                    const colName = colModel[iCol].name; // 클릭한 컬럼 name 가져오기
+                    const rowData = $(this).getRowData(rowId);	// 해당 행 데이터
 
                     // 인원 컬럼 클릭시
                     if(colName === "grpUserCnt") {
@@ -77,8 +72,10 @@
                     // 셀 클릭 시 실행할 동작
                     fnSearch002(rowData.adminAuthGrpUuid);
                 },
+                rownumbers: false,
                 rowNum		: 0,
                 height		: 150,
+                cellEdit: true,
                 multiselect	: true
             });
         }
@@ -99,11 +96,12 @@
         //* 권한 목록 그리드 생성
         //******************************************************************
         function fnGridLoad002() {
+            let clickTimer = null;
             let $colModel	= [
-                {name: 'adminAuthNm', 		index: 'adminAuthNm',  		width: 100, 	sortable: false },
-                {name: 'adminAuthDesc', 	index: 'adminAuthDesc',  	width: 100, 	sortable: false },
-                {name: 'authUserCnt',   	index: 'authUserCnt',   	width: 80,		sortable: false },
-                {name: 'updateBtn',   		index: 'updateBtn',    		width: 80,  	sortable: false,    ...fnUpdate002() },
+                {name: 'adminAuthNm', 		index: 'adminAuthNm',  		width: 100, 	editable: false, sortable: false },
+                {name: 'adminAuthDesc', 	index: 'adminAuthDesc',  	width: 100, 	editable: false, sortable: false },
+                {name: 'authUserCnt',   	index: 'authUserCnt',   	width: 80,		editable: false, sortable: false },
+                {name: 'updateBtn',   		index: 'updateBtn',    		width: 80,  	editable: false, sortable: false,    ...fnUpdate002() },
                 {name: '_rowStatus', 	 	index: '_rowStatus', 		hidden: true	},
                 {name: 'delYn', 	 		index: 'delYn', 			hidden: true	},
                 {name: 'adminAuthGrpUuid',	index: 'adminAuthGrpUuid',	hidden: true	},
@@ -117,23 +115,16 @@
                 colModel    : jqg.fnApplyDefaultFormatter($colModel),
                 paginationEnabled	: false,
                 onCellSelect		: function(rowId, iCol, cellcontent, e) {	// 셀 클릭 이벤트
-                    const target = $(e.target);
+                    if (jqg.isSkipEvent(rowId, e, this)) return;
 
-                    // multiselect 체크박스 클릭 시 onCellSelect 이벤트를 무시
-                    if ($(this).getGridParam("multiselect")) {
-                        if (target.is('input[type="checkbox"]')) {
-                            $(this).jqGrid('setSelection', rowId, true);
-                            return;
-                        }
-                    }
+                    clearTimeout(clickTimer);
+                    clickTimer = setTimeout(() => {
+                        searchGrid2(rowId); // 공통 코드 그리드 데이터 로딩
+                    }, 200); // 0.2초 내에 더블클릭이 없으면 실행
 
-                    let rowData = $(this).jqGrid("getRowData", rowId); // 해당 행 데이터
-
-                    // colModel 가져오기
-                    let colModel = $(this).jqGrid("getGridParam", "colModel");
-
-                    // 클릭한 컬럼 name 가져오기
-                    let colName = colModel[iCol].name;
+                    const colModel = $(this).jqGrid("getGridParam", "colModel"); // colModel 가져오기
+                    const colName = colModel[iCol].name; // 클릭한 컬럼 name 가져오기
+                    const rowData = $(this).jqGrid("getRowData", rowId); // 해당 행 데이터
 
                     // 인원 컬럼 클릭시
                     if(colName === "authUserCnt") {
@@ -146,8 +137,10 @@
                 ondblClickRow: function(rowid, iRow, iCol, e) {
                     fnDetail002(rowid);   // 상세 팝업 호출
                 },
+                rownumbers: false,
                 rowNum		: 0,
                 height		: 200,
+                cellEdit: true,
                 multiselect	: true
             });
         }
@@ -463,11 +456,16 @@
         //* 그룹 상세 저장
         //******************************************************************
         function fnSave002() {
-            let url = "/api/adminAuth/saveAdminAuthGrpDtl";
-            let params = do_utils.fnCreateFormData("form002");
-            let callbackFn	= function(result) {
+            const adminAuthGrpUuid = $("#grid001").getGridParam("selrow");
+            if (adminAuthGrpUuid) {
+                $("#form002").find("input[name='adminAuthGrpUuid']").val(adminAuthGrpUuid);
+            }
+
+            const url = "/api/adminAuth/saveAdminAuthGrpDtl";
+            const params = do_utils.fnCreateFormData("form002");
+            const callbackFn = function(result) {
                 do_swal.alert( result.resultMsg , function() {
-                    fnSearch002();
+                    fnSearch002(adminAuthGrpUuid);
                     fnClosePopUp002();
                 });
             };
@@ -586,10 +584,11 @@
             do_swal.confirm("그룹상세를 삭제 하시겠습니까?", function(isConfirmed) {
                 if(isConfirmed) {
                     let url = "/api/adminAuth/removeAdminAuthGrpDtl";
-                    let params = {adminAuthGrpList : rowDataArray};
+                    let params = {adminAuthGrpDtlList : rowDataArray};
                     let callbackFn	= function(result) {
                         do_swal.alert( result.resultMsg , function() {
-                            fnSearch002();
+                            const adminAuthGrpUuid = $("#grid001").getGridParam("selrow");
+                            fnSearch002(adminAuthGrpUuid);
                         });
                     };
 
@@ -630,7 +629,7 @@
             let $form = $("#form001");
             let rowData = $("#grid001").jqGrid('getRowData', rowid);
 
-            $form.find("#adminAuthGrpUuid").val(rowData.adminAuthGrpUuid);
+            $form.find("input[name='adminAuthGrpUuid']").val(rowData.adminAuthGrpUuid);
             $form.find("#adminAuthGrpNm").val(rowData.adminAuthGrpNm);
             $form.find("#adminAuthGrpDesc").val(rowData.adminAuthGrpDesc);
         }
@@ -644,7 +643,7 @@
             let $form = $("#form002");
             let rowData = $("#grid002").jqGrid('getRowData', rowid);
 
-            $form.find("#adminAuthGrpUuid").val(rowData.adminAuthGrpUuid);
+            $form.find("input[name='adminAuthGrpUuid']").val(rowData.adminAuthGrpUuid);
             $form.find("#adminAuthUuid").val(rowData.adminAuthUuid);
             $form.find("#adminAuthNm").val(rowData.adminAuthNm);
             $form.find("#adminAuthDesc").val(rowData.adminAuthDesc);
@@ -764,7 +763,7 @@
         <div class="popup-body">
             <div class="tab-content on" data-tab-content="companyTab">
                 <form id="form001" onsubmit="return false;">
-                    <input type="hidden" id="adminAuthGrpUuid" name="adminAuthGrpUuid"/>
+                    <input type="hidden" id="adminAuthGrpUuid001" name="adminAuthGrpUuid"/>
 
                     <div class="custom-table">
                         <table>
@@ -813,7 +812,7 @@
         <div class="popup-body">
             <div class="tab-content on" data-tab-content="companyTab">
                 <form id="form002" onsubmit="return false;">
-                    <input type="hidden" id="adminAuthGrpUuid" name="adminAuthGrpUuid"/>
+                    <input type="hidden" id="adminAuthGrpUuid002" name="adminAuthGrpUuid"/>
                     <input type="hidden" id="adminAuthUuid" name="adminAuthUuid"/>
 
                     <div class="custom-table">

@@ -16,6 +16,7 @@ import org.springframework.stereotype.Service;
 import java.util.ArrayList;
 import java.util.List;
 
+import static com.daon.pjt.core.utils.StringUtils.isNull;
 import static java.util.Optional.ofNullable;
 
 @Slf4j
@@ -329,28 +330,27 @@ public class AdminAuthServiceImpl implements AdminAuthService {
     }
 
     @Override
-    public ResRemoveAdminAuthGrpDtlDTO removeAdminAuthGrpDtl(String pRegistId, ReqRemoveAdminAuthGrpDtlDTO
-            pReqRemoveAdminAuthGrpDtlDTO) throws Exception {
+    public ResRemoveAdminAuthGrpDtlDTO removeAdminAuthGrpDtl(String pRegistId, ReqRemoveAdminAuthGrpDtlDTO pReqRemoveAdminAuthGrpDtlDTO) throws Exception {
+        String sAdminAuthGrpUuid = null;
 
-        // 관리자 권한 그룹 고유ID
-        String sAdminAuthGrpUuid = pReqRemoveAdminAuthGrpDtlDTO.getAdminAuthGrpUuid();
+        for (AdminAuthGrpDtlDTO adminAuthGrpDtlDTO : pReqRemoveAdminAuthGrpDtlDTO.getAdminAuthGrpDtlList()) {
+            if (isNull(sAdminAuthGrpUuid)) {
+                sAdminAuthGrpUuid = adminAuthGrpDtlDTO.getAdminAuthGrpUuid();
+            }
 
-        for (String pAdminAuthUuid : pReqRemoveAdminAuthGrpDtlDTO.getAdminAuthGrpDtlList()) {
-            BizAdminAuthMenuMappingDTO cBizAdminAuthMenuMappingDTO = BizAdminAuthMenuMappingDTO.builder()
-                    .adminAuthUuid(pAdminAuthUuid)
-                    .build();
             // 관리자 권한 상세 메뉴 매핑 정보 삭제
+            BizAdminAuthMenuMappingDTO cBizAdminAuthMenuMappingDTO = BizAdminAuthMenuMappingDTO.builder()
+                    .adminAuthUuid(adminAuthGrpDtlDTO.getAdminAuthUuid())
+                    .build();
             cBizAdminAuthGrp.executeRemoveAdminAuthMenuMapping(pRegistId, cBizAdminAuthMenuMappingDTO);
 
+            // 관리자 권한 상세 정보 삭제
             BizAdminAuthGrpDtlDTO cBizAdminAuthGrpDtlDTO = BizAdminAuthGrpDtlDTO.builder()
                     .adminAuthGrpUuid(sAdminAuthGrpUuid)
-                    .adminAuthUuid(pAdminAuthUuid)
+                    .adminAuthUuid(adminAuthGrpDtlDTO.getAdminAuthUuid())
                     .build();
-
-            // 관리자 권한 상세 정보 삭제
-            cBizAdminAuthGrp.executeDeleteAdminAuthGrpDtl(pAdminAuthUuid, cBizAdminAuthGrpDtlDTO);
+            cBizAdminAuthGrp.executeDeleteAdminAuthGrpDtl(pRegistId, cBizAdminAuthGrpDtlDTO);
         }
-
 
         return ResRemoveAdminAuthGrpDtlDTO.builder()
                 .adminAuthGrpUuid(sAdminAuthGrpUuid)

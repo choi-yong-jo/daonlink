@@ -26,7 +26,7 @@
             , del_yn
             , crtr_uuid
             , fn_get_admin_name(crtr_uuid) AS crtr_nm         /* 생성자명 */
-            , crtn_dttm
+            , to_char(crtn_dttm, 'YYYY-MM-DD') AS crtn_dttm
             , modr_uuid
             , modi_dttm
         FROM 	comm_cd_dtl ccd

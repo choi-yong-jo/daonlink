@@ -327,10 +327,12 @@ jqg.fnGridAddRow = function (gridId, data) {
     let newRowId = $.jgrid.randId();
 
     // 빈 데이터 행 추가
-    $grid.addRowData(newRowId, data, "last");
+    $grid.addRowData(newRowId, data, "first");
 
     // 해당 행을 바로 수정 가능하게 만들기
     $grid.jqGrid("editRow", newRowId, true);
+
+    return newRowId;
 }
 
 //******************************************************************

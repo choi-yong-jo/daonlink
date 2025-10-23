@@ -180,6 +180,8 @@
             , am.modr_uuid
             , am.modi_dttm
         <include refid="sqlSelectAdmin"/>
+        ORDER BY am.admin_nm
+            , am.admin_login_id
         <if test="offset != null and limit != null">
             LIMIT #{limit}
             OFFSET #{offset}
