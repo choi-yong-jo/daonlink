@@ -92,8 +92,13 @@ public class FeeServiceImpl implements FeeService {
         //검증을 위한 최신데이터 조회
         List<BizFeeMstDTO> exsData = bizFee.findList(srchDTO);
 
-        //신규건 제외한 카운트
+        Integer idxSave = -1;
         for (FeeSaveDTO saveDTO : reqSaveFeeDTO.getFeeSaveList()) {
+            idxSave++;
+            //검증을 위한 날짜 파싱
+            LocalDate saveStartDate = LocalDate.parse(saveDTO.getFeeSttDt(), DateTimeFormatter.ofPattern("yyyy-MM-dd"));
+            LocalDate saveStopDate = LocalDate.parse(saveDTO.getFeeStpDt(), DateTimeFormatter.ofPattern("yyyy-MM-dd"));
+            //신규건 제외한 카운트
             if (!"C".equals(saveDTO.getFlag())) {
                 cntData++;
             }
@@ -103,6 +108,19 @@ public class FeeServiceImpl implements FeeService {
             if (saveDTO.getFlag() == null || saveDTO.getFlag().isEmpty()) {
                 boolean boolCheck = false;
                 for (BizFeeMstDTO exsDTO : exsData) {
+
+                    //검증을 위한 날짜 파싱
+                    LocalDate exsStartDate = LocalDate.parse(exsDTO.getFeeSttDt(), DateTimeFormatter.ofPattern("yyyyMMdd"));
+                    LocalDate exsStopDate = LocalDate.parse(exsDTO.getFeeStpDt(), DateTimeFormatter.ofPattern("yyyyMMdd"));
+                    log.info("getFeeUuid:{}/{}", saveDTO.getFeeUuid(), exsDTO.getFeeUuid());
+                    log.info("getCompanyUuid:{}/{}", saveDTO.getCompanyUuid(), exsDTO.getCompanyUuid());
+                    log.info("getFeeTypCd:{}/{}", saveDTO.getFeeTypCd(), exsDTO.getFeeTypCd());
+                    log.info("getPayMethodTypCd:{}/{}", saveDTO.getPayMethodTypCd(), exsDTO.getPayMethodTypCd());
+                    log.info("getPayMethodCd:{}/{}", saveDTO.getPayMethodCd(), exsDTO.getPayMethodCd());
+                    log.info("getFeeAmtTypCd:{}/{}", saveDTO.getFeeAmtTypCd(), exsDTO.getFeeAmtTypCd());
+                    log.info("getFeeVal:{}/{}", saveDTO.getFeeVal(), exsDTO.getFeeVal());
+                    log.info("getFeeSttDt:{}/{}", saveDTO.getFeeSttDt(), exsDTO.getFeeSttDt());
+                    log.info("getFeeStpDt:{}/{}", saveDTO.getFeeStpDt(), exsDTO.getFeeStpDt());
                     if (saveDTO.getFeeUuid().equals(exsDTO.getFeeUuid())) {
                         if (saveDTO.getCompanyUuid().equals(exsDTO.getCompanyUuid())
                                 && saveDTO.getFeeTypCd().equals(exsDTO.getFeeTypCd())
@@ -111,33 +129,34 @@ public class FeeServiceImpl implements FeeService {
                                 && saveDTO.getFeeAmtTypCd().equals(exsDTO.getFeeAmtTypCd())
                                 && saveDTO.getFeeMinAmt().equals(exsDTO.getFeeMinAmt())
                                 && saveDTO.getFeeVal().equals(exsDTO.getFeeVal())
-                                && saveDTO.getFeeSttDt().equals(exsDTO.getFeeSttDt())
-                                && saveDTO.getFeeStpDt().equals(exsDTO.getFeeStpDt())
+                                && saveStartDate.equals(exsStartDate)
+                                && saveStopDate.equals(exsStopDate)
                         ) {
                             boolCheck = true;
-                        } else {
-                            throw new RuntimeException("[ERROR] 최신 데이터가 아닙니다.");
                         }
                     }
                 }
-                if (boolCheck) {
+                if (!boolCheck) {
                     throw new RuntimeException("[ERROR] 최신 데이터가 아닙니다.");
                 }
             }
             if (!"D".equals(saveDTO.getFlag())) {
-                //검증을 위한 날짜 파싱
-                LocalDate saveStartDate = LocalDate.parse(saveDTO.getFeeSttDt(), DateTimeFormatter.ofPattern("yyyy-MM-dd"));
-                LocalDate saveStopDate = LocalDate.parse(saveDTO.getFeeStpDt(), DateTimeFormatter.ofPattern("yyyy-MM-dd"));
-
+                Integer idxCompare = -1;
                 for (FeeSaveDTO compareDTO : reqSaveFeeDTO.getFeeSaveList()) {
+                    idxCompare++;
                     //검증을 위한 날짜 파싱
                     LocalDate compareStartDate = LocalDate.parse(compareDTO.getFeeSttDt(), DateTimeFormatter.ofPattern("yyyy-MM-dd"));
                     LocalDate compareStopDate = LocalDate.parse(compareDTO.getFeeStpDt(), DateTimeFormatter.ofPattern("yyyy-MM-dd"));
+
+                    log.info("getFeeTypCd:{}/{}", saveDTO.getFeeTypCd(), compareDTO.getFeeTypCd());
+                    log.info("getPayMethodTypCd:{}/{}", saveDTO.getPayMethodTypCd(), compareDTO.getPayMethodTypCd());
+                    log.info("getPayMethodCd:{}/{}", saveDTO.getPayMethodCd(), compareDTO.getPayMethodCd());
+                    log.info("idx:{}/{}", idxSave.toString(), idxCompare.toString());
                     //동일구분건이면서 자신제외
                     if (saveDTO.getFeeTypCd().equals(compareDTO.getFeeTypCd())
                             && saveDTO.getPayMethodTypCd().equals(compareDTO.getPayMethodTypCd())
-                            && saveDTO.getPayMethodTypCd().equals(compareDTO.getPayMethodCd())
-                            && !saveDTO.getFeeUuid().equals(compareDTO.getFeeUuid())) {
+                            && saveDTO.getPayMethodCd().equals(compareDTO.getPayMethodCd())
+                            && !idxSave.equals(idxCompare)) {
                         //공통 검증 - 겹치는 기간 없어야함
                         //시작일자가 비교대상의 시작일이나 종료일과 같으면 에러
                         if (saveStartDate.isEqual(compareStartDate) || saveStartDate.isEqual(compareStopDate)) {
