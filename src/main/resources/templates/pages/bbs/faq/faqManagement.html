@@ -33,7 +33,7 @@
     function fnGridInit(){
         // FAQ 관리 그리드 생성
         $("#grid").jqGrid({
-            colNames: ['', '', '질문', '작성자', '등록일'],
+            colNames: ['', '', '카테고리', '질문', '작성자', '등록일'],
             colModel: [
                 {
                     name: "select",
@@ -52,6 +52,7 @@
                     }
                 },
                 { name: 'faqUuid', label: 'faqUuid', index: 'faqUuid', width: 80, align: 'center', hidden: true , key: true},
+                { name: 'faqCtgryCdNm', label: '카테고리', width: 100, sortable: false},
                 { name: 'question', label: '질문', width: 300, sortable: false, align: 'left' },
                 { name: 'crtrNm', label: '작성자', width: 100, sortable: false },
                 { name: 'crtnDt', label: '등록 일시', width: 150, sortable: false }

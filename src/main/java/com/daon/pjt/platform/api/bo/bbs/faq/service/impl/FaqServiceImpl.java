@@ -67,6 +67,7 @@ public class FaqServiceImpl implements FaqService {
         List<FaqDTO> faqDTOs = bizFaq.findList(bizSrchFaqDTO).stream()
                 .map(bizFaqDTO -> FaqDTO.builder()
                         .faqUuid(bizFaqDTO.getFaqUuid())
+                        .faqCtgryCdNm(bizFaqDTO.getFaqCtgryCdNm())
                         .question(bizFaqDTO.getQuestion())
                         .crtrNm(bizFaqDTO.getCrtrNm())
                         .crtnDt(bizFaqDTO.getCrtnDt())
