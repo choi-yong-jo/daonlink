@@ -313,12 +313,11 @@
 </main>
     <!--조회 팝업-->
     <div class="popup-layer" id="qnaReadPopup">
-        <div class="popup-overlay"></div>
+        <div class="popup-overlay" onclick="closeQnaPopup();"></div>
         <div class="popup-box">
-
             <div class="popup-header">
                 <h2 class="popup-title" id="modalsrchTitle">Q&A 상세</h2>
-                <button class="popup-close flex-none mLAuto"  onclick="closeQnaPopup();">
+                <button class="popup-close flex-none mLAuto" onclick="closeQnaPopup();">
                     <img src="/static/images/icon_close.svg" alt="닫기">
                 </button>
             </div>
@@ -374,10 +373,8 @@
 
     <!--추가 팝업-->
     <div class="popup-layer" id="qnaAddPopup">
-
-        <div class="popup-overlay"></div>
+        <div class="popup-overlay" onclick="closeAddQnaPopup();"></div>
         <div class="popup-box">
-
             <div class="popup-header">
                 <h2 class="popup-title" id="addModalsrchTitle">Q&A 등록</h2>
                 <button class="popup-close flex-none mLAuto"  onclick="closeAddQnaPopup();">
