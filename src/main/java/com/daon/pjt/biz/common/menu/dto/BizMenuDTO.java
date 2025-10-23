@@ -73,4 +73,7 @@ public class BizMenuDTO extends CommonDTO {
 
     @Schema(description = "삭제여부", example = "")
     private String delYn;                /* 삭제여부 */
+
+    @Schema(description = "메뉴 설명", example = "")
+    private String menuDesc;    /* 메뉴 순번 */
 }

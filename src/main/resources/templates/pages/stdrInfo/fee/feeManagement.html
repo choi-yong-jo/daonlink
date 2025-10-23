@@ -394,6 +394,7 @@
         function fnFeeSave() {
             let $grid = $("#grid002");
             let isRowSave = true;
+            let saveRowCnt = 0;
 
             // 그리드에 있는 모든 행 ID를 가져옴
             let ids = $grid.jqGrid('getDataIDs');
@@ -445,35 +446,91 @@
                     break;
                 }
 
-                // 연속된 날짜 체크 ======================================
-                // 현재 행
-                let upperRow = $grid.jqGrid("getRowData", ids[i]);
-                let upperSttDt = upperRow.feeSttDt ? upperRow.feeSttDt.replace(/[^0-9]/g, '') : null;
-                let upperStpDt = upperRow.feeStpDt ? upperRow.feeStpDt.replace(/[^0-9]/g, '') : null;
-
-                // 아래 행(바로 아래쪽)
-                let lowerRow = $grid.jqGrid("getRowData", ids[i + 1]);
-                let lowerSttDt = lowerRow.feeSttDt ? lowerRow.feeSttDt.replace(/[^0-9]/g, '') : null;
-                let lowerStpDt = lowerRow.feeStpDt ? lowerRow.feeStpDt.replace(/[^0-9]/g, '') : null;
-
-                // 현재행의 시작일자 - 1일은 다음행의 종료일자와 동일해야한다.
-                let upperSttDtIsPerDay = do_date.getPerDateStr(upperSttDt);
-
-                // 다음행의 종료일자가 NULL이 아닐경우에 체크
-                if(!do_utils.isEmpty(lowerStpDt)) {
-                    if(upperSttDtIsPerDay !== lowerStpDt) {
-                        do_swal.alert(`[(행 ${i+2})의 종료일 +1] 과 [(행 ${i+1})의 시작일]이 이어지도록 등록하세요. 아래 기간의 끝 다음날이 바로 위 기간의 시작이어야 합니다. [${i+2}행]~[${i+1}행]`);
-                        isRowSave = false;
-                        break;
-                    }
+                // 신규 또는 수정 또는 삭제 상태값이 있다면 카운트를 올린다.
+                if(rowData._rowStatus === "C" || rowData._rowStatus === "U") {
+                    saveRowCnt++;
                 }
             }
+
+            if(saveRowCnt === 0) {
+                do_swal.alert("신규, 수정, 삭제된 데이터가 없습니다.");
+                isRowSave = false;
+            }
+
+            // 일반 벨리데이션 체크가 끝나고 연속된 날짜 체크 시작 =========================================
+            // 모든 데이터를 그룹핑(키: 결제구분-결제수단-수수료금액구분)
+            let rowGroups = {}; // 예시: { 'A-B-X': [rowObj, rowObj...], ... }
+
+            for(let i = 0; i < ids.length; i++) {
+                let row = $grid.jqGrid("getRowData", ids[i]);
+                let key = [
+                    row.payMethodTypCd || '',   // 결제수단구분
+                    row.payMethodCd   || '',    // 결제수단
+                    row.feeTypCd   || ''        // 수수료구분
+                ].join('||');
+                if(!rowGroups[key]) rowGroups[key] = [];
+                rowGroups[key].push({ ...row, __rowIdx: i, __jqId: ids[i] }); // (원본순번, jqGrid id 포함)
+            }
+
+            if(isRowSave) {
+                for(const key in rowGroups) {
+                    // 그룹별 기간 오름차순(종료일자 기준) 정렬: 기간뒤→앞 순으로 sort
+                    let groupRows = rowGroups[key].sort((a, b) => {
+                        // 종료일자가 같으면 시작일자 비교
+                        let aEnd = a.feeStpDt ? a.feeStpDt.replace(/[^0-9]/g, '') : '';
+                        let bEnd = b.feeStpDt ? b.feeStpDt.replace(/[^0-9]/g, '') : '';
+                        if(aEnd === bEnd){
+                            let aStart = a.feeSttDt ? a.feeSttDt.replace(/[^0-9]/g, '') : '';
+                            let bStart = b.feeSttDt ? b.feeSttDt.replace(/[^0-9]/g, '') : '';
+                            return bStart.localeCompare(aStart);
+                        }
+                        return bEnd.localeCompare(aEnd);
+                    });
+
+                    for(let i=0; i<groupRows.length-1; i++) {
+                        const upper = groupRows[i];
+                        const lower = groupRows[i+1];
+
+                        // upper: 앞쪽(위)구간, lower: 아래쪽(뒤)구간
+                        let upperSttDt = upper.feeSttDt ? upper.feeSttDt.replace(/[^0-9]/g, '') : null;
+                        let lowerStpDt = lower.feeStpDt ? lower.feeStpDt.replace(/[^0-9]/g, '') : null;
+                        let upperSttDtMinus1 = do_date.getPerDateStr(upperSttDt);
+
+                        if(!do_utils.isEmpty(lowerStpDt)){
+                            if(upperSttDtMinus1 !== lowerStpDt){
+                                do_swal.alert(
+                                    `[${upper.__rowIdx+1}행 ~ ${lower.__rowIdx+1}행]동일 그룹(결제수단구분, 결제수단, 수수료금액구분)의 기간이 끊겨 있습니다.바로 아래 행의 종료일자 +1일이, 위 행의 시작일자와 반드시 이어지게 입력하세요.`
+                                );
+                                isRowSave = false;
+                                break;
+                            }
+                        }
+                    }
+                    if(!isRowSave) break;
+                }
+            }
+            // 일반 벨리데이션 체크가 끝나고 연속된 날짜 체크 종료 =========================================
 
             // 벨리데이션 실패시 다시 전체 편집모드
             if(!isRowSave) {
                 for(let i = 0; i < ids.length; i++) {
                     fnGrid002RowCus(ids[i]);
                 }
+            }
+
+            // 저장처리
+            if(isRowSave) {
+                let url = "/api/feeMng/saveFeeMng";
+                let params = {
+                    feeSaveList : $("#grid002").jqGrid("getRowData")
+                };
+                let callBackFn = ( result ) => {
+                    do_swal.alert( result.resultMsg , function() {
+                        fnSearchGrid002Data();
+                    });
+                };
+
+                do_ajax.tokenAjax(url, params, callBackFn);
             }
         }
     </script>

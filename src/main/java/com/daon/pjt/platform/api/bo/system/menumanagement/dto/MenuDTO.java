@@ -55,5 +55,7 @@ public class MenuDTO extends CommonDTO {
     private int sortSeq;    /* 메뉴 순번 */
     @Schema(description = "삭제여부", example = "")
     private String delYn;             /* 삭제여부 */
+    @Schema(description = "메뉴설명", example = "")
+    private String menuDesc;
 
 }

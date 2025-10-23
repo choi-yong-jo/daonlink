@@ -38,6 +38,7 @@ public class MenuManagementServiceImpl implements MenuManagementService {
     public ResMenuAllTreeDTO getMenuTreeList(ReqMenuAllTreeDTO pReqMenuAllTreeDTO) throws Exception {
 
         SrchBizMenuDTO cSrchBizMenuDTO = SrchBizMenuDTO.builder()
+                .srchMenuNm(pReqMenuAllTreeDTO.getSrchMenuNm())
                 .build();
         List<BizMenuDTO> rsMenuTreeList = cBizMenu.findList(cSrchBizMenuDTO);
 
@@ -57,6 +58,7 @@ public class MenuManagementServiceImpl implements MenuManagementService {
                     .printYn(rsDTO.getPrintYn())
                     .sortSeq(rsDTO.getSortSeq())
                     .delYn(rsDTO.getDelYn())
+                    .menuDesc(rsDTO.getMenuDesc())
                     .build();
 
             alMenuTreeList.add(cMenuDTO);
