@@ -44,10 +44,10 @@
                     }
                 },
                 { name: 'qnaUuid', label: 'qnaUuid', index: 'qnaUuid', width: 80, align: 'center', hidden: true , key: true},
-                { name: 'title', label: '질문', width: 300, align: 'left' },
-                { name: 'crtrNm', label: '작성자', width: 100 },
-                { name: 'crtnDt', label: '등록일', width: 150 },
-                { name: 'answerYn', label: '답변여부', width: 150 }
+                { name: 'title', label: '질문', width: 300, sortable: false, align: 'left' },
+                { name: 'crtrNm', label: '작성자', width: 100, sortable: false },
+                { name: 'crtnDt', label: '등록일', width: 150, sortable: false },
+                { name: 'answerYn', label: '답변여부', width: 150, sortable: false }
             ],
             datatype: "local",
             jsonReader  : {
@@ -275,7 +275,7 @@
             </div>
             <div class="search-area__content">
                 <div class="label-box">
-                    <label for="srchSttDt">기간</label>
+                    <label for="srchSttDt">등록기간</label>
                     <div class="custom-date">
                         <input type="date" id="srchSttDt" name="srchSttDt">
                         <span class="custom-date__dash">-</span>
