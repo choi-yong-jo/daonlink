@@ -120,7 +120,6 @@
             , am.last_login_dttm
             , am.last_pw_modi_dttm
             , am.pw_expr_dttm
-            , am.admin_stat_cd
             , am.admin_auth_grp_uuid
             , am.admin_auth_uuid
             , am.password_fail_cnt
