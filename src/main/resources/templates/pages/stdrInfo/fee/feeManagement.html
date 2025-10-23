@@ -10,6 +10,11 @@
 
     <script th:inline="javascript">
         //******************************************************************
+        //* 변수 설정
+        //******************************************************************
+        let feeLastSelectRowId = null;
+
+        //******************************************************************
         //* window.onload
         //******************************************************************
         $(document).ready(function () {
@@ -90,6 +95,11 @@
                     let colName = colModel[iCol].name; // 클릭된 셀의 열 이름 가져오기
                     let _rowStatus = $(this).jqGrid('getCell', rowid, '_rowStatus');
 
+                    // 직전 행 저장 모드로 변경
+                    if(!do_utils.isEmpty(feeLastSelectRowId)) {
+                        $(this).jqGrid("saveRow", feeLastSelectRowId);
+                    }
+
                     if(_rowStatus === "D" || colName === "delBtn") {
                         $(this).jqGrid("saveRow", rowid);    // 저장 모드로 변경
                     } else {
@@ -101,6 +111,8 @@
 
                         fnGrid002RowCus(rowid);
                     }
+
+                    feeLastSelectRowId = rowid;
                 }
             });
 
@@ -576,13 +588,6 @@
                 }
             }
             // 일반 벨리데이션 체크가 끝나고 연속된 날짜 체크 종료 =========================================
-
-            // 벨리데이션 실패시 다시 전체 편집모드
-            if(!isRowSave) {
-                for(let i = 0; i < ids.length; i++) {
-                    fnGrid002RowCus(ids[i]);
-                }
-            }
 
             // 저장처리
             if(isRowSave) {
