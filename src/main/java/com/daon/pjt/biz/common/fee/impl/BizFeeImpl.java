@@ -196,9 +196,10 @@ public class BizFeeImpl implements BizFee {
      * @param feeUuid
      */
     @Override
-    public void executeRemove(String feeUuid) {
+    public void executeRemove(String feeUuid, String modrUuid) {
         BizFeeMstDTO removeDTO = BizFeeMstDTO.builder()
                 .feeUuid(feeUuid)
+                .modrUuid(modrUuid)
                 .delYn("Y")
                 .build();
 
