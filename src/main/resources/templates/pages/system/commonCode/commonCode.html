@@ -269,20 +269,19 @@
     // 공통 코드 팝업 - 조회
     //******************************************************************
     function loadCommonCodeData(commCdDtlUuid) {
-        // 공통코드 마스터 목록의 선택된 rowid 가져오기
         resetFormFields("commonCodeForm");
 
         $("#commonCodePopup").addClass('is-open'); // 팝업 오픈
 
-        let commCdGrpUuid = $("#grid1").getGridParam("selrow");
+        const rowData = $("#grid2").jqGrid('getRowData', commCdDtlUuid);
 
-        let url = "/api/commonCode/getCommonCodeGrpDtl";
-        let params = {
-            srchCommCdGrpUuid : commCdGrpUuid
+        const url = "/api/commonCode/getCommonCodeGrpDtl";
+        const params = {
+            srchCommCdGrpUuid : rowData.commCdGrpUuid
             , srchCommCdDtlUuid: commCdDtlUuid
         };
-        let callbackFn = function (result) {
-            let data = result.resultData.commCdDtl;
+        const callbackFn = function (result) {
+            const data = result.resultData.commCdDtl;
             console.log(typeof data.sortSeq, data.sortSeq);
             setFormValues(data, 'commonCodeForm');
         }
