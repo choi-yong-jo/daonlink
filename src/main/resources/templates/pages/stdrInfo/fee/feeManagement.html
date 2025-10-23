@@ -81,18 +81,13 @@
                     root: "resultData.feeList",
                     records: "resultData.totalCount"
                 },
-                cellEdit: false, // 셀 편집 활성화
+                cellEdit: true, // 셀 편집 활성화
                 height: '318px',
                 paginationEnabled: false,
                 rowNum: 0,
-                loadComplete: function() {
-                    // 그리드에 있는 모든 행 ID를 가져옴
-                    let ids = $(this).jqGrid('getDataIDs');
-
-                    // 각 행 ID를 순회하며 editRow 메서드 호출
-                    for (let i = 0; i < ids.length; i++) {
-                        fnGrid002RowCus(ids[i]);
-                    }
+                onCellSelect: function(rowid, iCol, cellcontent, e) {
+                    $grid.jqGrid("saveRow", rowid);    // 저장 모드로 변경
+                    fnGrid002RowCus(rowid);
                 }
             });
 
@@ -471,6 +466,16 @@
             }
 
             if(isRowSave) {
+                let rowData = $grid.jqGrid("getRowData", ids[i]);
+
+                // 각 행 ID를 순회하며 editRow 메서드 호출
+                for(let i = 0; i < ids.length; i++) {
+                    // 신규 또는 수정 또는 삭제 상태값이 있다면 카운트를 올린다.
+                    if(rowData._rowStatus === "C" || rowData._rowStatus === "U" || rowData._rowStatus === "D") {
+                        saveRowCnt++;
+                    }
+                }
+
                 if(saveRowCnt === 0) {
                     do_swal.alert("신규, 수정, 삭제된 데이터가 없습니다.");
                     isRowSave = false;
