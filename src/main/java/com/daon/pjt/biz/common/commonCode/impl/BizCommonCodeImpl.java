@@ -14,8 +14,7 @@ import org.springframework.stereotype.Service;
 
 import java.util.List;
 
-import static com.daon.pjt.core.constant.ResultCode.E9100;
-import static com.daon.pjt.core.constant.ResultCode.E9104;
+import static com.daon.pjt.core.constant.ResultCode.*;
 
 
 @Slf4j
@@ -158,7 +157,7 @@ public class BizCommonCodeImpl implements BizCommonCode {
             int rsCnt = this.countByCommCdGrpId(pBizCommonCodeMstDTO.getCommCdGrpId());
             // 중복된 코드 있을 경우
             if (rsCnt > 0) {
-                throw new ValidationCheckException(E9100, "공통코드그룹ID");
+                throw new ValidationCheckException(E9106, "마스터 코드");
             }
 
             cBizCommonCodeMstMapper.insertCommCdMst(pBizCommonCodeMstDTO);
@@ -170,7 +169,7 @@ public class BizCommonCodeImpl implements BizCommonCode {
             );
             // 중복된 코드 있을 경우
             if (rsOrgCnt > 0) {
-                throw new ValidationCheckException(E9104, "공통코드그룹ID");
+                throw new ValidationCheckException(E9106, "마스터 코드");
             }
 
             cBizCommonCodeMstMapper.updateCommCdMst(pBizCommonCodeMstDTO);
