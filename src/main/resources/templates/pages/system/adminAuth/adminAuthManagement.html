@@ -574,6 +574,8 @@
         //* 그리드002삭제처리
         //******************************************************************
         function fnGridDelete002() {
+            if (isNotSelectAdminAuthGrp()) return;
+
             // 선택된 행 ID 가져오기
             let selectedIds = $("#grid002").jqGrid('getGridParam', 'selarrrow');
 
