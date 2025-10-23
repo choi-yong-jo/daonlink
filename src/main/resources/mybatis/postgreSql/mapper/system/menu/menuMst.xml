@@ -69,7 +69,9 @@
                 , mm.menu_dept
                 , mm.upper_menu_uuid
                 , mm.sort_seq
-                , amm.view_yn
+                , CASE WHEN amm.view_yn ='Y' THEN
+                    CASE WHEN mm.view_yn = 'Y' THEN 'Y' ELSE 'N' END
+                ELSE 'N' END as view_yn
                 , amm.srch_yn
                 , amm.save_yn
                 , amm.req_yn
@@ -78,8 +80,7 @@
         from admin_auth_grp_dtl auth
         left outer join auth_menu_mpp amm on amm.admin_auth_uuid = auth.admin_auth_uuid
         left outer join menu_mst mm on mm.menu_uuid = amm.menu_uuid
-        where mm.view_yn = 'Y'
-        and mm.del_yn = 'N'
+        where mm.del_yn = 'N'
         and auth.admin_auth_grp_uuid = #{srchAdminAuthGrpUuid}
         and auth.admin_auth_uuid = #{srchAdminAuthUuid}
         <if test=' srchMenuDept != null and srchMenuDept != "" '>
