@@ -2,10 +2,11 @@ package com.daon.pjt.biz.common.admin.dto;
 
 import com.daon.pjt.core.extend.dto.SrchCommonDTO;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
-import lombok.*;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.Setter;
+import lombok.ToString;
 import lombok.experimental.SuperBuilder;
-
-import java.io.Serializable;
 
 
 @Setter
