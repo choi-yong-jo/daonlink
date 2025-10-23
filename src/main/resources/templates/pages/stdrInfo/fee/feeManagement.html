@@ -121,10 +121,7 @@
             let rowData = $grid.jqGrid("getRowData", rowid);
             let feeSttDt = rowData.feeSttDt ? rowData.feeSttDt.replace(/[^0-9]/g, '') : null;   // 수수료 적용 시작 일자
             let feeStpDt = rowData.feeStpDt ? rowData.feeStpDt.replace(/[^0-9]/g, '') : null;   // 수수료 적용 종료 일자
-            let today = (function() {
-                let d = new Date();
-                return d.getFullYear() + ('0'+(d.getMonth()+1)).slice(-2) + ('0'+d.getDate()).slice(-2);
-            })();
+            let today = fnTodaysDate();
 
             $grid.jqGrid('editRow', rowid);  // 편집모드 활성화
 
@@ -424,6 +421,7 @@
                 let feeMinAmt = rowData.feeMinAmt;
                 let feeSttDt = rowData.feeSttDt ? rowData.feeSttDt.replace(/[^0-9]/g, '') : null;   // 수수료 적용 시작 일자
                 let feeStpDt = rowData.feeStpDt ? rowData.feeStpDt.replace(/[^0-9]/g, '') : null;   // 수수료 적용 종료 일자
+                let toDay = fnTodaysDate();
 
                 let requiredMsg = "은(는) 필수 입력 입니다.";
 
@@ -456,11 +454,6 @@
                         do_swal.alert("[" + (i + 1) + "행]의 수수료적용 시작일자가 종료일자보다 큽니다.");
                         isRowSave = false;
                         break;
-                    }
-
-                    // 신규 또는 수정 또는 삭제 상태값이 있다면 카운트를 올린다.
-                    if(rowData._rowStatus === "C" || rowData._rowStatus === "U" || rowData._rowStatus === "D") {
-                        saveRowCnt++;
                     }
                 }
             }
@@ -573,13 +566,10 @@
             // 적용중인 수수료는 삭제가 불가능하게 막는다.
             let feeSttDt = rowData.feeSttDt ? rowData.feeSttDt.replace(/[^0-9]/g, '') : null;   // 수수료 적용 시작 일자
             let feeStpDt = rowData.feeStpDt ? rowData.feeStpDt.replace(/[^0-9]/g, '') : null;   // 수수료 적용 종료 일자
-            let today = (function() {
-                let d = new Date();
-                return d.getFullYear() + ('0'+(d.getMonth()+1)).slice(-2) + ('0'+d.getDate()).slice(-2);
-            })();
+            let today = fnTodaysDate();
 
             // 조건: 시작 < 오늘 < 종료
-            if (feeSttDt && feeStpDt && feeSttDt < today && today < feeStpDt) {
+            if (feeSttDt && feeStpDt && feeSttDt <= today && today <= feeStpDt) {
                 do_swal.alert("적용중인 수수료는 삭제가 불가능 합니다.");
                 fnGrid002RowCus(rowid);
                 return;
@@ -589,6 +579,16 @@
             $grid.jqGrid("setRowData", rowid, false, {
                 "background-color": "#f86e6e"
             });
+        }
+
+        //******************************************************************
+        //* 오늘일자 조회
+        //******************************************************************
+        function fnTodaysDate() {
+            return (function() {
+                let d = new Date();
+                return d.getFullYear() + ('0'+(d.getMonth()+1)).slice(-2) + ('0'+d.getDate()).slice(-2);
+            })();
         }
     </script>
 
