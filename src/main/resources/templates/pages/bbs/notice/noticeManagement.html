@@ -143,8 +143,6 @@
     //* 게시판 상세 조회
     //******************************************************************
     function fnNoticePopupDetail(rowid) {
-        cdEditor_utils.resetUndo("cntntEditors"); // 에디터 실행취소(Undo) 내역 초기화
-
         let rowData = $("#grid").jqGrid('getRowData', rowid);
 
         let url = "/api/noticeMng/getNoticeDetail";
