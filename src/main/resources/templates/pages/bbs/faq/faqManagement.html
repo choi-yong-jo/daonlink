@@ -33,7 +33,7 @@
     function fnGridInit(){
         // FAQ 관리 그리드 생성
         $("#grid").jqGrid({
-            colNames: ['', '', '제목', '작성자', '등록일'],
+            colNames: ['', '', '질문', '작성자', '등록일'],
             colModel: [
                 {
                     name: "select",
@@ -134,6 +134,8 @@
     //* 게시판 상세 조회
     //******************************************************************
     function fnFaqPopupDetail(rowid) {
+        cdEditor_utils.resetUndo("cntntEditors"); // 에디터 실행취소(Undo) 내역 초기화
+
         let rowData = $("#grid").jqGrid('getRowData', rowid);
 
         let url = "/api/faqMng/getFaqDetail";
@@ -152,7 +154,6 @@
             $form.find("#faqCtgryCd").val(faqDetail.faqCtgryCd);  // 게시판정보
             $form.find("#viewYn").val(faqDetail.viewYn);   // 노출여부
             cdEditor_utils.setData("cntntEditors", faqDetail.answer); //내용
-
         }
 
         do_ajax.tokenAjax(url, params, callBackFn);
@@ -331,7 +332,7 @@
                                 </tr>
                                 <tr>
                                     <th>
-                                        <label for="question"><span class="label-required">*</span>제목</label>
+                                        <label for="question"><span class="label-required">*</span>질문</label>
                                     </th>
                                     <td>
                                         <input type="text" id="question" name="question" placeholder="질문" maxlength="50" required>
