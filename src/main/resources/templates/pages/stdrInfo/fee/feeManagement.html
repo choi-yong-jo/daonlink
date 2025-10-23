@@ -128,7 +128,7 @@
             fnAttachFeeAmtTypCdHandler(rowid);  // 수수료금액구분 변경 이벤트
 
             // 조건: 시작 < 오늘 < 종료
-            if (feeSttDt && feeStpDt && feeSttDt < today && today < feeStpDt) {
+            if (feeSttDt && feeStpDt && feeSttDt <= today && today <= feeStpDt) {
                 // 비활성화 할 필드 목록
                 const noEditFields = ['payMethodTypCd', 'payMethodCd', 'feeTypCd', 'feeAmtTypCd', 'feeVal', 'feeMinAmt', 'feeSttDt'];
 
@@ -511,7 +511,7 @@
                         return bEnd.localeCompare(aEnd);
                     });
 
-                    for(let i=0; i<groupRows.length-1; i++) {
+                    for(let i = 0; i < groupRows.length-1; i++) {
                         const upper = groupRows[i];
                         const lower = groupRows[i+1];
 
