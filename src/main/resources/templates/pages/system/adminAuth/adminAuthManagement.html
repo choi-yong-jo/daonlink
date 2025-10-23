@@ -376,7 +376,6 @@
         //* 그리드1 초기화
         //******************************************************************
         function fnGrid001Reset() {
-            $("#spanGridCnt001").text(`(0)`);
             $("#grid001").jqGrid("clearGridData");
         }
 
@@ -384,7 +383,6 @@
         //* 그리드2 초기화
         //******************************************************************
         function fnGrid002Reset() {
-            $("#spanGridCnt002").text(`(0)`);
             $("#grid002").jqGrid("clearGridData");
         }
 
@@ -666,7 +664,7 @@
     </form>
 
     <div class="content-header">
-        <h3 class="sub-title">권한 그룹 목록 <span id="spanGridCnt001">(0)</span></h3>
+        <h3 class="sub-title">권한 그룹 목록</h3>
         <div class="btn-group mLAuto">
             <button class="btn btnSave" onclick="fnGridDelete001();">삭제</button>
             <button id="addRowBtn" class="btn btnSave btn--primary" onclick="fnPopup001Open();">추가</button>
@@ -679,7 +677,7 @@
     <div class="content-row content-row--50">
         <div class="content-row__left">
             <div class="content-header">
-                <h3 class="sub-title">권한 목록 <span id="spanGridCnt002">(0)</span></h3>
+                <h3 class="sub-title">권한 목록</h3>
                 <div class="btn-group mLAuto">
                     <button class="btn btnSave" onclick="fnGridDelete002();">삭제</button>
                     <button class="btn btnSave btn--primary" onclick="fnPopup002Open();">추가</button>
@@ -708,7 +706,12 @@
 <div class="popup-layer" id="authorAdminListPopup">
     <div class="popup-overlay"></div>
     <div class="popup-box">
-        <div class="popup-header"><h2 class="popup-title" id="modalsrchTitle">권한별 관리자 목록</h2></div>
+        <div class="popup-header">
+            <h2 class="popup-title" id="modalsrchTitle">권한별 관리자 목록</h2>
+            <button class="popup-close flex-none" onclick="fnCloseAuthorAdminPopup('master')">
+                <img src="/static/images/icon_close.svg" alt="닫기">
+            </button>
+        </div>
         <div class="popup-body">
             <form id="authorAdminPopupForm" class="mB20" onsubmit="return false;">
                 <input type="hidden" name="srchAdminAuthGrpUuid" id="srchAdminAuthGrpUuid">
