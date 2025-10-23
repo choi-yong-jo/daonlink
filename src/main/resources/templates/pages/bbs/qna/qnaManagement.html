@@ -83,6 +83,8 @@
                 });
             },
             ondblClickRow: function(rowid, iRow, iCol, e) {
+                if (jqg.isSkipEvent(rowid, e, this)) return;
+
                 fnQnaPopupDetail(rowid); // 게시판 상세 조회
             }
         });
