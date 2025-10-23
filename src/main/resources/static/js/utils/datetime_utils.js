@@ -255,7 +255,7 @@ let do_date = {
     getDateCalcStr : (dateStr, val) => {
         let dt = do_date.parseYYYYMMDD(dateStr);
         if (!dt) return '';
-        dt.setDate(dt.getDate() - val);
+        dt.setDate(dt.getDate() + val);
         return do_date.formatYYYYMMDD(dt);
     }
 
