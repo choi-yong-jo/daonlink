@@ -159,7 +159,7 @@
         //******************************************************************
         function fnGridLoad003() {
             let $colModel	= [
-                {name: 'menuNm',				index: 'menuNm',				width: 100,		sortable: false,	align: "left"		},
+                {name: 'menuNm',				index: 'menuNm',				width: 100,		sortable: false,	align: "center"		},
                 {name: 'viewYnChk',				index: 'viewYnChk',				width: 80,		sortable: false,	align: "center",	...fnGrid003CheckboxFormatter("viewYn")		},
                 {name: 'saveYnChk',    			index: 'saveYnChk',    			width: 80,		sortable: false,	align: "center",	...fnGrid003CheckboxFormatter("saveYn")		},
                 {name: 'reqYnChk',    			index: 'reqYnChk', 	    		width: 80,  	sortable: false,	align: "center",	...fnGrid003CheckboxFormatter("reqYn")		},
@@ -191,6 +191,7 @@
                 jsonReader: {root: "resultData.adminAuthMenuMappingList"},
                 colModel    : jqg.fnApplyDefaultFormatter($colModel),
                 paginationEnabled	: false,
+                rownumbers: false,
                 rowNum		: 0,
                 height		: 200
             });
