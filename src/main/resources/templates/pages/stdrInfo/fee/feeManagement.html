@@ -69,10 +69,10 @@
                     {name: 'payMethodCd', 	    index: 'payMethodCd',       align:'center', width: 100, sortable: false,    editable: true,     ...fnGridSelecCreate("PAY_METHOD_CD")       },
                     {name: 'feeTypCd', 	        index: 'feeTypCd',          align:'center', width: 100, sortable: false,    editable: true,     ...fnGridSelecCreate("FEE_TYP_CD")          },
                     {name: 'feeAmtTypCd', 	    index: 'feeAmtTypCd',       align:'center', width: 100, sortable: false,    editable: true,     ...fnGridSelecCreate("FEE_AMT_TYP_CD")      },
-                    {name: 'feeVal', 	        index: 'feeVal',            align:'right',  width: 100, sortable: false,    editable: true,     formatter: 'currency', formatoptions: {decimalPlaces: 6, thousandsSeparator: ',', decimalSeparator: '.'} },
-                    {name: 'feeMinAmt', 	    index: 'feeMinAmt',         align:'right',  width: 100, sortable: false,    editable: true,     formatter: 'currency', formatoptions: {decimalPlaces: 0, thousandsSeparator: ','} },
-                    {name: 'feeSttDt', 	        index: 'feeSttDt',          align:'center', width: 100, sortable: false,    editable: true,     ...fnDataCustom()   },
-                    {name: 'feeStpDt', 	        index: 'feeStpDt',          align:'center', width: 100, sortable: false,    editable: true,     ...fnDataCustom()   },
+                    {name: 'feeVal', 	        index: 'feeVal',            align:'right',  width: 100, sortable: false,    editable: true,     formatter: 'currency',  formatoptions: {decimalPlaces: 6, thousandsSeparator: ',', decimalSeparator: '.'} },
+                    {name: 'feeMinAmt', 	    index: 'feeMinAmt',         align:'right',  width: 100, sortable: false,    editable: true,     formatter: 'integer'    },
+                    {name: 'feeSttDt', 	        index: 'feeSttDt',          align:'center', width: 100, sortable: false,    editable: true,     ...fnDataCustom()       },
+                    {name: 'feeStpDt', 	        index: 'feeStpDt',          align:'center', width: 100, sortable: false,    editable: true,     ...fnDataCustom()       },
                     {name: 'delBtn', 	        index: 'delBtn',            align:'center', width: 100, sortable: false,    ...fnDelBtnCustom() },
                     {name: 'companyUuid', 	    index: 'companyUuid',  	    hidden: true    },
                     {name: 'feeUuid', 	        index: 'feeUuid',  	        hidden: true,   key: true   }
@@ -576,6 +576,13 @@
             $grid.jqGrid("saveRow", rowid);    // 저장 모드로 변경
 
             let rowData = $grid.jqGrid("getRowData", rowid);
+
+            let _rowStatus = rowData._rowStatus;
+
+            // 단순 추가된 행을 삭제처리하면 행을 삭제한다.
+            if(_rowStatus === "C") {
+                $grid.jqGrid("delRowData", rowid);
+            }
 
             // 적용중인 수수료는 삭제가 불가능하게 막는다.
             let feeSttDt = rowData.feeSttDt ? rowData.feeSttDt.replace(/[^0-9]/g, '') : null;   // 수수료 적용 시작 일자
