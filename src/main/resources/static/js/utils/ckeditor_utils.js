@@ -65,3 +65,11 @@ cdEditor_utils.getData = function(editorId) {
 cdEditor_utils.setData = function(editorId, content) {
     CKEDITOR.instances[editorId].setData(content);
 }
+
+/**
+ * 에디터 실행취소(Undo) 내역을 초기화한다.
+ * @param editorId
+ */
+cdEditor_utils.resetUndo = function(editorId) {
+    CKEDITOR.instances[editorId].resetUndo();
+}
