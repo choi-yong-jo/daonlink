@@ -182,10 +182,9 @@
                         let adminAuthMenuMappingList = json.resultData.adminAuthMenuMappingList;
 
                         $.each(adminAuthMenuMappingList, function(i, item) {
+                            // 접는기능 포함 여부
                             item.isLeaf = (item.menuDept !== 1);
                         });
-
-                        console.log(adminAuthMenuMappingList);
 
                         return adminAuthMenuMappingList;
                     }
