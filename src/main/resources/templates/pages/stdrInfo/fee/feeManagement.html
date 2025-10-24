@@ -139,11 +139,20 @@
             let num = Number(val.replace(/,/g, ''));
             if (isNaN(num)) return "0";
 
-            // 소수점 이하 6자리까지 표시 (쓸데없는 0 제거)
-            return num.toLocaleString('en-US', {
-                minimumFractionDigits: 0,
-                maximumFractionDigits: 6
-            });
+            // 수수료금액구분 : 수수료율, 수수료율 + 최저수수료
+            if(rowObject.feeAmtTypCd === "020" || rowObject.feeAmtTypCd === "040") {
+                // 소수점 이하 6자리까지 표시 (쓸데없는 0 제거)
+                cellValue = num.toLocaleString('en-US', {
+                    minimumFractionDigits: 0,
+                    maximumFractionDigits: 6
+                });
+            }
+
+            if(rowObject.feeAmtTypCd === "030") {
+                cellValue = feeMinAmtFormatter(cellValue);
+            }
+
+            return cellValue;
         }
 
         //******************************************************************
