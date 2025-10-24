@@ -75,7 +75,7 @@
                     {name: 'feeTypCd', 	        index: 'feeTypCd',          align:'center', width: 100, sortable: false,    editable: true,     ...fnGridSelecCreate("FEE_TYP_CD")          },
                     {name: 'feeAmtTypCd', 	    index: 'feeAmtTypCd',       align:'center', width: 100, sortable: false,    editable: true,     ...fnGridSelecCreate("FEE_AMT_TYP_CD")      },
                     {name: 'feeVal', 	        index: 'feeVal',            align:'right',  width: 100, sortable: false,    editable: true,     formatter: fnTrimZeroCurrencyFormatter, unformat: fnTrimZeroCurrencyUnformatter, editoptions: {style: "text-align: right;"}},
-                    {name: 'feeMinAmt', 	    index: 'feeMinAmt',         align:'right',  width: 100, sortable: false,    editable: true,     formatter: 'integer',   editoptions: {style: "text-align: right;"}    },
+                    {name: 'feeMinAmt', 	    index: 'feeMinAmt',         align:'right',  width: 100, sortable: false,    editable: true,     formatter: feeMinAmtFormatter,          unformat: fnTrimZeroCurrencyUnformatter, editoptions: {style: "text-align: right;"}},
                     {name: 'feeSttDt', 	        index: 'feeSttDt',          align:'center', width: 100, sortable: false,    editable: true,     ...fnDataCustom()       },
                     {name: 'feeStpDt', 	        index: 'feeStpDt',          align:'center', width: 100, sortable: false,    editable: true,     ...fnDataCustom()       },
                     {name: 'delBtn', 	        index: 'delBtn',            align:'center', width: 100, sortable: false,    ...fnDelBtnCustom() },
@@ -126,11 +126,11 @@
         }
 
         //******************************************************************
-        //* 수수료 소숫점 00.. 제거
+        //* 수수료율 또는 건당수수료
         //* 만약 값이 소수점이 있을 수도 있지만 전부 0이라면(예: 1000.000000) → 1000만 남김
         //******************************************************************
         function fnTrimZeroCurrencyFormatter(cellValue, options, rowObject) {
-            if (cellValue === null || cellValue === undefined || cellValue === "") return "0";
+            if (do_utils.isEmpty(cellValue)) return "0";
 
             // 정수/소수/콤마만 남기고 나머지 제거 (혹시라도 값에 문자가 섞여있는 경우)
             let val = cellValue.toString().replace(/[^0-9.,]/g, '');
@@ -144,6 +144,23 @@
                 minimumFractionDigits: 0,
                 maximumFractionDigits: 6
             });
+        }
+
+        //******************************************************************
+        //* 최소 수수료 소숫점 제거
+        //******************************************************************
+        function feeMinAmtFormatter(cellValue, options, rowObject) {
+            if (do_utils.isEmpty(cellValue)) return "0";
+
+            // 숫자, 소수점만 남김
+            let val = cellValue.toString().replace(/[^0-9.]/g, '');
+
+            // 소수점 이하 버림 (내림)
+            let num = Math.floor(Number(val));
+            if (isNaN(num)) return "0";
+
+            // 천단위 콤마
+            return num.toLocaleString('en-US');
         }
 
         //******************************************************************
