@@ -76,7 +76,10 @@ CKEDITOR.editorConfig = function( config ) {
 	// 툴바 세팅
 	config.toolbar = [
 		// 예: 툴바 라인별 배열, 여기서 'Save', 'NewPage', 'Print' 제거
-		['Source','Preview'],
+		// html 변환 소스 제거
+		//['Source','Preview'],
+		['Preview'],
+
 		['Cut','Copy','Paste','PasteText','PasteFromWord','Undo','Redo'],
 		['Bold','Italic','Underline','Strike','Subscript','Superscript','RemoveFormat'],
 		['NumberedList','BulletedList','Outdent','Indent','Blockquote'],
