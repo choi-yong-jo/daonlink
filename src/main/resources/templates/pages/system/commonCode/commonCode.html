@@ -25,7 +25,7 @@
             datatype: "local",
             jsonReader: {root: "resultData.commCdGrpList"},
             colNames: [
-                '마스터 코드', '마스터 코드명', '삭제여부', '등록자', '등록일자', '', '상태(히든)', '공통코드그룹고유ID(히든)'
+                '마스터 코드', '마스터 코드명', '삭제여부', '등록자', '등록일자', '수정', '상태(히든)', '공통코드그룹고유ID(히든)'
             ],
             colModel: [
                 {name: 'commCdGrpId',   index: 'commCdGrpId',   width: 100,     sortable: false,    align: 'center', editable: false   },
@@ -33,7 +33,7 @@
                 {name: 'delYn',       index: 'delYn',       width: 100,     sortable: false,    align: 'center', editable: false   },
                 {name: 'crtrNm',        index: 'crtrNm',        width: 100,     sortable: false,    align: 'center', editable: false   },
                 {name: 'crtrDttm',      index: 'crtrDttm',      width: 100,     sortable: false,    align: 'center', editable: false   },
-                {label:  '', name: 'updateBtn',   		index: 'updateBtn',    		width: 80,  	sortable: false,    ...fnUpdate001() },
+                {name: 'updateBtn',   		index: 'updateBtn',    		width: 80,  	sortable: false,    ...fnUpdate001() },
                 {name: '_rowStatus',    index: '_rowStatus',    hidden: true    },
                 {name: 'commCdGrpUuid', index: 'commCdGrpUuid', hidden: true,   key: true           }
             ],
@@ -87,7 +87,7 @@
                 {label: '삭제여부', name: 'delYn',         index: 'delYn',       width: 100,     sortable: false, align: 'center', editable: false},
                 {label: '등록자', name: 'crtrNm',        index: 'crtrNm',        width: 100,     sortable: false, align: 'center', editable: false},
                 {label: '등록일자', name: 'crtnDttm',      index: 'crtnDttm',      width: 100,     sortable: false, align: 'center', editable: false},
-                {label:  ' ', name: 'updateBtn',   		index: 'updateBtn',    		width: 80,  	sortable: false,    ...fnUpdate002() },
+                {label:  '수정', name: 'updateBtn',   		index: 'updateBtn',    		width: 80,  	sortable: false,    ...fnUpdate002() },
                 {label: '상태', name: '_rowStatus',    index: '_rowStatus',    hidden: true    },
                 {label: '공통코드상세고유ID', name: 'commCdDtlUuid', index: 'commCdDtlUuid', hidden: true,   key: true},
                 {label: '공통코드그룹고유ID', name: 'commCdGrpUuid', index: 'commCdGrpUuid', hidden: true    }
