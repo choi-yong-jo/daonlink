@@ -74,8 +74,8 @@
                     {name: 'payMethodCd', 	    index: 'payMethodCd',       align:'center', width: 100, sortable: false,    editable: true,     ...fnGridSelecCreate("PAY_METHOD_CD")       },
                     {name: 'feeTypCd', 	        index: 'feeTypCd',          align:'center', width: 100, sortable: false,    editable: true,     ...fnGridSelecCreate("FEE_TYP_CD")          },
                     {name: 'feeAmtTypCd', 	    index: 'feeAmtTypCd',       align:'center', width: 100, sortable: false,    editable: true,     ...fnGridSelecCreate("FEE_AMT_TYP_CD")      },
-                    {name: 'feeVal', 	        index: 'feeVal',            align:'right',  width: 100, sortable: false,    editable: true,     formatter: 'currency',  formatoptions: {decimalPlaces: 6, thousandsSeparator: ',', decimalSeparator: '.'} },
-                    {name: 'feeMinAmt', 	    index: 'feeMinAmt',         align:'right',  width: 100, sortable: false,    editable: true,     formatter: 'integer'    },
+                    {name: 'feeVal', 	        index: 'feeVal',            align:'right',  width: 100, sortable: false,    editable: true,     formatter: fnTrimZeroCurrencyFormatter, unformat: fnTrimZeroCurrencyUnformatter, editoptions: {style: "text-align: right;"}},
+                    {name: 'feeMinAmt', 	    index: 'feeMinAmt',         align:'right',  width: 100, sortable: false,    editable: true,     formatter: 'integer',   editoptions: {style: "text-align: right;"}    },
                     {name: 'feeSttDt', 	        index: 'feeSttDt',          align:'center', width: 100, sortable: false,    editable: true,     ...fnDataCustom()       },
                     {name: 'feeStpDt', 	        index: 'feeStpDt',          align:'center', width: 100, sortable: false,    editable: true,     ...fnDataCustom()       },
                     {name: 'delBtn', 	        index: 'delBtn',            align:'center', width: 100, sortable: false,    ...fnDelBtnCustom() },
@@ -123,6 +123,37 @@
                     { startColumnName: 'feeVal', numberOfColumns: 2, titleText: '사용수수료' }
                 ]
             });
+        }
+
+        //******************************************************************
+        //* 수수료 소숫점 00.. 제거
+        //* 만약 값이 소수점이 있을 수도 있지만 전부 0이라면(예: 1000.000000) → 1000만 남김
+        //******************************************************************
+        function fnTrimZeroCurrencyFormatter(cellValue, options, rowObject) {
+            if (cellValue === null || cellValue === undefined || cellValue === "") return "0";
+
+            // 정수/소수/콤마만 남기고 나머지 제거 (혹시라도 값에 문자가 섞여있는 경우)
+            let val = cellValue.toString().replace(/[^0-9.,]/g, '');
+
+            // 콤마 제거 후 숫자 변환
+            let num = Number(val.replace(/,/g, ''));
+            if (isNaN(num)) return "0";
+
+            // 소수점 이하 6자리까지 표시 (쓸데없는 0 제거)
+            return num.toLocaleString('en-US', {
+                minimumFractionDigits: 0,
+                maximumFractionDigits: 6
+            });
+        }
+
+        //******************************************************************
+        //* 서버 전송 시 문자열 내 콤마(,) 제거(unformatter)
+        //******************************************************************
+        function fnTrimZeroCurrencyUnformatter(cellValue, options, cell) {
+            if (typeof cellValue === "string") {
+                return cellValue.replace(/,/g, "");
+            }
+            return cellValue;
         }
 
         //******************************************************************
@@ -229,10 +260,10 @@
                     {name: 'payMethodNm', 	    index: 'payMethodNm',       align:'center', width: 100, sortable: false },
                     {name: 'feeTypNm', 	        index: 'feeTypNm',          align:'center', width: 100, sortable: false },
                     {name: 'feeAmtTypNm', 	    index: 'feeAmtTypNm',       align:'center', width: 100, sortable: false },
-                    {name: 'feeVal', 	        index: 'feeVal',            align:'right',  width: 100, sortable: false,    formatter: 'currency', formatoptions: {decimalPlaces: 6, thousandsSeparator: ',', decimalSeparator: '.'} },
-                    {name: 'feeMinAmt', 	    index: 'feeMinAmt',         align:'right',  width: 100, sortable: false,    formatter: 'currency', formatoptions: {decimalPlaces: 0, thousandsSeparator: ',', decimalSeparator: '.'}   },
-                    {name: 'feeSttDt', 	        index: 'feeSttDt',          align:'center', width: 100, sortable: false,    ...fnDataCustom() },
-                    {name: 'feeStpDt', 	        index: 'feeStpDt',          align:'center', width: 100, sortable: false,    ...fnDataCustom() }
+                    {name: 'feeVal', 	        index: 'feeVal',            align:'right',  width: 100, sortable: false,    formatter: fnTrimZeroCurrencyFormatter    },
+                    {name: 'feeMinAmt', 	    index: 'feeMinAmt',         align:'right',  width: 100, sortable: false,    formatter: 'integer'    },
+                    {name: 'feeSttDt', 	        index: 'feeSttDt',          align:'center', width: 100, sortable: false,    ...fnDataCustom()       },
+                    {name: 'feeStpDt', 	        index: 'feeStpDt',          align:'center', width: 100, sortable: false,    ...fnDataCustom()       }
                 ],
                 jsonReader  : {
                     root: "resultData.feeHistoryList",
