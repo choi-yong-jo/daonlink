@@ -14,11 +14,25 @@
         //******************************************************************
         let isNewParentNodeCreated = false; // 스크립트 맨 위에 전역 변수 선언
 
+        // 선택된 노드 정보 업데이트
+        let selectedNodeId = null;
+
         //******************************************************************
         //* window.onload
         //******************************************************************
         $(function() {
             fnSearchMenuTree(); // 메뉴 트리 구조 생성
+
+            // 오른쪽 필드에서 메뉴명 변경 후 포커스 이동 시 실행
+            $('#menuForm').find("#menuNm").on('blur', function() {
+                const newmenuNm = $(this).val(); // 입력된 새 이름
+
+                if (selectedNodeId) {
+                    // jsTree의 메뉴명 업데이트
+                    $('#menuTree').jstree('rename_node', selectedNodeId, newmenuNm);
+                }
+            });
+
         });
 
         //******************************************************************
@@ -73,8 +87,6 @@
                     fnDisplayMenuDetails(data.node);  // 하위 메뉴 선택 시 상세 정보 표시
                 });
 
-                // 선택된 노드 정보 업데이트
-                let selectedNodeId = null;
 
                 // jsTree에서 선택된 노드 저장
                 $menuTree.on('select_node.jstree', function(e, data) {
@@ -82,15 +94,6 @@
                     $('#menuForm').find("#menuNm").val(data.node.text); // 오른쪽 필드에 메뉴명 표시
                 });
 
-                // 오른쪽 필드에서 메뉴명 변경 후 포커스 이동 시 실행
-                $('#menuForm').find("#menuNm").on('blur', function() {
-                    const newmenuNm = $(this).val(); // 입력된 새 이름
-
-                    if (selectedNodeId) {
-                        // jsTree의 메뉴명 업데이트
-                        $menuTree.jstree('rename_node', selectedNodeId, newmenuNm);
-                    }
-                });
             }
 
             do_ajax.tokenAjax(url, params, callbackFn);
