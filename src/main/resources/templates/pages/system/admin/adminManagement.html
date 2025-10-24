@@ -258,6 +258,7 @@
                 $('#adminUuid').val('');
                 $('#passwordHelpText').text('신규 등록 시 필수입니다.');
                 $('#modalAdminPw').prop('required', true);
+                $('#modalAdminLoginId').prop('readonly', false);
 
                 // 기본값 설정
                 $('#modalFaAuthYn').val('N');
@@ -728,9 +729,6 @@
 
     <!-- 팝업 레이어 -->
     <div class="popup-layer" id="adminModal">
-        <form id="adminForm" onsubmit="return false;">
-            <input type="hidden" id="adminUuid" name="adminUuid">
-            <input type="hidden" id="checkLoginId" name="checkLoginId" value="N">
             <div class="popup-overlay" onclick="closeAdminModal();"></div>
             <div class="popup-box">
                 <div class="popup-header">
@@ -739,86 +737,91 @@
                         <img src="/static/images/icon_close.svg" alt="닫기">
                     </button>
                 </div>
+
+                <form id="adminForm" onsubmit="return false;">
+                    <input type="hidden" id="adminUuid" name="adminUuid">
+                    <input type="hidden" id="checkLoginId" name="checkLoginId" value="N">
                 <div class="popup-body">
-                    <div class="field-group mB20">
-                        <div class="label-box">
-                            <label for="modalAdminLoginId"><span class="label-required">*</span>로그인ID</label>
-                            <input type="text" id="modalAdminLoginId" name="adminLoginId" maxlength="20" required>
-                            <!--<div class="error-message" id="loginIdError">로그인ID를 입력해주세요.</div>-->
-                            <!--<div class="success-message" id="loginIdSuccess">사용 가능한 로그인ID입니다.</div>-->
-                        </div>
-                        <div class="label-box">
-                            <label for="modalAdminNm"><span class="label-required">*</span>관리자명</label>
-                            <input type="text" id="modalAdminNm" name="adminNm" maxlength="1000" required>
-                            <!--<div class="error-message" id="adminNmError">관리자명을 입력해주세요.</div>-->
-
-                        </div>
-                        <div class="label-box">
-                            <label for="modalAdminPw"><span class="label-required">*</span>비밀번호</label>
-                            <input type="password" id="modalAdminPw" name="adminPw" maxlength="100"  required>
-                            <!--<div class="error-message" id="adminPwError">비밀번호를 입력해주세요.</div>-->
-                            <small id="passwordHelpText" style="color: #6c757d; font-size: 12px;">신규 등록 시 필수입니다.</small>
-                        </div>
-                        <div class="label-box">
-                            <label for="adminAuthGrpCombo"><span class="label-required">*</span>관리자 권한 그룹</label>
-                            <select id="adminAuthGrpCombo" name="adminAuthGrpId" class="form-select w-auto" onchange="handleAuthGrpChange()">
-                                <option value="">선택</option>
-                            </select>
-                            <!--<div class="error-message" id="adminAuthGrpIdError">관리자 권한 그룹을 선택해주세요.</div>-->
-                        </div>
-                        <div class="label-box">
-                            <label for="adminAuthCombo" ><span class="label-required">*</span>관리자 권한</label>
-                            <select id="adminAuthCombo" name="adminAuthId" class="form-select w-auto">
-                                <option value="">선택</option>
-                            </select>
-                            <!--<div class="error-message" id="adminAuthIdError">관리자 권한을 선택해주세요.</div>-->
-                        </div>
-                        <div class="label-box">
-                            <label for="modalMobileNo"><span class="label-required">*</span>휴대전화</label>
-                            <input type="text" id="modalMobileNo" name="mobileNo" maxlength="20" placeholder="010-1234-5678"  required>
-                            <!--<div class="error-message" id="mobileNoError">휴대전화를 입력해주세요.</div>-->
-                        </div>
-                        <div class="label-box">
-                            <label for="modalFaAuthYn"><span class="label-required">*</span>2단계인증</label>
-                            <select id="modalFaAuthYn" name="faAuthYn" class="form-select w-auto">
-                                <option value="N">미사용</option>
-                                <option value="Y">사용</option>
-                            </select>
-                        </div>
-                    </div>
-                    <div class="field-row mB20">
-                        <div class="label-box">
-                            <label for="modalEmailId"><span class="label-required">*</span>이메일ID</label>
-                            <input type="text" id="modalEmailId" name="emailId" placeholder="placeholder" maxlength="40">
-                            <!--<div class="error-message" id="emailIdError">이메일ID 입력해주세요.</div>-->
-                        </div>
-                        <span style="margin-top: 40px; width: 10px; text-align: center;">
-                                        @
-                                    </span>
-                        <div class="label-box">
-                            <label for="modalEmailAddrCd"><span class="label-required">*</span>이메일도메인</label>
-                            <input type="text" id="modalEmailAddrCd" name="emailAddrCd" placeholder="naver.com" readonly="true" maxlength="20">
-                            <!--<div class="error-message" id="emailAddrCdError">이메일도메인 입력해주세요.</div>-->
-                        </div>
-                        <div class="label-box">
-
-                            <label for="modalEmailRegTypeCd"><span class="label-required">*</span>이메일도메인 선택</label>
-                            <select id="modalEmailRegTypeCd" name="emailRegTypeCd" class="form-select w-auto">
-                                <option value="">선택</option>
-                            </select>
-                            <!--<div class="error-message" id="emailRegTypeCdError">이메일도메인 입력해주세요.</div>-->
+                    <div class="tab-content on" data-tab-content="companyTab">
+                        <div class="custom-table">
+                            <table>
+                                <tbody>
+                                <tr>
+                                    <th>
+                                        <label for="modalAdminLoginId"><span class="label-required">*</span>로그인ID</label>
+                                    </th>
+                                    <td>
+                                        <input type="text" id="modalAdminLoginId" name="adminLoginId" maxlength="20" required>
+                                    </td>
+                                    <th>
+                                        <label for="modalAdminNm"><span class="label-required">*</span>관리자명</label>
+                                    </th>
+                                    <td>
+                                        <input type="text" id="modalAdminNm" name="adminNm" maxlength="1000" required>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th>
+                                        <label for="modalAdminPw"><span class="label-required">*</span>비밀번호</label>
+                                    </th>
+                                    <td>
+                                        <input type="password" id="modalAdminPw" name="adminPw" maxlength="100" style="width: 100%;" required>
+                                        <br>
+                                        <small id="passwordHelpText" style="color: #6c757d; font-size: 12px;">신규 등록 시 필수입니다.</small>
+                                    </td>
+                                    <th>
+                                        <label for="adminAuthGrpCombo"><span class="label-required">*</span>관리자 권한 그룹</label>
+                                    </th>
+                                    <td>
+                                        <select id="adminAuthGrpCombo" name="adminAuthGrpId" class="form-select w-auto" onchange="handleAuthGrpChange()">
+                                            <option value="">선택</option>
+                                        </select>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th>
+                                        <label for="adminAuthCombo" ><span class="label-required">*</span>관리자 권한</label>
+                                    </th>
+                                    <td>
+                                        <select id="adminAuthCombo" name="adminAuthId" class="form-select w-auto">
+                                            <option value="">선택</option>
+                                        </select>
+                                    </td>
+                                    <th>
+                                        <label for="modalMobileNo"><span class="label-required">*</span>휴대전화</label>
+                                    </th>
+                                    <td>
+                                        <input type="text" id="modalMobileNo" name="mobileNo" maxlength="20" placeholder="010-1234-5678"  required>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th>
+                                        <label for="modalEmailId"><span class="label-required">*</span>이메일ID</label>
+                                    </th>
+                                    <td colspan="3">
+                                        <div style="display: flex; align-items: center; gap: 6px;width: 100%;">
+                                            <input type="text" id="modalEmailId" name="emailId" placeholder="placeholder" maxlength="40" style="flex: 1;">
+                                            <span>@</span>
+                                            <input type="text" id="modalEmailAddrCd" name="emailAddrCd" placeholder="naver.com" readonly="true" maxlength="20" style="flex: 1;">
+                                            <select id="modalEmailRegTypeCd" name="emailRegTypeCd" class="form-select w-auto" style="flex: 0 0 auto;">
+                                                <option value="">선택</option>
+                                            </select>
+                                        </div>
+                                    </td>
+                                </tr>
+                                </tbody>
+                            </table>
                         </div>
                     </div>
                 </div>
-                <div class="popup-footer">
-                    <div class="btn-group">
-                        <button type="button" class="btn btn--cancel popup-close" onclick="closeAdminModal();">취소</button>
-                        <button type="button" class="btn btn--save btnSave" onclick="saveAdminData();">저장</button>
-                    </div>
+            </form>
+            <div class="popup-footer">
+                <div class="btn-group">
+                    <button type="button" class="btn btn--cancel popup-close" onclick="closeAdminModal();">취소</button>
+                    <button type="button" class="btn btn--save btnSave" onclick="saveAdminData();">저장</button>
                 </div>
             </div>
-        </form>
+        </div>
     </div>
-
 </body>
 </html>
