@@ -52,11 +52,6 @@
                 onCellSelect		: function(rowId, iCol, cellcontent, e) {	// 셀 클릭 이벤트
                     if (jqg.isSkipEvent(rowId, e, this)) return;
 
-                    clearTimeout(clickTimer);
-                    clickTimer = setTimeout(() => {
-                        searchGrid2(rowId); // 공통 코드 그리드 데이터 로딩
-                    }, 200); // 0.2초 내에 더블클릭이 없으면 실행
-
                     const colModel = $(this).jqGrid("getGridParam", "colModel"); // colModel 가져오기
                     const colName = colModel[iCol].name; // 클릭한 컬럼 name 가져오기
                     const rowData = $(this).getRowData(rowId);	// 해당 행 데이터
@@ -114,11 +109,6 @@
                 onCellSelect		: function(rowId, iCol, cellcontent, e) {	// 셀 클릭 이벤트
                     if (jqg.isSkipEvent(rowId, e, this)) return;
 
-                    clearTimeout(clickTimer);
-                    clickTimer = setTimeout(() => {
-                        searchGrid2(rowId); // 공통 코드 그리드 데이터 로딩
-                    }, 200); // 0.2초 내에 더블클릭이 없으면 실행
-
                     const colModel = $(this).jqGrid("getGridParam", "colModel"); // colModel 가져오기
                     const colName = colModel[iCol].name; // 클릭한 컬럼 name 가져오기
                     const rowData = $(this).jqGrid("getRowData", rowId); // 해당 행 데이터
@@ -158,28 +148,9 @@
         //* 권한 메뉴 관리 그리드 생성
         //******************************************************************
         function fnGridLoad003() {
-            let $colModel	= [
-                {name: 'menuNm',				index: 'menuNm',				width: 100,		sortable: false,	align: "center"		},
-                {name: 'viewYnChk',				index: 'viewYnChk',				width: 80,		sortable: false,	align: "center",	...fnGrid003CheckboxFormatter("viewYn")		},
-                {name: 'saveYnChk',    			index: 'saveYnChk',    			width: 80,		sortable: false,	align: "center",	...fnGrid003CheckboxFormatter("saveYn")		},
-                {name: 'reqYnChk',    			index: 'reqYnChk', 	    		width: 80,  	sortable: false,	align: "center",	...fnGrid003CheckboxFormatter("reqYn")		},
-                {name: 'apprYnChk',    			index: 'apprYnChk',     		width: 80,  	sortable: false,	align: "center",	...fnGrid003CheckboxFormatter("apprYn")		},
-                {name: 'printYnChk',    		index: 'printYnChk',     		width: 80,  	sortable: false,	align: "center",	...fnGrid003CheckboxFormatter("printYn")	},
-                {name: '_rowStatus', 	 		index: '_rowStatus', 			hidden: true	},
-                {name: 'adminAuthMenuMppUuid',	index: 'adminAuthMenuMppUuid',	hidden: true	},
-                {name: 'adminAuthUuid',			index: 'adminAuthUuid',			hidden: true	},
-                {name: 'menuUuid',				index: 'menuUuid',				hidden: true,	key: true			},
-                {name: 'viewYn',    			index: 'viewYn',    			hidden: true 	},
-                {name: 'saveYn',    			index: 'saveYn',    			hidden: true 	},
-                {name: 'reqYn',    				index: 'reqYn',     			hidden: true	},
-                {name: 'apprYn',    			index: 'apprYn',     			hidden: true	},
-                {name: 'printYn',    			index: 'printYn',     			hidden: true	},
-                {name: 'ivifYn',    			index: 'ivifYn',     			hidden: true	}
-            ];
-
             $("#grid003").jqGrid({
-                datatype    : "local",
-                colNames    : [
+                datatype            : "json",
+                colNames            : [
                     '메뉴명',
                     `노출 <span class="custom-ck"><input type="checkbox" id="all_viewYn"><label for="all_viewYn" onclick="fnGrid003AllYn('viewYn');"></label></span>`,
                     `저장 <span class="custom-ck"><input type="checkbox" id="all_saveYn"><label for="all_saveYn" onclick="fnGrid003AllYn('saveYn');"></label></span>`,
@@ -188,12 +159,49 @@
                     `출력 <span class="custom-ck"><input type="checkbox" id="all_printYn"><label for="all_printYn" onclick="fnGrid003AllYn('printYn');"></label></span>`,
                     '', '', '', '', '', '', '', '', '', ''
                 ],
-                jsonReader: {root: "resultData.adminAuthMenuMappingList"},
-                colModel    : jqg.fnApplyDefaultFormatter($colModel),
+                colModel            : [
+                    {name: 'menuNm',				index: 'menuNm',				width: 100,		sortable: false,	align: "center"		},
+                    {name: 'viewYnChk',				index: 'viewYnChk',				width: 80,		sortable: false,	align: "center",	...fnGrid003CheckboxFormatter("viewYn")		},
+                    {name: 'saveYnChk',    			index: 'saveYnChk',    			width: 80,		sortable: false,	align: "center",	...fnGrid003CheckboxFormatter("saveYn")		},
+                    {name: 'reqYnChk',    			index: 'reqYnChk', 	    		width: 80,  	sortable: false,	align: "center",	...fnGrid003CheckboxFormatter("reqYn")		},
+                    {name: 'apprYnChk',    			index: 'apprYnChk',     		width: 80,  	sortable: false,	align: "center",	...fnGrid003CheckboxFormatter("apprYn")		},
+                    {name: 'printYnChk',    		index: 'printYnChk',     		width: 80,  	sortable: false,	align: "center",	...fnGrid003CheckboxFormatter("printYn")	},
+                    {name: '_rowStatus', 	 		index: '_rowStatus', 			hidden: true	},
+                    {name: 'adminAuthMenuMppUuid',	index: 'adminAuthMenuMppUuid',	hidden: true	},
+                    {name: 'adminAuthUuid',			index: 'adminAuthUuid',			hidden: true	},
+                    {name: 'menuUuid',				index: 'menuUuid',				hidden: true,	key: true			},
+                    {name: 'viewYn',    			index: 'viewYn',    			hidden: true 	},
+                    {name: 'saveYn',    			index: 'saveYn',    			hidden: true 	},
+                    {name: 'reqYn',    				index: 'reqYn',     			hidden: true	},
+                    {name: 'apprYn',    			index: 'apprYn',     			hidden: true	},
+                    {name: 'printYn',    			index: 'printYn',     			hidden: true	},
+                    {name: 'ivifYn',    			index: 'ivifYn',     			hidden: true	}
+                ],
+                jsonReader          : {
+                    root : function(json) {
+                        let adminAuthMenuMappingList = json.resultData.adminAuthMenuMappingList;
+
+                        $.each(adminAuthMenuMappingList, function(i, item) {
+                            item.isLeaf = (item.menuDept !== 1);
+                        });
+
+                        console.log(adminAuthMenuMappingList);
+
+                        return adminAuthMenuMappingList;
+                    }
+                },
+                treeGrid            : true,
+                treeGridModel       : "adjacency",
+                ExpandColumn        : "menuNm",
+                treeReader : {
+                    parent_id_field: "upperMenuUuid",
+                    level_field: "menuDept",
+                    leaf_field: "isLeaf",
+                },
                 paginationEnabled	: false,
-                rownumbers: false,
-                rowNum		: 0,
-                height		: 200
+                rownumbers          : false,
+                rowNum		        : 0,
+                height		        : 200
             });
         }
 
