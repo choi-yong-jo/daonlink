@@ -17,6 +17,7 @@ $.jgrid.defaults = $.extend($.jgrid.defaults, {
     , cellsubmit: "clientArray" // 수정된 내용을 로컬 데이터 배열에만 저장
     , multiselect: false        // 그리드 맨 앞에 checkbox 생성 여부
     , loadui : "disable"
+    , idPrefix: "grid_"
     , ajaxGridOptions: {
         async: true
     }
