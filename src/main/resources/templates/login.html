@@ -50,7 +50,7 @@
                     <h1 class="login-header">
                         <strong>Backoffice</strong>
                     </h1>
-                    <form id="loginForm" class="login-form">
+                    <form id="loginForm" class="login-form" onsubmit="return false;">
                         <div class="login-form__item mB20">
                             <label for="sUserId">ID</label>
                             <input id="sUserId" name="sUserId" type="text" placeholder="아이디를 입력하세요" />
@@ -59,7 +59,7 @@
                             <label for="sUserPw">Password</label>
                             <input id="sUserPw" class="input-error" name="sUserPw" type="password" placeholder="비밀번호를 입력하세요" />
                         </div>
-                        <button type="button" class="login-form__submit mTNo" id="btn_login" onclick="fnLoginProc();">Login</button>
+                        <button class="login-form__submit mTNo" id="btn_login" onclick="fnLoginProc();">Login</button>
                     </form>
                 </div>
             </div><!-- 로그인 오른쪽 영역 -->
