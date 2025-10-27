@@ -324,6 +324,7 @@
                         // 기본 date타입 및 min 셋팅
                         $(element).attr("type", "date");
                         $(element).attr("min", nextDay);    // 내일부터 선택 가능
+                        $(element).attr("max", "9999-12-31");    // 제한
 
                         // 포커스아웃 시 입력값 유효성 검사
                         $(element).on("blur", function () {
@@ -764,7 +765,7 @@
         <div class="popup-box popup-box--lg">
             <div class="popup-header">
                 <h2 class="popup-title">수수료이력</h2>
-                <button class="popup-close flex-none"  onclick="fnFeeCloseHistPopUp();">
+                <button class="popup-close flex-none" onclick="fnFeeCloseHistPopUp();">
                     <img src="/static/images/icon_close.svg" alt="닫기">
                 </button>
             </div>
