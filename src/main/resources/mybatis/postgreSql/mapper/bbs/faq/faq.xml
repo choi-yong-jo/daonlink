@@ -124,21 +124,21 @@
         </selectKey>
         /*+ faq.xml BizFaqMapper.insert */
         INSERT INTO faq (
-            faq_uuid
-            , faq_ctgry_cd
-            , view_yn
-            , question
-            , answer
-            , crtr_uuid
-            , modr_uuid
+            faq_uuid            /* FAQ고유ID */
+            , faq_ctgry_cd      /* FAQ카테고리코드 */
+            , view_yn           /* 노출여부 */
+            , question          /* 질문 */
+            , answer            /* 답변 */
+            , crtr_uuid         /* 생성자고유ID */
+            , modr_uuid         /* 변경자고유ID */
         ) VALUES (
-            #{faqUuid}
-            , #{faqCtgryCd}
-            , #{viewYn}
-            , #{question}
-            , #{answer}
-            , #{crtrUuid}
-            , #{modrUuid}
+            #{faqUuid}          /* FAQ고유ID */
+            , #{faqCtgryCd}     /* FAQ카테고리코드 */
+            , #{viewYn}         /* 노출여부 */
+            , #{question}       /* 질문 */
+            , #{answer}         /* 답변 */
+            , #{crtrUuid}       /* 생성자고유ID */
+            , #{modrUuid}       /* 변경자고유ID */
         )
     </insert>
 
