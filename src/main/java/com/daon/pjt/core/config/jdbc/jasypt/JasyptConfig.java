@@ -110,7 +110,7 @@ public class JasyptConfig {
 
     public static void main(String[] args) {
         jasyptEncrypt("net.sf.log4jdbc.sql.jdbcapi.DriverSpy");
-        jasyptEncrypt("jdbc:log4jdbc:postgresql://172.30.1.19:5432/daon");
+        jasyptEncrypt("jdbc:log4jdbc:postgresql://172.30.1.76:5432/daon");
         jasyptEncrypt("daon");
         jasyptEncrypt("daon");
     }
