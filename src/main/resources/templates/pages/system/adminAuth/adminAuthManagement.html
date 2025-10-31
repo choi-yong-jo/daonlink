@@ -240,7 +240,7 @@
 
                     cellvalue = rowObject[hiddenColName];
                     let checked = (cellvalue === "Y" || cellvalue === "1" || cellvalue === true) ? "checked" : "";
-                    const id = `${options.rowId}-${options.colModel.index}-${hiddenColName}`;
+                    const id = `${idPrefix}${options.rowId}-${options.colModel.index}-${hiddenColName}`;
 
                     let checkboxHtml = '';
                     checkboxHtml += `<span class="custom-ck">`;
