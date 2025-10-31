@@ -189,7 +189,8 @@
         function fnDelBtnCustom() {
             return {
                 formatter : function(cellValue, options, rowObject) {
-                    return `<button class="btn btn--primary btnAdd" onClick="fnFeeDelete('${options.rowId}')">삭제</button>`
+                    const idPrefix = $("#" + options.gid).jqGrid("getGridParam", "idPrefix") || "";
+                    return `<button class="btn btn--primary btnAdd" onClick="fnFeeDelete('${idPrefix}${options.rowId}')">삭제</button>`
                 }
             };
         }
