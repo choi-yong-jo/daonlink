@@ -13,7 +13,6 @@
         //******************************************************************
         $(document).ready(function () {
             $("#btnDetailToggle").on("click", function() {
-                console.log('click');
                 $("#detailSearch").slideToggle();
             });
 
@@ -78,7 +77,8 @@
         function fnUpdate001() {
             return {
                 formatter : function(cellValue, options, rowObject) {
-                    let rowId = options.rowId;
+                    const idPrefix = $("#" + options.gid).jqGrid("getGridParam", "idPrefix") || "";
+                    let rowId = idPrefix + options.rowId;
                     return `<img src="/static/images/icon_pencil.png" style="width: 20px;" onClick="fnDetail001('${rowId}')"/>`
                 }
             };
@@ -138,7 +138,8 @@
         function fnUpdate002() {
             return {
                 formatter : function(cellValue, options, rowObject) {
-                    let rowId = options.rowId;
+                    const idPrefix = $("#" + options.gid).jqGrid("getGridParam", "idPrefix") || "";
+                    let rowId = idPrefix + options.rowId;
                     return `<img src="/static/images/icon_pencil.png" style="width: 20px;" onClick="fnDetail002('${rowId}')"/>`
                 }
             };
