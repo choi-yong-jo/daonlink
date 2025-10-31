@@ -114,7 +114,8 @@
     function fnUpdate002() {
         return {
             formatter : function(cellValue, options, rowObject) {
-                let rowId = options.rowId;
+                const idPrefix = $("#" + options.gid).jqGrid("getGridParam", "idPrefix") || "";
+                let rowId = idPrefix + options.rowId;
                 return `<img src="/static/images/icon_pencil.png" style="width: 20px;"  onClick="loadCommonCodeData('${rowId}')" />`
             }
         };
@@ -153,10 +154,10 @@
     // 일반 코드 - 목록 조회
     //******************************************************************
     function searchGrid2(rowId) {
-
+        const rowData = $("#grid1").jqGrid('getRowData', rowId);
         let jqGridFn = ( result ) => {
             let params = {
-                commCdGrpUuid : rowId
+                commCdGrpUuid : rowData.commCdGrpUuid
             };
 
             $("#grid2").setGridParam({
@@ -220,12 +221,13 @@
         if (isNotSelectMasterCode()) return;
 
         // 공통코드 마스터 목록의 선택된 rowid 가져오기
-        let commCdGrpUuid = $("#grid1").getGridParam("selrow");
-
+        let rowId = $("#grid1").getGridParam("selrow");
+        let rowData = $("#grid1").jqGrid('getRowData',rowId);
+        console.log(rowData,"DDD");
         resetFormFields("commonCodeForm");
         $("#commonCodePopup").addClass('is-open'); // 팝업 오픈
 
-        $("#common_commCdGrpUuid").val( commCdGrpUuid );
+        $("#common_commCdGrpUuid").val( rowData.commCdGrpUuid );
     }
     //******************************************************************
     // 팝업 - 닫기
@@ -268,18 +270,18 @@
     //******************************************************************
     // 공통 코드 팝업 - 조회
     //******************************************************************
-    function loadCommonCodeData(commCdDtlUuid) {
+    function loadCommonCodeData(rowId) {
         resetFormFields("commonCodeForm");
 
         $("#commonCodePopup").addClass('is-open'); // 팝업 오픈
 
-        const rowData = $("#grid2").jqGrid('getRowData', commCdDtlUuid);
-
+        const rowData = $("#grid2").jqGrid('getRowData', rowId);
         const url = "/api/commonCode/getCommonCodeGrpDtl";
         const params = {
             srchCommCdGrpUuid : rowData.commCdGrpUuid
-            , srchCommCdDtlUuid: commCdDtlUuid
+            , srchCommCdDtlUuid: rowData.commCdDtlUuid
         };
+
         const callbackFn = function (result) {
             const data = result.resultData.commCdDtl;
             console.log(typeof data.sortSeq, data.sortSeq);
@@ -324,7 +326,9 @@
                 closePopup("common");
 
                 let commCdGrpUuid = result.resultData.commCdGrpUuid;
-                searchGrid2(commCdGrpUuid);
+                const idPrefix = $("#grid2").jqGrid("getGridParam", "idPrefix") || "";
+                let rowId = idPrefix + commCdGrpUuid;
+                searchGrid2(rowId);
             }
         }
         do_ajax.tokenAjax(url, params, callbackFn);
@@ -342,10 +346,19 @@
     // - 하위 코드도 함께 삭제
     //******************************************************************
     function deleteDataGrid1() {
-        const deleteTargetIds = $("#grid1").jqGrid('getGridParam', 'selarrrow'); // 선택된 row id 배열
-        if (do_utils.isEmpty(deleteTargetIds)
-            || deleteTargetIds.length === 0
-            || (deleteTargetIds.length === 1 && deleteTargetIds[0] === 'emptyMsg')) {
+
+        const rowIds = $("#grid1").jqGrid('getGridParam', 'selarrrow'); // 선택된 row id 배열
+
+        let deleteTargetIds = rowIds.map(function (rowId){
+            let rowData = $("#grid1").jqGrid("getRowData", rowId);
+            return {
+                commCdGrpUuid	: rowData.commCdGrpUuid
+            };
+        })
+
+       /* let deleteTargetIds = $("#grid1").jqGrid('getRowData',rowId);*/
+
+        if(deleteTargetIds.length === 0) {
             do_swal.alert("선택된 데이터가 없습니다.");
             return;
         }
@@ -372,12 +385,21 @@
     // 일반 코드 - 체크된 일반 코드 일괄 삭제
     //******************************************************************
     function deleteDataGrid2() {
+        const deleteTargetIds = $("#grid2").jqGrid('getGridParam', 'selarrrow'); // 선택된 row id 배열
+
         if (isNotSelectMasterCode()) return;
 
-        const deleteTargetIds = $("#grid2").jqGrid('getGridParam', 'selarrrow'); // 선택된 row id 배열
+
+        rowDataArray = deleteTargetIds.map(function (rowId) {
+            let rowData = $("#grid2").jqGrid('getRowData', rowId);
+            return {
+                commCdDtlUuid		: rowData.commCdDtlUuid
+            };
+        });
+
         const rowData = $("#grid2").jqGrid('getRowData', deleteTargetIds[0]);
 
-        if (do_utils.isEmpty(deleteTargetIds) || deleteTargetIds.length === 0) {
+        if (rowDataArray.length === 0) {
             do_swal.alert("선택된 데이터가 없습니다.");
             return;
         }
@@ -387,15 +409,17 @@
                 let url = "/api/commonCode/removeCommonCodeGrpDtl";
                 let params = {
                     commCdGrpUuid : rowData.commCdGrpUuid
-                    , removeTargetKeyList : deleteTargetIds
+                    , removeTargetKeyList : rowDataArray
                 };
 
                 let callbackFn = function (result) {
                     if (result.resultCode === "0000") {
                         let commCdGrpUuid = result.resultData.commCdGrpUuid;
 
+                        const idPrefix = $("#grid2").jqGrid("getGridParam", "idPrefix") || "";
+                        let rowId = idPrefix + commCdGrpUuid;
                             do_swal.alert( result.resultMsg , function () {
-                            searchGrid2(commCdGrpUuid); // 일반 코드 그리드 reload
+                            searchGrid2(rowId); // 일반 코드 그리드 reload
                         });
                     }
                 };
