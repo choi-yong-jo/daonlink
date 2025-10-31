@@ -479,8 +479,11 @@
         //* 그룹 상세 저장
         //******************************************************************
         function fnSave002() {
-            const adminAuthGrpUuid = $("#grid001").getGridParam("selrow");
-            if (adminAuthGrpUuid) {
+            const grid001RowId = $("#grid001").getGridParam("selrow");
+            const grid001RowData = $("#grid001").jqGrid('getRowData', grid001RowId);
+            const adminAuthGrpUuid = grid001RowData.adminAuthGrpUuid;
+
+            if (!do_utils.isEmpty(adminAuthGrpUuid)) {
                 $("#form002").find("input[name='adminAuthGrpUuid']").val(adminAuthGrpUuid);
             }
 
