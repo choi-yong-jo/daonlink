@@ -233,6 +233,7 @@
                 formatter       : function(cellvalue, options, rowObject) {
                     let menuDept		= rowObject["menuDept"];
                     let colModelName	= options.colModel.name;
+                    const idPrefix      = $("#" + options.gid).jqGrid("getGridParam", "idPrefix") || "";
 
                     if(menuDept === 1 && (colModelName === "saveYnChk"|| colModelName === "reqYnChk" || colModelName === "apprYnChk" || colModelName === "printYnChk"))
                         return "";
@@ -243,7 +244,7 @@
 
                     let checkboxHtml = '';
                     checkboxHtml += `<span class="custom-ck">`;
-                    checkboxHtml += `    <input type="checkbox" id="${id}" data-gridid="${options.gid}" data-rowid="${options.rowId}" data-hiddencolname="${hiddenColName}" onclick="jqg.fnGridCheckboxClick(this);" ${checked}>`;
+                    checkboxHtml += `    <input type="checkbox" id="${id}" data-gridid="${options.gid}" data-rowid="${idPrefix}${options.rowId}" data-hiddencolname="${hiddenColName}" onclick="jqg.fnGridCheckboxClick(this);" ${checked}>`;
                     checkboxHtml += `    <label for="${id}"></label>`;
                     checkboxHtml += `</span>`;
 
