@@ -9,7 +9,7 @@ cdEditor_utils.create = function(textareaId) {
     // 에디터 생성
     CKEDITOR.replace(textareaId, {
         // 첨부파일 업로드 경로
-        filebrowserUploadUrl: '/editor/uploadImage'
+        filebrowserUploadUrl: '/api/common/file/uploadImage'
     });
 
     // 파일 업로드 커스텀
@@ -24,17 +24,17 @@ cdEditor_utils.create = function(textareaId) {
             let xhr = data.fileLoader.xhr;
             let response = JSON.parse(xhr.responseText);
 
-            if(response.httpStatus === 200 && response.data) {
-                let combineUuid = response.data.combineUuid;
+            if(response.httpStatus === 200 && response.resultData) {
+                let atchmflCnncUuid = response.resultData.atchmflCnncUuid;
 
                 // CKEditor가 기대하는 구조로 맞춤
-                data.url = "/file/filePrevew?srchCombineUuid=" + combineUuid;
+                data.url = "/api/common/file/filePrevew?srchAtchmflCnncUuid=" + atchmflCnncUuid;
                 //data.fileName = response.data.fileName;
 
                 data.fileLoader.responseData = {
                     uploaded: 1,
                     //fileName: response.data.fileName,
-                    url: response.data.url
+                    url: response.resultData.url
                 };
             } else {
                 data.message = response.resultMsg || "업로드 실패";

@@ -88,8 +88,8 @@ CKEDITOR.editorConfig = function( config ) {
 		//['Link','Unlink','Anchor'],
 		
 		// 이미지 업로드 제거
-		//['Image','Table','HorizontalRule','SpecialChar'],
-		['Table','HorizontalRule','SpecialChar'],
+		['Image','Table','HorizontalRule','SpecialChar'],
+		//['Table','HorizontalRule','SpecialChar'],
 		
 		['Styles','Format','Font','FontSize'],
 		['TextColor','BGColor'],
