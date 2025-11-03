@@ -1,0 +1,47 @@
+@startuml
+title Spring Boot 3.3.4 Architecture + JWT 인증 및 예외 처리 흐름 (Sequence Diagram)
+
+actor Client
+participant "Spring Security\n(Cors, JWT, EntryPoint)" as SECURE
+participant "Filter\n(Request/Response Wrapper,\nJWT AuthenticationFilter)" as FILTER
+participant "Interceptor" as INTERCEPT
+participant "RestController" as CTRL
+participant "Service" as SERVICE
+participant "Core(Biz) Service" as CORE
+participant "MyBatis Mapper" as MYBATIS
+participant "Database" as DB
+participant "ResponseHandler / ExceptionHandler" as HANDLER
+
+== 요청 시작 ==
+Client -> SECURE : AJAX (JSON) 요청 전송
+SECURE -> FILTER : JWT 토큰 검증
+alt JWT 유효
+    FILTER -> INTERCEPT : 요청 전달
+    INTERCEPT -> CTRL : 컨트롤러 호출
+
+    alt @Valid 유효성 검증 통과
+        CTRL -> SERVICE : 서비스 호출
+        SERVICE -> CORE : 비즈니스 로직 실행
+        CORE -> MYBATIS : DB 조회/처리
+        MYBATIS -> DB : SQL 실행
+        DB --> MYBATIS : 결과 반환
+        MYBATIS --> CORE : 결과 반환
+        CORE --> SERVICE : 결과 반환
+        SERVICE --> CTRL : 결과 반환
+        CTRL --> Client : HTTP Response (200 OK, JSON)
+    else @Valid 검증 실패
+        CTRL -> HANDLER : @Valid Exception 발생
+        HANDLER --> Client : 400 Bad Request
+    end
+
+else JWT 없음 또는 만료
+    FILTER -> SECURE : AuthenticationEntryPoint Exception 발생
+    SECURE -> HANDLER : 인증 예외 처리
+    HANDLER --> Client : 401 Unauthorized
+end
+
+== 커스텀 예외 ==
+SERVICE -> HANDLER : Custom Exception 발생
+HANDLER --> Client : 500 Internal Server Error (JSON Body)
+
+@enduml
