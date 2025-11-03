@@ -347,7 +347,7 @@ const MultiDropzoneManager = (function () {
                     });
 
                     // 새 버튼을 프리뷰 요소에 추가
-                    //$previewElement.append(filePrevewButton);
+                    $previewElement.append(filePrevewButton);
                 }
 
                 //******************************************************************

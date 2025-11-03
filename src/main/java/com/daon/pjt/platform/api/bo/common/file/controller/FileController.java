@@ -97,8 +97,7 @@ public class FileController {
      */
     @RequestMapping(value = "/filePrevew")
     @Operation(summary = "첨부파일 미리보기", description = "")
-    public void filePrevew(HttpServletResponse response,
-                         @Valid @RequestBody ReqFileViewDTO cReqFileViewDTO) throws Exception {
+    public void filePrevew(HttpServletResponse response, ReqFileViewDTO cReqFileViewDTO) throws Exception {
         fileService.filePrevew(response, cReqFileViewDTO);
     }
 
