@@ -14,7 +14,10 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
+import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import static com.daon.pjt.core.utils.RequestUtils.getAdminUuidFromRequestHeader;
 
@@ -25,6 +28,27 @@ import static com.daon.pjt.core.utils.RequestUtils.getAdminUuidFromRequestHeader
 public class FileController {
 
     private final FileService fileService;
+
+    /**
+     * 에디터에서 이미지 파일 서버에 올리기
+     *
+     * @param file
+     * @return
+     * @throws Exception
+     */
+    @PostMapping( value = "/uploadImage" )
+    @Operation(summary = "에디터 첨부파일 업로드", description = "")
+    public ResFileUploadDTO uploadImage(HttpServletRequest request, @RequestParam("upload") MultipartFile file) throws Exception {
+        List<MultipartFile> files = new ArrayList<>();
+        files.add(file);
+
+        ReqFileUploadDTO reqFileUploadDTO = ReqFileUploadDTO.builder()
+                .atchmflCnncUuid("")
+                .files(files)
+                .build();
+
+        return fileService.saveFile(reqFileUploadDTO, getAdminUuidFromRequestHeader(request));
+    }
 
     /**
      * 첨부파일 저장 및 DB에 정보 저장
