@@ -31,6 +31,6 @@ import lombok.*;
 public class ReqFileListDTO {
 
     @Schema(description = "첨부파일연결고유ID", example = "")
-    String atchmflCnncUuid;
+    private String atchmflCnncUuid;
 
 }
