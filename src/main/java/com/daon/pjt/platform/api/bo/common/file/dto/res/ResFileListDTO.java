@@ -1,7 +1,7 @@
 package com.daon.pjt.platform.api.bo.common.file.dto.res;
 
 
-import com.daon.pjt.platform.api.bo.common.file.dto.FileDetailDTO;
+import com.daon.pjt.platform.api.bo.common.file.dto.FileListDTO;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import lombok.*;
 
@@ -31,6 +31,6 @@ import java.util.List;
 @JsonIgnoreProperties(ignoreUnknown = true)
 public class ResFileListDTO {
 
-    private List<FileDetailDTO> fileList;
+    private List<FileListDTO> fileList;
 
 }

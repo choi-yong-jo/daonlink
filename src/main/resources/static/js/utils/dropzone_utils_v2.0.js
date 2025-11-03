@@ -347,7 +347,7 @@ const MultiDropzoneManager = (function () {
                     });
 
                     // 새 버튼을 프리뷰 요소에 추가
-                    $previewElement.append(filePrevewButton);
+                    //$previewElement.append(filePrevewButton);
                 }
 
                 //******************************************************************
@@ -432,8 +432,8 @@ const MultiDropzoneManager = (function () {
                 // 폼 태그를 동적으로 생성
                 const $form = $('<form>', {
                     id: 'fileDownload',
-                    method: 'POST',               // 파일 요청 방식
-                    action: '/file/download',     // 파일 다운로드 URL (서버 확인 필요)
+                    method: 'GET',               // 파일 요청 방식
+                    action: '/api/common/file/fileDownload',     // 파일 다운로드 URL (서버 확인 필요)
                     target: '_blank'              // 현재 창에서 요청 처리
                 });
 
@@ -466,7 +466,7 @@ const MultiDropzoneManager = (function () {
         }).toString();
 
         // URL 조합
-        const url = '/file/filePrevew?' + params;
+        const url = '/api/common/file/filePrevew?' + params;
 
         // 새 창 열기 (필요시 옵션 조정)
         window.open(url, 'filePreview_' + Date.now(), 'width=900,height=700,scrollbars=yes,resizable=yes');
@@ -482,7 +482,7 @@ const MultiDropzoneManager = (function () {
      */
     async function deleteFile(dropzone, atchmflCnncUuid, fileUuid) {
         try {
-            let url = "/api/bo/deleteFile";
+            let url = "/api/common/file/fileDelete";
             let params = {
                 srchAtchmflCnncUuid: atchmflCnncUuid,
                 srchFileUuid   : fileUuid

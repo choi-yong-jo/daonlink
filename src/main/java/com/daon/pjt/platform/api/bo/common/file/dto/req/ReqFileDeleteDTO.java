@@ -31,9 +31,9 @@ import lombok.*;
 public class ReqFileDeleteDTO {
 
     @Schema(description = "첨부파일연결고유ID", example = "")
-    String atchmflCnncUuid;
+    private String srchAtchmflCnncUuid;
 
     @Schema(description = "파일 고유ID", example = "file-uuid-001")
-    private String fileUuid;
+    private String srchFileUuid;
 
 }

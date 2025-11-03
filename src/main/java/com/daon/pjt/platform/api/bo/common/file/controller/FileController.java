@@ -1,11 +1,13 @@
 package com.daon.pjt.platform.api.bo.common.file.controller;
 
-import com.daon.pjt.platform.api.bo.common.file.dto.req.ReqFileDeleteDTO;
-import com.daon.pjt.platform.api.bo.common.file.dto.req.ReqFileDownloadDTO;
-import com.daon.pjt.platform.api.bo.common.file.dto.req.ReqFileListDTO;
-import com.daon.pjt.platform.api.bo.common.file.dto.req.ReqFileViewDTO;
-import com.daon.pjt.platform.api.bo.common.file.dto.res.*;
+import com.daon.pjt.platform.api.bo.common.file.dto.req.*;
+import com.daon.pjt.platform.api.bo.common.file.dto.res.ResFileDeleteDTO;
+import com.daon.pjt.platform.api.bo.common.file.dto.res.ResFileListDTO;
+import com.daon.pjt.platform.api.bo.common.file.dto.res.ResFileUploadDTO;
+import com.daon.pjt.platform.api.bo.common.file.service.FileService;
 import io.swagger.v3.oas.annotations.Operation;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -14,11 +16,15 @@ import org.springframework.web.multipart.MultipartFile;
 
 import java.util.List;
 
+import static com.daon.pjt.core.utils.RequestUtils.getAdminUuidFromRequestHeader;
+
 @Slf4j
 @RequiredArgsConstructor
 @RestController(value = "BackOfficeCommonFileController")
 @RequestMapping(value = "/api/common/file")
 public class FileController {
+
+    private final FileService fileService;
 
     /**
      * 첨부파일 저장 및 DB에 정보 저장
@@ -34,9 +40,15 @@ public class FileController {
      */
     @PostMapping(value = "/upload")
     @Operation(summary = "첨부파일 업로드", description = "")
-    public ResFileUploadDTO upload(@RequestParam("file") List<MultipartFile> files,
+    public ResFileUploadDTO upload(HttpServletRequest request,
+                                   @RequestParam("file") List<MultipartFile> files,
                                    @RequestParam("atchmflCnncUuid") String atchmflCnncUuid) throws Exception {
-        return new ResFileUploadDTO();
+        ReqFileUploadDTO reqFileUploadDTO = ReqFileUploadDTO.builder()
+                .atchmflCnncUuid(atchmflCnncUuid)
+                .files(files)
+                .build();
+
+        return fileService.saveFile(reqFileUploadDTO, getAdminUuidFromRequestHeader(request));
     }
 
     /**
@@ -49,7 +61,7 @@ public class FileController {
     @PostMapping(value = "/fileList")
     @Operation(summary = "업체 목록 조회", description = "")
     public ResFileListDTO getCompanyManageList(@Valid @RequestBody ReqFileListDTO cReqFileListDTO) throws Exception {
-        return new ResFileListDTO();
+        return fileService.getFileList(cReqFileListDTO);
     }
 
     /**
@@ -60,32 +72,34 @@ public class FileController {
      */
     @PostMapping(value = "/fileDelete")
     @Operation(summary = "첨부파일 삭제", description = "")
-    public ResFileDeleteDTO fileDelete(@Valid @RequestBody ReqFileDeleteDTO cReqFileDeleteDTO) throws Exception {
-        return new ResFileDeleteDTO();
+    public ResFileDeleteDTO fileDelete(HttpServletRequest request,
+                                       @Valid @RequestBody ReqFileDeleteDTO cReqFileDeleteDTO) throws Exception {
+        return fileService.removeFile(cReqFileDeleteDTO, getAdminUuidFromRequestHeader(request));
     }
 
     /**
      * 첨부파일 다운로드
-     * @param cReqFileDownloadDTO
+     * @param response
      * @return
      * @throws Exception
      */
-    @PostMapping(value = "/fileDownload")
+    @RequestMapping(value = "/fileDownload")
     @Operation(summary = "첨부파일 삭제", description = "")
-    public ResFileDownloadDTO fileDownload(@Valid @RequestBody ReqFileDownloadDTO cReqFileDownloadDTO) throws Exception {
-        return new ResFileDownloadDTO();
+    public void fileDownload(HttpServletResponse response, ReqFileDownloadDTO cReqFileDownloadDTO) throws Exception {
+        fileService.fileDownload(response, cReqFileDownloadDTO);
     }
 
     /**
      * 첨부파일 미리보기
+     * @param response
      * @param cReqFileViewDTO
-     * @return
      * @throws Exception
      */
-    @PostMapping(value = "/fileView")
-    @Operation(summary = "첨부파일 삭제", description = "")
-    public ResFileViewDTO fileDownload(@Valid @RequestBody ReqFileViewDTO cReqFileViewDTO) throws Exception {
-        return new ResFileViewDTO();
+    @RequestMapping(value = "/filePrevew")
+    @Operation(summary = "첨부파일 미리보기", description = "")
+    public void filePrevew(HttpServletResponse response,
+                         @Valid @RequestBody ReqFileViewDTO cReqFileViewDTO) throws Exception {
+        fileService.filePrevew(response, cReqFileViewDTO);
     }
 
 }
