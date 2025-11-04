@@ -47,8 +47,17 @@
                 { name: 'title', label: '질문', width: 300, sortable: false, align: 'left' },
                 { name: 'crtrNm', label: '작성자', width: 100, sortable: false },
                 { name: 'crtnDt', label: '등록일', width: 150, sortable: false },
-                { name: 'answerYn', label: '답변여부', width: 150, sortable: false }
-            ],
+                {
+                    name: 'answerYn', label: '답변여부', width: 150, sortable: false, align: 'center',
+                    formatter: function (cellValue) {
+                        if (cellValue === 'Y') {
+                            return '<span style="display:flex; justify-content:center; align-items:center; height:100%; color:blue;">완료</span>';
+                        } else {
+                            return '<span style="display:flex; justify-content:center; align-items:center; height:100%; color:red;">미답변</span>';
+                        }
+                    }
+                }
+                ],
             datatype: "local",
             jsonReader  : {
                 root: "resultData.qnaList",
