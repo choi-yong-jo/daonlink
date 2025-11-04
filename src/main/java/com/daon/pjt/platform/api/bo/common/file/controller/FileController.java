@@ -108,7 +108,7 @@ public class FileController {
      * @throws Exception
      */
     @RequestMapping(value = "/fileDownload")
-    @Operation(summary = "첨부파일 삭제", description = "")
+    @Operation(summary = "첨부파일 다운로드", description = "")
     public void fileDownload(HttpServletResponse response, ReqFileDownloadDTO cReqFileDownloadDTO) throws Exception {
         fileService.fileDownload(response, cReqFileDownloadDTO);
     }
