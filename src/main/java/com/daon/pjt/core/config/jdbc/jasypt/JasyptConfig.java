@@ -108,11 +108,19 @@ public class JasyptConfig {
         return decryptedText;
     }
 
+//    public static void main(String[] args) {
+//        jasyptEncrypt("net.sf.log4jdbc.sql.jdbcapi.DriverSpy");
+//        jasyptEncrypt("jdbc:log4jdbc:postgresql://172.30.1.76:5432/daon");
+//        jasyptEncrypt("daon");
+//        jasyptEncrypt("daon");
+//    }
+
     public static void main(String[] args) {
         jasyptEncrypt("net.sf.log4jdbc.sql.jdbcapi.DriverSpy");
-        jasyptEncrypt("jdbc:log4jdbc:postgresql://172.30.1.76:5432/daon");
-        jasyptEncrypt("daon");
-        jasyptEncrypt("daon");
+        jasyptEncrypt("jdbc:log4jdbc:postgresql://localhost:5432/dev_iot?currentSchema=sample");
+        jasyptEncrypt("postgres");
+        jasyptEncrypt("1207");
     }
+
 
 }

@@ -9,10 +9,10 @@ spring:
       username: ENC(i4UbXIv5hu0YNH3aa2psw9jz9qJq/eT1v08+Itlnb2FCGtl+1XuCrHAlXJJi9bxU)
       password: ENC(foIdpHJDfKhdsisKT2aGKQYjeeXR6PIaGsxK1h7hVAaQr3ZS8RdZITD3xeHbFSLe)
     postgre-sql:
-      driver-class-name: ENC(P4PHruYADuN9oFhiWLAHMpvXnGJrajmj77IS6kErMCH3e34W2bcNirJdYRnM+8H6+lBOA0Ij/WNeVmsdfyUjnvSBuaZloSY0sfhrricOlt8=)
-      jdbc-url: ENC(2w8i6SmZnrbfSDuWsRxJ9TlvJsSs60lUwndnGkzAGuJTsNocApL894FvefluZCdPsX31S6ZVAD3C1m+0axiPd+/dns9ahkgq+vguYeUeL7meJxypNdzcvd1R2KrGPjKd)
-      username: ENC(raPmykos6LJnSCdOMTIO2VG4hVXxlc1SRA7c/oirv2hX/0kNNOaXY6aN9pRSXu4i)
-      password: ENC(I17A7iQMFecpyPNscijyzpxRMuyTjemoXfM2sUNA3S4QaRazLQUR6JcyCpxQACFg)
+      driver-class-name: ENC(bXL0iCEkZMGhqx8NexH8ac7zMeFDwMAseuDDYMOsMX0OwFqwFQyzAHMiDwbStm39oljqMh3XPeRiU3fj+IZDa73DdiAcg8fWrYEDqPV1mwg=)
+      jdbc-url: ENC(S/eCp4gUpATzXPr78Nv9eesiTgY+HqfFvNZXP0fX1yLhNLBiSBGOQo+TKkFvTyqCjj5CXe/us/7nTvkAx6V3R25V+j7EnhgLkXqj3Ib+tAdsgsjqLZmtSBg19rEvtMZtNmk9uHqmKbAIuEFxwqztJg==)
+      username: ENC(kEoJFSpJ1V0K89e0KEk9+VOxQOd7Kc4LBAh/VtvIi7DXb+dyk3/D9uBTOiGW9ZZW)
+      password: ENC(3kmwamvQb3XWSpOmvFrtwR6R1ypnWN0YS+1B/euzf6rvtEEm2simqqXKiuumhVQG)
 
 
 # 암복호화용
